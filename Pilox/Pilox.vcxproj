@@ -1,0 +1,334 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{63538C1E-1C7E-4F19-8264-A9E283612159}</ProjectGuid>
+    <RootNamespace>Pilox</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseDebugLibraries Condition="'$(Configuration)' == 'Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)' == 'Release'">false</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <OutDir>$(ProjectDir)..\$(Configuration)\</OutDir>
+    <OutDir Condition="'$(PiloxOutputDirectory)' != ''">$(PiloxOutputDirectory)</OutDir>
+    <IntDir>$(Configuration)\</IntDir>
+    <PiloxShellHook64Source Condition="'$(PiloxShellHook64Source)' == ''">$(ProjectDir)$(Configuration)\ShellHook\x64\bin\PiloxShellHook.dll</PiloxShellHook64Source>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>true</TreatWarningAsError>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <PreprocessorDefinitions>UNICODE;_UNICODE;WIN32_LEAN_AND_MEAN;NOMINMAX;APPLICATION_HEADER=&quot;Pilox.h&quot;;_WIN32_WINNT=0x0600;WINVER=0x0600;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <RuntimeLibrary Condition="'$(Configuration)' == 'Release'">MultiThreaded</RuntimeLibrary>
+      <RuntimeLibrary Condition="'$(Configuration)' == 'Debug'">MultiThreadedDebug</RuntimeLibrary>
+      <Optimization Condition="'$(Configuration)' == 'Release'">MaxSpeed</Optimization>
+      <Optimization Condition="'$(Configuration)' == 'Debug'">Disabled</Optimization>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+    </ClCompile>
+    <Link>
+      <UACExecutionLevel>AsInvoker</UACExecutionLevel>
+      <SubSystem>Windows</SubSystem>
+      <AdditionalDependencies>user32.lib;dwmapi.lib;shell32.lib;comctl32.lib;gdi32.lib;uxtheme.lib;usp10.lib;advapi32.lib;version.lib;crypt32.lib;ole32.lib;comdlg32.lib;oleaut32.lib;windowscodecs.lib;taskschd.lib;comsuppw.lib;uuid.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ProgramDatabaseFile>$(IntDir)$(TargetName).pdb</ProgramDatabaseFile>
+      <MinimumRequiredVersion>6.00</MinimumRequiredVersion>
+    </Link>
+    <Manifest>
+      <AdditionalManifestFiles>$(ProjectDir)Pilox.manifest;%(AdditionalManifestFiles)</AdditionalManifestFiles>
+    </Manifest>
+    <ResourceCompile>
+      <AdditionalIncludeDirectories>$(ProjectDir)$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="SettingsStorage.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClInclude Include="SettingsStorage.h" />
+    <ClCompile Include="NativePlatform.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClCompile Include="WindowAppearance.cpp" />
+    
+    
+    
+    
+    
+    <ClCompile Include="StartupRegistration.cpp" />
+    <ClCompile Include="AboutForm.cpp"><DisableSpecificWarnings>4005</DisableSpecificWarnings></ClCompile>
+    <ClCompile Include="HelpForm.cpp"><DisableSpecificWarnings>4005</DisableSpecificWarnings></ClCompile>
+    <ClCompile Include="FindForm.cpp"><DisableSpecificWarnings>4005</DisableSpecificWarnings></ClCompile>
+    <ClCompile Include="PrintSettings.cpp" />
+    <ClCompile Include="ModernPrintDialog.cpp"><DisableSpecificWarnings>4291</DisableSpecificWarnings></ClCompile>
+    <ClCompile Include="Localization.cpp" />
+    <ClCompile Include="PersistWindowState.cpp">
+      <DisableSpecificWarnings>4005;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+    </ClCompile>
+    <ClCompile Include="Pilox.cpp" />
+    <ClCompile Include="ShellController.cpp" />
+    <ClCompile Include="SettingsForm.cpp" />
+    <ClCompile Include="PackedResource.cpp" />
+    
+    
+    
+    
+    
+    
+    
+    <ClCompile Include="TaskbarConnection.cpp" />
+    <ClCompile Include="SelectionEdit.cpp" />
+    <ClCompile Include="SystemDialogTemplate.cpp" />
+    
+    
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="NativePlatform.h" />
+    <ClInclude Include="WindowAppearance.h" />
+    
+    
+    
+    
+    
+    
+    <ClInclude Include="StartupRegistration.h" />
+    <ClInclude Include="AboutForm.h" />
+    <ClInclude Include="HelpForm.h" />
+    <ClInclude Include="FindForm.h" />
+    <ClInclude Include="PrintSettings.h" />
+    <ClInclude Include="ModernPrintDialog.h" />
+    
+    <ClInclude Include="Localization.h" />
+    <ClInclude Include="PersistWindowState.h" />
+    <ClInclude Include="Pilox.h" />
+    <ClInclude Include="ShellController.h" />
+    <ClInclude Include="DownloadProgress.h" />
+    <ClInclude Include="SettingsForm.h" />
+    
+    <ClInclude Include="PackedResource.h" />
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <ClInclude Include="TaskbarConnection.h" />
+    <ClInclude Include="SelectionEdit.h" />
+    <ClInclude Include="SystemDialogTemplate.h" />
+    
+    
+    
+    
+    <ClInclude Include="resource.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Pilox.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Pilox.manifest" />
+    <None Include="Resources\JumpView.dll" />
+    <None Include="Resources\mdl2bitlocker.ttf" />
+    <None Include="Resources\mdl2surfacehub.ttf" />
+    <None Include="Resources\officehub150x150.png" />
+    <None Include="Resources\officehub71x71.png" />
+    <None Include="Resources\onenote150x150.png" />
+    <None Include="Resources\onenote71x71.png" />
+    <None Include="Resources\RefreshedStyles.xbf" />
+    <None Include="Resources\Resources.ar-SA.pri" />
+    <None Include="Resources\Resources.bg-BG.pri" />
+    <None Include="Resources\Resources.ca-ES.pri" />
+    <None Include="Resources\Resources.cs-CZ.pri" />
+    <None Include="Resources\Resources.da-DK.pri" />
+    <None Include="Resources\Resources.de-DE.pri" />
+    <None Include="Resources\Resources.el-GR.pri" />
+    <None Include="Resources\Resources.en-GB.pri" />
+    <None Include="Resources\Resources.en-US.pri" />
+    <None Include="Resources\Resources.es-ES.pri" />
+    <None Include="Resources\Resources.es-MX.pri" />
+    <None Include="Resources\Resources.et-EE.pri" />
+    <None Include="Resources\Resources.eu-ES.pri" />
+    <None Include="Resources\Resources.fi-FI.pri" />
+    <None Include="Resources\Resources.fr-CA.pri" />
+    <None Include="Resources\Resources.fr-FR.pri" />
+    <None Include="Resources\Resources.gl-ES.pri" />
+    <None Include="Resources\Resources.he-IL.pri" />
+    <None Include="Resources\Resources.hr-HR.pri" />
+    <None Include="Resources\Resources.hu-HU.pri" />
+    <None Include="Resources\Resources.id-ID.pri" />
+    <None Include="Resources\Resources.it-IT.pri" />
+    <None Include="Resources\Resources.ja-JP.pri" />
+    <None Include="Resources\Resources.ko-KR.pri" />
+    <None Include="Resources\Resources.lt-LT.pri" />
+    <None Include="Resources\Resources.lv-LV.pri" />
+    <None Include="Resources\Resources.nb-NO.pri" />
+    <None Include="Resources\Resources.nl-NL.pri" />
+    <None Include="Resources\Resources.pl-PL.pri" />
+    <None Include="Resources\Resources.pri" />
+    <None Include="Resources\Resources.pt-BR.pri" />
+    <None Include="Resources\Resources.pt-PT.pri" />
+    <None Include="Resources\Resources.ro-RO.pri" />
+    <None Include="Resources\Resources.ru-RU.pri" />
+    <None Include="Resources\Resources.sk-SK.pri" />
+    <None Include="Resources\Resources.sl-SI.pri" />
+    <None Include="Resources\Resources.sr-Latn-RS.pri" />
+    <None Include="Resources\Resources.sv-SE.pri" />
+    <None Include="Resources\Resources.th-TH.pri" />
+    <None Include="Resources\Resources.tr-TR.pri" />
+    <None Include="Resources\Resources.uk-UA.pri" />
+    <None Include="Resources\Resources.vi-VN.pri" />
+    <None Include="Resources\Resources.zh-CN.pri" />
+    <None Include="Resources\Resources.zh-TW.pri" />
+    <None Include="Resources\StartMenu.dll" />
+    <None Include="Resources\StartRuntime.dll" />
+    <StartResourceIndex Include="Resources\Resources.ar-SA.pri" />
+    <StartResourceIndex Include="Resources\Resources.bg-BG.pri" />
+    <StartResourceIndex Include="Resources\Resources.ca-ES.pri" />
+    <StartResourceIndex Include="Resources\Resources.cs-CZ.pri" />
+    <StartResourceIndex Include="Resources\Resources.da-DK.pri" />
+    <StartResourceIndex Include="Resources\Resources.de-DE.pri" />
+    <StartResourceIndex Include="Resources\Resources.el-GR.pri" />
+    <StartResourceIndex Include="Resources\Resources.en-GB.pri" />
+    <StartResourceIndex Include="Resources\Resources.en-US.pri" />
+    <StartResourceIndex Include="Resources\Resources.es-ES.pri" />
+    <StartResourceIndex Include="Resources\Resources.es-MX.pri" />
+    <StartResourceIndex Include="Resources\Resources.et-EE.pri" />
+    <StartResourceIndex Include="Resources\Resources.eu-ES.pri" />
+    <StartResourceIndex Include="Resources\Resources.fi-FI.pri" />
+    <StartResourceIndex Include="Resources\Resources.fr-CA.pri" />
+    <StartResourceIndex Include="Resources\Resources.fr-FR.pri" />
+    <StartResourceIndex Include="Resources\Resources.gl-ES.pri" />
+    <StartResourceIndex Include="Resources\Resources.he-IL.pri" />
+    <StartResourceIndex Include="Resources\Resources.hr-HR.pri" />
+    <StartResourceIndex Include="Resources\Resources.hu-HU.pri" />
+    <StartResourceIndex Include="Resources\Resources.id-ID.pri" />
+    <StartResourceIndex Include="Resources\Resources.it-IT.pri" />
+    <StartResourceIndex Include="Resources\Resources.ja-JP.pri" />
+    <StartResourceIndex Include="Resources\Resources.ko-KR.pri" />
+    <StartResourceIndex Include="Resources\Resources.lt-LT.pri" />
+    <StartResourceIndex Include="Resources\Resources.lv-LV.pri" />
+    <StartResourceIndex Include="Resources\Resources.nb-NO.pri" />
+    <StartResourceIndex Include="Resources\Resources.nl-NL.pri" />
+    <StartResourceIndex Include="Resources\Resources.pl-PL.pri" />
+    <StartResourceIndex Include="Resources\Resources.pri" />
+    <StartResourceIndex Include="Resources\Resources.pt-BR.pri" />
+    <StartResourceIndex Include="Resources\Resources.pt-PT.pri" />
+    <StartResourceIndex Include="Resources\Resources.ro-RO.pri" />
+    <StartResourceIndex Include="Resources\Resources.ru-RU.pri" />
+    <StartResourceIndex Include="Resources\Resources.sk-SK.pri" />
+    <StartResourceIndex Include="Resources\Resources.sl-SI.pri" />
+    <StartResourceIndex Include="Resources\Resources.sr-Latn-RS.pri" />
+    <StartResourceIndex Include="Resources\Resources.sv-SE.pri" />
+    <StartResourceIndex Include="Resources\Resources.th-TH.pri" />
+    <StartResourceIndex Include="Resources\Resources.tr-TR.pri" />
+    <StartResourceIndex Include="Resources\Resources.uk-UA.pri" />
+    <StartResourceIndex Include="Resources\Resources.vi-VN.pri" />
+    <StartResourceIndex Include="Resources\Resources.zh-CN.pri" />
+    <StartResourceIndex Include="Resources\Resources.zh-TW.pri" />
+    <None Include="..\license.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Resources.dll" />
+    <None Include="ResourceIcons.cs" />
+    <None Include="ResourcePacker.cs" />
+    <None Include="prepare.ps1" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="WindowSwitcherHost.vcxproj">
+      <Project>{13933DBA-3284-4CC9-90A1-32CA5A993B77}</Project>
+      <SetPlatform>Platform=x64</SetPlatform>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <Private>false</Private>
+    </ProjectReference>
+    <ProjectReference Include="StartMenuProxy.vcxproj">
+      <Project>{AF3D1494-0348-4CA7-9E8B-1A8ED50FC552}</Project>
+      <SetPlatform>Platform=x64</SetPlatform>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <Private>false</Private>
+    </ProjectReference>
+    <ProjectReference Include="PiloxShellHook.vcxproj">
+      <Project>{CE7971CA-DA5D-454D-B3D7-EDFD9D9585DB}</Project>
+      <SetPlatform>Platform=x64</SetPlatform>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <Private>false</Private>
+    </ProjectReference>
+    <ProjectReference Include="PiloxShellHost.vcxproj">
+      <Project>{7F72D1D3-291B-4BC9-A2CA-2FA83D1A0C90}</Project>
+      <SetPlatform>Platform=x64</SetPlatform>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <Private>false</Private>
+    </ProjectReference>
+    <ProjectReference Include="VisualStylesHook.vcxproj">
+      <Project>{9A947F51-FF6F-4205-89AF-737699EB2C86}</Project>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <Private>false</Private>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="ExplorerMenu.h" />
+    <ClInclude Include="TaskbarModel.h" />
+    <ClInclude Include="VisualStylesHook.h" />
+    <ClInclude Include="WindowSwitcherBridge.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+    <Import Project="$(ProjectDir)..\PiloxBuildSigning.targets" />
+  </ImportGroup>
+  <Target Name="BuildStartPayloads" BeforeTargets="ResourceCompile">
+    <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)prepare.ps1&quot; -RestoreStart" />
+    <MSBuild Projects="$(ProjectDir)StartMenuProxy.vcxproj" Targets="Build" Properties="Configuration=$(Configuration);Platform=x64" />
+    <MSBuild Projects="$(ProjectDir)StartTileData.vcxproj" Targets="Build" Properties="Configuration=Release;Platform=x64" />
+    <Copy SourceFiles="$(ProjectDir)$(Configuration)\StartMenuProxy\x64\wincorlib.dll" DestinationFiles="$(ProjectDir)$(IntDir)PiloxStartProxy64.dll" />
+    <Copy SourceFiles="$(ProjectDir)Release\StartTileData\x64\PiloxStartTileData.dll" DestinationFiles="$(ProjectDir)$(IntDir)PiloxStartTileData64.dll" />
+  </Target>
+  <Target Name="CopyShellPayloads" BeforeTargets="ResourceCompile">
+    <Copy SourceFiles="$(ProjectDir)$(Configuration)\SimpleWindowSwitcher\PiloxWindowSwitcher.dll" DestinationFiles="$(ProjectDir)$(IntDir)PiloxWindowSwitcher64.dll" />
+    <Copy SourceFiles="$(ProjectDir)$(Configuration)\WindowSwitcher\PiloxWindowSwitcher.exe" DestinationFiles="$(ProjectDir)$(IntDir)PiloxWindowSwitcher64.exe" />
+    <Copy SourceFiles="$(PiloxShellHook64Source)" DestinationFiles="$(ProjectDir)$(IntDir)PiloxShellHook64.dll" />
+    <Copy SourceFiles="$(ProjectDir)$(Configuration)\ShellHost\x64\PiloxShellHost.exe" DestinationFiles="$(ProjectDir)$(IntDir)PiloxShellHost64.exe" />
+  </Target>
+  <Target Name="BuildVisualStylesHooks" BeforeTargets="ResourceCompile">
+    <MSBuild Projects="$(ProjectDir)VisualStylesHook.vcxproj" Targets="Build" Properties="Configuration=$(Configuration);Platform=Win32" />
+    <MSBuild Projects="$(ProjectDir)VisualStylesHook.vcxproj" Targets="Build" Properties="Configuration=$(Configuration);Platform=x64" />
+    <Copy SourceFiles="$(ProjectDir)$(Configuration)\VisualStylesHook\Win32\PiloxVisualStylesHook.dll" DestinationFiles="$(ProjectDir)$(IntDir)VisualStylesHook32.dll" />
+    <Copy SourceFiles="$(ProjectDir)$(Configuration)\VisualStylesHook\x64\PiloxVisualStylesHook.dll" DestinationFiles="$(ProjectDir)$(IntDir)VisualStylesHook64.dll" />
+  </Target>
+  <Target Name="PrepareStartResources" Inputs="@(StartResourceIndex);$(ProjectDir)prepare.ps1" Outputs="$(ProjectDir)$(IntDir)Resources.pri">
+    <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)prepare.ps1&quot; -StartResources -OutputDirectory &quot;$(ProjectDir)$(IntDir).&quot; -MakePriPath &quot;$(WindowsSdkDir)bin\$(WindowsTargetPlatformVersion)\x64\makepri.exe&quot;" />
+  </Target>
+  <Target Name="PrepareEmbeddedPayloads" BeforeTargets="ResourceCompile" DependsOnTargets="BuildStartPayloads;CopyShellPayloads;BuildVisualStylesHooks;PrepareStartResources">
+    <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)prepare.ps1&quot; -OutputDirectory &quot;$(ProjectDir)$(IntDir).&quot;" />
+  </Target>
+</Project>

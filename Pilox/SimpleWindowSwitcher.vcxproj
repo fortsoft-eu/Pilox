@@ -1,0 +1,98 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <ItemGroup Label="ProjectConfigurations">
+        <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+        <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    </ItemGroup>
+    <PropertyGroup Label="Globals">
+        <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+        <VCProjectVersion>18.0</VCProjectVersion>
+        <Keyword>Win32Proj</Keyword>
+        <ProjectGuid>{D7D68DF6-980A-47C5-9E29-28790701E540}</ProjectGuid>
+        <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    </PropertyGroup>
+    <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+    <PropertyGroup Label="Configuration">
+        <ConfigurationType>DynamicLibrary</ConfigurationType>
+        <PlatformToolset>v145</PlatformToolset>
+        <CharacterSet>Unicode</CharacterSet>
+        <UseDebugLibraries>false</UseDebugLibraries>
+    </PropertyGroup>
+    <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+    <PropertyGroup>
+        <OutDir>$(ProjectDir)$(Configuration)\SimpleWindowSwitcher\</OutDir>
+        <IntDir>$(OutDir)obj\</IntDir>
+        <TargetName>PiloxWindowSwitcher</TargetName>
+        <LinkIncremental>false</LinkIncremental>
+    </PropertyGroup>
+    <ItemDefinitionGroup>
+        <ClCompile>
+            <LanguageStandard>stdcpp20</LanguageStandard>
+            <WarningLevel>Level3</WarningLevel>
+            <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+            <Optimization>MaxSpeed</Optimization>
+            <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+            <PreprocessorDefinitions>UNICODE;_UNICODE;CONST_VTABLE;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+            <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+        </ClCompile>
+        <Link>
+            <SubSystem>Windows</SubSystem>
+            <AdditionalOptions>/EXPORT:CreateWindowSwitcherRuntime /EXPORT:DestroyWindowSwitcherRuntime %(AdditionalOptions)</AdditionalOptions>
+            <EnableUAC>false</EnableUAC>
+            <AdditionalDependencies>shlwapi.lib;shell32.lib;user32.lib;gdi32.lib;ole32.lib;oleaut32.lib;uuid.lib;advapi32.lib;uxtheme.lib;dwmapi.lib;comctl32.lib;gdiplus.lib;oleacc.lib;version.lib;psapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+            <GenerateDebugInformation>true</GenerateDebugInformation>
+        </Link>
+    </ItemDefinitionGroup>
+    <ItemGroup>
+        <ClCompile Include="SettingsStorage.cpp">
+            <PrecompiledHeader>NotUsing</PrecompiledHeader>
+        </ClCompile>
+        <ClInclude Include="SettingsStorage.h" />
+    <ClCompile Include="WindowSwitcherBridge.c" />
+        <ClCompile Include="WindowSwitcherHotkeys.cpp">
+            <WarningLevel>Level4</WarningLevel>
+            <TreatWarningAsError>true</TreatWarningAsError>
+            <ExceptionHandling>Sync</ExceptionHandling>
+        </ClCompile>
+        <ClCompile Include="SimpleWindowSwitcher\error.c" />
+        <ClCompile Include="SimpleWindowSwitcher\IconPainter.c" />
+        <ClCompile Include="SimpleWindowSwitcher\RegistryMonitor.c" />
+        <ClCompile Include="SimpleWindowSwitcher\tshwnd.c" />
+        <ClCompile Include="SimpleWindowSwitcher\vector.c" />
+        <ClCompile Include="SimpleWindowSwitcher\window.c" />
+        <ClCompile Include="SimpleWindowSwitcher\WindowHelpers.c" />
+        <ClCompile Include="SimpleWindowSwitcher\WindowSwitcher.c">
+            <ForcedIncludeFiles>$(ProjectDir)WindowSwitcherBridge.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+            <PreprocessorDefinitions>PILOX_SWITCHER_HOTKEY_ADAPTER;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+        </ClCompile>
+        <ClCompile Include="SimpleWindowSwitcher\WindowSwitcherLayout.c" />
+        <ClCompile Include="SimpleWindowSwitcher\WindowSwitcherLayoutWindow.c" />
+    </ItemGroup>
+    <ItemGroup>
+        
+    </ItemGroup>
+    <ItemGroup>
+        <ResourceCompile Include="SimpleWindowSwitcher.rc" />
+    </ItemGroup>
+    <ItemGroup>
+        <ClInclude Include="PersistWindowState.h" />
+        <ClInclude Include="resource.h" />
+        <ClInclude Include="SimpleWindowSwitcher\def.h" />
+        <ClInclude Include="SimpleWindowSwitcher\error.h" />
+        <ClInclude Include="SimpleWindowSwitcher\IconPainter.h" />
+        <ClInclude Include="SimpleWindowSwitcher\RegistryMonitor.h" />
+        <ClInclude Include="SimpleWindowSwitcher\tshwnd.h" />
+        <ClInclude Include="SimpleWindowSwitcher\utility.h" />
+        <ClInclude Include="SimpleWindowSwitcher\vector.h" />
+        <ClInclude Include="SimpleWindowSwitcher\window.h" />
+        <ClInclude Include="SimpleWindowSwitcher\WindowHelpers.h" />
+        <ClInclude Include="SimpleWindowSwitcher\WindowSwitcher.h" />
+        <ClInclude Include="SimpleWindowSwitcher\WindowSwitcherLayout.h" />
+        <ClInclude Include="SimpleWindowSwitcher\WindowSwitcherLayoutWindow.h" />
+        <ClInclude Include="WindowSwitcherBridge.h" />
+    </ItemGroup>
+    <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+    <ImportGroup Label="ExtensionTargets">
+        <Import Project="$(ProjectDir)..\PiloxBuildSigning.targets" />
+    </ImportGroup>
+</Project>

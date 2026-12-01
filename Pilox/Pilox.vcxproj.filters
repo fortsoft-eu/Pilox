@@ -1,0 +1,334 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="AboutForm.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="FindForm.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="HelpForm.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Localization.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ModernPrintDialog.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="NativePlatform.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="WindowAppearance.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="PackedResource.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="PersistWindowState.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Pilox.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="PrintSettings.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="SelectionEdit.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="SettingsStorage.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="SettingsForm.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ShellController.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="StartupRegistration.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="SystemDialogTemplate.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="TaskbarConnection.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="AboutForm.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="DownloadProgress.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ExplorerMenu.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="FindForm.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="HelpForm.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Localization.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ModernPrintDialog.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="NativePlatform.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="WindowAppearance.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="PackedResource.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="PersistWindowState.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Pilox.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="PrintSettings.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="resource.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="SelectionEdit.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="SettingsStorage.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="SettingsForm.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ShellController.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="StartupRegistration.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="SystemDialogTemplate.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="TaskbarConnection.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="TaskbarModel.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="VisualStylesHook.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="WindowSwitcherBridge.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Pilox.rc">
+      <Filter>Resource Files</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\license.txt">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Pilox.manifest">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="prepare.ps1">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="ResourceIcons.cs">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="ResourcePacker.cs">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\JumpView.dll">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\mdl2bitlocker.ttf">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\mdl2surfacehub.ttf">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\officehub150x150.png">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\officehub71x71.png">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\onenote150x150.png">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\onenote71x71.png">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\RefreshedStyles.xbf">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.ar-SA.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.bg-BG.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.ca-ES.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.cs-CZ.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.da-DK.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.de-DE.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.dll">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.el-GR.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.en-GB.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.en-US.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.es-ES.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.es-MX.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.et-EE.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.eu-ES.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.fi-FI.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.fr-CA.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.fr-FR.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.gl-ES.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.he-IL.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.hr-HR.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.hu-HU.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.id-ID.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.it-IT.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.ja-JP.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.ko-KR.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.lt-LT.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.lv-LV.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.nb-NO.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.nl-NL.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.pl-PL.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.pt-BR.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.pt-PT.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.ro-RO.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.ru-RU.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.sk-SK.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.sl-SI.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.sr-Latn-RS.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.sv-SE.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.th-TH.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.tr-TR.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.uk-UA.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.vi-VN.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.zh-CN.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\Resources.zh-TW.pri">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\StartMenu.dll">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="Resources\StartRuntime.dll">
+      <Filter>Resource Files</Filter>
+    </None>
+  </ItemGroup>
+</Project>

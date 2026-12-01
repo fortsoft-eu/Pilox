@@ -1,0 +1,150 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <ItemGroup Label="ProjectConfigurations">
+        <ProjectConfiguration Include="Debug|Win32">
+            <Configuration>Debug</Configuration>
+            <Platform>Win32</Platform>
+        </ProjectConfiguration>
+        <ProjectConfiguration Include="Release|Win32">
+            <Configuration>Release</Configuration>
+            <Platform>Win32</Platform>
+        </ProjectConfiguration>
+        <ProjectConfiguration Include="Debug|x64">
+            <Configuration>Debug</Configuration>
+            <Platform>x64</Platform>
+        </ProjectConfiguration>
+        <ProjectConfiguration Include="Release|x64">
+            <Configuration>Release</Configuration>
+            <Platform>x64</Platform>
+        </ProjectConfiguration>
+    </ItemGroup>
+    <PropertyGroup Label="Globals">
+        <VCProjectVersion>18.0</VCProjectVersion>
+        <Keyword>Win32Proj</Keyword>
+        <ProjectGuid>{AF3D1494-0348-4CA7-9E8B-1A8ED50FC552}</ProjectGuid>
+        <RootNamespace>StartMenuProxy</RootNamespace>
+        <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    </PropertyGroup>
+    <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+    <PropertyGroup Label="Configuration">
+        <ConfigurationType>DynamicLibrary</ConfigurationType>
+        <PlatformToolset>v145</PlatformToolset>
+        <CharacterSet>Unicode</CharacterSet>
+        <UseDebugLibraries Condition="'$(Configuration)' == 'Debug'">true</UseDebugLibraries>
+        <UseDebugLibraries Condition="'$(Configuration)' == 'Release'">false</UseDebugLibraries>
+    </PropertyGroup>
+    <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+    <PropertyGroup>
+        <OutDir>$(ProjectDir)$(Configuration)\StartMenuProxy\$(Platform)\</OutDir>
+        <IntDir>$(OutDir)</IntDir>
+        <TargetName>wincorlib</TargetName>
+        <LinkIncremental>false</LinkIncremental>
+    </PropertyGroup>
+    <ItemDefinitionGroup>
+        <ClCompile>
+            <LanguageStandard>stdcpp20</LanguageStandard>
+            <WarningLevel>Level4</WarningLevel>
+            <TreatWarningAsError>true</TreatWarningAsError>
+            <SDLCheck>true</SDLCheck>
+            <ConformanceMode>true</ConformanceMode>
+            <PreprocessorDefinitions>UNICODE;_UNICODE;WIN32_LEAN_AND_MEAN;NOMINMAX;_WIN32_WINNT=0x0A00;WINVER=0x0A00;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+            <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+            <RuntimeLibrary Condition="'$(Configuration)' == 'Release'">MultiThreaded</RuntimeLibrary>
+            <RuntimeLibrary Condition="'$(Configuration)' == 'Debug'">MultiThreadedDebug</RuntimeLibrary>
+            <Optimization Condition="'$(Configuration)' == 'Release'">MaxSpeed</Optimization>
+            <Optimization Condition="'$(Configuration)' == 'Debug'">Disabled</Optimization>
+            <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+        </ClCompile>
+        <Link>
+            <SubSystem>Windows</SubSystem>
+            <MinimumRequiredVersion>6.00</MinimumRequiredVersion>
+            <ModuleDefinitionFile>$(IntDir)StartMenuProxy.def</ModuleDefinitionFile>
+            <AdditionalDependencies>user32.lib;runtimeobject.lib;ole32.lib;advapi32.lib;shell32.lib;propsys.lib;uuid.lib;%(AdditionalDependencies)</AdditionalDependencies>
+            <GenerateDebugInformation>true</GenerateDebugInformation>
+            <ProgramDatabaseFile>$(IntDir)$(TargetName).pdb</ProgramDatabaseFile>
+        </Link>
+    </ItemDefinitionGroup>
+    <ItemGroup>
+        <ClCompile Include="SettingsStorage.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+        <ClInclude Include="SettingsStorage.h" />
+    <ClCompile Include="StartMenuHook.cpp" />
+        <ClCompile Include="StartFileLocationVerb.cpp" />
+        <ClInclude Include="StartFileLocationVerb.h" />
+        
+        <ClInclude Include="StartMenuHook.h" />
+        
+        <ClCompile Include="StartTileCompatibility.cpp" />
+        
+        
+        <ClInclude Include="StartTileCompatibility.h" />
+    
+        
+        
+        <ClCompile Include="StartExperienceFactory.cpp" />
+        
+        
+        
+        <ClInclude Include="StartExperienceFactory.h" />
+        
+        <None Include="Resources\RefreshedStyles.xbf" />
+    </ItemGroup>
+    <ItemGroup>
+        <ClCompile Include="MinHook\buffer.c">
+            <LanguageStandard>Default</LanguageStandard>
+            <PreprocessorDefinitions>%(PreprocessorDefinitions);_CRT_SECURE_NO_WARNINGS</PreprocessorDefinitions>
+            <TreatWarningAsError>false</TreatWarningAsError>
+            <DisableSpecificWarnings>4100;4201;4206;4244;4310;4701;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+        </ClCompile>
+        <ClCompile Include="MinHook\hook.c">
+            <LanguageStandard>Default</LanguageStandard>
+            <PreprocessorDefinitions>%(PreprocessorDefinitions);_CRT_SECURE_NO_WARNINGS</PreprocessorDefinitions>
+            <TreatWarningAsError>false</TreatWarningAsError>
+            <DisableSpecificWarnings>4100;4201;4206;4244;4310;4701;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+        </ClCompile>
+        <ClCompile Include="MinHook\trampoline.c">
+            <LanguageStandard>Default</LanguageStandard>
+            <PreprocessorDefinitions>%(PreprocessorDefinitions);_CRT_SECURE_NO_WARNINGS</PreprocessorDefinitions>
+            <TreatWarningAsError>false</TreatWarningAsError>
+            <DisableSpecificWarnings>4100;4201;4206;4244;4310;4701;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+        </ClCompile>
+        <ClCompile Include="MinHook\hde32.c">
+            <LanguageStandard>Default</LanguageStandard>
+            <PreprocessorDefinitions>%(PreprocessorDefinitions);_CRT_SECURE_NO_WARNINGS</PreprocessorDefinitions>
+            <TreatWarningAsError>false</TreatWarningAsError>
+            <DisableSpecificWarnings>4100;4201;4206;4244;4310;4701;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+        </ClCompile>
+        <ClCompile Include="MinHook\hde64.c">
+            <LanguageStandard>Default</LanguageStandard>
+            <PreprocessorDefinitions>%(PreprocessorDefinitions);_CRT_SECURE_NO_WARNINGS</PreprocessorDefinitions>
+            <TreatWarningAsError>false</TreatWarningAsError>
+            <DisableSpecificWarnings>4100;4201;4206;4244;4310;4701;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+        </ClCompile>
+    </ItemGroup>
+    <ItemGroup>
+        <ResourceCompile Include="StartMenuHook.rc" />
+    </ItemGroup>
+    <ItemGroup>
+        <None Include="MinHook\MinHook.def" />
+        <None Include="MinHook\LICENSE.txt" />
+        <None Include="prepare.ps1" />
+        <ClInclude Include="MinHook\MinHook.h" />
+    </ItemGroup>
+    <ItemGroup>
+        <ClInclude Include="MinHook\buffer.h" />
+        <ClInclude Include="MinHook\hde32.h" />
+        <ClInclude Include="MinHook\hde64.h" />
+        <ClInclude Include="MinHook\pstdint.h" />
+        <ClInclude Include="MinHook\table32.h" />
+        <ClInclude Include="MinHook\table64.h" />
+        <ClInclude Include="MinHook\trampoline.h" />
+        <ClInclude Include="PersistWindowState.h" />
+        <ClInclude Include="resource.h" />
+    </ItemGroup>
+    <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+    <ImportGroup Label="ExtensionTargets">
+        <Import Project="$(ProjectDir)..\PiloxBuildSigning.targets" />
+    </ImportGroup>
+    <Target Name="StartExports" BeforeTargets="Link">
+        <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)prepare.ps1&quot; -StartExports -Dumpbin &quot;$(VCToolsInstallDir)bin\Hostx64\x64\dumpbin.exe&quot; -Source &quot;$(ProjectDir)Resources\StartRuntime.dll&quot; -Output &quot;$(IntDir)StartMenuProxy.def&quot;" />
+    </Target>
+</Project>

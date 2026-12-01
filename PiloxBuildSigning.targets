@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+This is open-source software licensed under the terms of the MIT License.
+
+Copyright (c) 2026 Petr Červinka - FortSoft <cervinka@fortsoft.eu>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Last modified for version 1.0.0.0
+-->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+	<PropertyGroup>
+		<_PiloxSigningSettings>$(MSBuildThisFileDirectory)Pilox\Pilox.vcxproj.user</_PiloxSigningSettings>
+	</PropertyGroup>
+	<Import Project="$(_PiloxSigningSettings)" Condition="'$(MSBuildProjectName)' != 'Pilox' and Exists('$(_PiloxSigningSettings)')" />
+	<PropertyGroup>
+		<BuildSigningEnabled Condition="'$(BuildSigningEnabled)' == ''">true</BuildSigningEnabled>
+		<BuildSignerName Condition="'$(BuildSignerName)' == ''">$([MSBuild]::GetRegistryValue('HKEY_CURRENT_USER\Environment', 'BUILD_SIGNER_NAME', ''))</BuildSignerName>
+		<BuildCertificateThumbprint Condition="'$(BuildCertificateThumbprint)' == ''">$([MSBuild]::GetRegistryValue('HKEY_CURRENT_USER\Environment', 'BUILD_CERTIFICATE_THUMBPRINT', ''))</BuildCertificateThumbprint>
+		<BuildSignToolPath Condition="'$(BuildSignToolPath)' == ''">$([MSBuild]::GetRegistryValue('HKEY_CURRENT_USER\Environment', 'BUILD_SIGNTOOL_PATH', ''))</BuildSignToolPath>
+		<BuildTimestampServer Condition="'$(BuildTimestampServer)' == ''">$([MSBuild]::GetRegistryValue('HKEY_CURRENT_USER\Environment', 'BUILD_TIMESTAMP_SERVER', ''))</BuildTimestampServer>
+		<_BuildSigningScript>$(MSBuildThisFileDirectory)BuildSigning.ps1</_BuildSigningScript>
+		<_BuildSigningTargets>$(MSBuildThisFileFullPath)</_BuildSigningTargets>
+		<_BuildSigningSchema>$(MSBuildThisFileDirectory)PiloxBuildSigning.xml</_BuildSigningSchema>
+		<_BuildSigningEnvironment>BUILD_SIGNER_NAME=$(BuildSignerName);BUILD_CERTIFICATE_THUMBPRINT=$(BuildCertificateThumbprint);BUILD_SIGNTOOL_PATH=$(BuildSignToolPath);BUILD_TIMESTAMP_SERVER=$(BuildTimestampServer)</_BuildSigningEnvironment>
+	</PropertyGroup>
+	<ItemGroup Condition="'$(MSBuildProjectName)' == 'Pilox'">
+		<PropertyPageSchema Include="$(_BuildSigningSchema)">
+			<Context>Project</Context>
+		</PropertyPageSchema>
+	</ItemGroup>
+	<Target Name="VerifyPiloxPayloadSignatures" BeforeTargets="PrepareEmbeddedPayloads" Condition="'$(MSBuildProjectName)' == 'Pilox' and '$(DesignTimeBuild)' != 'true' and '$(BuildSigningEnabled)' == 'true'">
+		<ItemGroup>
+			<_PiloxSignedPayload Include="$(ProjectDir)$(IntDir)VisualStylesHook32.dll" />
+			<_PiloxSignedPayload Include="$(ProjectDir)$(IntDir)VisualStylesHook64.dll" />
+			<_PiloxSignedPayload Include="$(ProjectDir)$(IntDir)PiloxShellHook64.dll" />
+			<_PiloxSignedPayload Include="$(ProjectDir)$(IntDir)PiloxShellHost64.exe" />
+			<_PiloxSignedPayload Include="$(ProjectDir)$(IntDir)PiloxWindowSwitcher64.dll" />
+			<_PiloxSignedPayload Include="$(ProjectDir)$(IntDir)PiloxWindowSwitcher64.exe" />
+			<_PiloxSignedPayload Include="$(ProjectDir)$(IntDir)PiloxStartProxy64.dll" />
+			<_PiloxSignedPayload Include="$(ProjectDir)$(IntDir)PiloxStartTileData64.dll" />
+		</ItemGroup>
+		<Exec Command="&quot;$(SystemRoot)\System32\WindowsPowerShell\v1.0\powershell.exe&quot; -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File &quot;$(_BuildSigningScript)&quot; -Path &quot;%(_PiloxSignedPayload.Identity)&quot; -VerifyOnly" EnvironmentVariables="$(_BuildSigningEnvironment)" />
+	</Target>
+	<Target Name="SignBuiltBinary" BeforeTargets="PostBuildEvent" Condition="'$(DesignTimeBuild)' != 'true'">
+		<Exec Command="&quot;$(SystemRoot)\System32\WindowsPowerShell\v1.0\powershell.exe&quot; -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File &quot;$(_BuildSigningScript)&quot; -Path &quot;$(TargetPath)&quot;" EnvironmentVariables="$(_BuildSigningEnvironment)" Condition="'$(BuildSigningEnabled)' == 'true'" />
+		<ItemGroup>
+			<_BuildSigningInputs Include="$(TargetPath);$(MSBuildProjectFullPath);$(_BuildSigningScript);$(_BuildSigningTargets);$(_BuildSigningSchema)" />
+			<_BuildSigningInputs Include="$(_PiloxSigningSettings)" Condition="Exists('$(_PiloxSigningSettings)')" />
+			<FileWrites Include="$(IntDir)BuildSigning.stamp;$(TlogLocation)BuildSigning.read.1.tlog;$(TlogLocation)BuildSigning.write.1.tlog" />
+		</ItemGroup>
+		<MakeDir Directories="$(TlogLocation)" />
+		<Touch Files="$(IntDir)BuildSigning.stamp" AlwaysCreate="true" />
+		<WriteLinesToFile File="$(TlogLocation)BuildSigning.read.1.tlog" Lines="^$(MSBuildProjectFullPath);@(_BuildSigningInputs)" Overwrite="true" Encoding="Unicode" />
+		<WriteLinesToFile File="$(TlogLocation)BuildSigning.write.1.tlog" Lines="^$(MSBuildProjectFullPath);$(IntDir)BuildSigning.stamp" Overwrite="true" Encoding="Unicode" />
+	</Target>
+</Project>

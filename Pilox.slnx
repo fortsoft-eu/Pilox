@@ -1,0 +1,30 @@
+﻿<Solution>
+    <Configurations>
+        <Platform Name="x86" />
+    </Configurations>
+    <Folder Name="/Pilox/">
+        <Project Path="Pilox\Pilox.vcxproj" Id="63538c1e-1c7e-4f19-8264-a9e283612159" />
+        <Project Path="Pilox\VisualStylesHook.vcxproj" Id="9a947f51-ff6f-4205-89af-737699eb2c86" />
+        <Project Path="Pilox\PiloxShellHook.vcxproj" Id="ce7971ca-da5d-454d-b3d7-edfd9d9585db">
+            <Platform Solution="*|x86" Project="x64" />
+        </Project>
+        <Project Path="Pilox\SimpleWindowSwitcher.vcxproj" Id="d7d68df6-980a-47c5-9e29-28790701e540">
+            <Platform Solution="*|x86" Project="x64" />
+        </Project>
+        <Project Path="Pilox\WindowSwitcherHost.vcxproj" Id="13933dba-3284-4cc9-90a1-32ca5a993b77">
+            <Platform Solution="*|x86" Project="x64" />
+        </Project>
+        <Project Path="Pilox\StartMenuProxy.vcxproj" Id="af3d1494-0348-4ca7-9e8b-1a8ed50fc552">
+            <Platform Solution="*|x86" Project="x64" />
+        </Project>
+        <Project Path="Pilox\PiloxShellHost.vcxproj" Id="7f72d1d3-291b-4bc9-a2ca-2fa83d1a0c90">
+            <Platform Solution="*|x86" Project="x64" />
+        </Project>
+    </Folder>
+    <Folder Name="/Solution Items/">
+        <File Path="BuildSigning.ps1" />
+        <File Path="PiloxBuildSigning.targets" />
+        <File Path="PiloxBuildSigning.xml" />
+        <File Path="license.txt" />
+    </Folder>
+</Solution>

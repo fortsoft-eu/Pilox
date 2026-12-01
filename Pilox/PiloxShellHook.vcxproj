@@ -1,0 +1,208 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <ItemGroup Label="ProjectConfigurations">
+        <ProjectConfiguration Include="Debug|Win32"><Configuration>Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+        <ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+        <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+        <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    </ItemGroup>
+    <PropertyGroup Label="Globals">
+        <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+        <VCProjectVersion>18.0</VCProjectVersion>
+        <Keyword>Win32Proj</Keyword>
+        <ProjectGuid>{CE7971CA-DA5D-454D-B3D7-EDFD9D9585DB}</ProjectGuid>
+        <RootNamespace>PiloxShellHook</RootNamespace>
+        <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    </PropertyGroup>
+    <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+    <PropertyGroup Label="Configuration">
+        <ConfigurationType>DynamicLibrary</ConfigurationType>
+        <PlatformToolset>v145</PlatformToolset>
+        <CharacterSet>Unicode</CharacterSet>
+        <UseDebugLibraries Condition="'$(Configuration)' == 'Debug'">true</UseDebugLibraries>
+        <UseDebugLibraries Condition="'$(Configuration)' == 'Release'">false</UseDebugLibraries>
+    </PropertyGroup>
+    <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+    <PropertyGroup>
+        <OutDir>$(ProjectDir)$(Configuration)\ShellHook\$(Platform)\bin\</OutDir>
+        <IntDir>$(OutDir)obj\</IntDir>
+        <TargetName>PiloxShellHook</TargetName>
+        <LinkIncremental>false</LinkIncremental>
+    </PropertyGroup>
+    <ItemDefinitionGroup>
+        <ClCompile>
+            <LanguageStandard>stdcpp20</LanguageStandard>
+            <WarningLevel>Level4</WarningLevel>
+            <TreatWarningAsError>true</TreatWarningAsError>
+            <SDLCheck>true</SDLCheck>
+            <ConformanceMode>true</ConformanceMode>
+            <PreprocessorDefinitions>UNICODE;_UNICODE;WIN32_LEAN_AND_MEAN;NOMINMAX;_WIN32_WINNT=0x0A00;WINVER=0x0A00;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+            <AdditionalOptions>/utf-8 /bigobj %(AdditionalOptions)</AdditionalOptions>
+            <RuntimeLibrary Condition="'$(Configuration)' == 'Release'">MultiThreaded</RuntimeLibrary>
+            <RuntimeLibrary Condition="'$(Configuration)' == 'Debug'">MultiThreadedDebug</RuntimeLibrary>
+            <Optimization Condition="'$(Configuration)' == 'Release'">MaxSpeed</Optimization>
+            <Optimization Condition="'$(Configuration)' == 'Debug'">Disabled</Optimization>
+            <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+            <PrecompiledHeader>Use</PrecompiledHeader>
+            <PrecompiledHeaderFile>TaskbarModel.h</PrecompiledHeaderFile>
+        </ClCompile>
+        <Link>
+            <SubSystem>Windows</SubSystem>
+            <AdditionalOptions>/EXPORT:DllGetClassObject,PRIVATE /EXPORT:DllCanUnloadNow,PRIVATE %(AdditionalOptions)</AdditionalOptions>
+            <AdditionalDependencies>comctl32.lib;shell32.lib;shlwapi.lib;uxtheme.lib;advapi32.lib;user32.lib;gdi32.lib;ole32.lib;oleaut32.lib;uuid.lib;windowsapp.lib;windowscodecs.lib;%(AdditionalDependencies)</AdditionalDependencies>
+            <GenerateDebugInformation>true</GenerateDebugInformation>
+            <ProgramDatabaseFile>$(IntDir)$(TargetName).pdb</ProgramDatabaseFile>
+        </Link>
+    </ItemDefinitionGroup>
+    <ItemGroup>
+        <ClCompile Include="SettingsStorage.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+        <ClInclude Include="SettingsStorage.h" />
+        <ClCompile Include="TaskbarNativeMetrics.cpp" />
+        <ClCompile Include="ExplorerMenu.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+        <ClCompile Include="LegacyTray.cpp" />
+        
+        
+        
+        
+        <ClCompile Include="TaskbarConnection.cpp" />
+        <ClCompile Include="TaskbarTray.cpp" />
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <ClCompile Include="Localization.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+        
+        
+        
+        
+        
+        <ClCompile Include="TaskbarModel.cpp" />
+        
+        
+        <ClCompile Include="TaskbarButton.cpp"><PrecompiledHeader>Create</PrecompiledHeader></ClCompile>
+        
+        
+        
+        
+        
+        
+        <ClCompile Include="TaskbarStartVisual.cpp" />
+        
+        
+        
+        
+        
+        <ClCompile Include="TaskbarXamlFactory.cpp" />
+        <ClCompile Include="MinHook\buffer.c"><PrecompiledHeader>NotUsing</PrecompiledHeader><DisableSpecificWarnings>4100;4201;4206;4244;4310;4701;%(DisableSpecificWarnings)</DisableSpecificWarnings></ClCompile>
+        <ClCompile Include="MinHook\hook.c"><PrecompiledHeader>NotUsing</PrecompiledHeader><DisableSpecificWarnings>4100;4201;4206;4244;4310;4701;%(DisableSpecificWarnings)</DisableSpecificWarnings></ClCompile>
+        <ClCompile Include="MinHook\trampoline.c"><PrecompiledHeader>NotUsing</PrecompiledHeader><DisableSpecificWarnings>4100;4201;4206;4244;4310;4701;%(DisableSpecificWarnings)</DisableSpecificWarnings></ClCompile>
+        <ClCompile Include="MinHook\hde64.c" Condition="'$(Platform)' == 'x64'"><PrecompiledHeader>NotUsing</PrecompiledHeader><DisableSpecificWarnings>4100;4201;4206;4244;4310;4701;%(DisableSpecificWarnings)</DisableSpecificWarnings></ClCompile>
+        <ClCompile Include="MinHook\hde32.c" Condition="'$(Platform)' == 'Win32'"><PrecompiledHeader>NotUsing</PrecompiledHeader><DisableSpecificWarnings>4100;4201;4206;4244;4310;4701;%(DisableSpecificWarnings)</DisableSpecificWarnings></ClCompile>
+        
+        
+        
+        <ClCompile Include="TaskbarStyleChanges.cpp" />
+        
+        <ClCompile Include="TaskbarThumbnailStyling.cpp" />
+        
+        
+        <ClCompile Include="TaskbarTemplateProperty.cpp" />
+        
+    </ItemGroup>
+    <ItemGroup>
+        <ClInclude Include="ExplorerMenu.h" />
+        <ClInclude Include="TaskbarThumbnailStyling.h" />
+        
+        
+        <ClInclude Include="TaskbarTemplateProperty.h" />
+        
+        
+        
+        
+        
+        
+        
+        <ClInclude Include="TaskbarConnection.h" />
+        <ClInclude Include="TaskbarModel.h" />
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <ClInclude Include="TaskbarButton.h" />
+        
+        
+        
+        
+        
+        <ClInclude Include="TaskbarTray.h" />
+        
+        
+        <ClInclude Include="TaskbarStartVisual.h" />
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <ClInclude Include="LegacyTray.h" />
+        
+        
+        <ClInclude Include="TaskbarXamlFactory.h" />
+        <ClInclude Include="TaskbarNativeMetrics.h" />
+        <ClInclude Include="TaskbarStyleChanges.h" />
+        
+        
+        
+        
+        
+        
+        
+        <None Include="TaskbarStyleHost.cpp" />
+    </ItemGroup>
+    <ItemGroup>
+        <None Include="MinHook\MinHook.def" />
+        <None Include="MinHook\LICENSE.txt" />
+        <ClInclude Include="MinHook\MinHook.h" />
+    </ItemGroup>
+    <ItemGroup>
+        <ResourceCompile Include="PiloxShellHook.rc" />
+    </ItemGroup>
+    <ItemGroup>
+        <ClInclude Include="Localization.h" />
+        <ClInclude Include="MinHook\buffer.h" />
+        <ClInclude Include="MinHook\hde32.h" />
+        <ClInclude Include="MinHook\hde64.h" />
+        <ClInclude Include="MinHook\pstdint.h" />
+        <ClInclude Include="MinHook\table32.h" />
+        <ClInclude Include="MinHook\table64.h" />
+        <ClInclude Include="MinHook\trampoline.h" />
+        <ClInclude Include="PersistWindowState.h" />
+        <ClInclude Include="resource.h" />
+    </ItemGroup>
+    <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+    <ImportGroup Label="ExtensionTargets">
+        <Import Project="$(ProjectDir)..\PiloxBuildSigning.targets" />
+    </ImportGroup>
+</Project>
