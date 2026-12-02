@@ -42,6 +42,8 @@ public:
     DownloadProgress& operator=(const DownloadProgress& other) = delete;
 
     HRESULT Start();
+    HRESULT Update(ULONGLONG completed, ULONGLONG total);
+    void Finish();
     void Stop();
 
 private:

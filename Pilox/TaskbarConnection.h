@@ -150,5 +150,8 @@ HRESULT QueryTaskbarIdentity(DWORD explorer, TaskbarModuleIdentity& identity,
 HRESULT CaptureTaskbar(const wchar_t* modulePath, const wchar_t* outputPath, const wchar_t* imagePath,
     bool overflow = false, bool startAnimation = false);
 
+/// Waits for module-host exit while servicing sent teardown messages.
+DWORD WaitForModuleProcess(HANDLE process, DWORD timeout);
+
 /// Waits for a cached DLL to be unmapped without writing or renaming the file.
 HRESULT WaitForModuleRelease(const std::wstring& path, DWORD timeout = 5000);

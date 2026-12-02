@@ -33,6 +33,11 @@
 #include <cstring>
 #include <string>
 #include <sddl.h>
+#include <restartmanager.h>
+#include <vector>
+#include <new>
+
+#pragma comment(lib, "Rstrtmgr.lib")
 
 /// Native XAML diagnostics initialization entry point.
 using InitializeDiagnostics = decltype(&InitializeXamlDiagnosticsEx);
@@ -484,10 +489,137 @@ static HRESULT WakeHookThreads() {
     return HRESULT_FROM_WIN32(error);
 }
 
+/// Waits for process exit while allowing the caller's UI thread to service sent cleanup messages.
+DWORD WaitForModuleProcess(HANDLE process, DWORD timeout) {
+    ULONGLONG deadline = GetTickCount64() + timeout;
+    while (true) {
+        ULONGLONG now = GetTickCount64();
+        if (now >= deadline) {
+            return WaitForSingleObject(process, 0);
+        }
+        DWORD remaining = static_cast<DWORD>(deadline - now);
+        DWORD wait = MsgWaitForMultipleObjects(1, &process, FALSE, remaining, QS_SENDMESSAGE);
+        if (wait != WAIT_OBJECT_0 + 1) {
+            return wait;
+        }
+        MSG message = {};
+        PeekMessageW(&message, nullptr, 0, 0, PM_NOREMOVE);
+    }
+}
+
+/// Allows normal process exit to finish before completing a confirmed, stalled shutdown.
+static HRESULT CompleteModuleProcessExit(HANDLE process, DWORD exitCode) {
+    DWORD wait = WaitForModuleProcess(process, 5000);
+    if (wait == WAIT_OBJECT_0) {
+        return S_OK;
+    }
+    if (wait != WAIT_TIMEOUT) {
+        return HRESULT_FROM_WIN32(GetLastError());
+    }
+    BOOL terminated = TerminateProcess(process, exitCode);
+    DWORD error = terminated ? ERROR_SUCCESS : GetLastError();
+    wait = WaitForModuleProcess(process, terminated ? 5000 : 0);
+    if (wait == WAIT_OBJECT_0) {
+        return S_OK;
+    }
+    if (terminated) {
+        error = wait == WAIT_TIMEOUT ? ERROR_TIMEOUT : GetLastError();
+    }
+    return HRESULT_FROM_WIN32(error);
+}
+
+/// Completes an already exiting process only while its creation time still matches the DLL's holder.
+static HRESULT StopExitingModuleProcess(const RM_PROCESS_INFO& information) {
+    DWORD access = PROCESS_QUERY_LIMITED_INFORMATION | PROCESS_TERMINATE | SYNCHRONIZE;
+    HANDLE process = OpenProcess(access, FALSE, information.Process.dwProcessId);
+    if (!process) {
+        DWORD error = GetLastError();
+        return error == ERROR_INVALID_PARAMETER ? S_FALSE : HRESULT_FROM_WIN32(error);
+    }
+    FILETIME created = {};
+    FILETIME exited = {};
+    FILETIME kernel = {};
+    FILETIME user = {};
+    HRESULT result = S_FALSE;
+    DWORD exitCode = STILL_ACTIVE;
+    BOOL timed = GetProcessTimes(process, &created, &exited, &kernel, &user);
+    if (!timed) {
+        result = HRESULT_FROM_WIN32(GetLastError());
+    } else if (CompareFileTime(&created, &information.Process.ProcessStartTime) == 0) {
+        BOOL queried = GetExitCodeProcess(process, &exitCode);
+        if (!queried) {
+            result = HRESULT_FROM_WIN32(GetLastError());
+        } else if (exitCode != STILL_ACTIVE) {
+            result = CompleteModuleProcessExit(process, exitCode);
+        }
+    }
+    if (!CloseHandle(process) && SUCCEEDED(result)) {
+        result = HRESULT_FROM_WIN32(GetLastError());
+    }
+    return result;
+}
+
+/// Releases DLL holders stuck in process exit without stopping active applications or other sessions.
+static HRESULT ReleaseExitingModuleProcesses(const std::wstring& path) {
+    DWORD sessionId = 0;
+    if (!ProcessIdToSessionId(GetCurrentProcessId(), &sessionId)) {
+        return HRESULT_FROM_WIN32(GetLastError());
+    }
+    DWORD session = 0;
+    wchar_t key[CCH_RM_SESSION_KEY + 1] = {};
+    DWORD status = RmStartSession(&session, 0, key);
+    if (status != ERROR_SUCCESS) {
+        return HRESULT_FROM_WIN32(status);
+    }
+    const wchar_t* file = path.c_str();
+    status = RmRegisterResources(session, 1, &file, 0, nullptr, 0, nullptr);
+    std::vector<RM_PROCESS_INFO> processes;
+    UINT count = 0;
+    DWORD reasons = 0;
+    try {
+        while (status == ERROR_SUCCESS) {
+            UINT needed = 0;
+            count = static_cast<UINT>(processes.size());
+            status = RmGetList(session, &needed, &count, processes.data(), &reasons);
+            if (status != ERROR_MORE_DATA) {
+                break;
+            }
+            processes.resize(needed);
+            status = ERROR_SUCCESS;
+        }
+    } catch (const std::bad_alloc& exception) {
+        UNREFERENCED_PARAMETER(exception);
+        status = ERROR_OUTOFMEMORY;
+    }
+    HRESULT result = status == ERROR_SUCCESS ? S_FALSE : HRESULT_FROM_WIN32(status);
+    if (status == ERROR_SUCCESS) {
+        for (UINT index = 0; index < count; ++index) {
+            const RM_PROCESS_INFO& information = processes[index];
+            if (information.ApplicationType == RmCritical
+                    || information.ApplicationType == RmService
+                    || information.Process.dwProcessId == GetCurrentProcessId()
+                    || information.TSSessionId != sessionId) {
+                continue;
+            }
+            HRESULT released = StopExitingModuleProcess(information);
+            if (FAILED(released) || released == S_OK && result == S_FALSE) {
+                result = released;
+            }
+        }
+    }
+    status = RmEndSession(session);
+    if (status != ERROR_SUCCESS && SUCCEEDED(result)) {
+        result = HRESULT_FROM_WIN32(status);
+    }
+    return result;
+}
+
 /// Waits for mapped-image sharing restrictions to end while servicing hook cleanup and sent messages.
 HRESULT WaitForModuleRelease(const std::wstring& path, DWORD timeout) {
     ULONGLONG deadline = GetTickCount64() + timeout;
     bool notified = false;
+    bool recovered = false;
+    HRESULT recoveryResult = S_FALSE;
     while (true) {
         HANDLE file = CreateFileW(path.c_str(), GENERIC_WRITE,
             FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
@@ -514,7 +646,19 @@ HRESULT WaitForModuleRelease(const std::wstring& path, DWORD timeout) {
             notified = true;
         }
         if (GetTickCount64() >= deadline) {
-            return HRESULT_FROM_WIN32(ERROR_TIMEOUT);
+            if (recovered) {
+                return FAILED(recoveryResult) ? recoveryResult : HRESULT_FROM_WIN32(ERROR_TIMEOUT);
+            }
+            recoveryResult = ReleaseExitingModuleProcesses(path);
+            recovered = true;
+            if (recoveryResult == S_OK) {
+                notified = false;
+            }
+            deadline = GetTickCount64();
+            if (recoveryResult == S_OK) {
+                deadline += timeout;
+            }
+            continue;
         }
         DWORD wait = MsgWaitForMultipleObjects(0, nullptr, FALSE, 10, QS_SENDMESSAGE);
         if (wait == WAIT_FAILED) {

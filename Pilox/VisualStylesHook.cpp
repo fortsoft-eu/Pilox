@@ -734,7 +734,8 @@ static BOOL CALLBACK ApplyChildStyles(HWND window, LPARAM parameter) {
 /// Adopts a controller only after the preceding controller's persistent window state is gone.
 static bool AdoptVisualStylesController(HWND owner) {
     AcquireSRWLockShared(&visualStylesLifetimeLock);
-    bool allowed = !visualStylesWatcherRunning || visualStylesLifetimeOwner.load() == owner;
+    bool allowed = (!visualStylesHosting.load(std::memory_order_relaxed) || controllerWindow.load() == owner)
+        && (!visualStylesWatcherRunning || visualStylesLifetimeOwner.load() == owner);
     if (allowed) {
         controllerWindow.store(owner, std::memory_order_relaxed);
     }
@@ -902,6 +903,7 @@ extern "C" void CALLBACK RunVisualStylesHookW(HWND hostWindow, HINSTANCE instanc
         int showCommand) {
     UNREFERENCED_PARAMETER(instance);
     UNREFERENCED_PARAMETER(showCommand);
+    visualStylesHosting.store(true, std::memory_order_relaxed);
     SetWindowLongPtrW(hostWindow, GWL_EXSTYLE, GetWindowLongPtrW(hostWindow, GWL_EXSTYLE) | WS_EX_NOACTIVATE);
     while (*commandLine == L' ' || *commandLine == L'\t') {
         ++commandLine;
@@ -917,24 +919,24 @@ extern "C" void CALLBACK RunVisualStylesHookW(HWND hostWindow, HINSTANCE instanc
         LocalFree(arguments);
         return;
     }
-    controllerWindow = reinterpret_cast<HWND>(static_cast<ULONG_PTR>(windowValue));
+    HWND owner = reinterpret_cast<HWND>(static_cast<ULONG_PTR>(windowValue));
+    controllerWindow.store(owner, std::memory_order_relaxed);
     HANDLE readyEvent = OpenEventW(EVENT_MODIFY_STATE, FALSE, arguments[1]);
     LocalFree(arguments);
-    if (!readyEvent || !IsWindow(controllerWindow)) {
+    if (!readyEvent || !IsWindow(owner)) {
         if (readyEvent) {
             CloseHandle(readyEvent);
         }
         return;
     }
-    visualStylesHosting.store(true, std::memory_order_relaxed);
     wchar_t hostProperty[64] = {};
     VisualStylesHostName(hostProperty);
     HANDLE hostProcess = reinterpret_cast<HANDLE>(static_cast<ULONG_PTR>(GetCurrentProcessId()));
-    if (!SetPropW(controllerWindow, hostProperty, hostProcess)) {
+    if (!SetPropW(owner, hostProperty, hostProcess)) {
         DWORD error = GetLastError();
-        SetPropW(controllerWindow, VisualStylesErrorProperty,
+        SetPropW(owner, VisualStylesErrorProperty,
             reinterpret_cast<HANDLE>(static_cast<ULONG_PTR>(error)));
-        SetPropW(controllerWindow, VisualStylesErrorStageProperty, reinterpret_cast<HANDLE>(5));
+        SetPropW(owner, VisualStylesErrorStageProperty, reinterpret_cast<HANDLE>(5));
         SetEvent(readyEvent);
         CloseHandle(readyEvent);
         return;
@@ -973,20 +975,20 @@ extern "C" void CALLBACK RunVisualStylesHookW(HWND hostWindow, HINSTANCE instanc
             UnhookWindowsHookEx(windowHook);
             windowHook = nullptr;
         }
-        SetPropW(controllerWindow, VisualStylesErrorProperty,
+        SetPropW(owner, VisualStylesErrorProperty,
             reinterpret_cast<HANDLE>(static_cast<ULONG_PTR>(error)));
-        SetPropW(controllerWindow, VisualStylesErrorStageProperty,
+        SetPropW(owner, VisualStylesErrorStageProperty,
             reinterpret_cast<HANDLE>(static_cast<ULONG_PTR>(errorStage)));
         SetEvent(readyEvent);
         CloseHandle(readyEvent);
-        if (GetPropW(controllerWindow, hostProperty) == hostProcess) {
-            RemovePropW(controllerWindow, hostProperty);
+        if (GetPropW(owner, hostProperty) == hostProcess) {
+            RemovePropW(owner, hostProperty);
         }
         return;
     }
     SetEvent(readyEvent);
     CloseHandle(readyEvent);
-    while (IsWindow(controllerWindow) && GetPropW(controllerWindow, VisualStylesHostProperty)) {
+    while (IsWindow(owner) && GetPropW(owner, VisualStylesHostProperty)) {
         MSG message{};
         while (PeekMessageW(&message, nullptr, 0, 0, PM_REMOVE)) {
             TranslateMessage(&message);
@@ -1001,8 +1003,8 @@ extern "C" void CALLBACK RunVisualStylesHookW(HWND hostWindow, HINSTANCE instanc
     paintHook = nullptr;
     UnhookWindowsHookEx(windowHook);
     windowHook = nullptr;
-    if (GetPropW(controllerWindow, hostProperty) == hostProcess) {
-        RemovePropW(controllerWindow, hostProperty);
+    if (GetPropW(owner, hostProperty) == hostProcess) {
+        RemovePropW(owner, hostProperty);
     }
 }
 

@@ -557,6 +557,12 @@ HRESULT VisualStylesController::EnsureHosts(HWND owner) {
     controllerWindow = owner;
     refreshMessage = RegisterWindowMessageW(VisualStylesRefreshMessage);
     lastError = S_OK;
+    if (!runtimeDirectory.empty() && !GetPropW(owner, VisualStylesHostProperty)) {
+        StopHosts();
+        if (FAILED(lastError)) {
+            return lastError;
+        }
+    }
     if (!SetPropW(owner, VisualStylesHostProperty, reinterpret_cast<HANDLE>(1))) {
         return HRESULT_FROM_WIN32(::GetLastError());
     }
@@ -756,37 +762,41 @@ void VisualStylesController::StopHosts() {
     if (controllerWindow) {
         RemovePropW(controllerWindow, VisualStylesHostProperty);
     }
+    bool stopped = true;
     for (HANDLE& host : hosts) {
-        if (host) {
-            ULONGLONG deadline = GetTickCount64() + 5000;
-            DWORD waitResult = WAIT_TIMEOUT;
-            while (true) {
-                ULONGLONG now = GetTickCount64();
-                if (now >= deadline) {
-                    break;
-                }
-                DWORD timeout = static_cast<DWORD>(deadline - now);
-                waitResult = MsgWaitForMultipleObjects(1, &host, FALSE, timeout, QS_SENDMESSAGE);
-                if (waitResult != WAIT_OBJECT_0 + 1) {
-                    break;
-                }
-                MSG message{};
-                PeekMessageW(&message, nullptr, 0, 0, PM_NOREMOVE);
-            }
-            if (waitResult != WAIT_OBJECT_0 && SUCCEEDED(lastError)) {
-                DWORD waitError;
-                if (waitResult == WAIT_TIMEOUT) {
-                    waitError = ERROR_TIMEOUT;
-                } else {
-                    waitError = ::GetLastError();
-                }
-                lastError = HRESULT_FROM_WIN32(waitError);
-            }
-            CloseHandle(host);
-            host = nullptr;
+        if (!host) {
+            continue;
         }
+        DWORD waitResult = WaitForModuleProcess(host, 5000);
+        if (waitResult != WAIT_OBJECT_0) {
+            BOOL terminated = TerminateProcess(host, ERROR_CANCELLED);
+            DWORD error = terminated ? ERROR_SUCCESS : ::GetLastError();
+            waitResult = WaitForModuleProcess(host, terminated ? 5000 : 0);
+            if (waitResult != WAIT_OBJECT_0 && SUCCEEDED(lastError)) {
+                if (terminated) {
+                    error = waitResult == WAIT_TIMEOUT ? ERROR_TIMEOUT : ::GetLastError();
+                }
+                lastError = HRESULT_FROM_WIN32(error);
+            }
+        }
+        if (waitResult != WAIT_OBJECT_0) {
+            stopped = false;
+            continue;
+        }
+        DWORD processId = GetProcessId(host);
+        constexpr unsigned bits[]{ 32, 64 };
+        for (unsigned architecture : bits) {
+            wchar_t name[64] = {};
+            swprintf_s(name, VisualStylesHostProcessFormat, architecture);
+            HANDLE published = GetPropW(controllerWindow, name);
+            if (processId && reinterpret_cast<ULONG_PTR>(published) == processId) {
+                RemovePropW(controllerWindow, name);
+            }
+        }
+        CloseHandle(host);
+        host = nullptr;
     }
-    if (!runtimeDirectory.empty()) {
+    if (stopped && !runtimeDirectory.empty()) {
         for (const wchar_t* fileName : VisualStylesFiles) {
             std::wstring path = runtimeDirectory + L"\\" + fileName;
             HRESULT result = WaitForModuleRelease(path);
@@ -794,8 +804,8 @@ void VisualStylesController::StopHosts() {
                 lastError = result;
             }
         }
+        runtimeDirectory.clear();
     }
-    runtimeDirectory.clear();
 }
 
 /// Restores system headers and stops visual-style, Explorer-menu and dot-file features.

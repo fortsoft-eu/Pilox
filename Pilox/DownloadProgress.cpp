@@ -29,6 +29,9 @@
 #include <cwchar>
 #include <string>
 
+/// Time for displaying a completed progress bar before the dialog closes.
+constexpr DWORD DownloadFinishDelay = 300;
+
 /// Reads the parent-supplied download message from the worker's shared-memory mapping.
 static HRESULT ReadDownloadMessage(std::wstring& text) {
     wchar_t name[96]{};
@@ -80,12 +83,45 @@ HRESULT DownloadProgress::Start() {
     }
     if (SUCCEEDED(result)) {
         result = dialog->StartProgressDialog(nullptr, nullptr,
-            PROGDLG_MARQUEEPROGRESS | PROGDLG_NOTIME | PROGDLG_NOCANCEL, nullptr);
+            PROGDLG_AUTOTIME | PROGDLG_NOCANCEL, nullptr);
+    }
+    if (SUCCEEDED(result)) {
+        result = dialog->SetProgress64(0, 1);
     }
     if (FAILED(result)) {
         Stop();
     }
     return result;
+}
+
+/// Updates the native byte-based progress while reserving completion for successful startup.
+HRESULT DownloadProgress::Update(ULONGLONG completed, ULONGLONG total) {
+    if (!dialog) {
+        return S_FALSE;
+    }
+    if (!total) {
+        return E_INVALIDARG;
+    }
+    if (completed >= total) {
+        completed = total - 1;
+    }
+    return dialog->SetProgress64(completed, total);
+}
+
+/// Displays full completion briefly before closing the native progress dialog.
+void DownloadProgress::Finish() {
+    if (!dialog) {
+        return;
+    }
+    HRESULT result = dialog->SetProgress64(1, 1);
+    if (FAILED(result)) {
+        wchar_t message[96]{};
+        swprintf_s(message, L"Pilox could not complete its download progress dialog: 0x%08lX\n", result);
+        OutputDebugStringW(message);
+    } else {
+        Sleep(DownloadFinishDelay);
+    }
+    Stop();
 }
 
 /// Closes the progress dialog, reports a closing failure and releases the owned interface.

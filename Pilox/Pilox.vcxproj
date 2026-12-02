@@ -309,7 +309,7 @@
   <Target Name="BuildStartPayloads" BeforeTargets="ResourceCompile">
     <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)prepare.ps1&quot; -RestoreStart" />
     <MSBuild Projects="$(ProjectDir)StartMenuProxy.vcxproj" Targets="Build" Properties="Configuration=$(Configuration);Platform=x64" />
-    <MSBuild Projects="$(ProjectDir)StartTileData.vcxproj" Targets="Build" Properties="Configuration=Release;Platform=x64" />
+    <MSBuild Projects="$(ProjectDir)StartTileData.vcxproj" Targets="Build" Properties="Configuration=Release;Platform=x64;BuildProjectReferences=true;BuildingInsideVisualStudio=false" />
     <Copy SourceFiles="$(ProjectDir)$(Configuration)\StartMenuProxy\x64\wincorlib.dll" DestinationFiles="$(ProjectDir)$(IntDir)PiloxStartProxy64.dll" />
     <Copy SourceFiles="$(ProjectDir)Release\StartTileData\x64\PiloxStartTileData.dll" DestinationFiles="$(ProjectDir)$(IntDir)PiloxStartTileData64.dll" />
   </Target>
