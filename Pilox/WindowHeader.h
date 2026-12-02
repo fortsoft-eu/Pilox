@@ -51,11 +51,15 @@ private:
     HRGN originalRegion = nullptr;
     HRGN appliedRegion = nullptr;
     LOGFONTW fontDescription = {};
+
+    /// Invisible native margins retain menu and client coordinates under the thinner frame.
+    RECT frameInsets = {};
     WindowHeaderStyle headerStyle;
     LONG references = 1;
     UINT dpi = 96;
     UINT displayDpi = 96;
     int captionWidth = 0;
+    int captionHeight = 0;
     int pressed = HTNOWHERE;
     bool active = false;
     bool pressedInside = false;
@@ -63,10 +67,12 @@ private:
 
     WindowHeader(HWND target, HWND controller, WindowHeaderStyle selected);
     ~WindowHeader();
+
     /// Releases an installed-window or active-callback reference to the caption state.
     static void Release(WindowHeader* header);
 
     HRESULT Refresh();
+    HRESULT UpdateFrameInsets();
     static void RecalculateFrame(HWND window, const RECT& client);
     void RecalculateFrame() const;
     HRESULT CaptureRegion();

@@ -39,12 +39,12 @@
 #include <memory>
 #include <string>
 
-/// Optional DPI-aware window and system-metric entry points.
-using WindowDpiFunction = UINT(WINAPI*)(HWND window);
+/// Optional DPI-aware system-metric entry point.
 using DpiMetricFunction = int(WINAPI*)(int index, UINT dpi);
 
 /// Caption subclass, native nonclient paint messages and DPI notification.
 constexpr UINT_PTR HeaderSubclassId = 0x504C5848;
+constexpr int CLASSIC_CAPTION_HEIGHT = 18;
 constexpr UINT WM_NCUAHDRAWCAPTION = 0x00AE;
 constexpr UINT WM_NCUAHDRAWFRAME = 0x00AF;
 constexpr UINT WindowDpiChangedMessage = 0x02E0;
@@ -59,6 +59,52 @@ constexpr int HeaderColorIndices[]{
     COLOR_GRADIENTINACTIVECAPTION,
     COLOR_INACTIVECAPTIONTEXT
 };
+
+/// Applies the selected classic caption face and weight at 8 pt.
+static LOGFONTW ClassicCaptionFont(const LOGFONTW& systemFont, bool windowsClassic) {
+    LOGFONTW font = systemFont;
+    font.lfHeight = -MulDiv(8, GetSystemDialogDpi(nullptr), 72);
+    font.lfWidth = 0;
+    font.lfWeight = FW_BOLD;
+    wcscpy_s(font.lfFaceName, windowsClassic ? L"Microsoft Sans Serif" : L"Tahoma");
+    return font;
+}
+
+/// Uses the classic caption minimum and expands it for the selected caption font.
+/// Keeps the configured button aspect ratio when changing the caption and button height together.
+static HRESULT ReadClassicCaptionMetrics(NONCLIENTMETRICSW& metrics, bool windowsClassic) {
+    LOGFONTW description = ClassicCaptionFont(metrics.lfCaptionFont, windowsClassic);
+    HFONT font = CreateFontIndirectW(&description);
+    if (font == nullptr) {
+        return E_FAIL;
+    }
+    HDC context = GetDC(nullptr);
+    if (context == nullptr) {
+        DeleteObject(font);
+        return E_FAIL;
+    }
+    HGDIOBJ previous = SelectObject(context, font);
+    if (previous == nullptr || previous == HGDI_ERROR) {
+        ReleaseDC(nullptr, context);
+        DeleteObject(font);
+        return E_FAIL;
+    }
+    TEXTMETRICW text{};
+    BOOL measured = GetTextMetricsW(context, &text);
+    int systemDpi = GetDeviceCaps(context, LOGPIXELSY);
+    SelectObject(context, previous);
+    ReleaseDC(nullptr, context);
+    DeleteObject(font);
+    if (!measured) {
+        return E_FAIL;
+    }
+    int minimum = MulDiv(CLASSIC_CAPTION_HEIGHT, systemDpi, USER_DEFAULT_SCREEN_DPI);
+    int textHeight = text.tmHeight + 2 * GetSystemMetrics(SM_CYBORDER);
+    int height = std::max(minimum, textHeight);
+    metrics.iCaptionWidth = MulDiv(metrics.iCaptionWidth, height, metrics.iCaptionHeight);
+    metrics.iCaptionHeight = height;
+    return S_OK;
+}
 
 /// Records the target, controller and selected caption style for a window.
 WindowHeader::WindowHeader(HWND target, HWND controller, WindowHeaderStyle selected)
@@ -261,9 +307,13 @@ HRESULT WindowHeader::UpdateRegion() {
     if (changingRegion || IsIconic(window)) {
         return S_FALSE;
     }
+    HRESULT measured = UpdateFrameInsets();
+    if (FAILED(measured)) {
+        return measured;
+    }
     RECT bounds = {};
     GetWindowRect(window, &bounds);
-    RECT visible = { 0, 0, bounds.right - bounds.left, bounds.bottom - bounds.top };
+    RECT visible = GetLayout().bounds;
     if (IsZoomed(window)) {
         MONITORINFO monitor = {};
         monitor.cbSize = sizeof(monitor);
@@ -355,42 +405,33 @@ HRESULT WindowHeader::RestoreRegion() {
 HRESULT WindowHeader::Refresh() {
     UINT previousDpi = dpi;
     int previousWidth = captionWidth;
+    int previousHeight = captionHeight;
     bool changed = false;
     NONCLIENTMETRICSW metrics = {};
     HRESULT result = ReadSystemWindowMetrics(metrics);
     if (FAILED(result)) {
         return result;
     }
-    HDC context = GetDC(nullptr);
-    if (!context) {
-        return E_FAIL;
+    bool classicCaption = headerStyle == WindowHeaderStyle::WindowsStandard
+        || headerStyle == WindowHeaderStyle::WindowsClassic;
+    if (classicCaption) {
+        result = ReadClassicCaptionMetrics(metrics, headerStyle == WindowHeaderStyle::WindowsClassic);
+        if (FAILED(result)) {
+            return result;
+        }
     }
-    displayDpi = static_cast<UINT>(GetDeviceCaps(context, LOGPIXELSY));
-    ReleaseDC(nullptr, context);
-    HMODULE user = GetModuleHandleW(L"user32.dll");
-    WindowDpiFunction getDpi = nullptr;
-    if (user) {
-        getDpi = reinterpret_cast<WindowDpiFunction>(GetProcAddress(user, "GetDpiForWindow"));
-    }
-    dpi = getDpi ? getDpi(window) : displayDpi;
-    if (!dpi || !displayDpi) {
-        return E_UNEXPECTED;
-    }
+    displayDpi = GetSystemDialogDpi(nullptr);
+    dpi = GetSystemDialogDpi(window);
     bool smallCaption = GetWindowLongPtrW(window, GWL_EXSTYLE) & WS_EX_TOOLWINDOW;
-    LOGFONTW description = smallCaption ? metrics.lfSmCaptionFont : metrics.lfCaptionFont;
-    if (headerStyle != WindowHeaderStyle::Unthemed) {
-        description.lfHeight = -MulDiv(10, displayDpi, 72);
-        description.lfWidth = 0;
-        description.lfWeight = FW_BOLD;
+    LOGFONTW description = smallCaption && !classicCaption ? metrics.lfSmCaptionFont : metrics.lfCaptionFont;
+    if (classicCaption) {
+        description = ClassicCaptionFont(description, headerStyle == WindowHeaderStyle::WindowsClassic);
         description.lfQuality = ANTIALIASED_QUALITY;
-        ZeroMemory(description.lfFaceName, sizeof(description.lfFaceName));
-        wcscpy_s(description.lfFaceName, headerStyle == WindowHeaderStyle::WindowsClassic
-            ? L"Microsoft Sans Serif"
-            : L"Tahoma");
     }
     description.lfHeight = MulDiv(description.lfHeight, dpi, displayDpi);
     description.lfWidth = MulDiv(description.lfWidth, dpi, displayDpi);
     captionWidth = metrics.iCaptionWidth;
+    captionHeight = metrics.iCaptionHeight;
     if (!captionFont || memcmp(&description, &fontDescription, sizeof(description)) != 0) {
         HFONT next = CreateFontIndirectW(&description);
         if (!next) {
@@ -403,14 +444,74 @@ HRESULT WindowHeader::Refresh() {
         fontDescription = description;
         changed = true;
     }
-    if (changed || dpi != previousDpi || captionWidth != previousWidth) {
+    HRESULT insets = UpdateFrameInsets();
+    if (FAILED(insets)) {
+        return insets;
+    }
+    if (changed
+            || insets == S_OK
+            || dpi != previousDpi
+            || captionWidth != previousWidth
+            || captionHeight != previousHeight) {
         return S_OK;
     }
     return S_FALSE;
 }
 
+/// Clips excess native menu-frame space while preserving native menu and client coordinates.
+HRESULT WindowHeader::UpdateFrameInsets() {
+    if (IsIconic(window)) {
+        return S_FALSE;
+    }
+    RECT next = {};
+    if (headerStyle != WindowHeaderStyle::Unthemed && GetMenu(window)) {
+        MENUBARINFO menu = {};
+        menu.cbSize = sizeof(menu);
+        BOOL measured = GetMenuBarInfo(window, OBJID_MENU, 0, &menu);
+        if (!measured) {
+            return HRESULT_FROM_WIN32(GetLastError());
+        }
+        RECT bounds = {};
+        RECT client = {};
+        if (!GetWindowRect(window, &bounds) || !GetClientRect(window, &client)) {
+            return HRESULT_FROM_WIN32(GetLastError());
+        }
+        MapWindowPoints(window, nullptr, reinterpret_cast<POINT*>(&client), 2);
+        DWORD style = static_cast<DWORD>(GetWindowLongPtrW(window, GWL_STYLE));
+        int borderX = Metric(SM_CXFIXEDFRAME);
+        int borderY = Metric(SM_CYFIXEDFRAME);
+        if (IsZoomed(window)) {
+            borderX = Metric(SM_CXFRAME) + Metric(SM_CXPADDEDBORDER);
+            borderY = Metric(SM_CYFRAME) + Metric(SM_CXPADDEDBORDER);
+        } else if (style & WS_THICKFRAME) {
+            int resizeBorder = MulDiv(1, dpi, displayDpi);
+            borderX += resizeBorder;
+            borderY += resizeBorder;
+        }
+        next.left = std::max(0L, menu.rcBar.left - bounds.left - borderX);
+        next.top = std::max(0L, menu.rcBar.top - bounds.top - borderY - Metric(SM_CYCAPTION));
+        next.right = std::max(0L, bounds.right - menu.rcBar.right - borderX);
+        int scrollHeight = style & WS_HSCROLL ? Metric(SM_CYHSCROLL) : 0;
+        next.bottom = std::max(0L, bounds.bottom - client.bottom - borderY - scrollHeight);
+    }
+    if (EqualRect(&next, &frameInsets)) {
+        return S_FALSE;
+    }
+    frameInsets = next;
+    return S_OK;
+}
+
 /// Returns the requested system metric scaled for this window's DPI.
 int WindowHeader::Metric(int index) const {
+    bool classicCaption = headerStyle == WindowHeaderStyle::WindowsStandard
+        || headerStyle == WindowHeaderStyle::WindowsClassic;
+    if (classicCaption && (index == SM_CYCAPTION || index == SM_CYSIZE)) {
+        int height = MulDiv(captionHeight, dpi, displayDpi);
+        if (index == SM_CYCAPTION) {
+            height += Metric(SM_CYBORDER);
+        }
+        return height;
+    }
     if (index == SM_CXSIZE) {
         return MulDiv(captionWidth, dpi, displayDpi);
     }
@@ -431,6 +532,10 @@ WindowHeader::Layout WindowHeader::GetLayout() const {
     GetWindowRect(window, &result.bounds);
     OffsetRect(&result.bounds, -result.bounds.left, -result.bounds.top);
     DWORD style = static_cast<DWORD>(GetWindowLongPtrW(window, GWL_STYLE));
+    result.bounds.left += frameInsets.left;
+    result.bounds.top += frameInsets.top;
+    result.bounds.right -= frameInsets.right;
+    result.bounds.bottom -= frameInsets.bottom;
     if (IsZoomed(window)) {
         result.borderX = Metric(SM_CXFRAME) + Metric(SM_CXPADDEDBORDER);
         result.borderY = Metric(SM_CYFRAME) + Metric(SM_CXPADDEDBORDER);
@@ -444,14 +549,15 @@ WindowHeader::Layout WindowHeader::GetLayout() const {
         }
     }
     result.caption = RECT{
-        result.borderX,
-        result.borderY,
+        result.bounds.left + result.borderX,
+        result.bounds.top + result.borderY,
         result.bounds.right - result.borderX,
-        result.borderY + Metric(SM_CYCAPTION)
+        result.bounds.top + result.borderY + Metric(SM_CYCAPTION)
     };
     int insetX = Metric(SM_CXEDGE);
     int insetY = Metric(SM_CYEDGE);
-    int width = std::max(1, Metric(SM_CXSIZE) - 2 * insetX);
+    int buttonInsetX = headerStyle == WindowHeaderStyle::Unthemed ? 2 * insetX : insetX;
+    int width = std::max(1, Metric(SM_CXSIZE) - buttonInsetX);
     int height = std::max(1, Metric(SM_CYSIZE) - 2 * insetY);
     LONG right = result.caption.right - insetX;
     for (int index = 0; index < 3; ++index) {
@@ -579,6 +685,10 @@ void WindowHeader::Paint(HDC target) const {
     }
     int saved = SaveDC(dc);
     Layout layout = GetLayout();
+    RECT captionBounds = layout.caption;
+    if (windows2000Style) {
+        captionBounds.bottom -= Metric(SM_CYBORDER);
+    }
     RECT content = layout.bounds;
     InflateRect(&content, -layout.borderX, -layout.borderY);
     content.top = layout.caption.bottom;
@@ -621,6 +731,11 @@ void WindowHeader::Paint(HDC target) const {
         RestoreDC(dc, scrollClip);
     }
     ExcludeClipRect(dc, content.left, content.top, content.right, content.bottom);
+    RECT client = {};
+    GetClientRect(window, &client);
+    MapWindowPoints(window, nullptr, reinterpret_cast<POINT*>(&client), 2);
+    OffsetRect(&client, -screenBounds.left, -screenBounds.top);
+    ExcludeClipRect(dc, client.left, client.top, client.right, client.bottom);
     FillRect(dc, &layout.bounds, GetSysColorBrush(COLOR_3DFACE));
     if (layout.borderX > 0) {
         RECT edge = layout.bounds;
@@ -643,16 +758,16 @@ void WindowHeader::Paint(HDC target) const {
     if (gradient) {
         TRIVERTEX vertices[] = {
             {
-                layout.caption.left,
-                layout.caption.top,
+                captionBounds.left,
+                captionBounds.top,
                 static_cast<COLOR16>(GetRValue(left) << 8),
                 static_cast<COLOR16>(GetGValue(left) << 8),
                 static_cast<COLOR16>(GetBValue(left) << 8),
                 0
             },
             {
-                layout.caption.right,
-                layout.caption.bottom,
+                captionBounds.right,
+                captionBounds.bottom,
                 static_cast<COLOR16>(GetRValue(right) << 8),
                 static_cast<COLOR16>(GetGValue(right) << 8),
                 static_cast<COLOR16>(GetBValue(right) << 8),
@@ -662,20 +777,20 @@ void WindowHeader::Paint(HDC target) const {
         GRADIENT_RECT rectangle{ 0, 1 };
         GradientFill(dc, vertices, 2, &rectangle, 1, GRADIENT_FILL_RECT_H);
     } else {
-        FillRect(dc, &layout.caption, GetSysColorBrush(captionColor));
+        FillRect(dc, &captionBounds, GetSysColorBrush(captionColor));
     }
-    LONG textRight = layout.caption.right;
+    LONG textRight = captionBounds.right;
     for (const RECT& button : layout.buttons) {
         if (!IsRectEmpty(&button)) {
             textRight = std::min(textRight, button.left - Metric(SM_CXEDGE));
         }
     }
-    RECT title = layout.caption;
+    RECT title = captionBounds;
     title.right = std::max(title.left, textRight);
     HICON icon = reinterpret_cast<HICON>(SendMessageW(window, WM_GETICON, ICON_SMALL2, 0));
     if (icon != nullptr && GetWindowLongPtrW(window, GWL_STYLE) & WS_SYSMENU) {
         int iconHeight = Metric(SM_CYSMICON);
-        int iconTop = layout.caption.top + (layout.caption.bottom - layout.caption.top - iconHeight) / 2;
+        int iconTop = captionBounds.top + (captionBounds.bottom - captionBounds.top - iconHeight) / 2;
         DrawIconEx(dc, layout.icon.left + Metric(SM_CXEDGE), iconTop, icon, Metric(SM_CXSMICON), iconHeight,
             0, nullptr, DI_NORMAL);
         title.left = layout.icon.right;
@@ -685,11 +800,8 @@ void WindowHeader::Paint(HDC target) const {
     LOGFONTW font = metrics.lfCaptionFont;
     UINT systemDpi = GetSystemDialogDpi(nullptr);
     if (windows2000Style) {
-        font.lfHeight = -MulDiv(10, systemDpi, 72);
-        font.lfWidth = 0;
-        font.lfWeight = FW_BOLD;
+        font = ClassicCaptionFont(font, windowsClassic);
         font.lfQuality = interfaceDescription.lfQuality;
-        wcscpy_s(font.lfFaceName, windowsClassic ? L"Microsoft Sans Serif" : L"Tahoma");
     }
     font.lfHeight = MulDiv(font.lfHeight, dpi, systemDpi);
     font.lfWidth = MulDiv(font.lfWidth, dpi, systemDpi);
@@ -740,10 +852,13 @@ LRESULT WindowHeader::HitTest(POINT point) const {
     }
     POINT local{ point.x - screen.left, point.y - screen.top };
     Layout layout = GetLayout();
+    if (!PtInRect(&layout.bounds, local)) {
+        return HTNOWHERE;
+    }
     DWORD style = static_cast<DWORD>(GetWindowLongPtrW(window, GWL_STYLE));
-    bool left = local.x < layout.borderX;
+    bool left = local.x < layout.bounds.left + layout.borderX;
     bool right = local.x >= layout.bounds.right - layout.borderX;
-    bool top = local.y < layout.borderY;
+    bool top = local.y < layout.bounds.top + layout.borderY;
     bool bottom = local.y >= layout.bounds.bottom - layout.borderY;
     if (left || right || top || bottom) {
         if (!(style & WS_THICKFRAME) || IsZoomed(window)) {
@@ -869,8 +984,11 @@ LRESULT WindowHeader::HandleMessage(UINT message, WPARAM wParam, LPARAM lParam) 
     if (message == WM_NCCALCSIZE) {
         RECT* client = reinterpret_cast<RECT*>(lParam);
         RECT outer = *client;
-        DefSubclassProc(window, message, wParam, lParam);
+        LRESULT nativeResult = DefSubclassProc(window, message, wParam, lParam);
         LONG nativeTop = client->top;
+        if (GetMenu(window) && headerStyle != WindowHeaderStyle::Unthemed) {
+            return nativeResult;
+        }
         Layout layout = GetLayout();
         *client = RECT{
             outer.left + layout.borderX,
