@@ -38,11 +38,11 @@ Windows 10; Nascondi file e cartelle che iniziano con un punto. Aspetto delle fi
 - **Generale:** Lingua applicazione; Salva le impostazioni in XML; Avvia con Windows; Avvisa in caso di
   modifiche non salvate; Importa XML…; Esporta XML…
 
-**Salva:** Salva le scelte e chiude la finestra prima dell’attivazione.
+**Salva:** Salva e applica le impostazioni e chiude la finestra.
 
 **Annulla:** Annulla le modifiche non ancora applicate.
 
-**Applica:** Salva le scelte e lascia aperta la finestra.
+**Applica:** Salva e applica le impostazioni e lascia aperta la finestra.
 
 Gli errori di attivazione non eliminano le scelte salvate.
 
@@ -53,15 +53,12 @@ intestazioni delle schede che non rientrano le scorre senza cambiare la scheda s
 
 ### Alt+Tab nello stile di Windows 10
 
-Selettore Alt+Tab indipendente con anteprime delle finestre. La prima attivazione importa le impostazioni del
-selettore di ExplorerPatcher. Disattivandolo si ripristina il selettore precedente.
+Selettore Alt+Tab indipendente con anteprime delle finestre. Disattivandolo si ripristina il selettore
+precedente.
 
 ### Angoli delle finestre squadrati
 
-Pilox utilizza l’API pubblica DWM e un hook degli eventi delle finestre. Se un’applicazione reimposta la
-propria preferenza, questa viene corretta al successivo controllo, eseguito ogni secondo. Le modifiche
-esistono solo in memoria; i file di Windows non vengono modificati. La disattivazione ripristina le preferenze
-precedenti. Dopo un arresto forzato, riaprire le applicazioni interessate.
+Sostituisce gli angoli arrotondati delle finestre con angoli squadrati.
 
 ### Aspetto delle finestre
 
@@ -77,12 +74,7 @@ Windows Classic» cambiano solo barre del titolo e cornici, senza modificare i c
 ### Titoli Windows Basic
 
 Windows Basic esclude console (PowerShell e Prompt dei comandi), Windows Terminal, finestre UWP/WinUI e
-finestre senza titolo standard. Le finestre delle cartelle di Esplora file restano escluse. Gli angoli retti
-continuano ad applicarsi anche a queste finestre.
-
-Questa opzione disattiva il rendering delle cornici tramite DWM e impone la cornice di base del sistema. Gli
-stili dei controlli e il contenuto disegnato dalle applicazioni non cambiano. Disattivare l’opzione o uscire
-da Pilox ripristina lo stato di rendering precedente.
+finestre senza titolo standard. Le finestre delle cartelle di Esplora file restano escluse.
 
 ### Barre del titolo senza tema
 
@@ -90,19 +82,17 @@ Modifica solo le barre del titolo e le cornici delle finestre. I controlli inter
 
 ## Barra delle applicazioni
 
-Barra di Windows 11 con pulsanti da 30 DIP e icone da 16 DIP. Alla prima attivazione scarica i simboli
-corrispondenti da Microsoft. La disattivazione o la chiusura ripristina la disposizione originale.
-Richiede Windows 11 x64.
+Rende più compatta la barra delle applicazioni di Windows 11. La disattivazione o la chiusura ripristina la
+disposizione originale. Richiede Windows 11 x64.
 
-**Usa il controllo del volume retrò** (Barra delle applicazioni compatta): `[x] Windows 7`; `[ ] Windows
-10`.
+Al primo utilizzo potrebbe essere necessario scaricare dei file da Internet. Dopo un avvio manuale vengono
+mostrati l’avanzamento e il tempo rimanente stimato. La finestra resta nascosta all’avvio automatico con
+Windows.
 
-La finestra di avanzamento appare solo durante il download dei file necessari dopo un avvio manuale. Rimane
-nascosta quando Utilità di pianificazione avvia Pilox con /startup o -startup. Il riutilizzo dei file salvati
-non mostra la finestra.
+### Usa il controllo del volume retrò
 
-La finestra mostra l’avanzamento complessivo del download e una stima del tempo rimanente. Al termine della
-preparazione, la barra completa rimane visibile per un breve intervallo.
+Selezionato: controllo del volume originale di Windows 7. Non selezionato: controllo di Windows 10. Richiede
+la barra delle applicazioni compatta.
 
 ### Anima la freccia delle icone nascoste
 
@@ -133,9 +123,9 @@ compatto. Apre le stesse Impostazioni di Windows di Win+I.
 
 ## Esplora file
 
-Menu contestuali immersivi di Windows 10 e la possibilità di nascondere titolo e icona delle finestre delle
-cartelle sono opzioni separate nelle impostazioni. Entrambe vengono salvate; titolo e icona restano visibili
-per impostazione predefinita. Modificarle non cambia la modalità della barra delle applicazioni.
+### Menu contestuali immersivi di Windows 10
+
+Usa menu contestuali in stile Windows 10 per file e cartelle.
 
 ### Nascondi file e cartelle che iniziano con un punto
 
@@ -143,8 +133,9 @@ I nomi che iniziano con un punto (come .git) risultano nascosti negli elenchi. G
 cambiano. La scelta viene salvata ed è inizialmente attivata. Aggiornare la cartella dopo la modifica; la
 visualizzazione dei file nascosti rivela questi elementi.
 
-Si applica alle applicazioni grafiche che accettano il hook, incluso Esplora file. Console e processi protetti
-possono essere esclusi.
+### Nascondi titolo e icona di Esplora file
+
+Nasconde il titolo e l’icona nelle barre del titolo delle finestre delle cartelle di Esplora file.
 
 ## Generale
 
@@ -159,16 +150,15 @@ americano. La guida integrata funziona senza connessione.
 Se l’opzione è attiva, le impostazioni e le posizioni delle finestre vengono salvate in
 %AppData%\FortSoft\Pilox\settings.xml. Altrimenti vengono salvate nel Registro di sistema di Windows.
 
-scriverlo rimuove HKCU\SOFTWARE\FortSoft\Pilox, mentre il registro rimuove l’XML automatico.
+### Importa XML… / Esporta XML…
 
-Il salvataggio e l’esportazione usano UTF-8 con BOM. L’importazione accetta XML con o senza BOM.
-
-L’esportazione salva una copia delle impostazioni in un file XML scelto. L’importazione carica e salva le
-impostazioni da un file XML.
+L’esportazione salva e applica prima le scelte attuali, quindi ne salva una copia nel file XML selezionato.
+L’importazione sostituisce le scelte salvate con le impostazioni di un file XML e le applica immediatamente.
 
 ### Avvia con Windows
 
-Avvia Pilox automaticamente all’accesso a Windows.
+Avvia Pilox automaticamente all’accesso a Windows. Dopo aver spostato il programma in un’altra cartella,
+riattivare l’avvio automatico.
 
 ### Avvisa in caso di modifiche non salvate
 
@@ -180,8 +170,11 @@ impostazione predefinita e può essere disattivato nella scheda Generale.
 F1 — Guida.
 
 In Guida e Informazioni, Ctrl+F apre la ricerca, F3 e Maiusc+F3 cercano la corrispondenza successiva e
-precedente, e Ctrl+P apre la stampa. Windows 11 usa la nuova finestra di stampa di sistema. Chiudere questi
-moduli lascia Pilox in esecuzione.
+precedente, e Ctrl+P apre la stampa. Chiudere questi moduli lascia Pilox in esecuzione.
+
+Cerca nel testo della finestra Guida o Informazioni corrente. È possibile distinguere maiuscole e minuscole,
+cercare parole intere, limitare le corrispondenze all’inizio o alla fine di una riga, usare un’espressione
+regolare e cercare all’indietro.
 
 La ricerca memorizza fino a 30 espressioni e le relative opzioni per la sessione corrente.
 
@@ -195,13 +188,6 @@ squadrati; Barra delle applicazioni; Menu Start; Alt+Tab nello stile di Windows 
 di Windows 10. Opzioni disponibili: Nascondi file e cartelle che iniziano con un punto; Sistema; Barre del
 titolo senza tema; Titoli Windows Basic; Titoli Windows Standard; Titoli Windows Classic; Nascondi titolo e
 icona di Esplora file.
-
-## Riga di comando
-
-```text
-Pilox.exe /startup
-Pilox.exe -startup
-```
 
 ## Compilazione
 

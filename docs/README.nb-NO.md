@@ -36,11 +36,11 @@ med punktum. Vindusutseende: Systemstandard.
 - **Generelt:** Programspråk; Lagre innstillinger i XML; Start med Windows; Advar om ulagrede endringer;
   Importer XML…; Eksporter XML…
 
-**Lagre:** Lagrer valgene og lukker vinduet før aktivering.
+**Lagre:** Lagrer og tar i bruk innstillingene og lukker vinduet.
 
 **Avbryt:** Forkaster endringer som ikke er tatt i bruk.
 
-**Bruk:** Lagrer valgene og holder vinduet åpent.
+**Bruk:** Lagrer og tar i bruk innstillingene og holder vinduet åpent.
 
 Aktiveringsfeil sletter ikke lagrede valg.
 
@@ -51,15 +51,11 @@ får plass, ruller overskriftene uten å endre den valgte fanen.
 
 ### Alt+Tab i Windows 10-stil
 
-Uavhengig Alt+Tab-vindusbytter med forhåndsvisninger. Første aktivering importerer innstillingene fra
-ExplorerPatcher. Deaktivering gjenoppretter den tidligere vindusbytteren.
+Uavhengig Alt+Tab-vindusbytter med forhåndsvisninger. Deaktivering gjenoppretter den tidligere vindusbytteren.
 
 ### Firkantede vindushjørner
 
-Pilox bruker det offentlige DWM-API-et og en krok for vindushendelser. Hvis et program tilbakestiller
-innstillingen, korrigeres den ved neste kontroll hvert sekund. Endringene finnes bare i minnet; Windows-filer
-endres ikke. Deaktivering gjenoppretter tidligere innstillinger for hvert endret vindu. Åpne berørte
-programmer på nytt etter tvungen avslutning.
+Endrer avrundede vindushjørner til firkantede.
 
 ### Vindusutseende
 
@@ -75,12 +71,7 @@ Windows Classic-tittellinjer endrer bare tittellinjer og rammer, ikke kontrollen
 ### Windows Basic-tittellinjer
 
 Windows Basic hopper over konsollvinduer (PowerShell og Ledetekst), Windows Terminal, UWP/WinUI-vinduer og
-vinduer uten vanlig tittellinje. Mappevinduene i Filutforsker er fortsatt unntatt. Rette hjørner gjelder
-fortsatt også disse vinduene.
-
-Valget deaktiverer DWM-tegning av rammer og tvinger systemets enkle ramme. Kontrollstiler og innhold tegnet av
-programmer endres ikke. Når valget deaktiveres eller Pilox avsluttes, gjenopprettes forrige tilstand for
-rammetegning.
+vinduer uten vanlig tittellinje. Mappevinduene i Filutforsker er fortsatt unntatt.
 
 ### Tittellinjer uten tema
 
@@ -88,17 +79,16 @@ Endrer bare tittellinjer og vindusrammer. Kontrollelementene i vinduene forblir 
 
 ## Oppgavelinje
 
-Windows 11-oppgavelinje med knapper på 30 DIP og ikoner på 16 DIP. Første aktivering laster ned
-tilsvarende symboler fra Microsoft. Deaktivering eller avslutning gjenoppretter det opprinnelige
+Gjør oppgavelinjen i Windows 11 mer kompakt. Deaktivering eller avslutning gjenoppretter det opprinnelige
 oppsettet. Krever Windows 11 x64.
 
-**Bruk volumkontrollen i retrostil** (Kompakt oppgavelinje): `[x] Windows 7`; `[ ] Windows 10`.
+Ved første bruk kan det være nødvendig å laste ned filer fra internett. Etter en manuell start vises
+fremdriften og anslått gjenværende tid. Vinduet er skjult ved automatisk oppstart med Windows.
 
-Et fremdriftsvindu vises bare når nødvendige filer lastes ned etter manuell oppstart. Det forblir skjult når
-Oppgaveplanlegging starter Pilox med /startup eller -startup. Gjenbruk av lagrede filer viser ikke vinduet.
+### Bruk volumkontrollen i retrostil
 
-Vinduet viser samlet nedlastingsfremdrift og et anslag for gjenstående tid. Den fulle fremdriftslinjen vises
-kort når klargjøringen er ferdig.
+Avkrysset: den opprinnelige volumkontrollen fra Windows 7. Ikke avkrysset: kontrollen fra Windows 10. Krever
+den kompakte oppgavelinjen.
 
 ### Animer pilen for skjulte ikoner
 
@@ -128,8 +118,9 @@ Slått på som standard. Viser den opprinnelige Innstillinger-knappen i venstre 
 
 ## Filutforsker
 
-Engasjerende hurtigmenyer fra Windows 10 og skjuling av titler og ikoner i mappevinduer er separate valg i
-Innstillinger. Begge lagres; skjuling er som standard av. Endringer bytter ikke oppgavelinjens modus.
+### Engasjerende hurtigmenyer fra Windows 10
+
+Bruker hurtigmenyer i Windows 10-stil for filer og mapper.
 
 ### Skjul filer og mapper som begynner med punktum
 
@@ -137,8 +128,9 @@ Navn som begynner med punktum (som .git), rapporteres som skjulte i mappelister.
 ikke. Valget lagres og er aktivert i utgangspunktet. Oppdater mappen etter endringen; visning av skjulte filer
 viser fortsatt disse elementene.
 
-Gjelder grafiske programmer som godtar hooken, inkludert Filutforsker. Konsoller og beskyttede prosesser kan
-være unntatt.
+### Skjul tittel og ikon i Filutforsker
+
+Skjuler tittel og ikon i tittellinjene til Filutforskers mappevinduer.
 
 ## Generelt
 
@@ -153,17 +145,15 @@ nettforbindelse.
 Når dette valget er aktivert, lagres innstillinger og vindusplasseringer i
 %AppData%\FortSoft\Pilox\settings.xml. Ellers lagres de i Windows-registeret.
 
-Etter at XML er lagret, fjernes HKCU\SOFTWARE\FortSoft\Pilox; lagring i registeret fjerner den automatiske
-XML-filen.
+### Importer XML… / Eksporter XML…
 
-Lagring og eksport bruker UTF-8 med BOM. Import godtar XML med eller uten BOM.
-
-Eksport lagrer en kopi av innstillingene i en valgt XML-fil. Import laster inn og lagrer innstillinger fra en
-XML-fil.
+Eksport lagrer og tar først i bruk gjeldende valg, og lagrer deretter en kopi i den valgte XML-filen. Import
+erstatter de lagrede valgene med innstillinger fra en XML-fil og tar dem i bruk med en gang.
 
 ### Start med Windows
 
-Starter Pilox automatisk når du logger på Windows.
+Starter Pilox automatisk når du logger på Windows. Aktiver automatisk oppstart på nytt hvis du flytter
+programmet til en annen mappe.
 
 ### Advar om ulagrede endringer
 
@@ -174,8 +164,12 @@ standard og kan slås av på fanen Generelt.
 
 F1 — Hjelp.
 
-I Hjelp og Om åpner Ctrl+F søk, F3 og Skift+F3 finner neste og forrige treff, og Ctrl+P åpner utskrift.
-Windows 11 bruker systemets nye utskriftsdialog. Pilox fortsetter å kjøre når disse skjemaene lukkes.
+I Hjelp og Om åpner Ctrl+F søk, F3 og Skift+F3 finner neste og forrige treff, og Ctrl+P åpner utskrift. Pilox
+fortsetter å kjøre når disse skjemaene lukkes.
+
+Søker i teksten i det gjeldende Hjelp- eller Om-vinduet. Du kan skille mellom store og små bokstaver, søke
+etter hele ord, begrense treff til begynnelsen eller slutten av en linje, bruke regulære uttrykk og søke
+bakover.
 
 Søk husker opptil 30 uttrykk og tilhørende søkevalg i den gjeldende økten.
 
@@ -189,13 +183,6 @@ Oppgavelinje; Start-meny; Alt+Tab i Windows 10-stil; Engasjerende hurtigmenyer f
 alternativer: Skjul filer og mapper som begynner med punktum; Systemstandard; Tittellinjer uten tema; Windows
 Basic-tittellinjer; Windows Standard-tittellinjer; Windows Classic-tittellinjer; Skjul tittel og ikon i
 Filutforsker.
-
-## Kommandolinje
-
-```text
-Pilox.exe /startup
-Pilox.exe -startup
-```
 
 ## Bygging
 

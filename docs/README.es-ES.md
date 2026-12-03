@@ -38,11 +38,11 @@ y carpetas que empiezan por un punto. Apariencia de las ventanas: Sistema.
 - **General:** Idioma de la aplicación; Guardar la configuración en XML; Iniciar con Windows; Advertir de
   cambios sin guardar; Importar XML…; Exportar XML…
 
-**Guardar:** Guarda las opciones y cierra la ventana antes de activarlas.
+**Guardar:** Guarda y aplica la configuración y cierra la ventana.
 
 **Cancelar:** Descarta los cambios que aún no se han aplicado.
 
-**Aplicar:** Guarda las opciones y mantiene la ventana abierta.
+**Aplicar:** Guarda y aplica la configuración y mantiene la ventana abierta.
 
 Los errores de activación no borran las opciones guardadas.
 
@@ -53,15 +53,11 @@ los encabezados de pestañas desbordados los desplaza sin cambiar la pestaña se
 
 ### Alt+Tab al estilo de Windows 10
 
-Selector Alt+Tab independiente con vistas previas. La primera activación importa los ajustes del selector de
-ExplorerPatcher. Al desactivarlo se restaura el selector anterior.
+Selector Alt+Tab independiente con vistas previas. Al desactivarlo se restaura el selector anterior.
 
 ### Esquinas de ventana cuadradas
 
-Pilox utiliza la API pública de DWM y un hook de eventos de ventana. Si una aplicación restablece su
-preferencia, se corrige en la siguiente comprobación, realizada cada segundo. Los cambios solo existen en
-memoria; no se modifican archivos de Windows. Al desactivar se restauran las preferencias anteriores. Tras un
-cierre forzado, vuelva a abrir las aplicaciones afectadas.
+Cambia las esquinas redondeadas de las ventanas por esquinas cuadradas.
 
 ### Apariencia de las ventanas
 
@@ -77,12 +73,7 @@ de Windows Classic» solo cambian las barras de título y los marcos, sin modifi
 ### Títulos de Windows Basic
 
 Windows Basic excluye las consolas (PowerShell y Símbolo del sistema), Windows Terminal, las ventanas
-UWP/WinUI y las que no tienen título estándar. Las ventanas de carpetas del Explorador siguen excluidas. Las
-esquinas rectas siguen aplicándose a estas ventanas.
-
-Esta opción desactiva el dibujo de marcos mediante DWM y fuerza el marco básico del sistema. No cambia los
-estilos de los controles ni el contenido dibujado por las aplicaciones. Al desactivar la opción o salir de
-Pilox se restaura el estado de dibujo anterior.
+UWP/WinUI y las que no tienen título estándar. Las ventanas de carpetas del Explorador siguen excluidas.
 
 ### Barras de título sin tema
 
@@ -90,18 +81,16 @@ Cambia solo las barras de título y los marcos de las ventanas. Los controles in
 
 ## Barra de tareas
 
-Barra de tareas de Windows 11 con botones de 30 DIP e iconos de 16 DIP. La primera activación descarga
-los símbolos correspondientes de Microsoft. Al desactivar o salir se restaura la distribución original.
-Requiere Windows 11 x64.
+Hace más compacta la barra de tareas de Windows 11. Al desactivar o salir se restaura la distribución
+original. Requiere Windows 11 x64.
 
-**Usar el control de volumen retro** (Barra de tareas compacta): `[x] Windows 7`; `[ ] Windows 10`.
+En el primer uso puede ser necesario descargar archivos de Internet. Tras un inicio manual se muestran el
+progreso y el tiempo restante estimado. La ventana permanece oculta al iniciarse automáticamente con Windows.
 
-La ventana de progreso solo aparece al descargar archivos necesarios tras un inicio manual. Permanece oculta
-cuando el Programador de tareas inicia Pilox con /startup o -startup. No aparece al reutilizar archivos
-guardados.
+### Usar el control de volumen retro
 
-La ventana muestra el progreso total de la descarga y una estimación del tiempo restante. La barra completa
-permanece visible brevemente al finalizar la preparación.
+Marcado: control de volumen original de Windows 7. Desmarcado: control de Windows 10. Requiere la barra de
+tareas compacta.
 
 ### Animar la flecha de iconos ocultos
 
@@ -131,9 +120,9 @@ compacto. Abre la misma Configuración de Windows que Win+I.
 
 ## Explorador
 
-Menús contextuales inmersivos de Windows 10 y la ocultación del título y el icono de las ventanas de carpetas
-son opciones independientes en Configuración. Ambas se guardan; la ocultación está desactivada de forma
-predeterminada. Cambiarlas no modifica el modo de la barra de tareas.
+### Menús contextuales inmersivos de Windows 10
+
+Usa menús contextuales al estilo de Windows 10 para archivos y carpetas.
 
 ### Ocultar archivos y carpetas que empiezan por un punto
 
@@ -141,8 +130,9 @@ Los nombres que empiezan por un punto (como .git) aparecen como ocultos en los l
 disco no cambian. La opción se guarda y está activada inicialmente. Actualice la carpeta tras cambiarla;
 mostrar archivos ocultos permite ver estos elementos.
 
-Se aplica a aplicaciones gráficas que aceptan el hook, incluido el Explorador. Las consolas y los procesos
-protegidos pueden quedar excluidos.
+### Ocultar título e icono del Explorador
+
+Oculta el título y el icono en las barras de título de las ventanas de carpetas del Explorador.
 
 ## General
 
@@ -157,16 +147,16 @@ Estados Unidos. La ayuda integrada funciona sin conexión.
 Si se activa esta opción, la configuración y las posiciones de las ventanas se guardan en
 %AppData%\FortSoft\Pilox\settings.xml. De lo contrario, se guardan en el Registro de Windows.
 
-al escribirlo se elimina HKCU\SOFTWARE\FortSoft\Pilox y al usar el registro se elimina el XML automático.
+### Importar XML… / Exportar XML…
 
-El guardado y la exportación usan UTF-8 con BOM. La importación acepta XML con o sin BOM.
-
-La exportación guarda una copia de los ajustes en un archivo XML elegido. La importación carga y guarda los
-ajustes de un archivo XML.
+La exportación primero guarda y aplica las opciones actuales y después guarda una copia en el archivo XML
+elegido. La importación sustituye las opciones guardadas por la configuración de un archivo XML y la aplica de
+inmediato.
 
 ### Iniciar con Windows
 
-Inicia Pilox automáticamente al iniciar sesión en Windows.
+Inicia Pilox automáticamente al iniciar sesión en Windows. Tras mover el programa a otra carpeta, vuelva a
+activar el inicio automático.
 
 ### Advertir de cambios sin guardar
 
@@ -178,8 +168,11 @@ forma predeterminada y se puede desactivar en la pestaña General.
 F1 — Ayuda.
 
 En Ayuda y Acerca de, Ctrl+F abre la búsqueda, F3 y Mayús+F3 buscan la coincidencia siguiente y anterior, y
-Ctrl+P abre la impresión. Windows 11 utiliza el nuevo diálogo de impresión del sistema. Cerrar estos
-formularios no cierra Pilox.
+Ctrl+P abre la impresión. Cerrar estos formularios no cierra Pilox.
+
+Busca en el texto de la ventana actual de Ayuda o Acerca de. Puede distinguir mayúsculas y minúsculas, buscar
+palabras completas, limitar las coincidencias al principio o final de una línea, usar expresiones regulares y
+buscar hacia atrás.
 
 La búsqueda recuerda hasta 30 expresiones y sus opciones durante la sesión actual.
 
@@ -193,13 +186,6 @@ Barra de tareas; Menú Inicio; Alt+Tab al estilo de Windows 10; Menús contextua
 Opciones disponibles: Ocultar archivos y carpetas que empiezan por un punto; Sistema; Barras de título sin
 tema; Títulos de Windows Basic; Títulos de Windows Standard; Títulos de Windows Classic; Ocultar título e
 icono del Explorador.
-
-## Línea de comandos
-
-```text
-Pilox.exe /startup
-Pilox.exe -startup
-```
 
 ## Compilación
 

@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.1.0.0
  */
 
 #pragma once
@@ -152,6 +152,9 @@ HRESULT CaptureTaskbar(const wchar_t* modulePath, const wchar_t* outputPath, con
 
 /// Waits for module-host exit while servicing sent teardown messages.
 DWORD WaitForModuleProcess(HANDLE process, DWORD timeout);
+
+/// Refuses forced process termination while a visible native dialog awaits user confirmation.
+BOOL TerminateProcessWithoutDialog(HANDLE process, UINT exitCode);
 
 /// Waits for a cached DLL to be unmapped without writing or renaming the file.
 HRESULT WaitForModuleRelease(const std::wstring& path, DWORD timeout = 5000);

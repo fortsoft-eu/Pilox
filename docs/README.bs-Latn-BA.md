@@ -37,11 +37,11 @@ naziv počinje tačkom. Izgled prozora: Sistemski.
 - **Općenito:** Jezik programa; Čuvaj postavke u XML formatu; Pokreni uz Windows; Upozori na nesačuvane
   promjene; Uvezi XML…; Izvezi XML…
 
-**Sačuvaj:** Sprema odabir i zatvara prozor prije aktiviranja.
+**Sačuvaj:** Čuva i primjenjuje postavke i zatvara prozor.
 
 **Otkaži:** Odbacuje promjene koje još nisu primijenjene.
 
-**Primijeni:** Sprema odabir i ostavlja prozor otvorenim.
+**Primijeni:** Čuva i primjenjuje postavke i ostavlja prozor otvorenim.
 
 Greške pri aktiviranju ne brišu spremljeni odabir.
 
@@ -52,15 +52,11 @@ stanu pomjera zaglavlja bez promjene odabrane kartice.
 
 ### Alt+Tab u stilu Windowsa 10
 
-Nezavisni Alt+Tab prebacivač s pregledima prozora. Prvo uključivanje uvozi postavke prebacivača iz
-ExplorerPatchera. Isključivanje vraća prethodni prebacivač.
+Nezavisni Alt+Tab prebacivač s pregledima prozora. Isključivanje vraća prethodni prebacivač.
 
 ### Oštri uglovi prozora
 
-Pilox koristi javni DWM API i kuku za događaje prozora. Postavka koju aplikacija promijeni ponovo se
-primjenjuje pri sljedećoj provjeri, svake sekunde. Promjene postoje samo u memoriji; Windows datoteke se ne
-mijenjaju. Isključivanje vraća prethodne postavke pojedinih prozora. Nakon prisilnog završetka ponovo otvorite
-pogođene aplikacije.
+Mijenja zaobljene uglove prozora u oštre.
 
 ### Izgled prozora
 
@@ -76,12 +72,7 @@ Windows Classic“ mijenjaju samo naslovne trake i okvire, a ne unutrašnje kont
 ### Zaglavlja Windows Basic
 
 Windows Basic izuzima konzolne prozore (PowerShell i Command Prompt), Windows Terminal, UWP/WinUI prozore i
-prozore bez standardnog naslova. Prozori mapa Explorera ostaju izuzeti. Oštri uglovi i dalje se primjenjuju na
-ove prozore.
-
-Ova opcija isključuje DWM iscrtavanje okvira i nameće osnovni sistemski okvir. Stilovi kontrola i sadržaj koji
-iscrtavaju aplikacije ostaju nepromijenjeni. Isključivanje opcije ili izlazak iz Piloxa vraća prethodno stanje
-iscrtavanja okvira.
+prozore bez standardnog naslova. Prozori mapa Explorera ostaju izuzeti.
 
 ### Naslovne trake bez teme
 
@@ -89,17 +80,17 @@ Mijenja samo naslovne trake i okvire prozora. Unutrašnje kontrole ostaju neprom
 
 ## Traka zadataka
 
-Traka Windows 11 s dugmadima od 30 DIP i ikonama od 16 DIP. Prvo uključivanje preuzima odgovarajuće
-simbole od Microsofta. Isključivanje ili izlazak vraća izvorni raspored. Zahtijeva Windows 11 x64.
+Smanjuje traku zadataka u Windowsu 11. Isključivanje ili izlazak vraća izvorni raspored. Zahtijeva Windows 11
+x64.
 
-**Koristi retro kontrolu jačine zvuka** (Kompaktna traka zadataka): `[x] Windows 7`; `[ ] Windows 10`.
+Pri prvoj upotrebi možda će biti potrebno preuzeti datoteke s interneta. Nakon ručnog pokretanja prikazuju se
+napredak preuzimanja i procijenjeno preostalo vrijeme. Prozor ostaje skriven pri automatskom pokretanju uz
+Windows.
 
-Prozor napretka prikazuje se samo pri preuzimanju potrebnih datoteka nakon ručnog pokretanja. Ostaje skriven
-kada Planer zadataka pokrene Pilox s /startup ili -startup. Ponovna upotreba sačuvanih datoteka ne prikazuje
-prozor.
+### Koristi retro kontrolu jačine zvuka
 
-Prozor prikazuje ukupni napredak preuzimanja i procijenjeno preostalo vrijeme. Puna traka napretka ostaje
-nakratko vidljiva nakon završetka pripreme.
+Označeno: izvorna kontrola glasnoće iz Windowsa 7. Neoznačeno: kontrola iz Windowsa 10. Zahtijeva kompaktnu
+traku zadataka.
 
 ### Animiraj strelicu skrivenih ikona
 
@@ -129,8 +120,9 @@ Windowsa kao Win+I.
 
 ## Istraživač
 
-Imerzivni kontekstni meniji Windowsa 10 i skrivanje naslova i ikona prozora mapa odvojene su opcije u
-Postavkama. Obje se čuvaju; skrivanje je početno isključeno. Njihova promjena ne mijenja režim trake zadataka.
+### Imerzivni kontekstni meniji Windowsa 10
+
+Koristi kontekstne menije u stilu Windowsa 10 za datoteke i fascikle.
 
 ### Sakrij datoteke i mape čiji naziv počinje tačkom
 
@@ -138,8 +130,9 @@ Nazivi koji počinju tačkom (npr. .git) prijavljuju se kao skriveni u listama d
 ostaju nepromijenjeni. Izbor se čuva i početno je uključen. Nakon promjene osvježite mapu; prikaz skrivenih
 datoteka i dalje otkriva ove stavke.
 
-Važi za grafičke aplikacije koje prihvataju hook, uključujući Explorer. Konzole i zaštićeni procesi mogu biti
-izuzeti.
+### Sakrij naslov i ikonu Explorera
+
+Skriva naslov i ikonu u naslovnim trakama prozora fascikli Explorera.
 
 ## Općenito
 
@@ -153,16 +146,15 @@ Prvi put koristi se jezik Windows interfejsa ili američki engleski. Ugrađena p
 Kada je ova opcija uključena, postavke i položaji prozora čuvaju se u %AppData%\FortSoft\Pilox\settings.xml. U
 suprotnom se čuvaju u registru Windowsa.
 
-Nakon zapisivanja XML-a uklanja se ključ HKCU\SOFTWARE\FortSoft\Pilox; čuvanje u registar uklanja automatsku
-XML datoteku.
+### Uvezi XML… / Izvezi XML…
 
-Čuvanje i izvoz koriste UTF-8 s BOM-om. Uvoz prihvata XML s BOM-om ili bez njega.
-
-Izvoz čuva kopiju postavki u odabranu XML datoteku. Uvoz učitava i čuva postavke iz XML datoteke.
+Izvoz prvo čuva i primjenjuje trenutne opcije, a zatim čuva njihovu kopiju u odabranu XML datoteku. Uvoz
+zamjenjuje sačuvane opcije postavkama iz XML datoteke i odmah ih primjenjuje.
 
 ### Pokreni uz Windows
 
-Automatski pokreće Pilox nakon prijave u Windows.
+Automatski pokreće Pilox nakon prijave u Windows. Nakon premještanja programa u drugu fasciklu ponovo
+uključite automatsko pokretanje.
 
 ### Upozori na nesačuvane promjene
 
@@ -174,8 +166,11 @@ podrazumijevano uključeno i može se isključiti na kartici Općenito.
 F1 — Pomoć.
 
 U Pomoći i O programu Ctrl+F otvara pretragu, F3 i Shift+F3 pronalaze sljedeće i prethodno podudaranje, a
-Ctrl+P otvara štampanje. Windows 11 koristi novi sistemski dijalog za štampanje. Zatvaranje ovih obrazaca ne
-zatvara Pilox.
+Ctrl+P otvara štampanje. Zatvaranje ovih obrazaca ne zatvara Pilox.
+
+Pretražuje tekst u trenutnom prozoru Pomoć ili O programu. Možete razlikovati velika i mala slova, tražiti
+cijele riječi, ograničiti podudaranje na početak ili kraj reda, koristiti regularne izraze i pretraživati
+unazad.
 
 Pretraga pamti do 30 izraza i njihove opcije tokom trenutne sesije.
 
@@ -188,13 +183,6 @@ Windows 8 / 8.1 / 10; Windows Server 2012 / 2012 R2 — nedostupne opcije: Oštr
 Meni Start; Alt+Tab u stilu Windowsa 10; Imerzivni kontekstni meniji Windowsa 10. Dostupne opcije: Sakrij
 datoteke i mape čiji naziv počinje tačkom; Sistemski; Naslovne trake bez teme; Zaglavlja Windows Basic;
 Zaglavlja Windows Standard; Zaglavlja Windows Classic; Sakrij naslov i ikonu Explorera.
-
-## Komandna linija
-
-```text
-Pilox.exe /startup
-Pilox.exe -startup
-```
 
 ## Izgradnja
 

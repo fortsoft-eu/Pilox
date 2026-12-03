@@ -37,11 +37,11 @@ folders li jibdew b’punt. Dehra tat-twieqi: Tas-sistema.
 - **Ġenerali:** Lingwa tal-applikazzjoni; Issejvja s-settings f’XML; Ibda mal-Windows; Avża dwar bidliet mhux
   issejvjati; Importa XML…; Esporta XML…
 
-**Issejvja:** Isalva l-għażliet u jagħlaq it-tieqa qabel l-attivazzjoni.
+**Issejvja:** Isalva u japplika s-settings u jagħlaq it-tieqa.
 
 **Ikkanċella:** Jarmi l-bidliet li għadhom ma ġewx applikati.
 
-**Applika:** Isalva l-għażliet u jżomm it-tieqa miftuħa.
+**Applika:** Isalva u japplika s-settings u jżomm it-tieqa miftuħa.
 
 Żbalji fl-attivazzjoni ma jħassrux l-għażliet salvati.
 
@@ -52,15 +52,12 @@ tat-tabs li ma jidħlux tiskrolljahom mingħajr ma tbiddel it-tab magħżula.
 
 ### Alt+Tab fl-istil ta’ Windows 10
 
-Swiċċer tat-twieqi Alt+Tab indipendenti bi previżjonijiet. L-ewwel attivazzjoni timporta s-settings tas-
-swiċċer ta’ ExplorerPatcher. Id-diżattivazzjoni tirrestawra s-swiċċer preċedenti.
+Swiċċer tat-twieqi Alt+Tab indipendenti bi previżjonijiet. Id-diżattivazzjoni tirrestawra s-swiċċer
+preċedenti.
 
 ### Kantunieri kwadri tat-twieqi
 
-Pilox juża l-API pubblika DWM u hook tal-avvenimenti tat-twieqi. Preferenza li applikazzjoni tirrisettja tiġi
-kkoreġuta fil-kontroll li jmiss, kull sekonda. Il-bidliet jeżistu biss fil-memorja; il-fajls tal-Windows ma
-jinbidlux. Meta titfi l-funzjoni jiġu rrestawrati l-preferenzi ta’ qabel. Wara għeluq sfurzat, erġa’ iftaħ
-l-applikazzjonijiet affettwati.
+Jibdel il-kantunieri ttondjati tat-twieqi f’kantunieri kwadri.
 
 ### Dehra tat-twieqi
 
@@ -76,12 +73,7 @@ Classic jibdlu biss l-istrixxi tat-titlu u l-oqfsa, mhux il-kontrolli ġewwa t-t
 ### Titli Windows Basic
 
 Windows Basic jaqbeż twieqi tal-konsol (PowerShell u Command Prompt), Windows Terminal, twieqi UWP/WinUI u
-twieqi mingħajr titlu standard. It-twieqi tal-folders ta’ File Explorer jibqgħu esklużi. Kantunieri dritti
-xorta japplikaw għal dawn it-twieqi.
-
-Din l-għażla titfi t-tpinġija tal-frejms permezz ta’ DWM u timponi l-frejm bażiku tas-sistema. L-istili
-tal-kontrolli u l-kontenut imfassal mill- applikazzjonijiet ma jinbidlux. Meta titfi l-għażla jew tagħlaq
-Pilox, jerġa’ jiġi stabbilit l-istat preċedenti tat-tpinġija tal-frejms.
+twieqi mingħajr titlu standard. It-twieqi tal-folders ta’ File Explorer jibqgħu esklużi.
 
 ### Vireg tat-titlu mingħajr tema
 
@@ -89,18 +81,16 @@ Jibdel biss l-istrixxi tat-titlu u l-gwarniċi tat-twieqi. Il-kontrolli interni 
 
 ## Strixxa tal-kompiti
 
-Taskbar ta’ Windows 11 b’buttuni ta’ 30 DIP u ikoni ta’ 16 DIP. L-ewwel attivazzjoni tniżżel is-simboli
-korrispondenti minn Microsoft. Id-diżattivazzjoni jew il-ħruġ jirrestawra t-tqassim oriġinali. Teħtieġ
-Windows 11 x64.
+Jagħmel it-taskbar ta’ Windows 11 aktar kompatta. Id-diżattivazzjoni jew il-ħruġ jirrestawra t-tqassim
+oriġinali. Jeħtieġ Windows 11 x64.
 
-**Uża l-kontroll tal-volum retro** (Taskbar kompatta): `[x] Windows 7`; `[ ] Windows 10`.
+Mal-ewwel użu jista’ jkun meħtieġ li jitniżżlu fajls mill-internet. Wara bidu manwali jintwerew il-progress
+tat-tniżżil u l-ħin stmat li fadal. It-tieqa tibqa’ moħbija meta Pilox jibda awtomatikament mal-Windows.
 
-It-tieqa tal-progress tidher biss waqt it-tniżżil tal-fajls meħtieġa wara tnedija manwali. Tibqa’ moħbija meta
-l-Iskedatur tal-Kompiti jniedi Pilox b’/startup jew -startup. L-użu mill-ġdid tal-fajls salvati ma jurix
-it-tieqa.
+### Uża l-kontroll tal-volum retro
 
-It-tieqa turi l-progress totali tat-tniżżil u stima tal-ħin li fadal. L-indikatur mimli jibqa’ jidher għal
-ftit ħin meta titlesta l-preparazzjoni.
+Immarkat: il-kontroll oriġinali tal-volum ta’ Windows 7. Mhux immarkat: il-kontroll ta’ Windows 10. Jeħtieġ
+l-istrixxa tal-kompiti kompatta.
 
 ### Anima l-vleġġa tal-ikoni moħbija
 
@@ -130,9 +120,9 @@ Tiftaħ l-istess issettjar tal-Windows bħal Win+I.
 
 ## Esploratur
 
-Menus tal-kuntest immersivi ta’ Windows 10 u l-ħabi tat-titli u l-ikoni tat-twieqi tal-folders huma għażliet
-separati fis-Settings. It-tnejn jiġu ssejvjati; il-ħabi huwa diżattivat b’mod awtomatiku. Il-bidla tagħhom ma
-taqlibx il-modalità tat-taskbar.
+### Menus tal-kuntest immersivi ta’ Windows 10
+
+Juża menus tal-kuntest fl-istil ta’ Windows 10 għall-fajls u l-folders.
 
 ### Aħbi fajls u folders li jibdew b’punt
 
@@ -140,8 +130,9 @@ Ismijiet li jibdew b’punt (bħal .git) jiġu rrappurtati bħala moħbija fil-l
 jinbidlux. L-għażla tiġi ssejvjata u fil-bidu tkun mixgħula. Aġġorna l-folder wara l-bidla; il-wiri ta’ fajls
 moħbija xorta juri dawn l-oġġetti.
 
-Japplika għal apps grafiċi li jaċċettaw il-hook, inkluż File Explorer. Konsols u proċessi protetti jistgħu ma
-jkunux koperti.
+### Aħbi t-titlu u l-ikona ta’ Explorer
+
+Jaħbi t-titlu u l-ikona fl-istrixxi tat-titlu tat-twieqi tal-folders tal-Explorer.
 
 ## Ġenerali
 
@@ -156,16 +147,15 @@ integrata taħdem mingħajr internet.
 Meta din l-għażla tkun attivata, is-settings u l-pożizzjonijiet tat-twieqi jiġu ssejvjati
 f’%AppData%\FortSoft\Pilox\settings.xml. Inkella jiġu ssejvjati fir-reġistru ta’ Windows.
 
-Il-kitba tal-XML tneħħi ċ-ċavetta HKCU\SOFTWARE\FortSoft\Pilox; il-ħażna fir-reġistru tneħħi l-XML awtomatiku.
+### Importa XML… / Esporta XML…
 
-L-issejvjar u l-esportazzjoni jużaw UTF-8 b’BOM. L-importazzjoni taċċetta XML b’BOM jew mingħajru.
-
-L-esportazzjoni ssalva kopja tas-settings f’fajl XML magħżul. L-importazzjoni ttella’ u ssalva s-settings minn
-fajl XML.
+L-esportazzjoni l-ewwel issalva u tapplika l-għażliet attwali, imbagħad issalva kopja fil-fajl XML magħżul.
+L-importazzjoni tissostitwixxi l-għażliet issejvjati bis-settings minn fajl XML u tapplikahom minnufih.
 
 ### Ibda mal-Windows
 
-Jibda Pilox awtomatikament meta tidħol f’Windows.
+Jibda Pilox awtomatikament meta tidħol f’Windows. Wara li tmexxi l-programm għal folder ieħor, erġa’ attiva
+l-bidu awtomatiku.
 
 ### Avża dwar bidliet mhux issejvjati
 
@@ -177,8 +167,11 @@ awtomatiku u tista’ titfiha mit-tab Ġenerali.
 F1 — Għajnuna.
 
 Fl-Għajnuna u Dwar, Ctrl+F jiftaħ it-tiftix, F3 u Shift+F3 isibu l-qbil li jmiss u ta’ qabel, u Ctrl+P jiftaħ
-l-istampar. Windows 11 juża d-djalogu l-ġdid tal-istampar tas-sistema. Meta tagħlaq dawn il-formoli, Pilox
-jibqa’ jaħdem.
+l-istampar. Meta tagħlaq dawn il-formoli, Pilox jibqa’ jaħdem.
+
+Ifittex fit-test tat-tieqa attwali Għajnuna jew Dwar. Tista’ tqis id-differenza bejn ittri kbar u żgħar,
+tfittex kliem sħiħ, tillimita l-qbil għall-bidu jew it-tmiem ta’ linja, tuża espressjonijiet regolari u
+tfittex lura.
 
 It-tfittxija tiftakar sa 30 espressjoni u l-għażliet tagħhom għas-sessjoni attwali.
 
@@ -191,13 +184,6 @@ Windows 8 / 8.1 / 10; Windows Server 2012 / 2012 R2 — għażliet mhux disponib
 Strixxa tal-kompiti; Menu Start; Alt+Tab fl-istil ta’ Windows 10; Menus tal-kuntest immersivi ta’ Windows 10.
 Għażliet disponibbli: Aħbi fajls u folders li jibdew b’punt; Tas-sistema; Vireg tat-titlu mingħajr tema; Titli
 Windows Basic; Titli Windows Standard; Titli Windows Classic; Aħbi t-titlu u l-ikona ta’ Explorer.
-
-## Linja tal-kmand
-
-```text
-Pilox.exe /startup
-Pilox.exe -startup
-```
 
 ## Kompilazzjoni
 

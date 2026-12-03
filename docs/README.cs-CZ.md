@@ -36,11 +36,11 @@ Vzhled oken: Systémový.
 - **Obecné:** Jazyk aplikace; Nastavení ukládat do XML; Spouštět s Windows; Upozornit na neuložené změny;
   Importovat XML…; Exportovat XML…
 
-**Uložit:** Uloží volby a zavře okno před jejich aktivací.
+**Uložit:** Uloží a použije nastavení a zavře okno.
 
 **Zrušit:** Zahodí změny, které ještě nebyly použity.
 
-**Použít:** Uloží volby a ponechá okno otevřené.
+**Použít:** Uloží a použije nastavení a ponechá okno otevřené.
 
 Selhání aktivace nemaže uložené volby.
 
@@ -51,14 +51,11 @@ záhlaví bez změny vybrané karty.
 
 ### Alt+Tab ve stylu Windows 10
 
-Samostatný přepínač Alt+Tab ve stylu Windows 10. Při prvním zapnutí převezme nastavení přepínače z
-ExplorerPatcheru. Vypnutí obnoví předchozí přepínač.
+Samostatný přepínač Alt+Tab ve stylu Windows 10. Vypnutí obnoví předchozí přepínač.
 
 ### Ostré rohy oken
 
-Pilox používá veřejné API DWM a hook událostí oken. Nastavení změněné aplikací znovu uplatní nejpozději při
-další sekundové kontrole. Změny jsou pouze v paměti, systémové soubory se neupravují. Při vypnutí se vrátí
-předchozí preference jednotlivých oken. Po vynuceném ukončení znovu otevřete dotčené aplikace.
+Změní zaoblené rohy oken na ostré.
 
 ### Vzhled oken
 
@@ -74,11 +71,7 @@ Classic“ mění pouze záhlaví a rám, nikoli vnitřní ovládací prvky.
 ### Záhlaví Windows Basic
 
 Windows Basic vynechává konzolová okna (PowerShell a Příkazový řádek), Windows Terminal, okna UWP/WinUI a okna
-bez standardního záhlaví. Okna složek Průzkumníka zůstávají vynechaná. Ostré rohy se na tato okna nadále
-vztahují.
-
-Vypíná vykreslování rámů přes DWM a vynucuje základní rám systému. Styly ovládacích prvků ani obsah kreslený
-aplikací nemění. Vypnutí volby nebo ukončení Piloxu obnoví předchozí stav vykreslování rámů.
+bez standardního záhlaví. Okna složek Průzkumníka zůstávají vynechaná.
 
 ### Záhlaví bez motivu
 
@@ -86,17 +79,15 @@ Mění pouze záhlaví a rám okna. Vnitřní ovládací prvky zůstávají beze
 
 ## Hlavní panel
 
-Panel Windows 11 s tlačítky 30 DIP a ikonami 16 DIP. Při prvním zapnutí stáhne odpovídající symboly z
-Microsoftu. Vypnutí nebo ukončení obnoví původní rozložení. Vyžaduje Windows 11 x64.
+Zmenší hlavní panel Windows 11. Vypnutí nebo ukončení obnoví původní rozložení. Vyžaduje Windows 11 x64.
 
-V Nastavení je pod volbou **Kompaktní hlavní panel** odsazená volba **Použít retro ovladač hlasitosti**.
-Zaškrtnutá vybere původní ovladač Windows 7, nezaškrtnutá ovladač Windows 10. Volba se ukládá.
+Při prvním použití může být nutné stáhnout potřebné soubory z internetu. Po ručním spuštění se při stahování
+zobrazí průběh a odhad zbývajícího času. Při automatickém spuštění s Windows se okno nezobrazuje.
 
-Okno průběhu se zobrazí jen při stahování potřebných souborů po ručním spuštění. Při spuštění z Plánovače úloh
-s /startup nebo -startup je skryté. Použití uložených souborů okno nezobrazuje.
+### Použít retro ovladač hlasitosti
 
-Okno zobrazuje celkový průběh stahování a odhad zbývajícího času. Po dokončení se krátce zobrazí plný
-ukazatel.
+Zaškrtnuto: původní ovladač hlasitosti Windows 7. Nezaškrtnuto: ovladač Windows 10. Vyžaduje kompaktní hlavní
+panel.
 
 ### Animovat šipku skrytých ikon
 
@@ -126,17 +117,18 @@ Otevře stejné systémové Nastavení jako Win+I.
 
 ## Průzkumník
 
-Pohlcující kontextové menu Windows 10 a skrývání titulku a ikony oken složek jsou samostatné volby v
-Nastavení. Obě se ukládají; skrývání titulku a ikony je ve výchozím stavu vypnuté. Změna těchto voleb
-nepřepíná hlavní panel.
+### Pohlcující kontextové menu Windows 10
+
+Použije pro soubory a složky kontextové nabídky ve stylu Windows 10.
 
 ### Skrýt soubory a složky začínající tečkou
 
 Názvy začínající tečkou (např. .git) se ve výpisech hlásí jako skryté. Atributy na disku se nemění. Volba se
 ukládá a je zpočátku zapnutá. Po přepnutí obnovte pohled složky; zobrazení skrytých souborů je dál zpřístupní.
 
-Platí pro grafické aplikace, které přijímají hook, včetně Průzkumníku. Konzolové a chráněné procesy nemusí být
-pokryté.
+### Skrýt titulek a ikonu Průzkumníka
+
+Skryje titulek a ikonu v záhlaví oken složek Průzkumníka.
 
 ## Obecné
 
@@ -151,16 +143,15 @@ funguje bez připojení k internetu.
 Při zapnuté volbě se nastavení a polohy oken ukládají do %AppData%\FortSoft\Pilox\settings.xml. Při vypnuté
 volbě se ukládají do registru Windows.
 
-Po úspěšném zápisu XML se odstraní větev HKCU\SOFTWARE\FortSoft\Pilox; při ukládání do registru se automatické
-XML odstraní.
+### Importovat XML… / Exportovat XML…
 
-Ukládání a export používají UTF-8 s BOM. Import přijímá XML s BOM i bez BOM.
-
-Export uloží kopii nastavení do zvoleného souboru XML. Import načte a uloží nastavení ze souboru XML.
+Export nejprve uloží a použije aktuální volby a poté uloží jejich kopii do zvoleného souboru XML. Import
+nahradí uložené volby nastavením ze souboru XML a ihned je použije.
 
 ### Spouštět s Windows
 
-Spustí Pilox automaticky po přihlášení do Windows.
+Spustí Pilox automaticky po přihlášení do Windows. Po přesunutí programu do jiné složky je třeba automatické
+spouštění znovu zapnout.
 
 ### Upozornit na neuložené změny
 
@@ -172,7 +163,10 @@ stavu zapnuté a lze ho vypnout na kartě Obecné.
 F1 — Nápověda.
 
 V nápovědě a O programu otevře Ctrl+F hledání, F3 a Shift+F3 hledají další a předchozí shodu a Ctrl+P otevře
-tisk. Windows 11 používá nový systémový tiskový dialog. Zavření těchto formulářů neukončí Pilox.
+tisk. Zavření těchto formulářů neukončí Pilox.
+
+Hledá v textu právě otevřené nápovědy nebo okna O programu. Lze rozlišovat velikost písmen, hledat celá slova,
+omezit shodu na začátek či konec řádku, použít regulární výraz a hledat zpětně.
 
 Hledání si během aktuálního spuštění pamatuje až 30 výrazů včetně voleb hledání.
 
@@ -185,13 +179,6 @@ Windows 8 / 8.1 / 10; Windows Server 2012 / 2012 R2 — nedostupné volby: Ostr�
 Start; Alt+Tab ve stylu Windows 10; Pohlcující kontextové menu Windows 10. Dostupné volby: Skrýt soubory a
 složky začínající tečkou; Systémový; Záhlaví bez motivu; Záhlaví Windows Basic; Záhlaví Windows Standard;
 Záhlaví Windows Classic; Skrýt titulek a ikonu Průzkumníka.
-
-## Příkazový řádek
-
-```text
-Pilox.exe /startup
-Pilox.exe -startup
-```
 
 ## Sestavení
 

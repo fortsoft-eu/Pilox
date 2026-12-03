@@ -38,11 +38,11 @@ folderele care încep cu punct. Aspectul ferestrelor: Sistem.
 - **General:** Limba aplicației; Salvează setările în XML; Pornire odată cu Windows; Avertizează despre
   modificările nesalvate; Import XML…; Export XML…
 
-**Salvare:** Salvează opțiunile și închide fereastra înainte de activare.
+**Salvare:** Salvează și aplică setările și închide fereastra.
 
 **Anulare:** Renunță la modificările care nu au fost încă aplicate.
 
-**Se aplică:** Salvează opțiunile și păstrează fereastra deschisă.
+**Se aplică:** Salvează și aplică setările și păstrează fereastra deschisă.
 
 Erorile de activare nu șterg opțiunile salvate.
 
@@ -53,15 +53,12 @@ file care nu încap le derulează fără a schimba fila selectată.
 
 ### Alt+Tab în stilul Windows 10
 
-Comutator Alt+Tab independent cu previzualizări ale ferestrelor. Prima activare importă setările comutatorului
-ExplorerPatcher. Dezactivarea restabilește comutatorul anterior.
+Comutator Alt+Tab independent cu previzualizări ale ferestrelor. Dezactivarea restabilește comutatorul
+anterior.
 
 ### Colțuri drepte ale ferestrelor
 
-Pilox utilizează API-ul public DWM și un hook pentru evenimentele ferestrelor. O preferință resetată de o
-aplicație este corectată la următoarea verificare, efectuată la fiecare secundă. Modificările există doar în
-memorie; fișierele Windows nu sunt modificate. Dezactivarea restabilește preferințele anterioare ale fiecărei
-ferestre modificate. După oprirea forțată, redeschideți aplicațiile afectate.
+Înlocuiește colțurile rotunjite ale ferestrelor cu colțuri drepte.
 
 ### Aspectul ferestrelor
 
@@ -78,12 +75,7 @@ ferestrelor.
 ### Titluri Windows Basic
 
 Windows Basic omite ferestrele de consolă (PowerShell și Linie de comandă), Windows Terminal, ferestrele
-UWP/WinUI și ferestrele fără titlu standard. Ferestrele de foldere Explorer rămân excluse. Colțurile drepte se
-aplică în continuare acestor ferestre.
-
-Opțiunea dezactivează desenarea ramelor prin DWM și impune rama de bază a sistemului. Stilurile controalelor
-și conținutul desenat de aplicații rămân neschimbate. Dezactivarea opțiunii sau închiderea Pilox restabilește
-starea anterioară de desenare a ramelor.
+UWP/WinUI și ferestrele fără titlu standard. Ferestrele de foldere Explorer rămân excluse.
 
 ### Bare de titlu fără temă
 
@@ -91,18 +83,16 @@ Modifică doar barele de titlu și cadrele ferestrelor. Controalele interioare r
 
 ## Bară de activități
 
-Bară Windows 11 cu butoane de 30 DIP și pictograme de 16 DIP. Prima activare descarcă simbolurile
-corespunzătoare de la Microsoft. Dezactivarea sau închiderea restabilește aspectul inițial. Necesită
-Windows 11 x64.
+Face bara de activități din Windows 11 mai compactă. Dezactivarea sau închiderea restabilește aspectul
+inițial. Necesită Windows 11 x64.
 
-**Folosește controlul retro al volumului** (Bară de activități compactă): `[x] Windows 7`; `[ ] Windows 10`.
+La prima utilizare poate fi necesară descărcarea unor fișiere de pe internet. După o pornire manuală se
+afișează progresul și timpul rămas estimat. Fereastra rămâne ascunsă la pornirea automată odată cu Windows.
 
-Fereastra de progres apare doar la descărcarea fișierelor necesare după o pornire manuală. Rămâne ascunsă când
-Planificatorul de activități pornește Pilox cu /startup sau -startup. Reutilizarea fișierelor salvate nu
-afișează fereastra.
+### Folosește controlul retro al volumului
 
-Fereastra arată progresul total al descărcării și timpul rămas estimat. Bara completă rămâne vizibilă pentru
-scurt timp după terminarea pregătirii.
+Bifat: controlul de volum original din Windows 7. Debifat: controlul din Windows 10. Necesită bara de
+activități compactă.
 
 ### Animează săgeata pictogramelor ascunse
 
@@ -132,9 +122,9 @@ aceleași Setări Windows ca Win+I.
 
 ## Explorator
 
-Meniuri contextuale imersive din Windows 10 și ascunderea titlului și pictogramei ferestrelor de foldere sunt
-opțiuni separate în Setări. Ambele se salvează; ascunderea este dezactivată implicit. Modificarea lor nu
-schimbă modul barei de activități.
+### Meniuri contextuale imersive din Windows 10
+
+Folosește meniuri contextuale în stil Windows 10 pentru fișiere și foldere.
 
 ### Ascunde fișierele și folderele care încep cu punct
 
@@ -142,8 +132,9 @@ Numele care încep cu punct (precum .git) sunt raportate ca ascunse în listele 
 disc nu se schimbă. Alegerea se salvează și este inițial activată. Reîmprospătați folderul după schimbare;
 afișarea fișierelor ascunse dezvăluie în continuare aceste elemente.
 
-Se aplică aplicațiilor grafice care acceptă hook, inclusiv Explorer. Consolele și procesele protejate pot fi
-excluse.
+### Ascunde titlul și pictograma Explorer
+
+Ascunde titlul și pictograma din barele de titlu ale ferestrelor de foldere din Explorer.
 
 ## General
 
@@ -158,16 +149,15 @@ funcționează fără internet.
 Când această opțiune este activată, setările și pozițiile ferestrelor sunt salvate în
 %AppData%\FortSoft\Pilox\settings.xml. În caz contrar, sunt salvate în registrul Windows.
 
-Scrierea XML elimină cheia HKCU\SOFTWARE\FortSoft\Pilox; stocarea în registry elimină XML-ul automat.
+### Import XML… / Export XML…
 
-Salvarea și exportul folosesc UTF-8 cu BOM. Importul acceptă XML cu sau fără BOM.
-
-Exportul salvează o copie a setărilor într-un fișier XML ales. Importul încarcă și salvează setările dintr-un
-fișier XML.
+Exportul salvează și aplică mai întâi opțiunile curente, apoi salvează o copie în fișierul XML ales. Importul
+înlocuiește opțiunile salvate cu setările dintr-un fișier XML și le aplică imediat.
 
 ### Pornire odată cu Windows
 
-Pornește Pilox automat la conectarea în Windows.
+Pornește Pilox automat la conectarea în Windows. După mutarea programului în alt folder, activați din nou
+pornirea automată.
 
 ### Avertizează despre modificările nesalvate
 
@@ -179,8 +169,10 @@ implicit și poate fi dezactivat în fila General.
 F1 — Ajutor.
 
 În Ajutor și Despre, Ctrl+F deschide căutarea, F3 și Shift+F3 găsesc potrivirea următoare și anterioară, iar
-Ctrl+P deschide imprimarea. Windows 11 utilizează noul dialog de imprimare al sistemului. Închiderea acestor
-formulare nu închide Pilox.
+Ctrl+P deschide imprimarea. Închiderea acestor formulare nu închide Pilox.
+
+Caută în textul ferestrei curente Ajutor sau Despre. Puteți distinge majusculele de minuscule, căuta cuvinte
+întregi, limita potrivirile la începutul sau sfârșitul liniei, folosi expresii regulate și căuta înapoi.
 
 Căutarea reține până la 30 de expresii și opțiunile lor de căutare pentru sesiunea curentă.
 
@@ -194,13 +186,6 @@ Bară de activități; Meniu Start; Alt+Tab în stilul Windows 10; Meniuri conte
 Opțiuni disponibile: Ascunde fișierele și folderele care încep cu punct; Sistem; Bare de titlu fără temă;
 Titluri Windows Basic; Titluri Windows Standard; Titluri Windows Classic; Ascunde titlul și pictograma
 Explorer.
-
-## Linie de comandă
-
-```text
-Pilox.exe /startup
-Pilox.exe -startup
-```
 
 ## Compilare
 

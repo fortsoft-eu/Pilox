@@ -37,11 +37,11 @@ mape, katerih ime se začne s piko. Videz oken: Sistemski.
 - **Splošno:** Jezik programa; Shranjuj nastavitve v obliki XML; Zaženi s sistemom Windows; Opozori na
   neshranjene spremembe; Uvozi XML…; Izvozi XML…
 
-**Shrani:** Možnost »Shrani« shrani izbire in zapre okno pred uveljavitvijo.
+**Shrani:** Shrani in uveljavi nastavitve ter zapre okno.
 
 **Prekliči:** Zavrže spremembe, ki še niso bile uporabljene.
 
-**Uporabi:** Možnost »Uporabi« shrani izbire in pusti okno odprto.
+**Uporabi:** Shrani in uveljavi nastavitve ter pusti okno odprto.
 
 Napake pri uveljavljanju ne izbrišejo shranjenih izbir.
 
@@ -52,15 +52,11 @@ gredo v prostor, premika glave brez spremembe izbranega zavihka.
 
 ### Alt+Tab v slogu sistema Windows 10
 
-Samostojen preklopnik Alt+Tab s predogledi oken. Ob prvem vklopu uvozi nastavitve preklopnika ExplorerPatcher.
-Izklop obnovi prejšnji preklopnik.
+Samostojen preklopnik Alt+Tab s predogledi oken. Izklop obnovi prejšnji preklopnik.
 
 ### Ostri vogali oken
 
-Pilox uporablja javni API DWM in kavelj za dogodke oken. Nastavitev, ki jo program ponastavi, se popravi pri
-naslednjem preverjanju vsako sekundo. Spremembe obstajajo samo v pomnilniku; datoteke sistema Windows se ne
-spreminjajo. Izklop obnovi prejšnje nastavitve posameznih oken. Po prisilnem končanju znova odprite prizadete
-programe.
+Spremeni zaobljene vogale oken v ostre.
 
 ### Videz oken
 
@@ -76,12 +72,7 @@ Windows Classic« spremenijo samo naslovne vrstice in okvirje, ne pa notranjih k
 ### Glave Windows Basic
 
 Windows Basic izpusti konzolna okna (PowerShell in Ukazni poziv), Windows Terminal, okna UWP/WinUI in okna
-brez standardne naslovne vrstice. Okna map Raziskovalca ostanejo izključena. Ostri vogali še vedno veljajo
-tudi za ta okna.
-
-Ta možnost izklopi izrisovanje okvirjev z DWM in vsili osnovni sistemski okvir. Slogi kontrolnikov in vsebina,
-ki jo izrisujejo programi, ostanejo nespremenjeni. Izklop možnosti ali izhod iz Piloxa obnovi prejšnje stanje
-izrisovanja okvirjev.
+brez standardne naslovne vrstice. Okna map Raziskovalca ostanejo izključena.
 
 ### Naslovne vrstice brez teme
 
@@ -89,17 +80,16 @@ Spreminja samo naslovne vrstice in okvire oken. Notranji kontrolniki ostanejo ne
 
 ## Opravilna vrstica
 
-Vrstica Windows 11 z gumbi 30 DIP in ikonami 16 DIP. Prvi vklop prenese ustrezne simbole iz Microsofta.
-Izklop ali izhod obnovi prvotno postavitev. Zahteva Windows 11 x64.
+Zmanjša opravilno vrstico sistema Windows 11. Izklop ali izhod obnovi prvotno postavitev. Zahteva Windows 11
+x64.
 
-**Uporabi retro nadzor glasnosti** (Kompaktna opravilna vrstica): `[x] Windows 7`; `[ ] Windows 10`.
+Ob prvi uporabi bo morda treba prenesti datoteke iz interneta. Po ročnem zagonu se prikažeta napredek prenosa
+in ocenjeni preostali čas. Pri samodejnem zagonu s sistemom Windows ostane okno skrito.
 
-Okno napredka se prikaže samo med prenosom potrebnih datotek po ročnem zagonu. Ostane skrito, ko
-Razporejevalnik opravil zažene Pilox z /startup ali -startup. Pri ponovni uporabi shranjenih datotek se okno
-ne prikaže.
+### Uporabi retro nadzor glasnosti
 
-Okno prikazuje skupni napredek prenosa in oceno preostalega časa. Po končani pripravi ostane polna vrstica
-napredka še kratek čas vidna.
+Označeno: izvirni nadzor glasnosti iz sistema Windows 7. Neoznačeno: nadzor iz sistema Windows 10. Zahteva
+strnjeno opravilno vrstico.
 
 ### Animiraj puščico skritih ikon
 
@@ -129,9 +119,9 @@ nastavitve sistema Windows kot Win+I.
 
 ## Raziskovalec
 
-Potopni priročni meniji sistema Windows 10 in skrivanje naslovov in ikon oken map so ločene možnosti v
-Nastavitvah. Obe se shranita; skrivanje je privzeto izklopljeno. Njuno spreminjanje ne preklopi načina
-opravilne vrstice.
+### Potopni priročni meniji sistema Windows 10
+
+Za datoteke in mape uporablja priročne menije v slogu sistema Windows 10.
 
 ### Skrij datoteke in mape, katerih ime se začne s piko
 
@@ -139,8 +129,9 @@ Imena, ki se začnejo s piko (npr. .git), so na seznamih map označena kot skrit
 nespremenjeni. Izbira se shrani in je sprva vklopljena. Po spremembi osvežite mapo; prikaz skritih datotek še
 vedno razkrije te elemente.
 
-Velja za grafične aplikacije, ki sprejmejo hook, vključno z Raziskovalcem. Konzole in zaščiteni procesi so
-lahko izključeni.
+### Skrij naslov in ikono Raziskovalca
+
+Skrije naslov in ikono v naslovnih vrsticah oken map Raziskovalca.
 
 ## Splošno
 
@@ -154,15 +145,14 @@ Sprva se uporabi jezik vmesnika Windows ali ameriška angleščina. Vgrajena pom
 Ko je ta možnost vključena, se nastavitve in položaji oken shranijo v %AppData%\FortSoft\Pilox\settings.xml.
 Sicer se shranijo v register sistema Windows.
 
-Zapis XML odstrani ključ HKCU\SOFTWARE\FortSoft\Pilox; shranjevanje v register odstrani samodejni XML.
+### Uvozi XML… / Izvozi XML…
 
-Shranjevanje in izvoz uporabljata UTF-8 z BOM. Uvoz sprejme XML z BOM ali brez njega.
-
-Izvoz shrani kopijo nastavitev v izbrano datoteko XML. Uvoz naloži in shrani nastavitve iz datoteke XML.
+Izvoz najprej shrani in uveljavi trenutne izbire, nato shrani njihovo kopijo v izbrano datoteko XML. Uvoz
+zamenja shranjene izbire z nastavitvami iz datoteke XML in jih takoj uveljavi.
 
 ### Zaženi s sistemom Windows
 
-Samodejno zažene Pilox ob prijavi v Windows.
+Samodejno zažene Pilox ob prijavi v Windows. Po premiku programa v drugo mapo znova vključite samodejni zagon.
 
 ### Opozori na neshranjene spremembe
 
@@ -174,8 +164,10 @@ vklopljeno in ga je mogoče izklopiti na zavihku Splošno.
 F1 — Pomoč.
 
 V Pomoči in O programu Ctrl+F odpre iskanje, F3 in Shift+F3 poiščeta naslednje in prejšnje ujemanje, Ctrl+P pa
-odpre tiskanje. Windows 11 uporablja novo sistemsko pogovorno okno za tiskanje. Zapiranje teh obrazcev ne
-zapre Piloxa.
+odpre tiskanje. Zapiranje teh obrazcev ne zapre Piloxa.
+
+Išče po besedilu trenutnega okna Pomoč ali O programu. Lahko razlikujete velike in male črke, iščete cele
+besede, omejite ujemanje na začetek ali konec vrstice, uporabite regularne izraze in iščete nazaj.
 
 Iskanje si v trenutni seji zapomni do 30 izrazov in njihove možnosti iskanja.
 
@@ -188,13 +180,6 @@ Windows 8 / 8.1 / 10; Windows Server 2012 / 2012 R2 — možnosti, ki niso na vo
 vrstica; Meni Start; Alt+Tab v slogu sistema Windows 10; Potopni priročni meniji sistema Windows 10. Možnosti,
 ki so na voljo: Skrij datoteke in mape, katerih ime se začne s piko; Sistemski; Naslovne vrstice brez teme;
 Glave Windows Basic; Glave Windows Standard; Glave Windows Classic; Skrij naslov in ikono Raziskovalca.
-
-## Ukazna vrstica
-
-```text
-Pilox.exe /startup
-Pilox.exe -startup
-```
 
 ## Gradnja
 

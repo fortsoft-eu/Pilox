@@ -36,11 +36,11 @@ klasörleri gizle. Pencere görünümü: Sistem.
 - **Genel:** Uygulama dili; Ayarları XML biçiminde kaydet; Windows ile başlat; Kaydedilmemiş değişiklikler
   için uyar; XML içe aktar…; XML dışa aktar…
 
-**Kaydet:** Kaydet, seçimleri kaydeder ve etkinleştirmeden önce pencereyi kapatır.
+**Kaydet:** Ayarları kaydeder, uygular ve pencereyi kapatır.
 
 **İptal:** Henüz uygulanmamış değişiklikleri iptal eder.
 
-**Uygula:** Uygula, seçimleri kaydeder ve pencereyi açık tutar.
+**Uygula:** Ayarları kaydeder, uygular ve pencereyi açık tutar.
 
 Etkinleştirme hataları kaydedilmiş seçimleri silmez.
 
@@ -51,15 +51,11 @@ tekerleği, seçili sekmeyi değiştirmeden başlıkları kaydırır.
 
 ### Windows 10 tarzında Alt+Tab
 
-Pencere önizlemeleri sunan bağımsız Alt+Tab değiştiricisi. İlk etkinleştirme ExplorerPatcher değiştirici
-ayarlarını içe aktarır. Kapatıldığında önceki değiştirici geri yüklenir.
+Pencere önizlemeleri sunan bağımsız Alt+Tab değiştiricisi. Kapatıldığında önceki değiştirici geri yüklenir.
 
 ### Kare pencere köşeleri
 
-Pilox, genel DWM API’sini ve bir pencere olayı kancasını kullanır. Bir uygulamanın sıfırladığı tercih,
-saniyede bir yapılan sonraki denetimde yeniden uygulanır. Değişiklikler yalnızca bellektedir; Windows
-dosyaları değiştirilmez. Özellik kapatıldığında her pencerenin önceki tercihi geri yüklenir. Zorla
-sonlandırmadan sonra ilgili uygulamaları yeniden açın.
+Yuvarlatılmış pencere köşelerini keskin köşelere dönüştürür.
 
 ### Pencere görünümü
 
@@ -77,11 +73,6 @@ değiştirmez.
 
 Windows Basic konsol pencerelerini (PowerShell ve Komut İstemi), Windows Terminal’i, UWP/WinUI pencerelerini
 ve standart başlığı olmayan pencereleri atlar. Dosya Gezgini klasör pencereleri hariç tutulmaya devam eder.
-Keskin köşeler bu pencerelere de uygulanır.
-
-Bu seçenek DWM çerçeve çizimini kapatır ve sistemin temel çerçevesini zorlar. Denetim stilleri ve
-uygulamaların çizdiği içerik değişmez. Seçeneği kapatmak veya Pilox’tan çıkmak önceki çerçeve çizim durumunu
-geri yükler.
 
 ### Temasız başlık çubukları
 
@@ -89,17 +80,15 @@ Yalnızca başlık çubuklarını ve pencere çerçevelerini değiştirir. İç 
 
 ## Görev çubuğu
 
-30 DIP düğmeler ve 16 DIP simgeler içeren Windows 11 görev çubuğu. İlk etkinleştirme Microsoft’tan
-eşleşen simgeleri indirir. Kapatma veya çıkış özgün düzeni geri yükler. Windows 11 x64 gerektirir.
+Windows 11 görev çubuğunu daha kompakt hâle getirir. Kapatma veya çıkış özgün düzeni geri yükler. Windows 11
+x64 gerektirir.
 
-**Retro ses düzeyi denetimini kullan** (Kompakt görev çubuğu): `[x] Windows 7`; `[ ] Windows 10`.
+İlk kullanımda gerekli dosyaların internetten indirilmesi gerekebilir. Elle başlatıldığında indirme ilerlemesi
+ve tahmini kalan süre gösterilir. Windows ile otomatik başlatıldığında pencere gizli kalır.
 
-İlerleme penceresi yalnızca elle başlatmanın ardından gerekli dosyalar indirilirken görünür. Görev Zamanlayıcı
-Pilox’u /startup veya -startup ile başlattığında gizli kalır. Kayıtlı dosyalar yeniden kullanılırken pencere
-gösterilmez.
+### Retro ses düzeyi denetimini kullan
 
-Pencere, toplam indirme ilerlemesini ve tahmini kalan süreyi gösterir. Hazırlık tamamlandığında dolu ilerleme
-çubuğu kısa bir süre görünür kalır.
+İşaretli: özgün Windows 7 ses denetimi. İşaretsiz: Windows 10 denetimi. Kompakt görev çubuğu gerektirir.
 
 ### Gizli simgeler okunu canlandır
 
@@ -129,9 +118,9 @@ Windows Ayarlarını açar.
 
 ## Dosya Gezgini
 
-Windows 10 sürükleyici bağlam menüleri ile klasör pencerelerinin başlıklarını ve simgelerini gizleme, Ayarlar
-içinde ayrı seçeneklerdir. İkisi de kaydedilir; gizleme varsayılan olarak kapalıdır. Bunları değiştirmek görev
-çubuğu modunu değiştirmez.
+### Windows 10 sürükleyici bağlam menüleri
+
+Dosya ve klasörler için Windows 10 tarzı bağlam menülerini kullanır.
 
 ### Noktayla başlayan dosya ve klasörleri gizle
 
@@ -139,8 +128,9 @@ Noktayla başlayan adlar (.git gibi) dizin listelerinde gizli olarak bildirilir.
 değişmez. Seçim kaydedilir ve başlangıçta açıktır. Değişiklikten sonra klasörü yenileyin; gizli dosyaları
 gösterme seçeneği bu öğeleri yine gösterir.
 
-Dosya Gezgini dahil hook kabul eden grafik uygulamalar için geçerlidir. Konsollar ve korumalı işlemler kapsam
-dışında kalabilir.
+### Dosya Gezgini başlığını ve simgesini gizle
+
+Dosya Gezgini klasör pencerelerinin başlık çubuklarındaki başlığı ve simgeyi gizler.
 
 ## Genel
 
@@ -155,18 +145,15 @@ Başlangıçta Windows arayüzünün dili, desteklenmiyorsa ABD İngilizcesi kul
 Bu seçenek etkinleştirildiğinde ayarlar ve pencere konumları %AppData%\FortSoft\Pilox\settings.xml dosyasına
 kaydedilir. Aksi halde Windows kayıt defterine kaydedilir.
 
-XML kaydedildikten sonra HKCU\SOFTWARE\FortSoft\Pilox kaldırılır; kayıt defterine kaydetmek otomatik XML
-dosyasını kaldırır.
+### XML içe aktar… / XML dışa aktar…
 
-Kaydetme ve dışa aktarma, BOM içeren UTF-8 kullanır. İçe aktarma, BOM içeren veya içermeyen XML dosyalarını
-kabul eder.
-
-Dışa aktarma, ayarların bir kopyasını seçilen XML dosyasına kaydeder. İçe aktarma, ayarları bir XML
-dosyasından yükleyip kaydeder.
+Dışa aktarma önce geçerli seçimleri kaydedip uygular, ardından seçilen XML dosyasına bir kopyasını kaydeder.
+İçe aktarma, kaydedilmiş seçimleri XML dosyasındaki ayarlarla değiştirir ve hemen uygular.
 
 ### Windows ile başlat
 
-Windows oturumu açıldığında Pilox’u otomatik olarak başlatır.
+Windows oturumu açıldığında Pilox’u otomatik olarak başlatır. Programı başka bir klasöre taşıdıktan sonra
+otomatik başlatmayı yeniden etkinleştirin.
 
 ### Kaydedilmemiş değişiklikler için uyar
 
@@ -178,8 +165,10 @@ uyarı varsayılan olarak açıktır ve Genel sekmesinden kapatılabilir.
 F1 — Yardım.
 
 Yardım ve Hakkında pencerelerinde Ctrl+F aramayı açar, F3 ve Shift+F3 sonraki ve önceki eşleşmeyi bulur,
-Ctrl+P yazdırmayı açar. Windows 11 yeni sistem yazdırma iletişim kutusunu kullanır. Bu pencereleri kapatmak
-Pilox’u kapatmaz.
+Ctrl+P yazdırmayı açar. Bu pencereleri kapatmak Pilox’u kapatmaz.
+
+Geçerli Yardım veya Hakkında penceresindeki metni arar. Büyük/küçük harfe duyarlı arama, tam sözcük arama,
+satır başı veya sonuyla sınırlama, düzenli ifade kullanımı ve geriye doğru arama seçenekleri vardır.
 
 Arama, geçerli oturum boyunca en fazla 30 ifadeyi ve bunların arama seçeneklerini hatırlar.
 
@@ -193,13 +182,6 @@ Windows 8 / 8.1 / 10; Windows Server 2012 / 2012 R2 — kullanılamayan seçenek
 seçenekler: Noktayla başlayan dosya ve klasörleri gizle; Sistem; Temasız başlık çubukları; Windows Basic
 başlıkları; Windows Standard başlıkları; Windows Classic başlıkları; Dosya Gezgini başlığını ve simgesini
 gizle.
-
-## Komut satırı
-
-```text
-Pilox.exe /startup
-Pilox.exe -startup
-```
 
 ## Derleme
 

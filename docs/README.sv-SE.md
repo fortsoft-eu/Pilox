@@ -37,11 +37,11 @@ börjar med en punkt. Fönsterutseende: Systemstandard.
 - **Allmänt:** Programspråk; Spara inställningar i XML; Starta med Windows; Varna för osparade ändringar;
   Importera XML…; Exportera XML…
 
-**Spara:** Sparar valen och stänger fönstret före aktivering.
+**Spara:** Sparar och verkställer inställningarna och stänger fönstret.
 
 **Avbryt:** Ignorerar ändringar som ännu inte har verkställts.
 
-**Verkställ:** Sparar valen och håller fönstret öppet.
+**Verkställ:** Sparar och verkställer inställningarna och håller fönstret öppet.
 
 Aktiveringsfel tar inte bort sparade val.
 
@@ -52,15 +52,11 @@ får plats rullar rubrikerna utan att ändra den valda fliken.
 
 ### Alt+Tab i Windows 10-stil
 
-Oberoende Alt+Tab-fönsterväxlare med förhandsvisningar. Första aktiveringen importerar inställningarna från
-ExplorerPatcher. Inaktivering återställer den tidigare fönsterväxlaren.
+Oberoende Alt+Tab-fönsterväxlare med förhandsvisningar. Inaktivering återställer den tidigare fönsterväxlaren.
 
 ### Fyrkantiga fönsterhörn
 
-Pilox använder det offentliga DWM-API:et och en krok för fönsterhändelser. Om ett program återställer sin
-inställning rättas den vid nästa kontroll varje sekund. Ändringarna finns bara i minnet; Windows-filer ändras
-inte. Inaktivering återställer tidigare inställningar för varje ändrat fönster. Öppna berörda program igen
-efter en framtvingad avslutning.
+Ändrar rundade fönsterhörn till fyrkantiga.
 
 ### Fönsterutseende
 
@@ -76,12 +72,7 @@ Classic-namnlister ändrar bara namnlister och ramar, inte kontrollerna inne i f
 ### Windows Basic-namnlister
 
 Windows Basic undantar konsolfönster (PowerShell och Kommandotolken), Windows Terminal, UWP/WinUI-fönster och
-fönster utan vanlig namnlist. Utforskarens mappfönster är fortsatt undantagna. Raka hörn gäller fortfarande
-även dessa fönster.
-
-Alternativet stänger av DWM:s ramritning och tvingar systemets enkla ram. Kontrollernas format och innehåll
-som programmen ritar ändras inte. Om alternativet stängs av eller Pilox avslutas återställs föregående
-ramritning.
+fönster utan vanlig namnlist. Utforskarens mappfönster är fortsatt undantagna.
 
 ### Namnlister utan tema
 
@@ -89,17 +80,16 @@ ramritning.
 
 ## Aktivitetsfält
 
-Windows 11-aktivitetsfält med 30 DIP-knappar och 16 DIP-ikoner. Första aktiveringen hämtar motsvarande
-symboler från Microsoft. Inaktivering eller avslut återställer den ursprungliga layouten. Kräver Windows
-11 x64.
+Gör aktivitetsfältet i Windows 11 mer kompakt. Inaktivering eller avslut återställer den ursprungliga
+layouten. Kräver Windows 11 x64.
 
-**Använd volymkontrollen i retrostil** (Kompakt aktivitetsfält): `[x] Windows 7`; `[ ] Windows 10`.
+Vid första användningen kan filer behöva hämtas från internet. Efter en manuell start visas förloppet och den
+uppskattade återstående tiden. Fönstret är dolt vid automatisk start med Windows.
 
-Ett förloppsfönster visas bara när nödvändiga filer hämtas efter manuell start. Det förblir dolt när
-Schemaläggaren startar Pilox med /startup eller -startup. Återanvändning av sparade filer visar inte fönstret.
+### Använd volymkontrollen i retrostil
 
-Fönstret visar det sammanlagda nedladdningsförloppet och en uppskattning av återstående tid. Den fulla
-förloppsindikatorn visas kort när förberedelsen är klar.
+Markerat: den ursprungliga volymkontrollen i Windows 7. Avmarkerat: kontrollen i Windows 10. Kräver det
+kompakta aktivitetsfältet.
 
 ### Animera pilen för dolda ikoner
 
@@ -129,8 +119,9 @@ Aktiverat som standard. Visar den ursprungliga knappen Inställningar i vänster
 
 ## Utforskaren
 
-Windows 10:s immersiva snabbmenyer och dolda titlar och ikoner i mappfönster är separata val i Inställningar.
-Båda sparas; döljning är avstängd som standard. Ändringar växlar inte aktivitetsfältets läge.
+### Windows 10:s immersiva snabbmenyer
+
+Använder snabbmenyer i Windows 10-stil för filer och mappar.
 
 ### Dölj filer och mappar som börjar med en punkt
 
@@ -138,8 +129,9 @@ Namn som börjar med en punkt (som .git) rapporteras som dolda i mapplistor. Att
 Valet sparas och är aktiverat från början. Uppdatera mappen efter ändringen; visning av dolda filer visar
 fortfarande dessa objekt.
 
-Gäller grafiska program som accepterar hooken, inklusive Utforskaren. Konsoler och skyddade processer kan
-undantas.
+### Dölj Utforskarens titel och ikon
+
+Döljer titel och ikon i namnlisterna på Utforskarens mappfönster.
 
 ## Allmänt
 
@@ -154,17 +146,15 @@ internetanslutning.
 När alternativet är aktiverat sparas inställningar och fönsterpositioner i
 %AppData%\FortSoft\Pilox\settings.xml. Annars sparas de i Windows-registret.
 
-När XML har sparats tas HKCU\SOFTWARE\FortSoft\Pilox bort; lagring i registret tar bort den automatiska
-XML-filen.
+### Importera XML… / Exportera XML…
 
-Lagring och export använder UTF-8 med BOM. Import accepterar XML med eller utan BOM.
-
-Export sparar en kopia av inställningarna i en vald XML-fil. Import läser in och sparar inställningar från en
-XML-fil.
+Export sparar och verkställer först de aktuella valen och sparar sedan en kopia i den valda XML-filen. Import
+ersätter de sparade valen med inställningar från en XML-fil och verkställer dem direkt.
 
 ### Starta med Windows
 
-Startar Pilox automatiskt när du loggar in i Windows.
+Startar Pilox automatiskt när du loggar in i Windows. Aktivera automatisk start igen om du flyttar programmet
+till en annan mapp.
 
 ### Varna för osparade ändringar
 
@@ -176,8 +166,10 @@ standard och kan stängas av på fliken Allmänt.
 F1 — Hjälp.
 
 I Hjälp och Om öppnar Ctrl+F sökning, F3 och Skift+F3 hittar nästa och föregående träff och Ctrl+P öppnar
-utskrift. Windows 11 använder systemets nya utskriftsdialog. Pilox fortsätter att köras när dessa formulär
-stängs.
+utskrift. Pilox fortsätter att köras när dessa formulär stängs.
+
+Söker i texten i det aktuella Hjälp- eller Om-fönstret. Du kan skilja mellan stora och små bokstäver, söka
+efter hela ord, begränsa träffar till början eller slutet av en rad, använda reguljära uttryck och söka bakåt.
 
 Sökningen kommer ihåg upp till 30 uttryck och deras sökalternativ under den aktuella sessionen.
 
@@ -190,13 +182,6 @@ Windows 8 / 8.1 / 10; Windows Server 2012 / 2012 R2 — otillgängliga alternati
 Aktivitetsfält; Start-menyn; Alt+Tab i Windows 10-stil; Windows 10:s immersiva snabbmenyer. Tillgängliga
 alternativ: Dölj filer och mappar som börjar med en punkt; Systemstandard; Namnlister utan tema; Windows
 Basic-namnlister; Windows Standard-namnlister; Windows Classic-namnlister; Dölj Utforskarens titel och ikon.
-
-## Kommandorad
-
-```text
-Pilox.exe /startup
-Pilox.exe -startup
-```
 
 ## Bygga
 

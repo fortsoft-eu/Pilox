@@ -37,11 +37,11 @@ fájlok és mappák elrejtése. Ablakok megjelenése: Rendszer szerinti.
 - **Általános:** Alkalmazás nyelve; Beállítások mentése XML-formátumban; Indítás a Windowszal; Figyelmeztetés
   a nem mentett módosításokra; XML importálása…; XML exportálása…
 
-**Mentés:** A(z) Mentés menti a beállításokat, és az alkalmazásuk előtt bezárja az ablakot.
+**Mentés:** Menti és alkalmazza a beállításokat, majd bezárja az ablakot.
 
 **Mégse:** Elveti a még nem alkalmazott módosításokat.
 
-**Alkalmaz:** A(z) Alkalmaz menti a beállításokat, és nyitva hagyja az ablakot.
+**Alkalmaz:** Menti és alkalmazza a beállításokat, és nyitva hagyja az ablakot.
 
 Az alkalmazási hibák nem törlik a mentett beállításokat.
 
@@ -52,15 +52,11 @@ görgeti a kiválasztott lap megváltoztatása nélkül.
 
 ### Alt+Tab a Windows 10 stílusában
 
-Önálló Alt+Tab ablakváltó ablakelőnézetekkel. Első bekapcsolásakor importálja az ExplorerPatcher
-ablakváltójának beállításait. Kikapcsoláskor visszaállítja az előző ablakváltót.
+Önálló Alt+Tab ablakváltó ablakelőnézetekkel. Kikapcsoláskor visszaállítja az előző ablakváltót.
 
 ### Szögletes ablaksarkok
 
-A Pilox a nyilvános DWM API-t és ablak-eseményfigyelő horgot használja. Az alkalmazás által visszaállított
-beállítást a következő, másodpercenkénti ellenőrzés korrigálja. A módosítások csak a memóriában vannak; a
-Windows fájljai nem változnak. Kikapcsoláskor visszaállnak az egyes ablakok korábbi beállításai. Kényszerített
-leállítás után nyissa meg újra az érintett alkalmazásokat.
+A lekerekített ablaksarkokat szögletesre változtatja.
 
 ### Ablakok megjelenése
 
@@ -70,19 +66,13 @@ leállítás után nyissa meg újra az érintett alkalmazásokat.
 4. Windows Standard-címsorok
 5. Windows Classic-címsorok
 
-A(z) Rendszer szerinti visszaállítja a rendszer ablakkeretét. A(z) Windows Basic-címsorok, Windows
-Standard-címsorok és Windows Classic-címsorok csak a címsorokat és kereteket módosítja, az ablakok belső
-vezérlőelemeit nem.
+A „Rendszer szerinti” visszaállítja a rendszer ablakkeretét. A Windows Basic-, Windows Standard- és Windows
+Classic-címsorok csak a címsorokat és a kereteket módosítják, az ablakok belső vezérlőelemeit nem.
 
 ### Windows Basic-címsorok
 
 A Windows Basic kihagyja a konzolablakokat (PowerShell és Parancssor), a Windows Terminalt, az UWP/WinUI
-ablakokat és a szabványos címsor nélküli ablakokat. A Fájlkezelő mappaablakai továbbra is kimaradnak. A
-szögletes sarkok ezekre az ablakokra is érvényesek.
-
-Ez a beállítás letiltja a DWM keretrajzolását, és a rendszer alapkeretét kényszeríti ki. A vezérlők stílusa és
-az alkalmazások által rajzolt tartalom nem változik. A beállítás kikapcsolása vagy a Pilox bezárása
-visszaállítja a keretrajzolás korábbi állapotát.
+ablakokat és a szabványos címsor nélküli ablakokat. A Fájlkezelő mappaablakai továbbra is kimaradnak.
 
 ### Téma nélküli címsorok
 
@@ -90,18 +80,16 @@ Csak a címsorokat és az ablakkereteket módosítja. Az ablakok belső vezérl�
 
 ## Tálca
 
-Windows 11-tálca 30 DIP méretű gombokkal és 16 DIP méretű ikonokkal. Az első bekapcsolás letölti a
-megfelelő szimbólumokat a Microsofttól. Kikapcsoláskor vagy kilépéskor visszaáll az eredeti elrendezés.
+Kompaktabbá teszi a Windows 11 tálcáját. Kikapcsoláskor vagy kilépéskor visszaáll az eredeti elrendezés.
 Windows 11 x64 szükséges.
 
-**A retró hangerőszabályzó használata** (Kompakt tálca): `[x] Windows 7`; `[ ] Windows 10`.
+Első használatkor szükség lehet fájlok letöltésére az internetről. Kézi indítás után megjelenik a letöltés
+állapota és a becsült hátralévő idő. A Windowszal történő automatikus indításkor az ablak rejtve marad.
 
-A folyamatjelző ablak csak kézi indítás után, a szükséges fájlok letöltése közben jelenik meg. Rejtve marad,
-ha a Feladatütemező /startup vagy -startup kapcsolóval indítja a Piloxot. A mentett fájlok újbóli
-használatakor nem jelenik meg.
+### A retró hangerőszabályzó használata
 
-Az ablak a letöltés teljes előrehaladását és a becsült hátralévő időt mutatja. Az előkészítés befejezésekor a
-teljes folyamatjelző rövid ideig még látható.
+Bejelölve: az eredeti Windows 7-es hangerőszabályzó. Nincs bejelölve: a Windows 10-es szabályzó. Kompakt
+tálcát igényel.
 
 ### Rejtett ikonok nyilának animálása
 
@@ -131,9 +119,9 @@ oszlopában. Ugyanazt a Windows Gépházat nyitja meg, mint a Win+I.
 
 ## Fájlkezelő
 
-A Windows 10 immerzív helyi menüi és a mappaablakok címének és ikonjának elrejtése külön beállítások.
-Mindkettő mentődik; az elrejtés alapértelmezés szerint ki van kapcsolva. Módosításuk nem váltja át a tálca
-módját.
+### A Windows 10 immerzív helyi menüi
+
+A fájlokhoz és mappákhoz Windows 10 stílusú helyi menüket használ.
 
 ### Ponttal kezdődő fájlok és mappák elrejtése
 
@@ -141,8 +129,9 @@ A ponttal kezdődő nevek (például .git) rejtettként jelennek meg a könyvtá
 attribútumok nem változnak. A választás mentésre kerül, és kezdetben be van kapcsolva. Váltás után frissítse a
 mappát; a rejtett fájlok megjelenítése ezeket az elemeket is láthatóvá teszi.
 
-A hookot elfogadó grafikus alkalmazásokban működik, a Fájlkezelőben is. A konzolok és a védett folyamatok
-kimaradhatnak.
+### Intéző címének és ikonjának elrejtése
+
+Elrejti a címet és az ikont a Fájlkezelő mappaablakainak címsorában.
 
 ## Általános
 
@@ -157,18 +146,15 @@ internet nélkül is működik.
 Ha ez a beállítás engedélyezett, a beállítások és az ablakpozíciók a következő fájlba kerülnek:
 %AppData%\FortSoft\Pilox\settings.xml. Ellenkező esetben a Windows beállításjegyzékébe kerülnek.
 
-Az XML írása törli a HKCU\SOFTWARE\FortSoft\Pilox kulcsot; a beállításjegyzékbe mentés törli az automatikus
-XML-t.
+### XML importálása… / XML exportálása…
 
-A mentés és az exportálás BOM-mal ellátott UTF-8-at használ. Az importálás BOM-mal és BOM nélkül is elfogad
-XML-t.
-
-Az exportálás a beállítások másolatát egy kiválasztott XML-fájlba menti. Az importálás XML-fájlból tölti be és
-menti a beállításokat.
+Az exportálás először menti és alkalmazza az aktuális beállításokat, majd másolatot ment a kiválasztott
+XML-fájlba. Az importálás a mentett beállításokat az XML-fájlban lévőkre cseréli, és azonnal alkalmazza őket.
 
 ### Indítás a Windowszal
 
-A Windowsba való bejelentkezéskor automatikusan elindítja a Piloxot.
+A Windowsba való bejelentkezéskor automatikusan elindítja a Piloxot. Ha másik mappába helyezi át a programot,
+kapcsolja be újra az automatikus indítást.
 
 ### Figyelmeztetés a nem mentett módosításokra
 
@@ -180,8 +166,11 @@ alapértelmezés szerint be van kapcsolva, és az Általános lapon kikapcsolhat
 F1 — Súgó.
 
 A Súgó és a Névjegy ablakban a Ctrl+F megnyitja a keresést, az F3 és a Shift+F3 a következő és előző találatra
-lép, a Ctrl+P pedig megnyitja a nyomtatást. Windows 11-en az új rendszerbeli nyomtatási párbeszédablak jelenik
-meg. Ezeknek az ablakoknak a bezárása nem állítja le a Piloxot.
+lép, a Ctrl+P pedig megnyitja a nyomtatást. Ezeknek az ablakoknak a bezárása nem állítja le a Piloxot.
+
+Az aktuális Súgó vagy Névjegy ablak szövegében keres. Megkülönböztethetők a kis- és nagybetűk, kereshetők
+teljes szavak, a találatok a sor elejére vagy végére korlátozhatók, használhatók reguláris kifejezések, és
+visszafelé is lehet keresni.
 
 A keresés az aktuális munkamenetben legfeljebb 30 kifejezést és azok keresési beállításait jegyzi meg.
 
@@ -194,13 +183,6 @@ Windows 8 / 8.1 / 10; Windows Server 2012 / 2012 R2 — nem elérhető beállít
 Start menü; Alt+Tab a Windows 10 stílusában; A Windows 10 immerzív helyi menüi. Elérhető beállítások: Ponttal
 kezdődő fájlok és mappák elrejtése; Rendszer szerinti; Téma nélküli címsorok; Windows Basic-címsorok; Windows
 Standard-címsorok; Windows Classic-címsorok; Intéző címének és ikonjának elrejtése.
-
-## Parancssor
-
-```text
-Pilox.exe /startup
-Pilox.exe -startup
-```
 
 ## Fordítás
 

@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.1.0.0
  */
 
 #include "WindowAppearance.h"
@@ -544,6 +544,11 @@ void BasicThemeController::RecordWindowFailure(HRESULT result) {
 /// Stops hook hosts and releases the visual-style controller's resources.
 VisualStylesController::~VisualStylesController() {
     Release();
+    for (HANDLE host : hosts) {
+        if (host) {
+            CloseHandle(host);
+        }
+    }
 }
 
 /// Prepares the controller-owned hook hosts needed by the active features.
@@ -769,7 +774,7 @@ void VisualStylesController::StopHosts() {
         }
         DWORD waitResult = WaitForModuleProcess(host, 5000);
         if (waitResult != WAIT_OBJECT_0) {
-            BOOL terminated = TerminateProcess(host, ERROR_CANCELLED);
+            BOOL terminated = TerminateProcessWithoutDialog(host, ERROR_CANCELLED);
             DWORD error = terminated ? ERROR_SUCCESS : ::GetLastError();
             waitResult = WaitForModuleProcess(host, terminated ? 5000 : 0);
             if (waitResult != WAIT_OBJECT_0 && SUCCEEDED(lastError)) {
@@ -1193,7 +1198,9 @@ HRESULT VisualStylesController::StartHost(size_t index, const wchar_t* fileName,
 /// Stops all owned features and releases the controller window association.
 void VisualStylesController::Release() {
     StopAll();
-    controllerWindow = nullptr;
+    if (runtimeDirectory.empty()) {
+        controllerWindow = nullptr;
+    }
 }
 
 /// Restores the caption-color state owned by this object.

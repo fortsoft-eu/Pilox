@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.1.0.0
  */
 
 #include "SettingsStorage.h"
@@ -1079,6 +1079,7 @@ AppearanceSettings AvailableAppearanceSettings(const AppearanceSettings& request
         settings.alwaysShowStartFileLocation = false;
     }
     if (!windows8) {
+        settings.hideDotFiles = false;
         settings.basicFrames = false;
         settings.classic = false;
         settings.windows2000 = false;

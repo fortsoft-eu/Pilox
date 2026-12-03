@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.1.0.0
  */
 
 #pragma once
@@ -33,9 +33,9 @@ class StartupRegistration {
 
 public:
     HRESULT Read(bool& enabled, bool* pathChanged = nullptr) const;
-    HRESULT SetEnabled(bool enabled) const;
+    HRESULT SetEnabled(bool enabled, bool allOptions = false) const;
 
 private:
     HRESULT ReadTask(bool& enabled, bool& pathChanged) const;
-    HRESULT WriteTask(bool enabled) const;
+    HRESULT WriteTask(bool enabled, bool allOptions) const;
 };

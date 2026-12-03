@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.1.0.0
  */
 
 #include "TaskbarModel.h"
@@ -489,6 +489,35 @@ static HRESULT WakeHookThreads() {
     return HRESULT_FROM_WIN32(error);
 }
 
+/// Stops enumeration when the target process has a visible native dialog awaiting user input.
+static BOOL CALLBACK CheckProcessDialog(HWND window, LPARAM parameter) {
+    DWORD processId = 0;
+    GetWindowThreadProcessId(window, &processId);
+    if (processId != static_cast<DWORD>(parameter) || !IsWindowVisible(window)) {
+        return TRUE;
+    }
+    wchar_t className[16]{};
+    int length = GetClassNameW(window, className, ARRAYSIZE(className));
+    if (length && wcscmp(className, L"#32770") == 0) {
+        SetLastError(ERROR_BUSY);
+        return FALSE;
+    }
+    return TRUE;
+}
+
+/// Refuses forced process termination while a visible native dialog awaits user confirmation.
+BOOL TerminateProcessWithoutDialog(HANDLE process, UINT exitCode) {
+    DWORD processId = GetProcessId(process);
+    if (!processId) {
+        return FALSE;
+    }
+    BOOL enumerated = EnumWindows(CheckProcessDialog, static_cast<LPARAM>(processId));
+    if (!enumerated) {
+        return FALSE;
+    }
+    return TerminateProcess(process, exitCode);
+}
+
 /// Waits for process exit while allowing the caller's UI thread to service sent cleanup messages.
 DWORD WaitForModuleProcess(HANDLE process, DWORD timeout) {
     ULONGLONG deadline = GetTickCount64() + timeout;
@@ -516,7 +545,7 @@ static HRESULT CompleteModuleProcessExit(HANDLE process, DWORD exitCode) {
     if (wait != WAIT_TIMEOUT) {
         return HRESULT_FROM_WIN32(GetLastError());
     }
-    BOOL terminated = TerminateProcess(process, exitCode);
+    BOOL terminated = TerminateProcessWithoutDialog(process, exitCode);
     DWORD error = terminated ? ERROR_SUCCESS : GetLastError();
     wait = WaitForModuleProcess(process, terminated ? 5000 : 0);
     if (wait == WAIT_OBJECT_0) {

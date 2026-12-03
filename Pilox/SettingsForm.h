@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.1.0.0
  */
 
 #pragma once
@@ -75,8 +75,10 @@ private:
     HFONT font = nullptr;
     HINSTANCE instance = nullptr;
     int selectedPage = 0;
+    AppLanguage captionLanguage = LANG_COUNT;
     bool dirty = false;
     bool styleChanged = false;
+    bool updatingLayout = false;
     bool windows11 = false;
     bool windows8 = false;
     bool languageDropdownOpen = false;
@@ -97,7 +99,7 @@ private:
     void UpdateAvailability();
     AppearanceSettings ReadControls() const;
     HRESULT Apply();
-    void UpdateFont();
+    void UpdateFont(bool forceLayout = false);
     void AlignLanguageRow() const;
     void LayoutButtons() const;
     void UpdateApplyButton();

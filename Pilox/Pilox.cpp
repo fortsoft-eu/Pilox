@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.1.0.0
  */
 
 #include "SettingsStorage.h"
@@ -164,6 +164,7 @@ bool alwaysShowStartFileLocation = true;
 bool animateTrayChevron = true;
 bool startWithWindows = false;
 bool startupRegistered = false;
+bool startupPreferenceChanged = false;
 bool allOptions = false;
 bool automaticStartup = false;
 
@@ -592,6 +593,7 @@ static HRESULT WriteStartupPreference(bool enabled) {
     LSTATUS result = WriteSettingsValue(SettingsPath, L"StartWithWindows", REG_DWORD, &value, sizeof(value));
     if (result == ERROR_SUCCESS) {
         startWithWindows = enabled;
+        startupPreferenceChanged = true;
     } else {
         ShowError(T(TXT_OPERATION_FAILED), HRESULT_FROM_WIN32(result));
     }
@@ -600,10 +602,11 @@ static HRESULT WriteStartupPreference(bool enabled) {
 
 /// Applies a pending change to the Windows startup registration.
 static void ApplyStartupPreference() {
-    if (startWithWindows != startupRegistered || FAILED(startupError)) {
-        startupError = startupRegistration.SetEnabled(startWithWindows);
+    if (startupPreferenceChanged || startWithWindows != startupRegistered || FAILED(startupError)) {
+        startupError = startupRegistration.SetEnabled(startWithWindows, allOptions);
         if (SUCCEEDED(startupError)) {
             startupRegistered = startWithWindows;
+            startupPreferenceChanged = false;
         } else {
             ShowError(T(TXT_START_WITH_WINDOWS), startupError);
         }
@@ -848,6 +851,7 @@ static bool IsAppearanceCommandSupported(WPARAM command) {
         return IsWindows11();
     }
     if (command == BasicThemeCommand
+            || command == HideDotFilesCommand
             || command == DisableVisualStylesCommand
             || command == Windows2000Command
             || command == Windows2000ControlsCommand) {

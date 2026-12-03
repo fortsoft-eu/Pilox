@@ -37,11 +37,11 @@ Window appearance: System default.
 - **General:** Application language; Save settings to XML; Start with Windows; Warn about unsaved changes;
   Import XML…; Export XML…
 
-**Save:** Saves the choices and closes the window before activation.
+**Save:** Saves and applies the settings and closes the window.
 
 **Cancel:** Discards changes that have not been applied.
 
-**Apply:** Saves the choices and keeps the window open.
+**Apply:** Saves and applies the settings and keeps the window open.
 
 Activation failures do not discard saved choices.
 
@@ -52,15 +52,11 @@ scrolls the headers without changing the selected tab.
 
 ### Alt+Tab in the style of Windows 10
 
-Independent Alt+Tab in the style of Windows 10. First activation imports the ExplorerPatcher switcher
-settings. Disabling
-restores the previous switcher.
+Independent Alt+Tab in the style of Windows 10. Disabling restores the previous switcher.
 
 ### Sharp window corners
 
-Pilox uses the public DWM API and a window event hook. An application resetting its preference is corrected on
-the next one-second refresh. Changes exist only in memory; Windows files are not modified. Disabling restores
-each changed window's previous preference. After a forced termination, reopen the affected applications.
+Changes rounded window corners to sharp corners.
 
 ### Window appearance
 
@@ -76,12 +72,7 @@ Classic title bars change only title bars and frames, leaving client controls un
 ### Windows Basic title bars
 
 Windows Basic skips console windows (PowerShell and Command Prompt), Windows Terminal, UWP/WinUI windows, and
-windows without a standard caption. Explorer folder windows remain excluded. Square corners still apply to
-these windows.
-
-The Windows Basic title bars option disables DWM non-client rendering for eligible windows and selects the
-system basic frame. DWM composition stays enabled. Control styles and application-drawn content are unchanged.
-Disabling this option or exiting Pilox restores the previous frame rendering state.
+windows without a standard caption. Explorer folder windows remain excluded.
 
 ### Unthemed title bars
 
@@ -89,17 +80,17 @@ Changes only title bars and window frames. Client controls remain unchanged.
 
 ## Taskbar
 
-Windows 11 taskbar with 30-DIP buttons and 16-DIP icons. First activation downloads matching symbols from
-Microsoft. Disabling or exiting restores the original layout. Requires Windows 11 x64.
+Makes the Windows 11 taskbar more compact. Disabling or exiting restores the original layout. Requires Windows
+11 x64.
 
-In Settings, **Use the old-school volume control** is indented under **Compact taskbar**. Leave it checked for
-the original Windows 7 control; clear it for the Windows 10 control. The choice is saved.
+Required files may need to be downloaded from the internet on first use. A manual launch shows download
+progress and the estimated time remaining. The window stays hidden when Pilox starts automatically with
+Windows.
 
-A progress window appears only when required files are downloaded after a manual launch. It stays hidden when
-Task Scheduler starts Pilox with /startup or -startup. Reusing saved files does not show the window.
+### Use the old-school volume control
 
-The window shows overall download progress and an estimate of the time remaining. The full progress bar is
-displayed briefly when preparation is complete.
+Checked: the original Windows 7 volume control. Unchecked: the Windows 10 control. Requires the compact
+taskbar.
 
 ### Animate the hidden icons arrow
 
@@ -129,9 +120,9 @@ Windows Settings as Win+I.
 
 ## Explorer
 
-Windows 10 immersive context menus and hiding folder-window titles and icons are separate options in Settings.
-Both are saved; hiding titles and icons is off by default. Changing these options does not switch the taskbar
-mode.
+### Windows 10 immersive context menus
+
+Uses Windows 10-style context menus for files and folders.
 
 ### Hide files and folders starting with a dot
 
@@ -139,16 +130,9 @@ Names starting with a dot (such as .git) are reported as hidden in directory lis
 unchanged. The choice is saved and initially enabled. Refresh the folder after toggling; showing hidden files
 still reveals these items.
 
-The hook covers GUI processes that accept Windows hooks, including Explorer and native file dialogs. Console
-processes, protected processes, and sandboxed applications that reject injection are not covered. Disabling
-takes effect on the next directory query; cached views need a refresh. It stops altering results immediately
-when disabled or when Pilox's owner window is gone. The reference Windhawk DLL is not used or required. No
-Windhawk service or engine is installed.
+### Hide Explorer title and icon
 
-The function hooks are based on [MinHook 1.3.4](https://github.com/TsudaKageyu/minhook/tree/v1.3.4).
-Its source and license are in Pilox/MinHook; its notices are also embedded in About's license text.
-The feature reproduces the directory-attribute behavior of
-[Dot Hide](https://github.com/ramensoftware/windhawk-mods/blob/main/mods/dot-hide.wh.cpp).
+Hides the title and icon in the title bars of Explorer folder windows.
 
 ## General
 
@@ -163,21 +147,15 @@ in the application and works offline.
 When enabled, settings and window positions are saved to %AppData%\FortSoft\Pilox\settings.xml. Otherwise,
 they are saved in the Windows registry.
 
-After writing XML, HKCU\SOFTWARE\FortSoft\Pilox is removed; registry storage removes the automatic XML.
+### Import XML… / Export XML…
 
-Saving and export use UTF-8 with a BOM. Import accepts XML with or without a BOM.
-
-Export saves a copy of the settings to an XML file of your choice. Import loads and saves settings from an XML
-file.
+Export first saves and applies the current choices, then saves a copy to the selected XML file. Import
+replaces the saved choices with settings from an XML file and applies them immediately.
 
 ### Start with Windows
 
-Starts Pilox automatically when you sign in to Windows.
-
-Enable Start with Windows on the General tab to start Pilox when you sign in. Pilox registers a per-user logon
-task with the administrator privileges required by its window and shell features. Normal startup requests
-elevation for these features. On Windows 11, About and Help run in a separate instance of the same executable
-with standard user privileges so they can use the modern system print dialog.
+Starts Pilox automatically when you sign in to Windows. After moving the program to another folder, enable
+automatic startup again.
 
 ### Warn about unsaved changes
 
@@ -189,7 +167,10 @@ turned off on the General tab.
 F1 — Help.
 
 In Help and About, Ctrl+F opens Find, F3 and Shift+F3 find the next and previous match, and Ctrl+P opens
-printing. Windows 11 uses the new system print dialog. Closing these forms leaves Pilox running.
+printing. Closing these forms leaves Pilox running.
+
+Searches the text in the current Help or About window. You can match case or whole words, limit matches to the
+beginning or end of a line, use a regular expression, and search backward.
 
 Find remembers up to 30 expressions and their search options for the current session.
 
@@ -203,28 +184,15 @@ Start menu; Alt+Tab in the style of Windows 10; Windows 10 immersive context men
 files and folders starting with a dot; System default; Unthemed title bars; Windows Basic title bars; Windows
 Standard title bars; Windows Classic title bars; Hide Explorer title and icon.
 
-## Command line
-
-```text
-Pilox.exe /startup
-Pilox.exe -startup
-```
-
 ## Build
 
 Open Pilox.slnx in Visual Studio with the MSVC v145 x86/x64 tools and Windows SDK 10.0.26100.0 with MakePri,
 or use the commands below. The statically linked runtime requires no separate installation. Output is
 Release\Pilox.exe.
 
-The imported MinHook, SimpleWindowSwitcher, and StartTileData sources each occupy one flat directory.
-Pilox.slnx builds their native projects with Pilox. Resources/Resources.dll supplies the application icon
-at build time and the shell icons at runtime. The embedded DLLs are compressed, and identical
-cached content is reused. Runtime files and matching Windows symbols reside directly in
-`%LOCALAPPDATA%\FortSoft\Pilox`. Start image and font resource paths resolve into the same directory.
-
-Appearance and dot-file hooks use the fixed names PiloxVisualStyles32.dll and PiloxVisualStyles64.dll.
-Contents are checked before loading and replaced under the same name when different. If Windows
-prevents replacement because a file is in use, Pilox replaces it when started after Windows restarts.
+The solution builds the bundled MinHook, SimpleWindowSwitcher, and StartTileData projects.
+Resources/Resources.dll supplies the application and shell icons. Runtime files and downloaded support files
+are stored in `%LOCALAPPDATA%\FortSoft\Pilox`.
 
 Signing is enabled by default. In the Pilox project's Properties > Signing page, choose the signer name
 or certificate thumbprint and the required RFC 3161 timestamp server. The settings apply to all Pilox
@@ -244,12 +212,6 @@ msbuild Pilox.slnx /p:Configuration=Release /p:Platform=x86
 msbuild Pilox.slnx /p:Configuration=Debug /p:Platform=x86
 ```
 
-The Start menu uses bundled native Microsoft components and a Pilox loader. The loader is built
-as `wincorlib.dll` and signed with Pilox's signing certificate. It forwards ordinary runtime calls
-to the bundled Microsoft runtime, extracted as `PiloxStartRuntime.dll`. The Microsoft runtime
-retains its Microsoft signature. These bundled files are separate from the matching Windows
-taskbar symbols downloaded when compact taskbar is first enabled.
-
 ## License
 
 [license.txt](license.txt)
@@ -259,3 +221,8 @@ The separately executed window-switcher companion is based on the
 `083fa3b1449729e4ebae8d913558082400b359a8`. Its GPL-2.0 license and complete corresponding source are retained
 in `Pilox/SimpleWindowSwitcher`; the bridge and host are alongside the other Pilox sources. The application
 sources retain MIT licensing. The component notice and license are also included in About.
+
+The function hooks are based on [MinHook 1.3.4](https://github.com/TsudaKageyu/minhook/tree/v1.3.4).
+Its source and license are in Pilox/MinHook; its notices are also embedded in About's license text.
+Dot-file hiding is based on
+[Dot Hide](https://github.com/ramensoftware/windhawk-mods/blob/main/mods/dot-hide.wh.cpp).

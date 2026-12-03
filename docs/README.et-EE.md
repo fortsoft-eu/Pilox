@@ -37,11 +37,11 @@ kaustad. Akende kujundus: Süsteemne.
 - **Üldine:** Rakenduse keel; Salvesta sätted XML-vormingus; Käivita koos Windowsiga; Hoiata salvestamata
   muudatuste eest; Impordi XML…; Ekspordi XML…
 
-**Salvesta:** Salvestab valikud ja sulgeb akna enne rakendamist.
+**Salvesta:** Salvestab ja rakendab sätted ning sulgeb akna.
 
 **Loobu:** Loobub muudatustest, mida pole veel rakendatud.
 
-**Rakenda:** Salvestab valikud ja jätab akna avatuks.
+**Rakenda:** Salvestab ja rakendab sätted ning jätab akna avatuks.
 
 Rakendamisvead ei kustuta salvestatud valikuid.
 
@@ -52,15 +52,11 @@ vahekaardipäiste kohal kerib päiseid valitud vahekaarti muutmata.
 
 ### Alt+Tab Windows 10 stiilis
 
-Sõltumatu Alt+Tab-aknavahetaja akende eelvaadetega. Esimesel sisselülitamisel imporditakse ExplorerPatcheri
-aknavahetaja sätted. Väljalülitamine taastab eelmise aknavahetaja.
+Sõltumatu Alt+Tab-aknavahetaja akende eelvaadetega. Väljalülitamine taastab eelmise aknavahetaja.
 
 ### Kandilised aknanurgad
 
-Pilox kasutab avalikku DWM-i API-t ja aknasündmuste haaki. Rakenduse lähtestatud eelistus parandatakse
-järgmisel, kord sekundis tehtaval kontrollil. Muudatused on ainult mälus; Windowsi faile ei muudeta.
-Väljalülitamisel taastatakse iga muudetud akna varasem eelistus. Pärast sundsulgemist avage mõjutatud
-rakendused uuesti.
+Muudab ümarad aknanurgad kandiliseks.
 
 ### Akende kujundus
 
@@ -76,11 +72,7 @@ Classic tiitliribad muudavad ainult tiitliribasid ja raame, mitte akende sisemis
 ### Windows Basicu tiitliribad
 
 Windows Basic jätab välja konsooliaknad (PowerShell ja käsuviip), Windows Terminali, UWP/WinUI-aknad ja
-standardse tiitliribata aknad. File Exploreri kaustaaknad jäävad välja. Teravad nurgad kehtivad endiselt ka
-nende akende puhul.
-
-Valik keelab DWM-i raamijoonistuse ja sunnib kasutama süsteemi põhiraami. Juhtelementide laadid ja rakenduste
-joonistatud sisu ei muutu. Valiku keelamine või Piloxi sulgemine taastab raamide varasema joonistusoleku.
+standardse tiitliribata aknad. File Exploreri kaustaaknad jäävad välja.
 
 ### Kujunduseta tiitliribad
 
@@ -88,17 +80,17 @@ Muudab ainult tiitliribasid ja aknaraame. Akende sisemised juhtelemendid jääva
 
 ## Tegumiriba
 
-Windows 11 tegumiriba 30 DIP nuppude ja 16 DIP ikoonidega. Esmakordsel lubamisel laaditakse Microsoftilt
-vastavad sümbolid. Keelamine või väljumine taastab algse paigutuse. Nõuab Windows 11 x64.
+Muudab Windows 11 tegumiriba kompaktsemaks. Keelamine või väljumine taastab algse paigutuse. Vajalik on
+Windows 11 x64.
 
-**Kasuta retrostiilis helitugevuse regulaatorit** (Kompaktne tegumiriba): `[x] Windows 7`; `[ ] Windows 10`.
+Esimesel kasutamisel võib olla vaja faile internetist alla laadida. Käsitsi käivitamisel kuvatakse
+allalaadimise edenemine ja hinnanguline järelejäänud aeg. Windowsiga automaatsel käivitamisel jääb aken
+peidetuks.
 
-Edenemisaken kuvatakse ainult vajalike failide allalaadimisel pärast käsitsi käivitamist. See jääb peidetuks,
-kui Toiminguajasti käivitab Piloxi võtmega /startup või -startup. Salvestatud failide taaskasutamisel akent ei
-kuvata.
+### Kasuta retrostiilis helitugevuse regulaatorit
 
-Aken näitab allalaadimise üldist edenemist ja hinnangulist järelejäänud aega. Ettevalmistuse lõpus jääb täis
-edenemisriba korraks nähtavale.
+Märgitud: Windows 7 algne helitugevuse juhtimine. Märkimata: Windows 10 juhtimine. Vajab kompaktset
+tegumiriba.
 
 ### Animeeri peidetud ikoonide noolt
 
@@ -128,9 +120,9 @@ Windowsi sätted nagu Win+I.
 
 ## Failihaldur
 
-Windows 10 kaasahaaravad kontekstimenüüd ning kaustaakende pealkirjade ja ikoonide peitmine on seadetes eraldi
-valikud. Mõlemad salvestatakse; peitmine on vaikimisi välja lülitatud. Nende muutmine ei vaheta tegumiriba
-režiimi.
+### Windows 10 kaasahaaravad kontekstimenüüd
+
+Kasutab failide ja kaustade jaoks Windows 10 stiilis kontekstimenüüsid.
 
 ### Peida punktiga algavad failid ja kaustad
 
@@ -138,8 +130,9 @@ Punktiga algavad nimed (nt .git) kuvatakse kaustaloendis peidetuna. Kettal oleva
 salvestatakse ja on alguses sisse lülitatud. Pärast muutmist värskendage kausta; peidetud failide kuvamine
 näitab ka neid üksusi.
 
-Kehtib hooki lubavates graafilistes rakendustes, sealhulgas File Exploreris. Konsoolid ja kaitstud protsessid
-võivad jääda välja.
+### Peida Exploreri pealkiri ja ikoon
+
+Peidab tiitli ja ikooni File Exploreri kaustaakende tiitliribadel.
 
 ## Üldine
 
@@ -154,16 +147,15 @@ võrguühenduseta.
 Kui see valik on sisse lülitatud, salvestatakse sätted ja akende asukohad faili
 %AppData%\FortSoft\Pilox\settings.xml. Muidu salvestatakse need Windowsi registrisse.
 
-XML-i kirjutamine eemaldab võtme HKCU\SOFTWARE\FortSoft\Pilox; registrisse salvestamine eemaldab automaatse
-XML-i.
+### Impordi XML… / Ekspordi XML…
 
-Salvestamine ja eksport kasutavad BOM-iga UTF-8 kodeeringut. Import toetab XML-i nii BOM-iga kui ka ilma.
-
-Eksport salvestab sätete koopia valitud XML-faili. Import laadib ja salvestab sätted XML-failist.
+Eksport salvestab ja rakendab kõigepealt praegused valikud ning salvestab seejärel koopia valitud XML-faili.
+Import asendab salvestatud valikud XML-faili sätetega ja rakendab need kohe.
 
 ### Käivita koos Windowsiga
 
-Käivitab Piloxi automaatselt Windowsi sisselogimisel.
+Käivitab Piloxi automaatselt Windowsi sisselogimisel. Kui teisaldate programmi teise kausta, lubage automaatne
+käivitamine uuesti.
 
 ### Hoiata salvestamata muudatuste eest
 
@@ -175,7 +167,10 @@ lülitatud ja selle saab vahekaardil Üldine välja lülitada.
 F1 — Spikker.
 
 Spikris ja teabeaknas avab Ctrl+F otsingu, F3 ja Shift+F3 leiavad järgmise ja eelmise vaste ning Ctrl+P avab
-printimise. Windows 11 kasutab süsteemi uut printimisdialoogi. Nende akende sulgemine ei sulge Piloxit.
+printimise. Nende akende sulgemine ei sulge Piloxit.
+
+Otsib teksti praeguses spikri- või teabeaknas. Saate eristada suurtähti, otsida terveid sõnu, piirata vasteid
+rea alguse või lõpuga, kasutada regulaaravaldisi ja otsida tagasisuunas.
 
 Otsing jätab praeguse seansi jooksul meelde kuni 30 avaldist ja nende otsinguvalikud.
 
@@ -188,13 +183,6 @@ Windows 8 / 8.1 / 10; Windows Server 2012 / 2012 R2 — kättesaamatud valikud: 
 Tegumiriba; Menüü Start; Alt+Tab Windows 10 stiilis; Windows 10 kaasahaaravad kontekstimenüüd. Kättesaadavad
 valikud: Peida punktiga algavad failid ja kaustad; Süsteemne; Kujunduseta tiitliribad; Windows Basicu
 tiitliribad; Windows Standard tiitliribad; Windows Classic tiitliribad; Peida Exploreri pealkiri ja ikoon.
-
-## Käsurida
-
-```text
-Pilox.exe /startup
-Pilox.exe -startup
-```
 
 ## Koostamine
 

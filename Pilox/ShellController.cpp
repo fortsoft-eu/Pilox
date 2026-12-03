@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.1.0.0
  */
 
 #include "ShellController.h"
@@ -836,7 +836,7 @@ static HRESULT StopStartProcess(const PROCESSENTRY32W& entry, const std::wstring
         status = HRESULT_FROM_WIN32(GetLastError());
     } else if (_wcsicmp(image.c_str(), expectedPath.c_str()) != 0) {
         status = HRESULT_FROM_WIN32(ERROR_INVALID_OWNER);
-    } else if (!TerminateProcess(process, 0)) {
+    } else if (!TerminateProcessWithoutDialog(process, 0)) {
         status = HRESULT_FROM_WIN32(GetLastError());
     } else if (WaitForSingleObject(process, 3000) != WAIT_OBJECT_0) {
         status = HRESULT_FROM_WIN32(ERROR_TIMEOUT);

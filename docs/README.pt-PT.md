@@ -38,11 +38,11 @@ e pastas cujo nome começa por um ponto. Aspeto das janelas: Sistema.
 - **Geral:** Idioma da aplicação; Guardar as definições em XML; Iniciar com o Windows; Avisar sobre alterações
   não guardadas; Importar XML…; Exportar XML…
 
-**Guardar:** Guarda as opções e fecha a janela antes da ativação.
+**Guardar:** Guarda e aplica as definições e fecha a janela.
 
 **Cancelar:** Descarta as alterações que ainda não foram aplicadas.
 
-**Aplicar:** Guarda as opções e mantém a janela aberta.
+**Aplicar:** Guarda e aplica as definições e mantém a janela aberta.
 
 As falhas de ativação não apagam as opções guardadas.
 
@@ -53,15 +53,11 @@ cabeçalhos dos separadores que não cabem desloca-os sem mudar o separador sele
 
 ### Alt+Tab ao estilo do Windows 10
 
-Alternador Alt+Tab independente com pré-visualizações de janelas. A primeira ativação importa as definições do
-alternador do ExplorerPatcher. Desativar restaura o alternador anterior.
+Alternador Alt+Tab independente com pré-visualizações de janelas. Desativar restaura o alternador anterior.
 
 ### Cantos das janelas quadrados
 
-O Pilox utiliza a API pública DWM e um hook de eventos das janelas. Se uma aplicação repuser a sua
-preferência, esta é corrigida na verificação seguinte, feita a cada segundo. As alterações existem apenas na
-memória; os ficheiros do Windows não são modificados. Desativar repõe as preferências anteriores. Após um
-encerramento forçado, volte a abrir as aplicações afetadas.
+Altera os cantos arredondados das janelas para cantos retos.
 
 ### Aspeto das janelas
 
@@ -77,12 +73,7 @@ Classic» alteram apenas as barras de título e as molduras, sem modificar os co
 ### Títulos Windows Basic
 
 O Windows Basic exclui consolas (PowerShell e Linha de Comandos), Windows Terminal, janelas UWP/WinUI e
-janelas sem título padrão. As janelas de pastas do Explorador continuam excluídas. Os cantos retos continuam a
-aplicar-se a estas janelas.
-
-Esta opção desativa o desenho das molduras pelo DWM e força a moldura básica do sistema. Os estilos dos
-controlos e o conteúdo desenhado pelas aplicações não mudam. Desativar a opção ou sair do Pilox repõe o estado
-de desenho anterior.
+janelas sem título padrão. As janelas de pastas do Explorador continuam excluídas.
 
 ### Barras de título sem tema
 
@@ -90,17 +81,17 @@ Altera apenas as barras de título e as molduras das janelas. Os controlos inter
 
 ## Barra de tarefas
 
-Barra do Windows 11 com botões de 30 DIP e ícones de 16 DIP. Na primeira ativação transfere os símbolos
-correspondentes da Microsoft. Desativar ou sair repõe a disposição original. Requer Windows 11 x64.
+Torna a barra de tarefas do Windows 11 mais compacta. Desativar ou sair repõe a disposição original. Requer
+Windows 11 x64.
 
-**Usar o controlo de volume retro** (Barra de tarefas compacta): `[x] Windows 7`; `[ ] Windows 10`.
+Na primeira utilização poderá ser necessário descarregar ficheiros da Internet. Após um início manual são
+apresentados o progresso e o tempo restante estimado. A janela permanece oculta no início automático com o
+Windows.
 
-A janela de progresso só aparece durante a transferência de ficheiros necessários após um início manual. Fica
-oculta quando o Programador de Tarefas inicia o Pilox com /startup ou -startup. A reutilização de ficheiros
-guardados não apresenta a janela.
+### Usar o controlo de volume retro
 
-A janela apresenta o progresso total da transferência e uma estimativa do tempo restante. A barra completa
-permanece visível por instantes quando a preparação termina.
+Selecionado: controlo de volume original do Windows 7. Não selecionado: controlo do Windows 10. Requer a barra
+de tarefas compacta.
 
 ### Animar a seta dos ícones ocultos
 
@@ -130,9 +121,9 @@ mesmas Definições do Windows que Win+I.
 
 ## Explorador
 
-Menus de contexto imersivos do Windows 10 e a ocultação do título e ícone das janelas de pastas são opções
-independentes nas Definições. Ambas são guardadas; a ocultação está desativada por predefinição. Alterá-las
-não muda o modo da barra de tarefas.
+### Menus de contexto imersivos do Windows 10
+
+Usa menus de contexto ao estilo do Windows 10 para ficheiros e pastas.
 
 ### Ocultar ficheiros e pastas cujo nome começa por um ponto
 
@@ -140,8 +131,9 @@ Os nomes que começam por um ponto (como .git) são indicados como ocultos nas l
 não mudam. A escolha é guardada e começa ativada. Atualize a pasta após mudar a opção; mostrar ficheiros
 ocultos continua a revelar estes elementos.
 
-Aplica-se a aplicações gráficas que aceitam o hook, incluindo o Explorador. Consolas e processos protegidos
-podem ficar excluídos.
+### Ocultar título e ícone do Explorador
+
+Oculta o título e o ícone nas barras de título das janelas de pastas do Explorador.
 
 ## Geral
 
@@ -156,17 +148,15 @@ Unidos. A ajuda integrada funciona sem ligação à Internet.
 Quando esta opção está ativa, as definições e as posições das janelas são guardadas em
 %AppData%\FortSoft\Pilox\settings.xml. Caso contrário, são guardadas no registo do Windows.
 
-Após guardar o XML, a chave HKCU\SOFTWARE\FortSoft\Pilox é removida; guardar no registo remove o XML
-automático.
+### Importar XML… / Exportar XML…
 
-A gravação e a exportação usam UTF-8 com BOM. A importação aceita XML com ou sem BOM.
-
-A exportação guarda uma cópia das definições num ficheiro XML escolhido. A importação carrega e guarda as
-definições de um ficheiro XML.
+A exportação guarda e aplica primeiro as opções atuais e depois guarda uma cópia no ficheiro XML escolhido. A
+importação substitui as opções guardadas pelas definições de um ficheiro XML e aplica-as de imediato.
 
 ### Iniciar com o Windows
 
-Inicia o Pilox automaticamente ao iniciar sessão no Windows.
+Inicia o Pilox automaticamente ao iniciar sessão no Windows. Após mover o programa para outra pasta, volte a
+ativar o início automático.
 
 ### Avisar sobre alterações não guardadas
 
@@ -178,8 +168,11 @@ ativado por predefinição e pode ser desativado no separador Geral.
 F1 — Ajuda.
 
 Na Ajuda e em Acerca de, Ctrl+F abre a pesquisa, F3 e Shift+F3 procuram a correspondência seguinte e anterior,
-e Ctrl+P abre a impressão. O Windows 11 utiliza o novo diálogo de impressão do sistema. Fechar estes
-formulários mantém o Pilox em execução.
+e Ctrl+P abre a impressão. Fechar estes formulários mantém o Pilox em execução.
+
+Pesquisa no texto da janela atual de Ajuda ou Acerca de. Pode distinguir maiúsculas de minúsculas, procurar
+palavras inteiras, limitar correspondências ao início ou fim de uma linha, usar expressões regulares e
+pesquisar para trás.
 
 A pesquisa memoriza até 30 expressões e as respetivas opções durante a sessão atual.
 
@@ -193,13 +186,6 @@ Barra de tarefas; Menu Iniciar; Alt+Tab ao estilo do Windows 10; Menus de contex
 Opções disponíveis: Ocultar ficheiros e pastas cujo nome começa por um ponto; Sistema; Barras de título sem
 tema; Títulos Windows Basic; Títulos Windows Standard; Títulos Windows Classic; Ocultar título e ícone do
 Explorador.
-
-## Linha de comandos
-
-```text
-Pilox.exe /startup
-Pilox.exe -startup
-```
 
 ## Compilação
 

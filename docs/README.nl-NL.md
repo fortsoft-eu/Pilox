@@ -38,11 +38,11 @@ beginnen verbergen. Vensterweergave: Systeemstandaard.
 - **Algemeen:** Taal van toepassing; Instellingen opslaan in XML; Starten met Windows; Waarschuwen voor
   niet-opgeslagen wijzigingen; XML importeren…; XML exporteren…
 
-**Opslaan:** Slaat de keuzes op en sluit het venster voordat ze worden toegepast.
+**Opslaan:** Slaat de instellingen op, past ze toe en sluit het venster.
 
 **Annuleren:** Verwerpt wijzigingen die nog niet zijn toegepast.
 
-**Toepassen:** Slaat de keuzes op en houdt het venster open.
+**Toepassen:** Slaat de instellingen op, past ze toe en houdt het venster open.
 
 Fouten bij het toepassen verwijderen geen opgeslagen keuzes.
 
@@ -53,15 +53,11 @@ tabbladkoppen die niet passen, verschuift de koppen zonder het geselecteerde tab
 
 ### Alt+Tab in Windows 10-stijl
 
-Onafhankelijke Alt+Tab-vensterwisselaar met voorbeelden. De eerste inschakeling importeert de instellingen van
-ExplorerPatcher. Uitschakelen herstelt de vorige vensterwisselaar.
+Onafhankelijke Alt+Tab-vensterwisselaar met voorbeelden. Uitschakelen herstelt de vorige vensterwisselaar.
 
 ### Rechte vensterhoeken
 
-Pilox gebruikt de openbare DWM-API en een hook voor venstergebeurtenissen. Als een toepassing haar voorkeur
-opnieuw instelt, wordt dat bij de volgende controle om de seconde gecorrigeerd. Wijzigingen bestaan alleen in
-het geheugen; Windows-bestanden worden niet aangepast. Uitschakelen herstelt de eerdere voorkeuren van elk
-gewijzigd venster. Open de betrokken toepassingen opnieuw na geforceerd afsluiten.
+Vervangt afgeronde vensterhoeken door rechte hoeken.
 
 ### Vensterweergave
 
@@ -77,12 +73,7 @@ Classic-titelbalken wijzigen alleen titelbalken en kaders, niet de besturingsele
 ### Windows Basic-titelbalken
 
 Windows Basic slaat consolevensters (PowerShell en Opdrachtprompt), Windows Terminal, UWP/WinUI-vensters en
-vensters zonder standaardtitelbalk over. Mapvensters van Verkenner blijven uitgesloten. Rechte hoeken blijven
-ook op deze vensters van toepassing.
-
-Deze optie schakelt DWM-weergave van randen uit en dwingt de basisrand van het systeem af. Stijlen van
-besturingselementen en inhoud die toepassingen zelf tekenen blijven ongewijzigd. Uitschakelen of Pilox
-afsluiten herstelt de eerdere randweergave.
+vensters zonder standaardtitelbalk over. Mapvensters van Verkenner blijven uitgesloten.
 
 ### Titelbalken zonder thema
 
@@ -90,18 +81,17 @@ Wijzigt alleen titelbalken en vensterranden. De besturingselementen in de venste
 
 ## Taakbalk
 
-Windows 11-taakbalk met knoppen van 30 DIP en pictogrammen van 16 DIP. De eerste activering downloadt
-bijpassende symbolen van Microsoft. Uitschakelen of afsluiten herstelt de oorspronkelijke indeling.
+Maakt de taakbalk van Windows 11 compacter. Uitschakelen of afsluiten herstelt de oorspronkelijke indeling.
 Vereist Windows 11 x64.
 
-**De volumeregeling in retrostijl gebruiken** (Compacte taakbalk): `[x] Windows 7`; `[ ] Windows 10`.
+Bij het eerste gebruik moeten mogelijk bestanden van internet worden gedownload. Na handmatig starten worden
+de voortgang en de geschatte resterende tijd getoond. Het venster blijft verborgen bij automatisch starten met
+Windows.
 
-Een voortgangsvenster verschijnt alleen wanneer vereiste bestanden na een handmatige start worden gedownload.
-Het blijft verborgen wanneer Taakplanner Pilox start met /startup of -startup. Bij hergebruik van opgeslagen
-bestanden verschijnt het venster niet.
+### De volumeregeling in retrostijl gebruiken
 
-Het venster toont de totale downloadvoortgang en een schatting van de resterende tijd. De volle voortgangsbalk
-blijft kort zichtbaar wanneer de voorbereiding is voltooid.
+Aangevinkt: de oorspronkelijke volumeregeling van Windows 7. Niet aangevinkt: de regeling van Windows 10.
+Vereist de compacte taakbalk.
 
 ### Pijl voor verborgen pictogrammen animeren
 
@@ -131,9 +121,9 @@ knop opent dezelfde Windows-instellingen als Win+I.
 
 ## Verkenner
 
-Immersieve contextmenu’s van Windows 10 en het verbergen van titels en pictogrammen van mapvensters zijn
-aparte opties in Instellingen. Beide worden opgeslagen; verbergen staat standaard uit. Wijzigingen schakelen
-de taakbalkmodus niet om.
+### Immersieve contextmenu’s van Windows 10
+
+Gebruikt contextmenu’s in Windows 10-stijl voor bestanden en mappen.
 
 ### Bestanden en mappen die met een punt beginnen verbergen
 
@@ -141,8 +131,9 @@ Namen die met een punt beginnen (zoals .git) worden in mappenlijsten als verborg
 blijven ongewijzigd. De keuze wordt opgeslagen en is aanvankelijk ingeschakeld. Vernieuw de map na het
 wijzigen; verborgen bestanden weergeven maakt deze items nog steeds zichtbaar.
 
-Geldt voor grafische apps die de hook toelaten, waaronder Verkenner. Consoles en beschermde processen kunnen
-zijn uitgesloten.
+### Titel en pictogram van Verkenner verbergen
+
+Verbergt de titel en het pictogram in de titelbalken van mapvensters van Verkenner.
 
 ## Algemeen
 
@@ -157,17 +148,15 @@ alternatief. De ingebouwde help werkt offline.
 Als deze optie is ingeschakeld, worden instellingen en vensterposities opgeslagen in
 %AppData%\FortSoft\Pilox\settings.xml. Anders worden ze opgeslagen in het Windows-register.
 
-Na XML-opslag wordt HKCU\SOFTWARE\FortSoft\Pilox verwijderd; opslag in het register verwijdert de automatische
-XML.
+### XML importeren… / XML exporteren…
 
-Opslaan en exporteren gebruiken UTF-8 met BOM. Importeren accepteert XML met of zonder BOM.
-
-Exporteren bewaart een kopie van de instellingen in een gekozen XML-bestand. Importeren laadt en bewaart
-instellingen uit een XML-bestand.
+Export slaat eerst de huidige keuzes op en past ze toe, en slaat daarna een kopie op in het gekozen
+XML-bestand. Import vervangt de opgeslagen keuzes door instellingen uit een XML-bestand en past ze direct toe.
 
 ### Starten met Windows
 
-Start Pilox automatisch wanneer u zich aanmeldt bij Windows.
+Start Pilox automatisch wanneer u zich aanmeldt bij Windows. Schakel automatisch starten opnieuw in nadat u
+het programma naar een andere map hebt verplaatst.
 
 ### Waarschuwen voor niet-opgeslagen wijzigingen
 
@@ -179,8 +168,11 @@ waarschuwing is standaard ingeschakeld en kan worden uitgezet op het tabblad Alg
 F1 — Help.
 
 In Help en Over opent Ctrl+F de zoekfunctie, zoeken F3 en Shift+F3 de volgende en vorige overeenkomst en opent
-Ctrl+P het afdrukken. Windows 11 gebruikt het nieuwe systeemdialoogvenster voor afdrukken. Na het sluiten van
-deze formulieren blijft Pilox actief.
+Ctrl+P het afdrukken. Na het sluiten van deze formulieren blijft Pilox actief.
+
+Doorzoekt de tekst in het huidige Help- of Over-venster. U kunt hoofdletters onderscheiden, hele woorden
+zoeken, overeenkomsten tot het begin of einde van een regel beperken, reguliere expressies gebruiken en
+achteruit zoeken.
 
 Zoeken onthoudt maximaal 30 expressies en hun zoekopties voor de huidige sessie.
 
@@ -194,13 +186,6 @@ Startmenu; Alt+Tab in Windows 10-stijl; Immersieve contextmenu’s van Windows 1
 en mappen die met een punt beginnen verbergen; Systeemstandaard; Titelbalken zonder thema; Windows
 Basic-titelbalken; Windows Standard-titelbalken; Windows Classic-titelbalken; Titel en pictogram van Verkenner
 verbergen.
-
-## Opdrachtregel
-
-```text
-Pilox.exe /startup
-Pilox.exe -startup
-```
 
 ## Bouwen
 

@@ -21,11 +21,12 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.1.0.0
  */
 
 #include "StartupRegistration.h"
 #include <taskschd.h>
+#include <shellapi.h>
 #include <sddl.h>
 #include <comdef.h>
 #include <wrl/client.h>
@@ -82,6 +83,38 @@ static HRESULT ConnectStartupService(ComPtr<ITaskService>& service, ComPtr<ITask
     return result;
 }
 
+/// Reads approved startup switches in either order without replacing the saved all-options mode.
+static HRESULT ReadStartupArguments(IExecAction* execution, bool& automatic, bool& allOptions) {
+    automatic = false;
+    allOptions = false;
+    _bstr_t arguments;
+    HRESULT result = execution->get_Arguments(arguments.GetAddress());
+    if (FAILED(result)) {
+        return result;
+    }
+    const wchar_t* value = arguments.length() ? static_cast<const wchar_t*>(arguments) : L"";
+    std::wstring command = L"Pilox.exe ";
+    command += value;
+    int count = 0;
+    wchar_t** values = CommandLineToArgvW(command.c_str(), &count);
+    if (!values) {
+        return HRESULT_FROM_WIN32(GetLastError());
+    }
+    bool supported = true;
+    for (int index = 1; index < count; ++index) {
+        if (_wcsicmp(values[index], L"/startup") == 0 || _wcsicmp(values[index], L"-startup") == 0) {
+            automatic = true;
+        } else if (_wcsicmp(values[index], L"/all") == 0 || _wcsicmp(values[index], L"-all") == 0) {
+            allOptions = true;
+        } else {
+            supported = false;
+        }
+    }
+    LocalFree(values);
+    automatic = automatic && supported;
+    return S_OK;
+}
+
 /// Reads startup registration and reconciles the registered executable path.
 HRESULT StartupRegistration::Read(bool& enabled, bool* pathChanged) const {
     enabled = false;
@@ -102,12 +135,12 @@ HRESULT StartupRegistration::Read(bool& enabled, bool* pathChanged) const {
 }
 
 /// Creates or removes the application's startup registration.
-HRESULT StartupRegistration::SetEnabled(bool enabled) const {
+HRESULT StartupRegistration::SetEnabled(bool enabled, bool allOptions) const {
     HRESULT initialized = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
     if (FAILED(initialized)) {
         return initialized;
     }
-    HRESULT result = WriteTask(enabled);
+    HRESULT result = WriteTask(enabled, allOptions);
     CoUninitialize();
     return result;
 }
@@ -160,17 +193,11 @@ HRESULT StartupRegistration::ReadTask(bool& enabled, bool& pathChanged) const {
             if (path.length() && _wcsicmp(path, executable.c_str()) == 0) {
                 enabled = active != VARIANT_FALSE;
                 if (enabled) {
-                    _bstr_t arguments;
-                    result = execution->get_Arguments(arguments.GetAddress());
-                    if (SUCCEEDED(result)) {
-                        const wchar_t* value = arguments.length()
-                            ? static_cast<const wchar_t*>(arguments)
-                            : L"";
-                        bool automatic = _wcsicmp(value, L"/startup") == 0
-                            || _wcsicmp(value, L"-startup") == 0;
-                        if (!automatic) {
-                            result = WriteTask(true);
-                        }
+                    bool automatic = false;
+                    bool allOptions = false;
+                    result = ReadStartupArguments(execution.Get(), automatic, allOptions);
+                    if (SUCCEEDED(result) && !automatic) {
+                        result = WriteTask(true, allOptions);
                     }
                 }
             } else {
@@ -187,8 +214,8 @@ HRESULT StartupRegistration::ReadTask(bool& enabled, bool& pathChanged) const {
     }
 }
 
-/// Creates or removes the elevated current-user logon task using the approved /startup marker.
-HRESULT StartupRegistration::WriteTask(bool enabled) const {
+/// Creates or removes the elevated logon task with canonical /startup and optional /all arguments.
+HRESULT StartupRegistration::WriteTask(bool enabled, bool allOptions) const {
     try {
         std::wstring account;
         std::wstring name;
@@ -219,7 +246,7 @@ HRESULT StartupRegistration::WriteTask(bool enabled) const {
         ComPtr<IRegisteredTask> registered;
         _bstr_t user(account.c_str());
         _bstr_t path(executable.c_str());
-        _bstr_t arguments(L"/startup");
+        _bstr_t arguments(allOptions ? L"/startup /all" : L"/startup");
         _bstr_t unlimited(L"PT0S");
         _variant_t userId(user);
         _variant_t empty;

@@ -36,11 +36,11 @@ verkstika; Þétt upphafsvalmynd; Yfirgripsmiklar samhengisvalmyndir Windows 10;
 - **Almennt:** Tungumál forrits; Vista stillingar á XML-sniði; Ræsa með Windows; Vara við óvistuðum
   breytingum; Flytja inn XML…; Flytja út XML…
 
-**Vista:** Vistar val og lokar glugganum áður en það er virkjað.
+**Vista:** Vistar og virkjar stillingarnar og lokar glugganum.
 
 **Hætta við:** Hendir breytingum sem hafa ekki verið virkjaðar.
 
-**Nota:** Vistar val og heldur glugganum opnum.
+**Nota:** Vistar og virkjar stillingarnar og heldur glugganum opnum.
 
 Villa við virkjun eyðir ekki vistuðu vali.
 
@@ -51,15 +51,11 @@ flettir hausunum án þess að skipta um valinn flipa.
 
 ### Alt+Tab í stíl Windows 10
 
-Sjálfstæður Alt+Tab-gluggaskiptir með forskoðun glugga. Við fyrstu virkjun eru stillingar gluggaskiptis
-ExplorerPatcher fluttar inn. Afvirkjun endurheimtir fyrri gluggaskipti.
+Sjálfstæður Alt+Tab-gluggaskiptir með forskoðun glugga. Afvirkjun endurheimtir fyrri gluggaskipti.
 
 ### Rétt horn á gluggum
 
-Pilox notar opinbert DWM-forritaskil og krók fyrir gluggaviðburði. Stilling sem forrit endurstillir er
-leiðrétt við næstu athugun á einnar sekúndu fresti. Breytingar eru aðeins í minni; Windows-skrám er ekki
-breytt. Þegar slökkt er á eiginleikanum eru fyrri stillingar endurheimtar. Eftir þvingaða lokun skal opna
-viðkomandi forrit aftur.
+Breytir ávölum gluggahornum í rétt horn.
 
 ### Útlit glugga
 
@@ -75,12 +71,7 @@ Windows Classic titilstikur breyta aðeins titilstikum og römmum, ekki stýring
 ### Windows Basic titilstikur
 
 Windows Basic sleppir stjórnborðsgluggum (PowerShell og Command Prompt), Windows Terminal, UWP/WinUI-gluggum
-og gluggum án venjulegrar titilstiku. Möppugluggar File Explorer eru áfram undanskildir. Hvöss horn eiga enn
-við þessa glugga.
-
-Valkosturinn slekkur á teikningu ramma í DWM og þvingar grunnramma kerfisins. Stílar stýringa og efni sem
-forrit teikna breytast ekki. Þegar slökkt er á valkostinum eða Pilox lokað er fyrra teikniástand ramma
-endurheimt.
+og gluggum án venjulegrar titilstiku. Möppugluggar File Explorer eru áfram undanskildir.
 
 ### Titilstikur án þema
 
@@ -88,17 +79,14 @@ Breytir aðeins titilstikum og gluggarömmum. Stýringar innan glugganna haldast
 
 ## Verkstika
 
-Verkstika Windows 11 með 30 DIP hnöppum og 16 DIP táknum. Við fyrstu virkjun eru samsvarandi
-villuleitartákn sótt frá Microsoft. Slökkt er á breytingunum við afvirkjun eða lokun. Krefst Windows 11
-x64.
+Gerir verkstiku Windows 11 þéttari. Slökkt er á breytingunum við afvirkjun eða lokun. Krefst Windows 11 x64.
 
-**Nota hljóðstyrkstýringu í retróstíl** (Þétt verkstika): `[x] Windows 7`; `[ ] Windows 10`.
+Við fyrstu notkun gæti þurft að sækja skrár af internetinu. Eftir handvirka ræsingu birtist framvinda
+niðurhals og áætlaður tími sem eftir er. Glugginn er falinn þegar forritið ræsist sjálfkrafa með Windows.
 
-Framvindugluggi birtist aðeins þegar nauðsynlegar skrár eru sóttar eftir handvirka ræsingu. Hann er falinn
-þegar Verkefnaáætlun ræsir Pilox með /startup eða -startup. Endurnýting vistaðra skráa birtir ekki gluggann.
+### Nota hljóðstyrkstýringu í retróstíl
 
-Glugginn sýnir heildarframvindu niðurhals og áætlaðan tíma sem eftir er. Full framvindustika birtist stutta
-stund þegar undirbúningi er lokið.
+Valið: upprunaleg hljóðstyrksstýring Windows 7. Óvalið: stýring Windows 10. Krefst þéttrar verkstiku.
 
 ### Hreyfa ör falinna tákna
 
@@ -128,8 +116,9 @@ sömu Windows-stillingar og Win+I.
 
 ## Skráasafn
 
-Yfirgripsmiklar samhengisvalmyndir Windows 10 og faldir titlar og tákn möppuglugga eru aðskildir valkostir í
-stillingum. Báðir vistast; felun er sjálfgefið óvirk. Breyting þeirra skiptir ekki um ham verkstikunnar.
+### Yfirgripsmiklar samhengisvalmyndir Windows 10
+
+Notar samhengisvalmyndir í Windows 10-stíl fyrir skrár og möppur.
 
 ### Fela skrár og möppur sem byrja á punkti
 
@@ -137,8 +126,9 @@ Nöfn sem byrja á punkti (eins og .git) eru merkt falin í skráalista. Eiginle
 er vistað og er virkt í upphafi. Endurnýjaðu möppuna eftir breytingu; birting falinna skráa sýnir þessi atriði
 áfram.
 
-Á við um myndræn forrit sem leyfa hook, þar á meðal File Explorer. Stjórnborðsforrit og varin ferli geta verið
-undanskilin.
+### Fela titil og tákn í File Explorer
+
+Felur titil og tákn á titilstikum möppuglugga Skráarkönnuðar.
 
 ## Almennt
 
@@ -152,16 +142,15 @@ notað tungumál Windows-viðmótsins eða bandarísk enska. Innbyggð hjálp vi
 Þegar þessi valkostur er virkur eru stillingar og staðsetningar glugga vistaðar í
 %AppData%\FortSoft\Pilox\settings.xml. Annars eru þær vistaðar í Windows-skrásetningunni.
 
-Þegar XML hefur verið vistað er HKCU\SOFTWARE\FortSoft\Pilox fjarlægður; vistun í skrásetningu fjarlægir
-sjálfvirku XML-skrána.
+### Flytja inn XML… / Flytja út XML…
 
-Vistun og útflutningur nota UTF-8 með BOM. Innflutningur samþykkir XML með eða án BOM.
-
-Útflutningur vistar afrit af stillingum í valda XML-skrá. Innflutningur les og vistar stillingar úr XML-skrá.
+Útflutningur vistar og virkjar fyrst núverandi val og vistar síðan afrit í valda XML-skrá. Innflutningur
+skiptir vistuðum valkostum út fyrir stillingar úr XML-skrá og virkjar þær strax.
 
 ### Ræsa með Windows
 
-Ræsir Pilox sjálfkrafa þegar þú skráir þig inn í Windows.
+Ræsir Pilox sjálfkrafa þegar þú skráir þig inn í Windows. Virkjaðu sjálfvirka ræsingu aftur ef þú færir
+forritið í aðra möppu.
 
 ### Vara við óvistuðum breytingum
 
@@ -172,8 +161,11 @@ virk og hægt er að slökkva á henni á flipanum Almennt.
 
 F1 — Hjálp.
 
-Í Hjálp og Um opnar Ctrl+F leit, F3 og Shift+F3 finna næstu og fyrri samsvörun og Ctrl+P opnar prentun.
-Windows 11 notar nýjan prentglugga kerfisins. Pilox heldur áfram að keyra þegar þessum gluggum er lokað.
+Í Hjálp og Um opnar Ctrl+F leit, F3 og Shift+F3 finna næstu og fyrri samsvörun og Ctrl+P opnar prentun. Pilox
+heldur áfram að keyra þegar þessum gluggum er lokað.
+
+Leitar í texta núverandi Hjálpar- eða Um-glugga. Hægt er að greina á milli há- og lágstafa, leita að heilum
+orðum, takmarka samsvörun við upphaf eða enda línu, nota reglulegar segðir og leita afturábak.
 
 Leit geymir allt að 30 leitarskilyrði og tilheyrandi leitarvalkosti á meðan núverandi lota stendur yfir.
 
@@ -186,13 +178,6 @@ Windows 8 / 8.1 / 10; Windows Server 2012 / 2012 R2 — ótiltækir valkostir: R
 Upphafsvalmynd; Alt+Tab í stíl Windows 10; Yfirgripsmiklar samhengisvalmyndir Windows 10. Tiltækir valkostir:
 Fela skrár og möppur sem byrja á punkti; Kerfissjálfgefið; Titilstikur án þema; Windows Basic titilstikur;
 Windows Standard titilstikur; Windows Classic titilstikur; Fela titil og tákn í File Explorer.
-
-## Skipanalína
-
-```text
-Pilox.exe /startup
-Pilox.exe -startup
-```
 
 ## Smíði
 

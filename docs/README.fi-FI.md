@@ -22,9 +22,9 @@ painikkeella.
 
 Asetukset · Ohje · Tietoja · Lopeta
 
-Windows 11: Alt+Tab Windows 10 -tyyliin; Suorakulmaiset ikkunankulmat; Tiivis tehtäväpalkki; Kompakti
-Käynnistä-valikko; Windows 10:n immersiiviset pikavalikot; Piilota pisteellä alkavat tiedostot ja kansiot.
-Ikkunoiden ulkoasu: Järjestelmä.
+Windows 11:ssä oletuksena käytössä olevat asetukset: Alt+Tab Windows 10 -tyyliin; Suorakulmaiset
+ikkunankulmat; Tiivis tehtäväpalkki; Kompakti Käynnistä-valikko; Windows 10:n immersiiviset pikavalikot;
+Piilota pisteellä alkavat tiedostot ja kansiot. Ikkunoiden ulkoasu: Järjestelmä.
 
 ## Asetukset
 
@@ -38,11 +38,11 @@ Ikkunoiden ulkoasu: Järjestelmä.
 - **Yleiset:** Sovelluksen kieli; Tallenna asetukset XML-muodossa; Käynnistä Windowsin mukana; Varoita
   tallentamattomista muutoksista; Tuo XML…; Vie XML…
 
-**Tallenna:** Tallentaa valinnat ja sulkee ikkunan ennen käyttöönottoa.
+**Tallenna:** Tallentaa ja ottaa asetukset käyttöön sekä sulkee ikkunan.
 
 **Peruuta:** Hylkää muutokset, joita ei ole vielä otettu käyttöön.
 
-**Käytä:** Tallentaa valinnat ja jättää ikkunan auki.
+**Käytä:** Tallentaa ja ottaa asetukset käyttöön sekä jättää ikkunan auki.
 
 Käyttöönoton virheet eivät poista tallennettuja valintoja.
 
@@ -53,15 +53,12 @@ ylittäviä välilehtien otsakkeita muuttamatta valittua välilehteä.
 
 ### Alt+Tab Windows 10 -tyyliin
 
-Erillinen Alt+Tab-ikkunanvaihtaja esikatselukuvilla. Ensimmäinen käyttöönotto tuo ExplorerPatcherin
-ikkunanvaihtajan asetukset. Poistaminen käytöstä palauttaa edellisen ikkunanvaihtajan.
+Erillinen Alt+Tab-ikkunanvaihtaja esikatselukuvilla. Poistaminen käytöstä palauttaa edellisen
+ikkunanvaihtajan.
 
 ### Suorakulmaiset ikkunankulmat
 
-Pilox käyttää julkista DWM-rajapintaa ja ikkunatapahtumien koukkua. Sovelluksen palauttama asetus korjataan
-seuraavassa, sekunnin välein tehtävässä tarkistuksessa. Muutokset ovat vain muistissa; Windows-tiedostoja ei
-muuteta. Käytöstä poistaminen palauttaa kunkin muutetun ikkunan aiemman asetuksen. Avaa sovellukset uudelleen
-pakotetun lopetuksen jälkeen.
+Muuttaa pyöristetyt ikkunankulmat suorakulmaisiksi.
 
 ### Ikkunoiden ulkoasu
 
@@ -77,12 +74,7 @@ Classic -otsikot muuttavat vain otsikkopalkkeja ja kehyksiä, eivät ikkunoiden 
 ### Windows Basic -otsikot
 
 Windows Basic ohittaa konsoli-ikkunat (PowerShell ja komentokehote), Windows Terminalin, UWP/WinUI-ikkunat ja
-ikkunat ilman tavallista otsikkopalkkia. Resurssienhallinnan kansioikkunat ohitetaan edelleen. Terävät kulmat
-koskevat yhä myös näitä ikkunoita.
-
-Asetus poistaa DWM:n kehysten piirtämisen käytöstä ja pakottaa järjestelmän peruskehyksen. Ohjausobjektien
-tyylit ja sovellusten piirtämä sisältö eivät muutu. Asetuksen poistaminen käytöstä tai Piloxin sulkeminen
-palauttaa aiemman kehysten piirtotilan.
+ikkunat ilman tavallista otsikkopalkkia. Resurssienhallinnan kansioikkunat ohitetaan edelleen.
 
 ### Otsikkopalkit ilman teemaa
 
@@ -90,18 +82,17 @@ Muuttaa vain otsikkopalkkeja ja ikkunoiden kehyksiä. Ikkunoiden sisäiset ohjai
 
 ## Tehtäväpalkki
 
-Windows 11:n tehtäväpalkki: 30 DIP:n painikkeet ja 16 DIP:n kuvakkeet. Ensimmäinen käyttöönotto lataa
-vastaavat symbolit Microsoftilta. Poistaminen käytöstä tai sulkeminen palauttaa alkuperäisen asettelun.
-Vaatii Windows 11 x64:n.
+Tekee Windows 11:n tehtäväpalkista pienemmän. Poistaminen käytöstä tai sulkeminen palauttaa alkuperäisen
+asettelun. Vaatii Windows 11 x64:n.
 
-**Käytä retrotyylistä äänenvoimakkuuden säädintä** (Tiivis tehtäväpalkki): `[x] Windows 7`; `[ ] Windows 10`.
+Ensimmäisellä käyttökerralla tarvittavia tiedostoja on ehkä ladattava internetistä. Manuaalisen käynnistyksen
+jälkeen näytetään latauksen edistyminen ja arvioitu jäljellä oleva aika. Ikkuna ei näy automaattisessa
+käynnistyksessä Windowsin kanssa.
 
-Edistymisikkuna näkyy vain tarvittavien tiedostojen lataamisen aikana manuaalisen käynnistyksen jälkeen. Se
-pysyy piilossa, kun Tehtävien ajoitus käynnistää Piloxin valitsimella /startup tai -startup. Tallennettujen
-tiedostojen käyttö ei avaa ikkunaa.
+### Käytä retrotyylistä äänenvoimakkuuden säädintä
 
-Ikkuna näyttää latauksen kokonaisedistymisen ja arvion jäljellä olevasta ajasta. Täysi edistymispalkki näkyy
-hetken valmistelun päätyttyä.
+Valittu: alkuperäinen Windows 7:n äänenvoimakkuussäädin. Ei valittu: Windows 10:n säädin. Edellyttää tiivistä
+tehtäväpalkkia.
 
 ### Animoi piilotettujen kuvakkeiden nuoli
 
@@ -132,9 +123,9 @@ sarakkeessa. Se avaa samat Windowsin asetukset kuin Win+I.
 
 ## Resurssienhallinta
 
-Windows 10:n immersiiviset pikavalikot ja kansioikkunoiden otsikoiden ja kuvakkeiden piilotus ovat erillisiä
-asetuksia. Molemmat tallennetaan; piilotus on oletuksena pois käytöstä. Niiden muuttaminen ei vaihda
-tehtäväpalkin tilaa.
+### Windows 10:n immersiiviset pikavalikot
+
+Käyttää Windows 10 -tyylisiä pikavalikoita tiedostoille ja kansioille.
 
 ### Piilota pisteellä alkavat tiedostot ja kansiot
 
@@ -142,8 +133,9 @@ Pisteellä alkavat nimet (kuten .git) ilmoitetaan hakemistoluetteloissa piilotet
 muutu. Valinta tallennetaan ja on aluksi käytössä. Päivitä kansio vaihdon jälkeen; piilotettujen tiedostojen
 näyttäminen näyttää nämäkin kohteet.
 
-Koskee hookin hyväksyviä graafisia sovelluksia, myös Resurssienhallintaa. Konsolit ja suojatut prosessit
-voivat jäädä ulkopuolelle.
+### Piilota Resurssienhallinnan nimi ja kuvake
+
+Piilottaa otsikon ja kuvakkeen Resurssienhallinnan kansioikkunoiden otsikkopalkeista.
 
 ## Yleiset
 
@@ -158,18 +150,15 @@ ilman verkkoyhteyttä.
 Kun asetus on käytössä, asetukset ja ikkunoiden sijainnit tallennetaan tiedostoon
 %AppData%\FortSoft\Pilox\settings.xml. Muussa tapauksessa ne tallennetaan Windowsin rekisteriin.
 
-XML-tallennuksen jälkeen HKCU\SOFTWARE\FortSoft\Pilox poistetaan; rekisteriin tallentaminen poistaa
-automaattisen XML-tiedoston.
+### Tuo XML… / Vie XML…
 
-Tallennus ja vienti käyttävät UTF-8-koodausta ja BOM-merkkiä. Tuonti hyväksyy XML:n BOM-merkillä tai ilman
-sitä.
-
-Vienti tallentaa asetusten kopion valitsemaasi XML-tiedostoon. Tuonti lataa ja tallentaa asetukset
-XML-tiedostosta.
+Vienti tallentaa ja ottaa ensin nykyiset valinnat käyttöön ja tallentaa sitten niiden kopion valittuun
+XML-tiedostoon. Tuonti korvaa tallennetut valinnat XML-tiedoston asetuksilla ja ottaa ne heti käyttöön.
 
 ### Käynnistä Windowsin mukana
 
-Käynnistää Piloxin automaattisesti, kun kirjaudut Windowsiin.
+Käynnistää Piloxin automaattisesti, kun kirjaudut Windowsiin. Jos siirrät ohjelman toiseen kansioon, ota
+automaattinen käynnistys uudelleen käyttöön.
 
 ### Varoita tallentamattomista muutoksista
 
@@ -181,8 +170,10 @@ oletuksena käytössä, ja sen voi poistaa käytöstä Yleiset-välilehdellä.
 F1 — Ohje.
 
 Ohje- ja Tietoja-ikkunoissa Ctrl+F avaa haun, F3 ja Vaihto+F3 etsivät seuraavan ja edellisen osuman ja Ctrl+P
-avaa tulostuksen. Windows 11 käyttää järjestelmän uutta tulostusikkunaa. Näiden ikkunoiden sulkeminen ei sulje
-Piloxia.
+avaa tulostuksen. Näiden ikkunoiden sulkeminen ei sulje Piloxia.
+
+Hakee tekstiä nykyisestä Ohje- tai Tietoja-ikkunasta. Voit erottaa kirjainkoon, hakea kokonaisia sanoja,
+rajata osumat rivin alkuun tai loppuun, käyttää säännöllisiä lausekkeita ja hakea taaksepäin.
 
 Haku muistaa enintään 30 lauseketta ja niiden hakuasetukset nykyisen istunnon ajan.
 
@@ -196,13 +187,6 @@ ikkunankulmat; Tehtäväpalkki; Käynnistä-valikko; Alt+Tab Windows 10 -tyyliin
 pikavalikot. Käytettävissä olevat asetukset: Piilota pisteellä alkavat tiedostot ja kansiot; Järjestelmä;
 Otsikkopalkit ilman teemaa; Windows Basic -otsikot; Windows Standard -otsikot; Windows Classic -otsikot;
 Piilota Resurssienhallinnan nimi ja kuvake.
-
-## Komentorivi
-
-```text
-Pilox.exe /startup
-Pilox.exe -startup
-```
 
 ## Kääntäminen
 

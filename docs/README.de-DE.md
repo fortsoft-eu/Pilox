@@ -37,11 +37,11 @@ ausblenden. Fensterdarstellung: Systemstandard.
 - **Allgemein:** Anwendungssprache; Einstellungen in XML speichern; Mit Windows starten; Vor ungespeicherten
   Änderungen warnen; XML importieren…; XML exportieren…
 
-**Speichern:** Speichert die Auswahl und schließt das Fenster vor der Aktivierung.
+**Speichern:** Speichert und übernimmt die Einstellungen und schließt das Fenster.
 
 **Abbrechen:** Verwirft noch nicht angewendete Änderungen.
 
-**Übernehmen:** Speichert die Auswahl und lässt das Fenster geöffnet.
+**Übernehmen:** Speichert und übernimmt die Einstellungen und lässt das Fenster geöffnet.
 
 Aktivierungsfehler löschen keine gespeicherte Auswahl.
 
@@ -52,15 +52,12 @@ Die gewählte Registerkarte und der Fensterzustand werden im gewählten Speicher
 
 ### Alt+Tab im Stil von Windows 10
 
-Unabhängiger Alt+Tab-Fensterwechsler mit Vorschauen. Beim ersten Einschalten werden die Einstellungen von
-ExplorerPatcher übernommen. Ausschalten stellt den vorherigen Fensterwechsler wieder her.
+Unabhängiger Alt+Tab-Fensterwechsler mit Vorschauen. Ausschalten stellt den vorherigen Fensterwechsler wieder
+her.
 
 ### Eckige Fenster
 
-Pilox verwendet die öffentliche DWM-API und einen Fensterereignis-Hook. Setzt eine Anwendung ihre Einstellung
-zurück, wird sie bei der nächsten sekündlichen Prüfung erneut angewendet. Änderungen bestehen nur im
-Arbeitsspeicher; Windows-Dateien werden nicht verändert. Beim Ausschalten werden die vorherigen Einstellungen
-wiederhergestellt. Öffnen Sie nach einem erzwungenen Abbruch die betroffenen Anwendungen erneut.
+Ersetzt abgerundete Fensterecken durch eckige.
 
 ### Fensterdarstellung
 
@@ -77,12 +74,7 @@ Steuerelemente im Fenster.
 ### Windows-Basic-Titelleisten
 
 Windows Basic lässt Konsolenfenster (PowerShell und Eingabeaufforderung), Windows Terminal, UWP/WinUI-Fenster
-und Fenster ohne Standardtitelleiste unverändert. Explorer-Ordnerfenster bleiben ausgenommen. Eckige
-Fensterecken gelten weiterhin auch für diese Fenster.
-
-Die Option deaktiviert die Rahmendarstellung durch DWM und erzwingt den einfachen Systemrahmen. Steuerelemente
-und von Anwendungen gezeichnete Inhalte bleiben unverändert. Beim Deaktivieren oder Beenden von Pilox wird der
-vorherige Darstellungszustand wiederhergestellt.
+und Fenster ohne Standardtitelleiste unverändert. Explorer-Ordnerfenster bleiben ausgenommen.
 
 ### Titelleisten ohne Design
 
@@ -90,18 +82,17 @@ vorherige Darstellungszustand wiederhergestellt.
 
 ## Taskleiste
 
-Windows-11-Taskleiste mit 30-DIP-Schaltflächen und 16-DIP-Symbolen. Beim ersten Aktivieren werden
-passende Symbole von Microsoft geladen. Ausschalten oder Beenden stellt das ursprüngliche Layout wieder
+Macht die Taskleiste von Windows 11 kompakter. Ausschalten oder Beenden stellt das ursprüngliche Layout wieder
 her. Erfordert Windows 11 x64.
 
-**Retro-Lautstärkeregelung verwenden** (Kompakte Taskleiste): `[x] Windows 7`; `[ ] Windows 10`.
+Bei der ersten Verwendung müssen gegebenenfalls benötigte Dateien aus dem Internet heruntergeladen werden.
+Nach einem manuellen Start werden Downloadfortschritt und geschätzte Restzeit angezeigt. Beim automatischen
+Start mit Windows bleibt das Fenster verborgen.
 
-Ein Fortschrittsfenster erscheint nur beim Herunterladen benötigter Dateien nach einem manuellen Start. Beim
-Start durch die Aufgabenplanung mit /startup oder -startup bleibt es verborgen. Beim Verwenden gespeicherter
-Dateien erscheint es nicht.
+### Retro-Lautstärkeregelung verwenden
 
-Das Fenster zeigt den gesamten Downloadfortschritt und die geschätzte verbleibende Zeit. Nach Abschluss der
-Vorbereitung bleibt der volle Fortschrittsbalken kurz sichtbar.
+Aktiviert: ursprünglicher Lautstärkeregler von Windows 7. Deaktiviert: Regler von Windows 10. Erfordert die
+kompakte Taskleiste.
 
 ### Pfeil für ausgeblendete Symbole animieren
 
@@ -131,9 +122,9 @@ kompakten Startmenüs. Sie öffnet dieselben Windows-Einstellungen wie Win+I.
 
 ## Explorer
 
-Immersive Windows-10-Kontextmenüs und das Ausblenden von Titel und Symbol der Ordnerfenster sind separate
-Optionen in den Einstellungen. Beide werden gespeichert; Titel und Symbol bleiben standardmäßig sichtbar.
-Änderungen dieser Optionen wechseln den Taskleistenmodus nicht.
+### Immersive Windows-10-Kontextmenüs
+
+Verwendet Kontextmenüs im Stil von Windows 10 für Dateien und Ordner.
 
 ### Dateien und Ordner mit führendem Punkt ausblenden
 
@@ -141,8 +132,9 @@ Namen mit führendem Punkt (z. B. .git) werden in Verzeichnislisten als versteck
 Datenträger bleiben unverändert. Die Auswahl wird gespeichert und ist anfangs aktiviert. Aktualisieren Sie
 danach den Ordner; die Anzeige versteckter Dateien macht die Einträge wieder sichtbar.
 
-Gilt für grafische Anwendungen, die den Hook zulassen, einschließlich Explorer. Konsolenprogramme und
-geschützte Prozesse können ausgenommen sein.
+### Explorer-Titel und -Symbol ausblenden
+
+Blendet Titel und Symbol in den Titelleisten der Explorer-Ordnerfenster aus.
 
 ## Allgemein
 
@@ -157,17 +149,16 @@ eingebettete Hilfe funktioniert ohne Internetverbindung.
 Bei aktivierter Option werden Einstellungen und Fensterpositionen in %AppData%\FortSoft\Pilox\settings.xml
 gespeichert. Andernfalls werden sie in der Windows-Registrierung gespeichert.
 
-XML-Speicherung entfernt HKCU\SOFTWARE\FortSoft\Pilox, Registrierungsspeicherung entfernt das automatische
-XML.
+### XML importieren… / XML exportieren…
 
-Speichern und Export verwenden UTF-8 mit BOM. Der Import akzeptiert XML mit oder ohne BOM.
-
-Der Export sichert die Einstellungen in einer gewählten XML-Datei. Der Import lädt und speichert Einstellungen
-aus einer XML-Datei.
+Der Export speichert und übernimmt zunächst die aktuelle Auswahl und sichert dann eine Kopie in der gewählten
+XML-Datei. Der Import ersetzt die gespeicherte Auswahl durch Einstellungen aus einer XML-Datei und übernimmt
+sie sofort.
 
 ### Mit Windows starten
 
-Startet Pilox automatisch bei der Anmeldung bei Windows.
+Startet Pilox automatisch bei der Anmeldung bei Windows. Aktivieren Sie den automatischen Start erneut, wenn
+Sie das Programm in einen anderen Ordner verschieben.
 
 ### Vor ungespeicherten Änderungen warnen
 
@@ -179,8 +170,10 @@ sollen. Die Warnung ist standardmäßig aktiviert und kann auf der Registerkarte
 F1 — Hilfe.
 
 In Hilfe und Info öffnet Strg+F die Suche, F3 und Umschalt+F3 suchen den nächsten und vorherigen Treffer,
-Strg+P öffnet den Druckdialog. Windows 11 verwendet den neuen Systemdruckdialog. Beim Schließen dieser Fenster
-läuft Pilox weiter.
+Strg+P öffnet den Druckdialog. Beim Schließen dieser Fenster läuft Pilox weiter.
+
+Durchsucht den Text im aktuellen Hilfe- oder Infofenster. Sie können Groß-/Kleinschreibung oder ganze Wörter
+beachten, Treffer auf Zeilenanfang oder -ende beschränken, reguläre Ausdrücke verwenden und rückwärts suchen.
 
 Die Suche merkt sich für die aktuelle Sitzung bis zu 30 Suchausdrücke und deren Suchoptionen.
 
@@ -194,18 +187,11 @@ Startmenü; Alt+Tab im Stil von Windows 10; Immersive Windows-10-Kontextmenüs. 
 Ordner mit führendem Punkt ausblenden; Systemstandard; Titelleisten ohne Design; Windows-Basic-Titelleisten;
 Windows Standard-Titelleisten; Windows Classic-Titelleisten; Explorer-Titel und -Symbol ausblenden.
 
-## Befehlszeile
-
-```text
-Pilox.exe /startup
-Pilox.exe -startup
-```
-
 ## Erstellen
 
-Öffnen Sie Pilox.slnx in Visual Studio mit den MSVC-v145-Werkzeugen für x86 und Windows SDK 10.0.26100.0 oder
-verwenden Sie die folgenden Befehle. Die statisch eingebundene Laufzeit benötigt keine separate Installation.
-Ausgabe: Release\Pilox.exe.
+Öffnen Sie Pilox.slnx in Visual Studio mit den MSVC-v145-Werkzeugen für x86/x64 und Windows SDK 10.0.26100.0
+oder verwenden Sie die folgenden Befehle. Die statisch eingebundene Laufzeit benötigt keine separate
+Installation. Ausgabe: Release\Pilox.exe.
 
 ```powershell
 msbuild Pilox.slnx /p:Configuration=Release /p:Platform=x86

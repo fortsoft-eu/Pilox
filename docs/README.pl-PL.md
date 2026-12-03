@@ -38,11 +38,11 @@ zaczynającą się od kropki. Wygląd okien: Systemowy.
 - **Ogólne:** Język aplikacji; Zapisuj ustawienia w formacie XML; Uruchamiaj z systemem Windows; Ostrzegaj o
   niezapisanych zmianach; Importuj XML…; Eksportuj XML…
 
-**Zapisz:** Zapisuje wybór i zamyka okno przed aktywacją.
+**Zapisz:** Zapisuje i stosuje ustawienia oraz zamyka okno.
 
 **Anuluj:** Odrzuca zmiany, które nie zostały jeszcze zastosowane.
 
-**Zastosuj:** Zapisuje wybór i pozostawia okno otwarte.
+**Zastosuj:** Zapisuje i stosuje ustawienia oraz pozostawia okno otwarte.
 
 Błędy aktywacji nie usuwają zapisanych ustawień.
 
@@ -53,15 +53,11 @@ się nagłówkami kart przewija je bez zmiany wybranej karty.
 
 ### Alt+Tab w stylu Windows 10
 
-Niezależny przełącznik Alt+Tab z podglądem okien. Pierwsze włączenie importuje ustawienia przełącznika
-ExplorerPatcher. Wyłączenie przywraca poprzedni przełącznik.
+Niezależny przełącznik Alt+Tab z podglądem okien. Wyłączenie przywraca poprzedni przełącznik.
 
 ### Ostre narożniki okien
 
-Pilox korzysta z publicznego interfejsu DWM i haka zdarzeń okien. Preferencja zresetowana przez aplikację jest
-poprawiana podczas następnego sprawdzenia, wykonywanego co sekundę. Zmiany istnieją tylko w pamięci; pliki
-Windows nie są modyfikowane. Wyłączenie przywraca poprzednie preferencje każdego zmienionego okna. Po
-wymuszonym zakończeniu ponownie otwórz objęte zmianą aplikacje.
+Zmienia zaokrąglone narożniki okien na ostre.
 
 ### Wygląd okien
 
@@ -77,12 +73,7 @@ tytułu Windows Classic” zmieniają tylko paski tytułu i ramki, bez zmiany el
 ### Paski tytułu Windows Basic
 
 Windows Basic pomija konsole (PowerShell i Wiersz polecenia), Windows Terminal, okna UWP/WinUI i okna bez
-standardowego tytułu. Okna folderów Eksploratora pozostają wykluczone. Ostre narożniki nadal dotyczą także
-tych okien.
-
-Opcja wyłącza rysowanie ramek przez DWM i wymusza podstawową ramkę systemową. Nie zmienia stylów kontrolek ani
-treści rysowanej przez aplikacje. Wyłączenie opcji lub zamknięcie Pilox przywraca poprzedni stan rysowania
-ramek.
+standardowego tytułu. Okna folderów Eksploratora pozostają wykluczone.
 
 ### Paski tytułu bez motywu
 
@@ -90,17 +81,17 @@ Zmienia tylko paski tytułu i ramki okien. Wewnętrzne elementy sterujące pozos
 
 ## Pasek zadań
 
-Pasek Windows 11 z przyciskami 30 DIP i ikonami 16 DIP. Pierwsze włączenie pobiera odpowiednie symbole z
-firmy Microsoft. Wyłączenie lub zamknięcie przywraca pierwotny układ. Wymaga Windows 11 x64.
+Zmniejsza pasek zadań systemu Windows 11. Wyłączenie lub zamknięcie przywraca pierwotny układ. Wymaga Windows
+11 x64.
 
-**Używaj regulatora głośności w stylu retro** (Kompaktowy pasek zadań): `[x] Windows 7`; `[ ] Windows 10`.
+Przy pierwszym użyciu może być konieczne pobranie plików z Internetu. Po ręcznym uruchomieniu wyświetlany jest
+postęp pobierania i szacowany pozostały czas. Przy automatycznym uruchamianiu z systemem Windows okno
+pozostaje ukryte.
 
-Okno postępu pojawia się tylko podczas pobierania wymaganych plików po ręcznym uruchomieniu. Pozostaje ukryte,
-gdy Harmonogram zadań uruchamia Pilox z /startup lub -startup. Korzystanie z zapisanych plików nie wyświetla
-okna.
+### Używaj regulatora głośności w stylu retro
 
-Okno pokazuje łączny postęp pobierania i szacowany pozostały czas. Po zakończeniu przygotowania pełny pasek
-postępu pozostaje przez chwilę widoczny.
+Zaznaczone: oryginalny regulator głośności Windows 7. Niezaznaczone: regulator Windows 10. Wymaga kompaktowego
+paska zadań.
 
 ### Animuj strzałkę ukrytych ikon
 
@@ -130,9 +121,9 @@ te same ustawienia Windows co Win+I.
 
 ## Eksplorator
 
-Immersyjne menu kontekstowe Windows 10 oraz ukrywanie tytułów i ikon okien folderów to osobne opcje w
-Ustawieniach. Obie są zapisywane; ukrywanie jest domyślnie wyłączone. Ich zmiana nie przełącza trybu paska
-zadań.
+### Immersyjne menu kontekstowe Windows 10
+
+Używa menu kontekstowych w stylu Windows 10 dla plików i folderów.
 
 ### Ukrywaj pliki i foldery z nazwą zaczynającą się od kropki
 
@@ -140,8 +131,9 @@ Nazwy zaczynające się od kropki (np. .git) są zgłaszane na listach jako ukry
 zmieniają się. Wybór jest zapisywany i początkowo włączony. Po przełączeniu odśwież folder; włączenie
 pokazywania ukrytych plików nadal je ujawnia.
 
-Działa w aplikacjach graficznych akceptujących hook, w tym w Eksploratorze. Konsole i chronione procesy mogą
-być pomijane.
+### Ukryj tytuł i ikonę Eksploratora
+
+Ukrywa tytuł i ikonę na paskach tytułu okien folderów Eksploratora.
 
 ## Ogólne
 
@@ -156,15 +148,15 @@ działa bez Internetu.
 Po włączeniu tej opcji ustawienia i położenie okien są zapisywane w %AppData%\FortSoft\Pilox\settings.xml. W
 przeciwnym razie są zapisywane w rejestrze systemu Windows.
 
-zapis XML usuwa HKCU\SOFTWARE\FortSoft\Pilox, a zapis w rejestrze usuwa automatyczny XML.
+### Importuj XML… / Eksportuj XML…
 
-Zapis i eksport używają UTF-8 z BOM. Import przyjmuje XML z BOM lub bez BOM.
-
-Eksport zapisuje kopię ustawień w wybranym pliku XML. Import wczytuje i zapisuje ustawienia z pliku XML.
+Eksport najpierw zapisuje i stosuje bieżące opcje, a następnie zapisuje ich kopię w wybranym pliku XML. Import
+zastępuje zapisane opcje ustawieniami z pliku XML i od razu je stosuje.
 
 ### Uruchamiaj z systemem Windows
 
-Uruchamia Pilox automatycznie po zalogowaniu do systemu Windows.
+Uruchamia Pilox automatycznie po zalogowaniu do systemu Windows. Po przeniesieniu programu do innego folderu
+ponownie włącz automatyczne uruchamianie.
 
 ### Ostrzegaj o niezapisanych zmianach
 
@@ -176,8 +168,10 @@ włączone i można je wyłączyć na karcie Ogólne.
 F1 — Pomoc.
 
 W Pomocy i oknie O programie Ctrl+F otwiera wyszukiwanie, F3 i Shift+F3 szukają następnego i poprzedniego
-dopasowania, a Ctrl+P otwiera drukowanie. Windows 11 używa nowego systemowego okna drukowania. Zamknięcie tych
-formularzy nie zamyka Piloxa.
+dopasowania, a Ctrl+P otwiera drukowanie. Zamknięcie tych formularzy nie zamyka Piloxa.
+
+Przeszukuje tekst w bieżącym oknie Pomocy lub O programie. Można uwzględniać wielkość liter, szukać całych
+słów, ograniczać dopasowania do początku lub końca wiersza, używać wyrażeń regularnych i szukać wstecz.
 
 Wyszukiwanie zapamiętuje do 30 wyrażeń i ich opcji w bieżącej sesji.
 
@@ -190,13 +184,6 @@ Windows 8 / 8.1 / 10; Windows Server 2012 / 2012 R2 — niedostępne opcje: Ostr
 Menu Start; Alt+Tab w stylu Windows 10; Immersyjne menu kontekstowe Windows 10. Dostępne opcje: Ukrywaj pliki
 i foldery z nazwą zaczynającą się od kropki; Systemowy; Paski tytułu bez motywu; Paski tytułu Windows Basic;
 Paski tytułu Windows Standard; Paski tytułu Windows Classic; Ukryj tytuł i ikonę Eksploratora.
-
-## Wiersz poleceń
-
-```text
-Pilox.exe /startup
-Pilox.exe -startup
-```
 
 ## Budowanie
 

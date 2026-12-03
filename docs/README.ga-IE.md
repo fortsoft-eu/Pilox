@@ -37,11 +37,12 @@ comhaid agus fillteáin a thosaíonn le ponc. Cuma na bhfuinneog: Réamhshocrú 
 - **Ginearálta:** Teanga an fheidhmchláir; Sábháil socruithe in XML; Tosaigh le Windows; Tabhair rabhadh faoi
   athruithe gan sábháil; Iompórtáil XML…; Easpórtáil XML…
 
-**Sábháil:** Sábhálann Sábháil na roghanna agus dúnann sé an fhuinneog roimh ghníomhachtú.
+**Sábháil:** Sábhálann agus cuireann sé na socruithe i bhfeidhm, agus dúnann sé an fhuinneog.
 
 **Cealaigh:** Cuireann sé athruithe nár cuireadh i bhfeidhm fós ar ceal.
 
-**Cuir i bhfeidhm:** Sábhálann Cuir i bhfeidhm na roghanna agus coinníonn sé an fhuinneog ar oscailt.
+**Cuir i bhfeidhm:** Sábhálann agus cuireann sé na socruithe i bhfeidhm, agus coinníonn sé an fhuinneog ar
+oscailt.
 
 Ní scriosann teipeanna gníomhachtaithe roghanna sábháilte.
 
@@ -52,15 +53,12 @@ thar cheanntásca cluaisíní nach bhfuil spás dóibh gan an cluaisín roghnait
 
 ### Alt+Tab i stíl Windows 10
 
-Malartóir fuinneog Alt+Tab neamhspleách le réamhamhairc. Iompórtáiltear socruithe mhalartóir ExplorerPatcher
-nuair a chumasaítear é den chéad uair. Athchóirítear an seanmhalartóir nuair a dhíchumasaítear é.
+Malartóir fuinneog Alt+Tab neamhspleách le réamhamhairc. Athchóirítear an seanmhalartóir nuair a
+dhíchumasaítear é.
 
 ### Cúinní cearnacha fuinneog
 
-Úsáideann Pilox API poiblí DWM agus crúca imeachtaí fuinneoige. Ceartaítear rogha a athshocraíonn feidhmchlár
-ag an gcéad seiceáil eile, gach soicind. Sa chuimhne amháin atá na hathruithe; ní athraítear comhaid Windows.
-Athchóirítear na roghanna roimhe seo nuair a dhíchumasaítear an ghné. Tar éis dúnadh éigeantach, oscail na
-feidhmchláir lena mbaineann arís.
+Athraíonn sé coirnéil chruinne fuinneog go coirnéil chearnacha.
 
 ### Cuma na bhfuinneog
 
@@ -77,11 +75,6 @@ agus Teidil Windows Classic ach barraí teidil agus frámaí, gan na rialtáin l
 
 Fágann Windows Basic fuinneoga consóil (PowerShell agus Command Prompt), Windows Terminal, fuinneoga UWP/WinUI
 agus fuinneoga gan ghnáthbharra teidil as an áireamh. Fanann fuinneoga fillteán File Explorer eisiata.
-Baineann coirnéil ghéara leis na fuinneoga seo fós.
-
-Díchumasaíonn an rogha seo líníocht frámaí DWM agus cuireann sí bunfhráma an chórais i bhfeidhm. Ní athraítear
-stíleanna rialtán ná ábhar a tharraingíonn feidhmchláir. Athchóirítear an staid líníochta roimhe seo nuair a
-dhíchumasaítear an rogha nó nuair a dhúntar Pilox.
 
 ### Barraí teidil gan téama
 
@@ -89,18 +82,16 @@ Ní athraíonn sé ach barraí teidil agus frámaí fuinneog. Fanann na rialtái
 
 ## Tascbharra
 
-Tascbharra Windows 11 le cnaipí 30 DIP agus deilbhíní 16 DIP. Íoslódálann an chéad ghníomhachtú na
-siombailí cuí ó Microsoft. Athchóirítear an leagan amach bunaidh nuair a dhíchumasaítear é nó nuair a
-scoirtear. Tá Windows 11 x64 de dhíth.
+Déanann sé tascbharra Windows 11 níos dlúithe. Athchóirítear an leagan amach bunaidh nuair a dhíchumasaítear é
+nó nuair a scoirtear. Teastaíonn Windows 11 x64.
 
-**Úsáid an rialtán fuaime i stíl retró** (Tascbharra dlúth): `[x] Windows 7`; `[ ] Windows 10`.
+Ar an gcéad úsáid, d’fhéadfadh go mbeadh gá comhaid a íoslódáil ón idirlíon. Tar éis tosú de láimh,
+taispeántar dul chun cinn agus an t-am measta atá fágtha. Fanann an fhuinneog i bhfolach nuair a thosaíonn
+Pilox go huathoibríoch le Windows.
 
-Ní thaispeántar fuinneog dul chun cinn ach nuair a íoslódáiltear comhaid riachtanacha tar éis tosú de láimh.
-Fanann sí i bhfolach nuair a thosaíonn Sceidealóir Tascanna Pilox le /startup nó -startup. Ní thaispeántar í
-nuair a athúsáidtear comhaid shábháilte.
+### Úsáid an rialtán fuaime i stíl retró
 
-Taispeánann an fhuinneog dul chun cinn iomlán an íoslódála agus meastachán ar an am atá fágtha. Fanann an
-barra iomlán le feiceáil ar feadh tamaill ghairid nuair a bhíonn an t-ullmhúchán críochnaithe.
+Ticeáilte: bunrialtán airde fuaime Windows 7. Gan tic: rialtán Windows 10. Teastaíonn an tascbharra dlúth.
 
 ### Beoigh saighead na ndeilbhíní folaithe
 
@@ -131,9 +122,9 @@ dlúth. Osclaíonn sé na Socruithe Windows céanna le Win+I.
 
 ## Taiscéalaí
 
-Is roghanna ar leith sna Socruithe iad roghchláir chomhthéacs tumthacha Windows 10 agus teidil agus deilbhíní
-fhuinneoga fillteán a fholú. Sábháiltear an dá rogha; bíonn folú díchumasaithe de réir réamhshocraithe. Ní
-athraíonn na roghanna seo mód an tascbharra.
+### Roghchláir chomhthéacs tumthacha Windows 10
+
+Úsáideann sé roghchláir chomhthéacs i stíl Windows 10 do chomhaid agus fillteáin.
 
 ### Folaigh comhaid agus fillteáin a thosaíonn le ponc
 
@@ -141,8 +132,9 @@ Tuairiscítear ainmneacha a thosaíonn le ponc (mar .git) mar ainmneacha folaith
 athraítear tréithe ar an diosca. Sábháiltear an rogha agus bíonn sí casta air ar dtús. Athnuaigh an fillteán
 ina dhiaidh; taispeánfar iad fós má thaispeántar comhaid fholaithe.
 
-Baineann sé le haipeanna grafacha a ghlacann leis an hook, File Explorer san áireamh. D’fhéadfadh consóil agus
-próisis chosanta a bheith eisiata.
+### Folaigh teideal agus deilbhín Explorer
+
+Folaíonn sé an teideal agus an deilbhín i mbarraí teidil fhuinneoga fillteán an Taiscéalaí.
 
 ## Ginearálta
 
@@ -157,17 +149,16 @@ ionsuite as líne.
 Nuair atá an rogha seo cumasaithe, sábháiltear na socruithe agus suíomhanna na bhfuinneog in
 %AppData%\FortSoft\Pilox\settings.xml. Seachas sin, sábháiltear iad i gclárlann Windows.
 
-Tar éis XML a scríobh, baintear HKCU\SOFTWARE\FortSoft\Pilox; baineann stóráil sa chlárlann an XML
-uathoibríoch.
+### Iompórtáil XML… / Easpórtáil XML…
 
-Úsáideann sábháil agus easpórtáil UTF-8 le BOM. Glacann iompórtáil le XML le BOM nó gan BOM.
-
-Sábhálann easpórtáil cóip de na socruithe i gcomhad XML roghnaithe. Lódálann agus sábhálann iompórtáil
-socruithe ó chomhad XML.
+Sábhálann easpórtáil na roghanna reatha agus cuireann sí i bhfeidhm iad ar dtús, ansin sábhálann sí cóip sa
+chomhad XML roghnaithe. Cuireann iompórtáil socruithe ó chomhad XML in ionad na roghanna sábháilte agus
+cuireann sí i bhfeidhm iad láithreach.
 
 ### Tosaigh le Windows
 
-Tosaíonn sé Pilox go huathoibríoch nuair a shíníonn tú isteach i Windows.
+Tosaíonn sé Pilox go huathoibríoch nuair a shíníonn tú isteach i Windows. Má bhogann tú an clár go fillteán
+eile, cumasaigh an tosú uathoibríoch arís.
 
 ### Tabhair rabhadh faoi athruithe gan sábháil
 
@@ -179,8 +170,11 @@ cumasaithe de réir réamhshocraithe agus is féidir é a mhúchadh ar an gcluai
 F1 — Cabhair.
 
 In Cabhair agus Maidir leis, osclaíonn Ctrl+F an cuardach, aimsíonn F3 agus Shift+F3 an chéad mheaitseáil eile
-agus an mheaitseáil roimhe, agus osclaíonn Ctrl+P priontáil. Úsáideann Windows 11 dialóg nua priontála an
-chórais. Leanann Pilox ag rith nuair a dhúntar na foirmeacha seo.
+agus an mheaitseáil roimhe, agus osclaíonn Ctrl+P priontáil. Leanann Pilox ag rith nuair a dhúntar na
+foirmeacha seo.
+
+Cuardaíonn sé téacs san fhuinneog reatha Cabhair nó Maidir leis. Is féidir cás litreacha nó focail iomlána a
+mheaitseáil, torthaí a theorannú do thús nó deireadh líne, slonn rialta a úsáid agus cuardach siar.
 
 Cuimhníonn an cuardach ar suas le 30 slonn agus a roghanna cuardaigh don seisiún reatha.
 
@@ -194,13 +188,6 @@ Tascbharra; Roghchlár Tosaigh; Alt+Tab i stíl Windows 10; Roghchláir chomhth�
 Roghanna atá ar fáil: Folaigh comhaid agus fillteáin a thosaíonn le ponc; Réamhshocrú córais; Barraí teidil
 gan téama; Teidil Windows Basic; Teidil Windows Standard; Teidil Windows Classic; Folaigh teideal agus
 deilbhín Explorer.
-
-## Líne na n-orduithe
-
-```text
-Pilox.exe /startup
-Pilox.exe -startup
-```
 
 ## Tiomsú
 

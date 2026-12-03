@@ -38,11 +38,11 @@ tašku prasidedančius failus ir aplankus. Langų išvaizda: Sistemos.
 - **Bendrosios:** Programos kalba; Įrašyti parametrus XML formatu; Paleisti kartu su Windows; Įspėti apie
   neįrašytus pakeitimus; Importuoti XML…; Eksportuoti XML…
 
-**Įrašyti:** Išsaugo pasirinkimus ir uždaro langą prieš juos pritaikant.
+**Įrašyti:** Išsaugo ir pritaiko nuostatas bei užveria langą.
 
 **Atšaukti:** Atmeta dar nepritaikytus pakeitimus.
 
-**Taikyti:** Išsaugo pasirinkimus ir palieka langą atvertą.
+**Taikyti:** Išsaugo ir pritaiko nuostatas bei palieka langą atvertą.
 
 Pritaikymo klaidos neištrina išsaugotų pasirinkimų.
 
@@ -53,14 +53,11 @@ antraščių jas slenka nekeisdamas pasirinkto skirtuko.
 
 ### Windows 10 stiliaus Alt+Tab
 
-Nepriklausomas Alt+Tab langų perjungiklis su peržiūromis. Pirmą kartą įjungus importuojamos ExplorerPatcher
-perjungiklio nuostatos. Išjungus atkuriamas ankstesnis perjungiklis.
+Nepriklausomas Alt+Tab langų perjungiklis su peržiūromis. Išjungus atkuriamas ankstesnis perjungiklis.
 
 ### Statūs langų kampai
 
-Pilox naudoja viešą DWM API ir langų įvykių gaudyklę. Programos iš naujo nustatyta nuostata pataisoma per kitą
-patikrą, atliekamą kas sekundę. Pakeitimai yra tik atmintyje; Windows failai nekeičiami. Išjungus atkuriamos
-ankstesnės pakeistų langų nuostatos. Po priverstinio uždarymo iš naujo atverkite paveiktas programas.
+Pakeičia užapvalintus langų kampus stačiais.
 
 ### Langų išvaizda
 
@@ -76,12 +73,7 @@ Classic antraštės“ keičia tik pavadinimų juostas ir rėmelius, bet ne lang
 ### Windows Basic antraštės
 
 Windows Basic praleidžia konsolės langus (PowerShell ir Komandų eilutę), Windows Terminal, UWP/WinUI langus ir
-langus be įprastos antraštės. Failų naršyklės aplankų langai lieka neįtraukti. Aštrūs kampai ir toliau taikomi
-šiems langams.
-
-Ši parinktis išjungia DWM rėmelių piešimą ir priverstinai naudoja paprastą sistemos rėmelį. Valdiklių stiliai
-ir programų piešiamas turinys nesikeičia. Išjungus parinktį arba uždarius Pilox atkuriama ankstesnė rėmelių
-piešimo būsena.
+langus be įprastos antraštės. Failų naršyklės aplankų langai lieka neįtraukti.
 
 ### Antraštės be temos
 
@@ -89,17 +81,16 @@ Keičia tik antraščių juostas ir langų rėmelius. Vidiniai valdikliai lieka 
 
 ## Užduočių juosta
 
-Windows 11 juosta su 30 DIP mygtukais ir 16 DIP piktogramomis. Pirmą kartą įjungus iš Microsoft
-atsisiunčiami atitinkami simboliai. Išjungus ar užvėrus atkuriamas pradinis išdėstymas. Reikia Windows 11
-x64.
+Padaro „Windows 11“ užduočių juostą kompaktiškesnę. Išjungus ar užvėrus atkuriamas pradinis išdėstymas. Reikia
+Windows 11 x64.
 
-**Naudoti retro stiliaus garsumo valdiklį** (Kompaktiška užduočių juosta): `[x] Windows 7`; `[ ] Windows 10`.
+Pirmą kartą naudojant gali prireikti atsisiųsti failų iš interneto. Paleidus rankiniu būdu rodoma atsisiuntimo
+eiga ir numatomas likęs laikas. Automatiškai paleidžiant kartu su Windows langas nerodomas.
 
-Eigos langas rodomas tik atsisiunčiant reikalingus failus po paleidimo rankiniu būdu. Jis lieka paslėptas, kai
-Užduočių planuoklė paleidžia Pilox su /startup arba -startup. Naudojant išsaugotus failus langas nerodomas.
+### Naudoti retro stiliaus garsumo valdiklį
 
-Lange rodoma bendra atsisiuntimo eiga ir numatomas likęs laikas. Baigus pasiruošimą, užpildyta eigos juosta
-dar trumpai rodoma.
+Pažymėta: originalus Windows 7 garsumo valdiklis. Nepažymėta: Windows 10 valdiklis. Reikalinga kompaktiška
+užduočių juosta.
 
 ### Animuoti paslėptų piktogramų rodyklę
 
@@ -130,9 +121,9 @@ stulpelyje. Jis atveria tuos pačius Windows parametrus kaip Win+I.
 
 ## Failų naršyklė
 
-Įtraukieji Windows 10 kontekstiniai meniu ir aplankų langų pavadinimų bei piktogramų slėpimas yra atskiros
-nuostatos. Abi išsaugomos; slėpimas pagal numatytąją nuostatą išjungtas. Jų keitimas neperjungia užduočių
-juostos režimo.
+### Įtraukieji Windows 10 kontekstiniai meniu
+
+Failams ir aplankams naudoja Windows 10 stiliaus kontekstinius meniu.
 
 ### Slėpti tašku prasidedančius failus ir aplankus
 
@@ -140,8 +131,9 @@ Tašku prasidedantys vardai (pvz., .git) katalogų sąrašuose pateikiami kaip p
 nekeičiami. Pasirinkimas išsaugomas ir iš pradžių yra įjungtas. Pakeitę atnaujinkite aplanką; įjungus paslėptų
 failų rodymą šie elementai vėl matomi.
 
-Taikoma grafinėms programoms, kurios priima hook, įskaitant Failų naršyklę. Konsolės ir apsaugoti procesai
-gali būti neįtraukti.
+### Slėpti naršyklės pavadinimą ir piktogramą
+
+Paslepia pavadinimą ir piktogramą Failų naršyklės aplankų langų pavadinimų juostose.
 
 ## Bendrosios
 
@@ -155,16 +147,15 @@ Iš pradžių naudojama Windows sąsajos kalba arba JAV anglų kalba. Įtaisytas
 Įjungus šią parinktį, parametrai ir langų padėtys įrašomi į %AppData%\FortSoft\Pilox\settings.xml. Kitu atveju
 jie įrašomi į „Windows“ registrą.
 
-Įrašius XML pašalinamas HKCU\SOFTWARE\FortSoft\Pilox raktas; įrašymas į registrą pašalina automatinį XML.
+### Importuoti XML… / Eksportuoti XML…
 
-Įrašymas ir eksportas naudoja UTF-8 su BOM. Importas priima XML su BOM arba be jo.
-
-Eksportavimas išsaugo nustatymų kopiją pasirinktame XML faile. Importavimas įkelia ir išsaugo nustatymus iš
-XML failo.
+Eksportuojant pirmiausia išsaugomos ir pritaikomos dabartinės parinktys, tada jų kopija įrašoma į pasirinktą
+XML failą. Importuojant išsaugotos parinktys pakeičiamos XML failo nuostatomis ir iškart pritaikomos.
 
 ### Paleisti kartu su Windows
 
-Automatiškai paleidžia „Pilox“ prisijungus prie „Windows“.
+Automatiškai paleidžia „Pilox“ prisijungus prie „Windows“. Perkėlę programą į kitą aplanką, vėl įjunkite
+automatinį paleidimą.
 
 ### Įspėti apie neįrašytus pakeitimus
 
@@ -176,8 +167,11 @@ numatytuosius nustatymus ir gali būti išjungtas skirtuke Bendrosios.
 F1 — Žinynas.
 
 Žinyno ir informacijos apie programą languose Ctrl+F atveria paiešką, F3 ir Shift+F3 randa kitą ir ankstesnę
-atitiktį, o Ctrl+P atveria spausdinimą. Windows 11 naudoja naują sistemos spausdinimo dialogą. Uždarius šiuos
-langus, Pilox veikia toliau.
+atitiktį, o Ctrl+P atveria spausdinimą. Uždarius šiuos langus, Pilox veikia toliau.
+
+Ieško teksto dabartiniame Žinyno arba informacijos apie programą lange. Galima skirti didžiąsias ir mažąsias
+raides, ieškoti ištisų žodžių, apriboti atitiktis eilutės pradžia ar pabaiga, naudoti reguliariąsias išraiškas
+ir ieškoti atgal.
 
 Paieška dabartinio seanso metu įsimena iki 30 išraiškų ir jų paieškos parinkčių.
 
@@ -190,13 +184,6 @@ Windows 8 / 8.1 / 10; Windows Server 2012 / 2012 R2 — neprieinamos parinktys: 
 juosta; Pradžios meniu; Windows 10 stiliaus Alt+Tab; Įtraukieji Windows 10 kontekstiniai meniu. Prieinamos
 parinktys: Slėpti tašku prasidedančius failus ir aplankus; Sistemos; Antraštės be temos; Windows Basic
 antraštės; Windows Standard antraštės; Windows Classic antraštės; Slėpti naršyklės pavadinimą ir piktogramą.
-
-## Komandų eilutė
-
-```text
-Pilox.exe /startup
-Pilox.exe -startup
-```
 
 ## Kompiliavimas
 

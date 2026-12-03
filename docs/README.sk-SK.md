@@ -36,11 +36,11 @@ Vzhľad okien: Systémový.
 - **Všeobecné:** Jazyk aplikácie; Nastavenia ukladať do XML; Spúšťať s Windows; Upozorniť na neuložené zmeny;
   Importovať XML…; Exportovať XML…
 
-**Uložiť:** Uloží voľby a zatvorí okno pred ich aktiváciou.
+**Uložiť:** Uloží a použije nastavenia a zavrie okno.
 
 **Zrušiť:** Zahodí zmeny, ktoré ešte neboli použité.
 
-**Použiť:** Uloží voľby a ponechá okno otvorené.
+**Použiť:** Uloží a použije nastavenia a ponechá okno otvorené.
 
 Zlyhanie aktivácie nemaže uložené voľby.
 
@@ -51,14 +51,11 @@ posúva záhlavia bez zmeny vybranej karty.
 
 ### Alt+Tab v štýle Windows 10
 
-Samostatný prepínač Alt+Tab v štýle Windows 10. Pri prvom zapnutí prevezme nastavenia prepínača z
-ExplorerPatcheru. Vypnutie obnoví predchádzajúci prepínač.
+Samostatný prepínač Alt+Tab v štýle Windows 10. Vypnutie obnoví predchádzajúci prepínač.
 
 ### Ostré rohy okien
 
-Pilox používa verejné API DWM a hook udalostí okien. Nastavenie zmenené aplikáciou znova uplatní pri
-najbližšej sekundovej kontrole. Zmeny sú iba v pamäti; systémové súbory sa neupravujú. Vypnutie obnoví
-predchádzajúce preferencie jednotlivých okien. Po vynútenom ukončení znova otvorte dotknuté aplikácie.
+Zmení zaoblené rohy okien na ostré.
 
 ### Vzhľad okien
 
@@ -74,11 +71,7 @@ Classic“ menia iba záhlavia a rámy, nie vnútorné ovládacie prvky.
 ### Záhlavia Windows Basic
 
 Windows Basic vynecháva konzolové okná (PowerShell a Príkazový riadok), Windows Terminal, okná UWP/WinUI a
-okná bez štandardného záhlavia. Okná priečinkov Prieskumníka zostávajú vynechané. Ostré rohy sa na tieto okná
-naďalej vzťahujú.
-
-Vypína vykresľovanie rámov cez DWM a vynucuje základný rám systému. Štýly ovládacích prvkov ani obsah kreslený
-aplikáciou nemení. Vypnutie voľby alebo ukončenie Piloxu obnoví predchádzajúci stav vykresľovania rámov.
+okná bez štandardného záhlavia. Okná priečinkov Prieskumníka zostávajú vynechané.
 
 ### Záhlavia bez motívu
 
@@ -86,17 +79,15 @@ Mení iba záhlavia a rámy okien. Vnútorné ovládacie prvky zostávajú bez z
 
 ## Panel úloh
 
-Panel Windows 11 s tlačidlami 30 DIP a ikonami 16 DIP. Pri prvom zapnutí stiahne zodpovedajúce symboly od
-Microsoftu. Vypnutie alebo ukončenie obnoví pôvodné rozloženie. Vyžaduje Windows 11 x64.
+Zmenší panel úloh Windows 11. Vypnutie alebo ukončenie obnoví pôvodné rozloženie. Vyžaduje Windows 11 x64.
 
-V Nastavení je pod voľbou **Kompaktný panel úloh** odsadená voľba **Použiť retro ovládač hlasitosti**.
-Zaškrtnutá vyberie pôvodný ovládač Windows 7, nezaškrtnutá ovládač Windows 10. Voľba sa ukladá.
+Pri prvom použití môže byť potrebné stiahnuť súbory z internetu. Po ručnom spustení sa pri sťahovaní zobrazí
+priebeh a odhad zostávajúceho času. Pri automatickom spustení s Windows sa okno nezobrazuje.
 
-Okno priebehu sa zobrazí len pri sťahovaní potrebných súborov po ručnom spustení. Pri spustení z Plánovača
-úloh s /startup alebo -startup zostáva skryté. Použitie uložených súborov okno nezobrazuje.
+### Použiť retro ovládač hlasitosti
 
-Okno zobrazuje celkový priebeh sťahovania a odhad zostávajúceho času. Po dokončení prípravy sa krátko zobrazí
-plný ukazovateľ.
+Začiarknuté: pôvodný ovládač hlasitosti Windows 7. Nezačiarknuté: ovládač Windows 10. Vyžaduje kompaktný panel
+úloh.
 
 ### Animovať šípku skrytých ikon
 
@@ -126,9 +117,9 @@ rovnaké systémové Nastavenia ako Win+I.
 
 ## Prieskumník
 
-Pohlcujúce kontextové ponuky Windows 10 a skrývanie titulku a ikony okien priečinkov sú samostatné voľby v
-Nastaveniach. Obe sa ukladajú; skrývanie je predvolene vypnuté. Zmena týchto volieb neprepína režim panela
-úloh.
+### Pohlcujúce kontextové ponuky Windows 10
+
+Použije pre súbory a priečinky kontextové ponuky v štýle Windows 10.
 
 ### Skryť súbory a priečinky začínajúce bodkou
 
@@ -136,8 +127,9 @@ Názvy začínajúce bodkou (napr. .git) sa vo výpisoch hlásia ako skryté. At
 ukladá a je spočiatku zapnutá. Po prepnutí obnovte priečinok; zobrazenie skrytých súborov ich naďalej
 sprístupní.
 
-Platí pre grafické aplikácie prijímajúce hook vrátane Prieskumníka. Konzolové a chránené procesy nemusia byť
-pokryté.
+### Skryť titulok a ikonu Prieskumníka
+
+Skryje titulok a ikonu v záhlaví okien priečinkov Prieskumníka.
 
 ## Všeobecné
 
@@ -152,15 +144,15 @@ internetu.
 Pri zapnutej voľbe sa nastavenia a polohy okien ukladajú do %AppData%\FortSoft\Pilox\settings.xml. Pri
 vypnutej voľbe sa ukladajú do registra Windows.
 
-zápis XML odstráni HKCU\SOFTWARE\FortSoft\Pilox a ukladanie do registra odstráni automatické XML.
+### Importovať XML… / Exportovať XML…
 
-Ukladanie a export používajú UTF-8 s BOM. Import prijíma XML s BOM aj bez BOM.
-
-Export uloží kópiu nastavení do vybraného súboru XML. Import načíta a uloží nastavenia zo súboru XML.
+Export najprv uloží a použije aktuálne voľby a potom uloží ich kópiu do vybraného súboru XML. Import nahradí
+uložené voľby nastaveniami zo súboru XML a ihneď ich použije.
 
 ### Spúšťať s Windows
 
-Spustí Pilox automaticky po prihlásení do Windows.
+Spustí Pilox automaticky po prihlásení do Windows. Po presunutí programu do iného priečinka je potrebné
+automatické spúšťanie znova zapnúť.
 
 ### Upozorniť na neuložené zmeny
 
@@ -172,7 +164,10 @@ zapnuté a možno ho vypnúť na karte Všeobecné.
 F1 — Pomoc.
 
 V Pomoci a O programe otvorí Ctrl+F hľadanie, F3 a Shift+F3 hľadajú ďalšiu a predchádzajúcu zhodu a Ctrl+P
-otvorí tlač. Windows 11 používa nový systémový tlačový dialóg. Zatvorenie týchto formulárov neukončí Pilox.
+otvorí tlač. Zatvorenie týchto formulárov neukončí Pilox.
+
+Hľadá v texte práve otvorenej Pomoci alebo okna O programe. Možno rozlišovať veľkosť písmen, hľadať celé
+slová, obmedziť zhodu na začiatok či koniec riadka, použiť regulárny výraz a hľadať spätne.
 
 Vyhľadávanie si počas aktuálneho spustenia pamätá najviac 30 výrazov vrátane volieb vyhľadávania.
 
@@ -185,13 +180,6 @@ Windows 8 / 8.1 / 10; Windows Server 2012 / 2012 R2 — nedostupné voľby: Ostr
 Štart; Alt+Tab v štýle Windows 10; Pohlcujúce kontextové ponuky Windows 10. Dostupné voľby: Skryť súbory a
 priečinky začínajúce bodkou; Systémový; Záhlavia bez motívu; Záhlavia Windows Basic; Záhlavia Windows
 Standard; Záhlavia Windows Classic; Skryť titulok a ikonu Prieskumníka.
-
-## Príkazový riadok
-
-```text
-Pilox.exe /startup
-Pilox.exe -startup
-```
 
 ## Zostavenie
 

@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.1.0.0
  */
 
 #include "SettingsForm.h"
@@ -35,6 +35,7 @@
 #include <uxtheme.h>
 #include <algorithm>
 #include <cwchar>
+#include <cstring>
 #include <string>
 #include <shlobj.h>
 #include <shobjidl.h>
@@ -545,19 +546,34 @@ HRESULT SettingsForm::Show() {
     return S_OK;
 }
 
-/// Applies the current native dialog font and recalculates the Settings layout.
-void SettingsForm::UpdateFont() {
+/// Updates changed system fonts and recalculates layout only for font, theme or DPI changes.
+void SettingsForm::UpdateFont(bool forceLayout) {
     HFONT replacement = CreateSystemDialogFont(window);
     if (!replacement) {
         OutputDebugStringW(L"Pilox could not create the current system font for Settings.\n");
         return;
     }
-    SendMessageW(window, WM_SETFONT, reinterpret_cast<WPARAM>(replacement), FALSE);
-    EnumChildWindows(window, SetSettingsFont, reinterpret_cast<LPARAM>(replacement));
-    HFONT previous = font;
-    font = replacement;
-    if (previous && !DeleteObject(previous)) {
-        OutputDebugStringW(L"Pilox could not release the previous Settings control font.\n");
+    LOGFONTW current = {};
+    LOGFONTW requested = {};
+    bool unchanged = font
+        && GetObjectW(font, sizeof(current), &current) == sizeof(current)
+        && GetObjectW(replacement, sizeof(requested), &requested) == sizeof(requested)
+        && memcmp(&current, &requested, sizeof(current)) == 0;
+    if (unchanged) {
+        if (!DeleteObject(replacement)) {
+            OutputDebugStringW(L"Pilox could not release an unchanged Settings control font.\n");
+        }
+        if (!forceLayout) {
+            return;
+        }
+    } else {
+        SendMessageW(window, WM_SETFONT, reinterpret_cast<WPARAM>(replacement), FALSE);
+        EnumChildWindows(window, SetSettingsFont, reinterpret_cast<LPARAM>(replacement));
+        HFONT previous = font;
+        font = replacement;
+        if (previous && !DeleteObject(previous)) {
+            OutputDebugStringW(L"Pilox could not release the previous Settings control font.\n");
+        }
     }
     LayoutPages();
     UpdateComboBoxDropDownSize(GetSettingsControl(window, ID_SETTINGS_LANGUAGE));
@@ -634,6 +650,11 @@ INT_PTR CALLBACK SettingsForm::PageProcedure(HWND target, UINT message, WPARAM w
 
 /// Refreshes the localized captions of Settings pages and controls.
 void SettingsForm::UpdateCaptions() {
+    AppLanguage language = GetApplicationLanguage();
+    if (captionLanguage == language) {
+        return;
+    }
+    captionLanguage = language;
     std::wstring title = L"Pilox — " + std::wstring(T(TXT_SETTINGS));
     SetWindowTextW(window, title.c_str());
     SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_SHARP), T(TXT_SHARP_CORNERS));
@@ -689,6 +710,7 @@ void SettingsForm::SelectStyle(int selected) {
 void SettingsForm::UpdateStyleControls() const {
     SetSettingsSupported(window, ID_SETTINGS_STYLE_GROUP, windows8);
     SetSettingsSupported(window, ID_SETTINGS_EXPLORER_TITLE, windows8);
+    SetSettingsSupported(window, ID_SETTINGS_DOTFILES, windows8);
     for (int identifier : SettingsStyleControls) {
         SetSettingsSupported(window, identifier, windows8);
     }
@@ -817,7 +839,6 @@ void SettingsForm::LoadControls() {
 /// Collects the preferences currently represented by the Settings controls.
 AppearanceSettings SettingsForm::ReadControls() const {
     AppearanceSettings settings = callbacks.read();
-    settings.hideDotFiles = IsSettingsChecked(window, ID_SETTINGS_DOTFILES);
     settings.warnOnUnsavedChanges = IsSettingsChecked(window, ID_SETTINGS_WARN_UNSAVED);
     if (windows11) {
         settings.sharpCorners = IsSettingsChecked(window, ID_SETTINGS_SHARP);
@@ -833,6 +854,7 @@ AppearanceSettings SettingsForm::ReadControls() const {
         settings.classicExplorer = IsSettingsChecked(window, ID_SETTINGS_EXPLORER);
     }
     if (windows8) {
+        settings.hideDotFiles = IsSettingsChecked(window, ID_SETTINGS_DOTFILES);
         settings.hideExplorerTitleIcon = IsSettingsChecked(window, ID_SETTINGS_EXPLORER_TITLE);
         if (styleChanged) {
             settings.classic = allOptions
@@ -1052,8 +1074,14 @@ void SettingsForm::LayoutButtons() const {
 
 /// Fits native tab pages and their controls to the current Settings dimensions.
 void SettingsForm::LayoutPages() {
-    if (!window || IsIconic(window)) {
+    if (!window || updatingLayout || IsIconic(window)) {
         return;
+    }
+    updatingLayout = true;
+    HWND page = GetDlgItem(window, SettingsPages[selectedPage]);
+    bool redraw = IsWindowVisible(page) != FALSE;
+    if (redraw) {
+        SendMessageW(page, WM_SETREDRAW, FALSE, 0);
     }
     HWND tabs = GetDlgItem(window, ID_SETTINGS_TABS);
     RECT bounds = { 0, 0, pageSize.cx, pageSize.cy };
@@ -1148,8 +1176,14 @@ void SettingsForm::LayoutPages() {
     AlignLanguageRow();
     LayoutStorageButtons(window);
     LayoutButtons();
+    if (redraw) {
+        SendMessageW(page, WM_SETREDRAW, TRUE, 0);
+    }
+    updatingLayout = false;
     if (outer.right - outer.left != width) {
         RedrawWindow(window, nullptr, nullptr, RDW_INVALIDATE | RDW_ERASE | RDW_ALLCHILDREN);
+    } else if (redraw) {
+        RedrawWindow(page, nullptr, nullptr, RDW_INVALIDATE | RDW_ERASE | RDW_ALLCHILDREN);
     }
 }
 
@@ -1252,6 +1286,8 @@ void SettingsForm::OnDestroy() {
     languageSelectionAccepted = false;
     dropdownInitialLanguage = CB_ERR;
     initialValues.clear();
+    captionLanguage = LANG_COUNT;
+    updatingLayout = false;
 }
 
 /// Handles native tab selection notifications and leaves other notifications unhandled.
@@ -1327,9 +1363,6 @@ INT_PTR SettingsForm::HandleCommand(HWND target, WPARAM wParam) {
                 || id == ID_SETTINGS_WINDOWS2000
                 || id == ID_SETTINGS_COLORS) {
             SelectStyle(id);
-            UpdateStyleControls();
-        } else if (id == ID_SETTINGS_TASKBAR || id == ID_SETTINGS_START) {
-            UpdateAvailability();
         }
         UpdateAvailability();
         UpdateApplyButton();
@@ -1395,12 +1428,16 @@ INT_PTR CALLBACK SettingsForm::Procedure(HWND target, UINT message, WPARAM wPara
         case WM_COMMAND:
             return state->HandleCommand(target, wParam);
         case WM_THEMECHANGED:
+            PostMessageW(target, SettingsLayoutMessage, TRUE, 0);
+            return FALSE;
         case WM_SETTINGCHANGE:
+            PostMessageW(target, SettingsLayoutMessage, FALSE, 0);
+            return FALSE;
         case SettingsLayoutMessage:
-            state->UpdateFont();
+            state->UpdateFont(wParam != FALSE);
             return FALSE;
         case SettingsDpiChangedMessage:
-            PostMessageW(target, SettingsLayoutMessage, 0, 0);
+            PostMessageW(target, SettingsLayoutMessage, TRUE, 0);
             return FALSE;
         case WM_CLOSE:
             state->RequestClose();
