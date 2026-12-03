@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.1.0.0
  */
 
 #include "TaskbarModel.h"
@@ -75,12 +75,10 @@ using winrt::Windows::UI::Xaml::Media::RectangleGeometry;
 using winrt::Windows::UI::Xaml::Media::SolidColorBrush;
 using winrt::Windows::UI::Xaml::Media::Transform;
 using winrt::Windows::UI::Xaml::Media::VisualTreeHelper;
-using winrt::Windows::UI::Xaml::RoutedEventArgs;
 using winrt::Windows::UI::Xaml::RoutedEventHandler;
 using winrt::Windows::UI::Xaml::UIElement;
 using winrt::Windows::UI::Xaml::Visibility;
 using winrt::Windows::UI::Xaml::VisualState;
-using winrt::Windows::UI::Xaml::VisualStateChangedEventArgs;
 using winrt::Windows::UI::Xaml::VisualStateChangedEventHandler;
 using winrt::Windows::UI::Xaml::VisualStateGroup;
 using winrt::Windows::UI::Xaml::VisualStateManager;
@@ -469,8 +467,9 @@ FrameworkElement TaskbarButtonSizing::Button() const {
 }
 
 /// Applies a dependency-property value after recording the original value for restoration.
-void TaskbarButtonSizing::Set(const FrameworkElement& element,
-        const winrt::Windows::UI::Xaml::DependencyProperty& property, const InspectableValue& value) {
+void TaskbarButtonSizing::Set(const winrt::Windows::UI::Xaml::FrameworkElement& element,
+        const winrt::Windows::UI::Xaml::DependencyProperty& property,
+        const winrt::Windows::Foundation::IInspectable& value) {
     if (changes.OverrideProperty(handle, element, property, value)) {
         element.SetValue(property, value);
     }
@@ -771,7 +770,8 @@ void TaskbarButtonSizing::Update() {
 }
 
 /// Refreshes button sizing after layout and records callback failures.
-void TaskbarButtonSizing::OnLayoutUpdated(const InspectableValue& sender, const InspectableValue& arguments) {
+void TaskbarButtonSizing::OnLayoutUpdated(const winrt::Windows::Foundation::IInspectable& sender,
+        const winrt::Windows::Foundation::IInspectable& arguments) {
     UNREFERENCED_PARAMETER(sender);
     UNREFERENCED_PARAMETER(arguments);
     try {
@@ -1212,7 +1212,8 @@ void TaskbarButtonAppearance::SetRendering(bool enabled) {
 }
 
 /// Updates button painting for a rendering frame.
-void TaskbarButtonAppearance::OnRendering(const InspectableValue& sender, const InspectableValue& arguments) {
+void TaskbarButtonAppearance::OnRendering(const winrt::Windows::Foundation::IInspectable& sender,
+        const winrt::Windows::Foundation::IInspectable& arguments) {
     UNREFERENCED_PARAMETER(sender);
     UNREFERENCED_PARAMETER(arguments);
     OnLayoutUpdated(nullptr, nullptr);
@@ -1657,8 +1658,8 @@ HRESULT TaskbarButtonAppearance::Detach() {
 }
 
 /// Refreshes button painting after layout and records callback failures.
-void TaskbarButtonAppearance::OnLayoutUpdated(const InspectableValue& sender,
-        const InspectableValue& arguments) {
+void TaskbarButtonAppearance::OnLayoutUpdated(const winrt::Windows::Foundation::IInspectable& sender,
+        const winrt::Windows::Foundation::IInspectable& arguments) {
     UNREFERENCED_PARAMETER(sender);
     UNREFERENCED_PARAMETER(arguments);
     try {
@@ -1673,8 +1674,8 @@ void TaskbarButtonAppearance::OnLayoutUpdated(const InspectableValue& sender,
 }
 
 /// Records an incoming visual state and refreshes the button transition.
-void TaskbarButtonAppearance::OnStateChanging(const InspectableValue& sender,
-        const VisualStateChangedEventArgs& arguments) {
+void TaskbarButtonAppearance::OnStateChanging(const winrt::Windows::Foundation::IInspectable& sender,
+        const winrt::Windows::UI::Xaml::VisualStateChangedEventArgs& arguments) {
     for (TaskbarVisualStateSubscription& subscription : stateEvents) {
         if (subscription.group == sender) {
             subscription.pending = arguments.NewState();
@@ -1685,8 +1686,8 @@ void TaskbarButtonAppearance::OnStateChanging(const InspectableValue& sender,
 }
 
 /// Commits the visual-state change and refreshes button painting.
-void TaskbarButtonAppearance::OnStateChanged(const InspectableValue& sender,
-        const VisualStateChangedEventArgs& arguments) {
+void TaskbarButtonAppearance::OnStateChanged(const winrt::Windows::Foundation::IInspectable& sender,
+        const winrt::Windows::UI::Xaml::VisualStateChangedEventArgs& arguments) {
     UNREFERENCED_PARAMETER(arguments);
     for (TaskbarVisualStateSubscription& subscription : stateEvents) {
         if (subscription.group == sender) {
@@ -1698,8 +1699,8 @@ void TaskbarButtonAppearance::OnStateChanged(const InspectableValue& sender,
 }
 
 /// Reloads theme-dependent button painting and records callback failures.
-void TaskbarButtonAppearance::OnThemeChanged(const FrameworkElement& sender,
-        const InspectableValue& arguments) {
+void TaskbarButtonAppearance::OnThemeChanged(const winrt::Windows::UI::Xaml::FrameworkElement& sender,
+        const winrt::Windows::Foundation::IInspectable& arguments) {
     UNREFERENCED_PARAMETER(sender);
     UNREFERENCED_PARAMETER(arguments);
     try {
@@ -2355,7 +2356,8 @@ void TaskbarButtonIcon::Update() {
 }
 
 /// Updates the replacement icon after native layout changes.
-void TaskbarButtonIcon::OnLayoutUpdated(const InspectableValue& sender, const InspectableValue& arguments) {
+void TaskbarButtonIcon::OnLayoutUpdated(const winrt::Windows::Foundation::IInspectable& sender,
+        const winrt::Windows::Foundation::IInspectable& arguments) {
     UNREFERENCED_PARAMETER(sender);
     UNREFERENCED_PARAMETER(arguments);
     try {
@@ -2370,7 +2372,8 @@ void TaskbarButtonIcon::OnLayoutUpdated(const InspectableValue& sender, const In
 }
 
 /// Refreshes replacement pixels after the image source finishes loading.
-void TaskbarButtonIcon::OnImageOpened(const InspectableValue& sender, const RoutedEventArgs& arguments) {
+void TaskbarButtonIcon::OnImageOpened(const winrt::Windows::Foundation::IInspectable& sender,
+        const winrt::Windows::UI::Xaml::RoutedEventArgs& arguments) {
     UNREFERENCED_PARAMETER(sender);
     UNREFERENCED_PARAMETER(arguments);
     dirty = true;

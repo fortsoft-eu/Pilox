@@ -1,4 +1,31 @@
 ﻿/**
+ * Modifications for Pilox.
+ * Copyright (c) 2026 Petr Červinka - FortSoft <cervinka@fortsoft.eu>
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ *  1. Redistributions of source code must retain the above copyright
+ *     notice, this list of conditions and the following disclaimer.
+ *  2. Redistributions in binary form must reproduce the above copyright
+ *     notice, this list of conditions and the following disclaimer in the
+ *     documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+ * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
+ * TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+ * PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER
+ * OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+ * EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+ * PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+ * PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+ * LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+ * NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+ * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ **
+ * Last modified for version 1.1.0.0
+ *
+ **
  * Hacker Disassembler Engine 32
  * Copyright (c) 2006-2009, Vyacheslav Patkov.
  * All rights reserved.
@@ -20,43 +47,49 @@
  */
 #include "pstdint.h"
 
-#define F_MODRM         0x00000001
-#define F_SIB           0x00000002
-#define F_IMM8          0x00000004
-#define F_IMM16         0x00000008
-#define F_IMM32         0x00000010
-#define F_DISP8         0x00000020
-#define F_DISP16        0x00000040
-#define F_DISP32        0x00000080
-#define F_RELATIVE      0x00000100
-#define F_2IMM16        0x00000800
-#define F_ERROR         0x00001000
-#define F_ERROR_OPCODE  0x00002000
-#define F_ERROR_LENGTH  0x00004000
-#define F_ERROR_LOCK    0x00008000
-#define F_ERROR_OPERAND 0x00010000
-#define F_PREFIX_REPNZ  0x01000000
-#define F_PREFIX_REPX   0x02000000
-#define F_PREFIX_REP    0x03000000
-#define F_PREFIX_66     0x04000000
-#define F_PREFIX_67     0x08000000
-#define F_PREFIX_LOCK   0x10000000
-#define F_PREFIX_SEG    0x20000000
-#define F_PREFIX_ANY    0x3f000000
+/// Instruction decoding flags shared by C and C++.
+enum {
+    F_MODRM         = 0x00000001,
+    F_SIB           = 0x00000002,
+    F_IMM8          = 0x00000004,
+    F_IMM16         = 0x00000008,
+    F_IMM32         = 0x00000010,
+    F_DISP8         = 0x00000020,
+    F_DISP16        = 0x00000040,
+    F_DISP32        = 0x00000080,
+    F_RELATIVE      = 0x00000100,
+    F_2IMM16        = 0x00000800,
+    F_ERROR         = 0x00001000,
+    F_ERROR_OPCODE  = 0x00002000,
+    F_ERROR_LENGTH  = 0x00004000,
+    F_ERROR_LOCK    = 0x00008000,
+    F_ERROR_OPERAND = 0x00010000,
+    F_PREFIX_REPNZ  = 0x01000000,
+    F_PREFIX_REPX   = 0x02000000,
+    F_PREFIX_REP    = 0x03000000,
+    F_PREFIX_66     = 0x04000000,
+    F_PREFIX_67     = 0x08000000,
+    F_PREFIX_LOCK   = 0x10000000,
+    F_PREFIX_SEG    = 0x20000000,
+    F_PREFIX_ANY    = 0x3F000000
+};
 
-#define PREFIX_SEGMENT_CS   0x2e
-#define PREFIX_SEGMENT_SS   0x36
-#define PREFIX_SEGMENT_DS   0x3e
-#define PREFIX_SEGMENT_ES   0x26
-#define PREFIX_SEGMENT_FS   0x64
-#define PREFIX_SEGMENT_GS   0x65
-#define PREFIX_LOCK         0xf0
-#define PREFIX_REPNZ        0xf2
-#define PREFIX_REPX         0xf3
-#define PREFIX_OPERAND_SIZE 0x66
-#define PREFIX_ADDRESS_SIZE 0x67
+/// Instruction prefix bytes shared by C and C++.
+enum {
+    PREFIX_SEGMENT_CS   = 0x2E,
+    PREFIX_SEGMENT_SS   = 0x36,
+    PREFIX_SEGMENT_DS   = 0x3E,
+    PREFIX_SEGMENT_ES   = 0x26,
+    PREFIX_SEGMENT_FS   = 0x64,
+    PREFIX_SEGMENT_GS   = 0x65,
+    PREFIX_LOCK         = 0xF0,
+    PREFIX_REPNZ        = 0xF2,
+    PREFIX_REPX         = 0xF3,
+    PREFIX_OPERAND_SIZE = 0x66,
+    PREFIX_ADDRESS_SIZE = 0x67
+};
 
-#pragma pack(push,1)
+#pragma pack(push, 1)
 
 typedef struct {
     uint8_t len;
@@ -94,8 +127,7 @@ typedef struct {
 extern "C" {
 #endif
 
-/* __cdecl */
-unsigned int hde32_disasm(const void *code, hde32s *hs);
+unsigned int hde32_disasm(const void* code, hde32s* hs);
 
 #ifdef __cplusplus
 }

@@ -789,13 +789,16 @@ void VisualStylesController::StopHosts() {
             continue;
         }
         DWORD processId = GetProcessId(host);
-        constexpr unsigned bits[]{ 32, 64 };
-        for (unsigned architecture : bits) {
-            wchar_t name[64] = {};
-            swprintf_s(name, VisualStylesHostProcessFormat, architecture);
-            HANDLE published = GetPropW(controllerWindow, name);
-            if (processId && reinterpret_cast<ULONG_PTR>(published) == processId) {
-                RemovePropW(controllerWindow, name);
+        HWND owner = controllerWindow;
+        if (owner && processId) {
+            constexpr unsigned bits[]{ 32, 64 };
+            for (unsigned architecture : bits) {
+                wchar_t name[64] = {};
+                swprintf_s(name, VisualStylesHostProcessFormat, architecture);
+                HANDLE published = GetPropW(owner, name);
+                if (reinterpret_cast<ULONG_PTR>(published) == processId) {
+                    RemovePropW(owner, name);
+                }
             }
         }
         CloseHandle(host);

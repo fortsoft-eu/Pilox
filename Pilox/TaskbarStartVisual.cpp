@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.1.0.0
  */
 
 #include "TaskbarModel.h"
@@ -47,14 +47,12 @@ using winrt::Windows::UI::Composition::SpriteVisual;
 using winrt::Windows::UI::Composition::Visual;
 using winrt::Windows::UI::Xaml::Controls::Canvas;
 using winrt::Windows::UI::Xaml::Controls::Grid;
-using winrt::Windows::UI::Xaml::Controls::Panel;
 using winrt::Windows::UI::Xaml::FrameworkElement;
 using winrt::Windows::UI::Xaml::Hosting::ElementCompositionPreview;
 using winrt::Windows::UI::Xaml::Media::Transform;
 using winrt::Windows::UI::Xaml::Media::VisualTreeHelper;
 using winrt::Windows::UI::Xaml::UIElement;
 using winrt::Windows::UI::Xaml::VisualState;
-using winrt::Windows::UI::Xaml::VisualStateChangedEventArgs;
 using winrt::Windows::UI::Xaml::VisualStateChangedEventHandler;
 using winrt::Windows::UI::Xaml::VisualStateGroup;
 using winrt::Windows::UI::Xaml::VisualStateManager;
@@ -459,8 +457,8 @@ void TaskbarStartIconAlignment::Update() {
 }
 
 /// Records the incoming Start visual state and refreshes the replacement.
-void TaskbarStartIconAlignment::OnStateChanging(const InspectableValue& sender,
-        const VisualStateChangedEventArgs& arguments) {
+void TaskbarStartIconAlignment::OnStateChanging(const winrt::Windows::Foundation::IInspectable& sender,
+        const winrt::Windows::UI::Xaml::VisualStateChangedEventArgs& arguments) {
     for (TaskbarVisualStateSubscription& subscription : stateEvents) {
         if (subscription.group == sender) {
             subscription.pending = arguments.NewState();
@@ -471,8 +469,8 @@ void TaskbarStartIconAlignment::OnStateChanging(const InspectableValue& sender,
 }
 
 /// Commits the Start visual-state change and refreshes the replacement.
-void TaskbarStartIconAlignment::OnStateChanged(const InspectableValue& sender,
-        const VisualStateChangedEventArgs& arguments) {
+void TaskbarStartIconAlignment::OnStateChanged(const winrt::Windows::Foundation::IInspectable& sender,
+        const winrt::Windows::UI::Xaml::VisualStateChangedEventArgs& arguments) {
     UNREFERENCED_PARAMETER(arguments);
     for (TaskbarVisualStateSubscription& subscription : stateEvents) {
         if (subscription.group == sender) {
@@ -484,8 +482,8 @@ void TaskbarStartIconAlignment::OnStateChanged(const InspectableValue& sender,
 }
 
 /// Updates Start icon alignment after layout and records callback failures.
-void TaskbarStartIconAlignment::OnLayoutUpdated(const InspectableValue& sender,
-        const InspectableValue& arguments) {
+void TaskbarStartIconAlignment::OnLayoutUpdated(const winrt::Windows::Foundation::IInspectable& sender,
+        const winrt::Windows::Foundation::IInspectable& arguments) {
     UNREFERENCED_PARAMETER(sender);
     UNREFERENCED_PARAMETER(arguments);
     try {

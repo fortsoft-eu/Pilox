@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.1.0.0
  */
 
 #include "TaskbarModel.h"
@@ -61,7 +61,6 @@ using Windows::Storage::Streams::IBufferByteAccess;
 using winrt::Windows::Foundation::EventHandler;
 using winrt::Windows::Foundation::Point;
 using winrt::Windows::Foundation::TypedEventHandler;
-using winrt::Windows::UI::Composition::Visual;
 using winrt::Windows::UI::Xaml::Controls::Border;
 using winrt::Windows::UI::Xaml::Controls::Button;
 using winrt::Windows::UI::Xaml::Controls::Canvas;
@@ -79,7 +78,6 @@ using winrt::Windows::UI::Xaml::Controls::StackPanel;
 using winrt::Windows::UI::Xaml::Controls::TextBlock;
 using winrt::Windows::UI::Xaml::Controls::WrapGrid;
 using winrt::Windows::UI::Xaml::DependencyObject;
-using winrt::Windows::UI::Xaml::DependencyProperty;
 using winrt::Windows::UI::Xaml::FrameworkElement;
 using winrt::Windows::UI::Xaml::Hosting::ElementCompositionPreview;
 using winrt::Windows::UI::Xaml::Input::PointerEventHandler;
@@ -1952,7 +1950,8 @@ void TaskbarTextBaseline::Update() {
 }
 
 /// Refreshes the tray-text baseline after layout and records callback failures.
-void TaskbarTextBaseline::OnLayoutUpdated(const InspectableValue& sender, const InspectableValue& arguments) {
+void TaskbarTextBaseline::OnLayoutUpdated(const winrt::Windows::Foundation::IInspectable& sender,
+        const winrt::Windows::Foundation::IInspectable& arguments) {
     UNREFERENCED_PARAMETER(sender);
     UNREFERENCED_PARAMETER(arguments);
     try {
@@ -2483,8 +2482,9 @@ TaskbarTrayLayout::TaskbarTrayLayout(TaskbarStyleChanges& suppliedChanges,
 }
 
 /// Applies a native dependency-property override after recording its original value.
-void TaskbarTrayLayout::Set(const FrameworkElement& element, const DependencyProperty& property,
-        const InspectableValue& value) {
+void TaskbarTrayLayout::Set(const winrt::Windows::UI::Xaml::FrameworkElement& element,
+        const winrt::Windows::UI::Xaml::DependencyProperty& property,
+        const winrt::Windows::Foundation::IInspectable& value) {
     if (std::find(members.begin(), members.end(), element) == members.end()) {
         members.push_back(element);
     }
@@ -3218,7 +3218,8 @@ void TaskbarTrayLayout::Update() {
 }
 
 /// Refreshes the tray layout after a native layout change.
-void TaskbarTrayLayout::OnLayoutUpdated(const InspectableValue& sender, const InspectableValue& arguments) {
+void TaskbarTrayLayout::OnLayoutUpdated(const winrt::Windows::Foundation::IInspectable& sender,
+        const winrt::Windows::Foundation::IInspectable& arguments) {
     UNREFERENCED_PARAMETER(sender);
     UNREFERENCED_PARAMETER(arguments);
     try {
@@ -3294,8 +3295,8 @@ void TaskbarTrayAlignment::Update() {
 }
 
 /// Refreshes tray alignment after native layout and records callback failures.
-void TaskbarTrayAlignment::OnLayoutUpdated(const InspectableValue& sender,
-        const InspectableValue& arguments) {
+void TaskbarTrayAlignment::OnLayoutUpdated(const winrt::Windows::Foundation::IInspectable& sender,
+        const winrt::Windows::Foundation::IInspectable& arguments) {
     UNREFERENCED_PARAMETER(sender);
     UNREFERENCED_PARAMETER(arguments);
     try {
@@ -3528,8 +3529,8 @@ void TaskbarOverflowLayout::Update() {
 }
 
 /// Refreshes overflow layout after native layout and records callback failures.
-void TaskbarOverflowLayout::OnLayoutUpdated(const InspectableValue& sender,
-        const InspectableValue& arguments) {
+void TaskbarOverflowLayout::OnLayoutUpdated(const winrt::Windows::Foundation::IInspectable& sender,
+        const winrt::Windows::Foundation::IInspectable& arguments) {
     UNREFERENCED_PARAMETER(sender);
     UNREFERENCED_PARAMETER(arguments);
     try {
@@ -3544,8 +3545,8 @@ void TaskbarOverflowLayout::OnLayoutUpdated(const InspectableValue& sender,
 }
 
 /// Reloads native overflow measurements after an appearance change.
-void TaskbarOverflowLayout::OnThemeChanged(const FrameworkElement& sender,
-        const InspectableValue& arguments) {
+void TaskbarOverflowLayout::OnThemeChanged(const winrt::Windows::UI::Xaml::FrameworkElement& sender,
+        const winrt::Windows::Foundation::IInspectable& arguments) {
     UNREFERENCED_PARAMETER(sender);
     UNREFERENCED_PARAMETER(arguments);
     try {

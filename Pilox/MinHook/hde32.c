@@ -1,6 +1,5 @@
 ﻿/**
  * Modifications for Pilox.
- *
  * Copyright (c) 2026 Petr Červinka - FortSoft <cervinka@fortsoft.eu>
  *
  * Redistribution and use in source and binary forms, with or without

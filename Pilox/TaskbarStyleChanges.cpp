@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.1.0.0
  */
 
 #include "TaskbarModel.h"
@@ -340,8 +340,10 @@ static InspectableValue CopyLocalStruct(const DependencyObject& object, const De
 }
 
 /// Records a dependency property's original value and prepares its owned override.
-bool TaskbarStyleChanges::OverrideProperty(InstanceHandle handle, const DependencyObject& object,
-        const DependencyProperty& property, const InspectableValue& value, bool preserveTemplate) {
+bool TaskbarStyleChanges::OverrideProperty(InstanceHandle handle,
+        const winrt::Windows::UI::Xaml::DependencyObject& object,
+        const winrt::Windows::UI::Xaml::DependencyProperty& property,
+        const winrt::Windows::Foundation::IInspectable& value, bool preserveTemplate) {
     for (const TaskbarPropertyChange& change : changes) {
         if (change.handle == handle && change.object == object && change.property == property) {
             return true;
@@ -927,7 +929,7 @@ void TaskbarStyleChanges::ApplyThumbnailAncestors(const FrameworkElement& elemen
 
 /// Dispatches styling for a newly observed native taskbar XAML element.
 HRESULT TaskbarStyleChanges::Apply(InstanceHandle handle, const std::wstring& type, const std::wstring& name,
-        const InspectableValue& value) {
+        const winrt::Windows::Foundation::IInspectable& value) {
     try {
         FrameworkElement element = value.try_as<FrameworkElement>();
         if (!element) {
@@ -1461,7 +1463,7 @@ HRESULT TaskbarUiSession::ObserveNative(const FrameworkElement& element) {
 }
 
 /// Removes an unloaded element's observation and restores its recorded property values.
-void TaskbarUiSession::NativeElementUnloaded(const InspectableValue& sender,
+void TaskbarUiSession::NativeElementUnloaded(const winrt::Windows::Foundation::IInspectable& sender,
         const winrt::Windows::UI::Xaml::RoutedEventArgs& arguments) {
     UNREFERENCED_PARAMETER(arguments);
     try {
