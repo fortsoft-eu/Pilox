@@ -224,27 +224,27 @@ void FindForm::SetFonts(bool updateUi) {
     ApplyInformationFormIcons(window, GetModuleHandleW(nullptr), 1);
     HFONT font;
     if (updateUi) {
-        font = CreateUiFont(window);
+        font = CreateSystemDialogFont(window);
     } else {
         font = reinterpret_cast<HFONT>(SendMessageW(window, WM_GETFONT, 0, 0));
     }
     if (!font) {
         return;
     }
-    if (updateUi) {
-        SendMessageW(window, WM_SETFONT, reinterpret_cast<WPARAM>(font), FALSE);
-        for (HWND control = ::GetWindow(window, GW_CHILD);
-                control;
-                control = ::GetWindow(control, GW_HWNDNEXT)) {
-            SendMessageW(control, WM_SETFONT, reinterpret_cast<WPARAM>(font), TRUE);
-        }
-    }
-    if (ownsUiFont && uiFont != font) {
-        DeleteObject(uiFont);
-    }
+    HFONT previousFont = ownsUiFont && uiFont != font ? uiFont : nullptr;
     ownsUiFont = updateUi || ownsUiFont && uiFont == font;
     uiFont = font;
+    SendMessageW(window, WM_SETFONT, reinterpret_cast<WPARAM>(font), FALSE);
+    for (HWND control = ::GetWindow(window, GW_CHILD);
+            control;
+            control = ::GetWindow(control, GW_HWNDNEXT)) {
+        SendMessageW(control, WM_SETFONT, reinterpret_cast<WPARAM>(font), FALSE);
+    }
+    if (previousFont != nullptr) {
+        DeleteObject(previousFont);
+    }
     Layout();
+    RedrawWindow(window, nullptr, nullptr, RDW_INVALIDATE | RDW_ERASE | RDW_FRAME | RDW_ALLCHILDREN);
 }
 
 /// Measures the minimum width and anchors controls without clipping localized option captions.
@@ -702,7 +702,7 @@ bool FindForm::Initialize() {
     SendMessageW(input, EM_SETLIMITTEXT, 0x7FFFFFFE, 0);
     PopulateHistory();
     ApplyOptions(Options());
-    SetFonts(false);
+    SetFonts(true);
     RefreshLanguage();
     RECT bounds = RECT{};
     RECT ownerBounds = RECT{};
@@ -766,7 +766,7 @@ void FindForm::Show(HWND owner) {
     ownerWindow = owner;
     if (!window) {
         HINSTANCE instance = GetModuleHandleW(nullptr);
-        DLGTEMPLATE* definition = LoadSystemDialogTemplate(instance, IDD_FIND, owner);
+        DLGTEMPLATE* definition = LoadSystemDialogTemplate(instance, IDD_FIND, nullptr);
         if (!definition) {
             MessageBoxW(owner, T(TXT_FIND_FAILED), PRODUCT_NAME, MB_OK | MB_ICONERROR);
             return;
@@ -896,7 +896,7 @@ INT_PTR CALLBACK FindForm::DialogProc(HWND window, UINT message, WPARAM wParam, 
             PostMessageW(window, nativeDialogDpiChangedMessage, 0, 0);
             return FALSE;
         case nativeDialogDpiChangedMessage:
-            owner->SetFonts(false);
+            owner->SetFonts(true);
             return TRUE;
         case WM_NCDESTROY:
             owner->window = nullptr;
