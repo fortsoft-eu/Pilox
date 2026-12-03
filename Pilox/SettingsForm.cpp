@@ -1425,6 +1425,9 @@ INT_PTR CALLBACK SettingsForm::Procedure(HWND target, UINT message, WPARAM wPara
         case WM_SIZE:
             state->LayoutPages();
             return FALSE;
+        case WM_HELP:
+            ShowInformationWindow(true);
+            return TRUE;
         case WM_COMMAND:
             return state->HandleCommand(target, wParam);
         case WM_THEMECHANGED:
