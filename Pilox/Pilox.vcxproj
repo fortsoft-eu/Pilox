@@ -325,10 +325,62 @@
     <Copy SourceFiles="$(ProjectDir)$(Configuration)\VisualStylesHook\Win32\PiloxVisualStylesHook.dll" DestinationFiles="$(ProjectDir)$(IntDir)VisualStylesHook32.dll" />
     <Copy SourceFiles="$(ProjectDir)$(Configuration)\VisualStylesHook\x64\PiloxVisualStylesHook.dll" DestinationFiles="$(ProjectDir)$(IntDir)VisualStylesHook64.dll" />
   </Target>
-  <Target Name="PrepareStartResources" Inputs="@(StartResourceIndex);$(ProjectDir)prepare.ps1" Outputs="$(ProjectDir)$(IntDir)Resources.pri">
+  <Target Name="PrepareStartResources" Inputs="@(StartResourceIndex);$(ProjectDir)prepare.ps1;$(MSBuildProjectFullPath)" Outputs="$(ProjectDir)$(IntDir)Resources.pri">
     <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)prepare.ps1&quot; -StartResources -OutputDirectory &quot;$(ProjectDir)$(IntDir).&quot; -MakePriPath &quot;$(WindowsSdkDir)bin\$(WindowsTargetPlatformVersion)\x64\makepri.exe&quot;" />
   </Target>
   <Target Name="PrepareEmbeddedPayloads" BeforeTargets="ResourceCompile" DependsOnTargets="BuildStartPayloads;CopyShellPayloads;BuildVisualStylesHooks;PrepareStartResources">
     <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)prepare.ps1&quot; -OutputDirectory &quot;$(ProjectDir)$(IntDir).&quot;" />
   </Target>
+  <ItemGroup Label="PrepareResources">
+    <PrepareIcon Include="Resources\Resources.dll">
+      <Index>0</Index>
+      <Destination>Pilox.ico</Destination>
+    </PrepareIcon>
+    <PrepareIcon Include="Resources\Resources.dll">
+      <Index>1</Index>
+      <Destination>Find.ico</Destination>
+    </PrepareIcon>
+    <PreparePack Include="Resources\Resources.dll">
+      <RawData>true</RawData>
+      <Suffix>.bin</Suffix>
+    </PreparePack>
+    <PreparePack Include="VisualStylesHook32.dll;VisualStylesHook64.dll;PiloxShellHook64.dll;PiloxShellHost64.exe;PiloxStartProxy64.dll;PiloxStartTileData64.dll">
+      <FromOutput>true</FromOutput>
+      <RawData>true</RawData>
+      <Suffix>.bin</Suffix>
+    </PreparePack>
+    <PreparePack Include="Resources\StartRuntime.dll;Resources\StartMenu.dll;Resources\JumpView.dll">
+      <RawData>true</RawData>
+      <Suffix>.bin</Suffix>
+    </PreparePack>
+    <PreparePack Include="Resources.pri">
+      <FromOutput>true</FromOutput>
+      <RawData>true</RawData>
+      <Suffix>.bin</Suffix>
+    </PreparePack>
+    <PreparePack Include="Resources\officehub150x150.png;Resources\officehub71x71.png;Resources\onenote150x150.png;Resources\onenote71x71.png;Resources\mdl2bitlocker.ttf;Resources\mdl2surfacehub.ttf">
+      <RawData>true</RawData>
+      <Suffix>.bin</Suffix>
+    </PreparePack>
+    <PreparePack Include="PiloxWindowSwitcher64.exe;PiloxWindowSwitcher64.dll">
+      <FromOutput>true</FromOutput>
+      <RawData>true</RawData>
+      <Suffix>.bin</Suffix>
+    </PreparePack>
+    <PrepareStartPackages Include="StartTileData.packages.config">
+      <PackagesDirectory>Release\StartTileData\packages</PackagesDirectory>
+    </PrepareStartPackages>
+    <PrepareStartExports Include="Resources\StartRuntime.dll">
+      <Library>wincorlib</Library>
+      <ForwardModule>PiloxStartRuntime</ForwardModule>
+      <Aliases>?GetCmdArguments@Details@Platform@@YAPEAPEA_WPEAH@Z=PiloxStartArguments;?GetActivationFactoryByPCWSTR@@YAJPEAXAEAVGuid@Platform@@PEAPEAX@Z=PiloxStartActivation</Aliases>
+    </PrepareStartExports>
+    <PrepareStartIndex Include="Resources">
+      <Filter>Resources*.pri</Filter>
+      <AssetPrefix>StartUI\Assets\</AssetPrefix>
+      <ExpectedPaths>6</ExpectedPaths>
+      <Assets>BitMDL2.ttf=mdl2bitlocker.ttf;SkypeUISymbol-Regular.ttf=mdl2surfacehub.ttf</Assets>
+      <IndexName>Windows.UI.ShellCommon</IndexName>
+    </PrepareStartIndex>
+  </ItemGroup>
 </Project>
