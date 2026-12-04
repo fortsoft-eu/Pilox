@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.2.0.0
  */
 
 #pragma once
@@ -107,7 +107,6 @@ enum TextId {
     TXT_COMPACT_TASKBAR,
     TXT_ORIGINAL_CORNERS,
     TXT_OPERATION_FAILED,
-    TXT_RESTART_REQUIRED,
     TXT_EXIT,
     TXT_LANGUAGE_NAME,
     TXT_LANGUAGE_LOCALE,

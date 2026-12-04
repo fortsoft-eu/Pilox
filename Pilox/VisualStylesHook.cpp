@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.2.0.0
  */
 
 #include "VisualStylesHook.h"
@@ -55,7 +55,7 @@ struct VisualStylesLifetime {
     HWND owner = nullptr;
     HMODULE module = nullptr;
     HANDLE process = nullptr;
-    DWORD hostProcessId = 0;
+    HANDLE ownership = nullptr;
 };
 
 /// Controller and dot-file owner windows.
@@ -94,6 +94,7 @@ static SRWLOCK explorerMenusLock = SRWLOCK_INIT;
 /// Live callback and window-state counts used by process-local hook rundown.
 std::atomic<LONG> VisualStylesWindowStates{ 0 };
 static std::atomic<LONG> visualStylesCallbacks{ 0 };
+static std::atomic<bool> visualStylesWindowChanges{ false };
 static std::atomic<bool> visualStylesStopping{ false };
 static SRWLOCK visualStylesLifetimeLock = SRWLOCK_INIT;
 static std::atomic<bool> visualStylesWatcherRunning{ false };
@@ -148,25 +149,38 @@ static DWORD VisualStylesHostProcess(HWND owner) {
 /// Captures the actual hook host so cleanup starts after its hooks have been removed.
 static HRESULT ConnectVisualStylesHost(VisualStylesLifetime& lifetime) {
     DWORD processId = VisualStylesHostProcess(lifetime.owner);
-    HANDLE process = processId ? OpenProcess(SYNCHRONIZE, FALSE, processId) : nullptr;
-    if (processId && !process) {
+    if (!processId) {
+        return HRESULT_FROM_WIN32(ERROR_CANCELLED);
+    }
+    lifetime.process = OpenProcess(SYNCHRONIZE, FALSE, processId);
+    if (!lifetime.process) {
         DWORD error = GetLastError();
-        if (error != ERROR_INVALID_PARAMETER) {
-            return HRESULT_FROM_WIN32(error);
-        }
-        processId = 0;
+        return HRESULT_FROM_WIN32(error == ERROR_INVALID_PARAMETER ? ERROR_CANCELLED : error);
     }
-    if (process && WaitForSingleObject(process, 0) == WAIT_OBJECT_0) {
-        CloseHandle(process);
-        process = nullptr;
-        processId = 0;
+    if (VisualStylesHostProcess(lifetime.owner) != processId
+            || !GetPropW(lifetime.owner, VisualStylesHostProperty)
+            || WaitForSingleObject(lifetime.process, 0) != WAIT_TIMEOUT) {
+        return HRESULT_FROM_WIN32(ERROR_CANCELLED);
     }
-    if (lifetime.process && !CloseHandle(lifetime.process)) {
-        OutputDebugStringW(L"Pilox could not close its previous visual-style host handle.\r\n");
-    }
-    lifetime.process = process;
-    lifetime.hostProcessId = processId;
     return S_OK;
+}
+
+/// Grants one generation of the hook exclusive access to this process until rundown completes.
+static HRESULT ClaimVisualStylesProcess(VisualStylesLifetime& lifetime) {
+    wchar_t legacyName[64] = {};
+    swprintf_s(legacyName, L"PiloxVisualStyles%u.dll", static_cast<unsigned>(sizeof(void*) * 8));
+    HMODULE legacy = GetModuleHandleW(legacyName);
+    if (legacy && legacy != lifetime.module) {
+        return HRESULT_FROM_WIN32(ERROR_BUSY);
+    }
+    wchar_t name[64] = {};
+    swprintf_s(name, L"Local\\Pilox.VisualStyles.Process.%lu", GetCurrentProcessId());
+    lifetime.ownership = CreateMutexW(nullptr, FALSE, name);
+    DWORD error = GetLastError();
+    if (!lifetime.ownership) {
+        return HRESULT_FROM_WIN32(error);
+    }
+    return error == ERROR_ALREADY_EXISTS ? HRESULT_FROM_WIN32(ERROR_BUSY) : S_OK;
 }
 
 /// Retains an injected module until its hook host exits and process-local cleanup completes.
@@ -179,11 +193,7 @@ HRESULT RetainVisualStylesHook(HWND owner) {
     if (visualStylesWatcherRunning && visualStylesLifetimeOwner.load() != owner) {
         result = HRESULT_FROM_WIN32(ERROR_BUSY);
     } else if (visualStylesStopping.load(std::memory_order_acquire)) {
-        if (IsWindow(owner) && GetPropW(owner, VisualStylesHostProperty)) {
-            visualStylesStopping.store(false, std::memory_order_release);
-        } else {
-            result = HRESULT_FROM_WIN32(ERROR_CANCELLED);
-        }
+        result = HRESULT_FROM_WIN32(ERROR_CANCELLED);
     } else if (!visualStylesWatcherRunning) {
         VisualStylesLifetime* lifetime = new (std::nothrow) VisualStylesLifetime;
         if (!lifetime) {
@@ -197,6 +207,9 @@ HRESULT RetainVisualStylesHook(HWND owner) {
                 result = HRESULT_FROM_WIN32(GetLastError());
             }
             if (SUCCEEDED(result)) {
+                result = ClaimVisualStylesProcess(*lifetime);
+            }
+            if (SUCCEEDED(result)) {
                 HANDLE worker = CreateThread(nullptr, 0, WatchVisualStylesOwner, lifetime, 0, nullptr);
                 if (worker) {
                     visualStylesLifetimeOwner.store(owner);
@@ -207,6 +220,9 @@ HRESULT RetainVisualStylesHook(HWND owner) {
                 }
             }
             if (FAILED(result)) {
+                if (lifetime->ownership) {
+                    CloseHandle(lifetime->ownership);
+                }
                 if (lifetime->process) {
                     CloseHandle(lifetime->process);
                 }
@@ -221,15 +237,26 @@ HRESULT RetainVisualStylesHook(HWND owner) {
     return result;
 }
 
-/// Requests subclass removal only from windows belonging to this process.
+/// Checks the properties that record this owner's window changes, including parent-only color subclasses.
+static bool OwnsWindowStyles(HWND window, HWND owner) {
+    return GetPropW(window, VisualStylesAppliedProperty) == owner
+        || GetPropW(window, VisualStylesWindowOverrideProperty) == owner
+        || GetPropW(window, VisualStylesFrameOverrideProperty) == owner
+        || GetPropW(window, WindowHeaderAppliedProperty) == owner
+        || GetPropW(window, ControlColorsAttachedProperty) == owner;
+}
+
+/// Requests restoration on the owning UI thread only for windows changed by this process.
 static BOOL CALLBACK RestoreProcessWindow(HWND window, LPARAM parameter) {
-    if (!visualStylesStopping.load(std::memory_order_acquire)) {
-        return FALSE;
-    }
+    HWND owner = visualStylesLifetimeOwner.load(std::memory_order_relaxed);
     DWORD processId = 0;
-    GetWindowThreadProcessId(window, &processId);
-    if (processId == GetCurrentProcessId()) {
-        DWORD threadId = GetWindowThreadProcessId(window, nullptr);
+    DWORD threadId = GetWindowThreadProcessId(window, &processId);
+    if (owner
+            && processId == GetCurrentProcessId()
+            && GetPropW(window, VisualStylesRefreshPendingProperty) == owner) {
+        RemovePropW(window, VisualStylesRefreshPendingProperty);
+    }
+    if (owner && processId == GetCurrentProcessId() && OwnsWindowStyles(window, owner)) {
         HHOOK hook = SetWindowsHookExW(WH_CALLWNDPROC, RestoreWindowMessage, nullptr, threadId);
         if (hook) {
             DWORD_PTR result = 0;
@@ -237,13 +264,7 @@ static BOOL CALLBACK RestoreProcessWindow(HWND window, LPARAM parameter) {
             if (!SendMessageTimeoutW(window, VisualStylesDetachMessage(), 0, 0,
                     SMTO_ABORTIFHUNG | SMTO_BLOCK, 200, &result)) {
                 DWORD error = GetLastError();
-                HWND owner = visualStylesLifetimeOwner.load();
-                bool owned = owner
-                    && (GetPropW(window, VisualStylesAppliedProperty) == owner
-                        || GetPropW(window, VisualStylesWindowOverrideProperty) == owner
-                        || GetPropW(window, VisualStylesFrameOverrideProperty) == owner
-                        || GetPropW(window, WindowHeaderAppliedProperty) == owner);
-                if (IsWindow(window) && owned) {
+                if (OwnsWindowStyles(window, owner)) {
                     visualStylesRestoreResult.store(HRESULT_FROM_WIN32(error ? error : ERROR_TIMEOUT));
                 }
             }
@@ -251,11 +272,14 @@ static BOOL CALLBACK RestoreProcessWindow(HWND window, LPARAM parameter) {
                 visualStylesRestoreResult.store(HRESULT_FROM_WIN32(GetLastError()));
             }
         } else {
-            visualStylesRestoreResult.store(HRESULT_FROM_WIN32(GetLastError()));
+            DWORD error = GetLastError();
+            if (OwnsWindowStyles(window, owner)) {
+                visualStylesRestoreResult.store(HRESULT_FROM_WIN32(error));
+            }
         }
-        if (!parameter) {
-            EnumChildWindows(window, RestoreProcessWindow, 1);
-        }
+    }
+    if (!parameter) {
+        EnumChildWindows(window, RestoreProcessWindow, 1);
     }
     return TRUE;
 }
@@ -274,75 +298,52 @@ static BOOL CALLBACK ResumeProcessWindow(HWND window, LPARAM parameter) {
 /// Removes process hooks and subclasses, then releases the module from outside every callback.
 static DWORD WINAPI WatchVisualStylesOwner(void* parameter) {
     VisualStylesLifetime* lifetime = static_cast<VisualStylesLifetime*>(parameter);
+    if (WaitForSingleObject(lifetime->process, INFINITE) == WAIT_FAILED) {
+        OutputDebugStringW(L"Pilox could not wait for its visual-style hook host.\r\n");
+    }
+    AcquireSRWLockExclusive(&visualStylesLifetimeLock);
+    visualStylesStopping.store(true, std::memory_order_release);
+    ReleaseSRWLockExclusive(&visualStylesLifetimeLock);
+    HRESULT directories = ApplyDotFilesHooks(nullptr, true);
+    HRESULT menus = StopExplorerMenuHooks();
+    visualStylesRestoreResult.store(S_OK);
     while (true) {
-        if (lifetime->process) {
-            DWORD wait = WaitForSingleObject(lifetime->process, INFINITE);
-            if (wait == WAIT_FAILED) {
-                OutputDebugStringW(L"Pilox could not wait for its visual-style hook host.\r\n");
-            }
-        }
-        AcquireSRWLockExclusive(&visualStylesLifetimeLock);
-        DWORD hostProcessId = VisualStylesHostProcess(lifetime->owner);
-        bool resumed = IsWindow(lifetime->owner)
-            && GetPropW(lifetime->owner, VisualStylesHostProperty)
-            && hostProcessId
-            && hostProcessId != lifetime->hostProcessId;
-        if (resumed) {
-            HRESULT connected = ConnectVisualStylesHost(*lifetime);
-            resumed = SUCCEEDED(connected) && lifetime->process;
-        }
-        visualStylesStopping.store(!resumed, std::memory_order_release);
-        ReleaseSRWLockExclusive(&visualStylesLifetimeLock);
-        if (resumed) {
-            continue;
-        }
-        HRESULT directories = ApplyDotFilesHooks(nullptr, true);
-        HRESULT menus = StopExplorerMenuHooks();
-        processThemeState.Apply(false);
-        visualStylesRestoreResult.store(S_OK);
-        EnumWindows(RestoreProcessWindow, 0);
-        while (visualStylesStopping.load(std::memory_order_acquire)
-            && (FAILED(directories)
-                || FAILED(menus)
-                || FAILED(visualStylesRestoreResult.load())
+        if (visualStylesWindowChanges.exchange(false)
                 || VisualStylesWindowStates.load(std::memory_order_acquire)
-                || visualStylesCallbacks.load(std::memory_order_acquire))) {
+                || FAILED(visualStylesRestoreResult.load())) {
             visualStylesRestoreResult.store(S_OK);
             EnumWindows(RestoreProcessWindow, 0);
-            if (FAILED(directories)) {
-                directories = ApplyDotFilesHooks(nullptr, true);
-            }
-            if (FAILED(menus)) {
-                menus = StopExplorerMenuHooks();
-            }
-            Sleep(10);
         }
-        AcquireSRWLockExclusive(&visualStylesLifetimeLock);
-        resumed = !visualStylesStopping.load(std::memory_order_acquire);
-        if (resumed) {
-            HRESULT connected = ConnectVisualStylesHost(*lifetime);
-            resumed = SUCCEEDED(connected) && lifetime->process;
-        }
-        if (!resumed) {
-            visualStylesWatcherRunning = false;
-            visualStylesLifetimeOwner.store(nullptr);
-            controllerWindow.store(nullptr, std::memory_order_relaxed);
-            visualStylesStopping.store(false, std::memory_order_release);
-        }
-        ReleaseSRWLockExclusive(&visualStylesLifetimeLock);
-        if (!resumed) {
-            HWND nextOwner = FindWindowW(L"Pilox.Controller", nullptr);
-            if (nextOwner && nextOwner != lifetime->owner && GetPropW(nextOwner, VisualStylesHostProperty)) {
-                EnumWindows(ResumeProcessWindow, reinterpret_cast<LPARAM>(nextOwner));
-            }
+        if (SUCCEEDED(directories)
+                && SUCCEEDED(menus)
+                && SUCCEEDED(visualStylesRestoreResult.load())
+                && !VisualStylesWindowStates.load(std::memory_order_acquire)
+                && !visualStylesCallbacks.load(std::memory_order_acquire)
+                && !visualStylesWindowChanges.load(std::memory_order_acquire)) {
             break;
         }
-        EnumWindows(ResumeProcessWindow, reinterpret_cast<LPARAM>(lifetime->owner));
+        if (FAILED(directories)) {
+            directories = ApplyDotFilesHooks(nullptr, true);
+        }
+        if (FAILED(menus)) {
+            menus = StopExplorerMenuHooks();
+        }
+        Sleep(10);
+    }
+    processThemeState.Apply(false);
+    AcquireSRWLockExclusive(&visualStylesLifetimeLock);
+    CloseHandle(lifetime->ownership);
+    visualStylesWatcherRunning = false;
+    visualStylesLifetimeOwner.store(nullptr);
+    controllerWindow.store(nullptr, std::memory_order_relaxed);
+    visualStylesStopping.store(false, std::memory_order_release);
+    ReleaseSRWLockExclusive(&visualStylesLifetimeLock);
+    HWND nextOwner = FindWindowW(L"Pilox.Controller", nullptr);
+    if (nextOwner && GetPropW(nextOwner, VisualStylesHostProperty) && VisualStylesHostProcess(nextOwner)) {
+        EnumWindows(ResumeProcessWindow, reinterpret_cast<LPARAM>(nextOwner));
     }
     HMODULE module = lifetime->module;
-    if (lifetime->process) {
-        CloseHandle(lifetime->process);
-    }
+    CloseHandle(lifetime->process);
     delete lifetime;
     MSG message = {};
     PeekMessageW(&message, nullptr, 0, 0, PM_NOREMOVE);
@@ -575,7 +576,9 @@ static void RestoreWindowStyles(HWND window) {
     if (GetPropW(window, WindowHeaderAppliedProperty) == owner) {
         RemovePropW(window, WindowHeaderAppliedProperty);
     }
-    RemovePropW(window, VisualStylesRefreshPendingProperty);
+    if (GetPropW(window, VisualStylesRefreshPendingProperty) == owner) {
+        RemovePropW(window, VisualStylesRefreshPendingProperty);
+    }
     if (changed) {
         RedrawWindow(window, nullptr, nullptr, RDW_INVALIDATE | RDW_FRAME | RDW_ERASE | RDW_NOCHILDREN);
     }
@@ -716,6 +719,7 @@ static void ApplyWindowStyles(HWND window, UINT message) {
                     OutputDebugStringW(diagnostic);
                 }
             }
+            visualStylesWindowChanges.store(true, std::memory_order_release);
             applyingStyles = false;
         }
     }
@@ -750,12 +754,7 @@ static void HandleHookMessage(HWND window, UINT message, WPARAM parameter) {
         return;
     }
     if (visualStylesStopping.load(std::memory_order_acquire)) {
-        HWND owner = visualStylesLifetimeOwner.load();
-        if (!IsWindow(owner)
-                || !GetPropW(owner, VisualStylesHostProperty)
-                || FAILED(RetainVisualStylesHook(owner))) {
-            return;
-        }
+        return;
     }
     HWND previousOwner = controllerWindow.load(std::memory_order_relaxed);
     if (!IsWindow(previousOwner) || !GetPropW(previousOwner, VisualStylesHostProperty)) {
@@ -805,6 +804,7 @@ static void HandleHookMessage(HWND window, UINT message, WPARAM parameter) {
                             && GetAncestor(window, GA_ROOT) == window)
                     && !GetPropW(window, VisualStylesRefreshPendingProperty)
                     && SetPropW(window, VisualStylesRefreshPendingProperty, owner)) {
+                visualStylesWindowChanges.store(true, std::memory_order_release);
                 if (!PostMessageW(window, GetRefreshMessage(), reinterpret_cast<WPARAM>(owner), 0)) {
                     RemovePropW(window, VisualStylesRefreshPendingProperty);
                 }
@@ -814,17 +814,16 @@ static void HandleHookMessage(HWND window, UINT message, WPARAM parameter) {
 }
 
 /// Tracks every injected process, including queues without windows or active appearance features.
-static void TrackVisualStylesCallback() {
-    if (visualStylesWatcherRunning.load(std::memory_order_acquire)
-            && !visualStylesStopping.load(std::memory_order_acquire)) {
-        return;
-    }
+static bool TrackVisualStylesCallback() {
     if (visualStylesHosting.load(std::memory_order_relaxed)) {
-        return;
+        return true;
+    }
+    if (visualStylesWatcherRunning.load(std::memory_order_acquire)) {
+        return !visualStylesStopping.load(std::memory_order_acquire);
     }
     HWND owner = FindWindowW(L"Pilox.Controller", nullptr);
     if (!owner || !GetPropW(owner, VisualStylesHostProperty)) {
-        owner = visualStylesLifetimeOwner.load(std::memory_order_acquire);
+        return false;
     }
     HRESULT result = RetainVisualStylesHook(owner);
     if (FAILED(result)
@@ -834,14 +833,14 @@ static void TrackVisualStylesCallback() {
         swprintf_s(message, L"Pilox could not track an injected hook process: 0x%08lX.\r\n", result);
         OutputDebugStringW(message);
     }
+    return SUCCEEDED(result);
 }
 
 /// Handles window lifecycle and appearance notifications observed by the hook.
 static LRESULT CALLBACK HandleWindowMessage(int code, WPARAM wParam, LPARAM lParam) {
     VisualStylesCallback callback;
     DWORD previousError = GetLastError();
-    if (code == HC_ACTION) {
-        TrackVisualStylesCallback();
+    if (code == HC_ACTION && TrackVisualStylesCallback()) {
         const CWPSTRUCT* message = reinterpret_cast<const CWPSTRUCT*>(lParam);
         HandleHookMessage(message->hwnd, message->message, message->wParam);
     }
@@ -853,8 +852,7 @@ static LRESULT CALLBACK HandleWindowMessage(int code, WPARAM wParam, LPARAM lPar
 static LRESULT CALLBACK HandlePaintMessage(int code, WPARAM wParam, LPARAM lParam) {
     VisualStylesCallback callback;
     DWORD previousError = GetLastError();
-    if (code == HC_ACTION) {
-        TrackVisualStylesCallback();
+    if (code == HC_ACTION && TrackVisualStylesCallback()) {
         if (wParam == PM_REMOVE) {
             const MSG* message = reinterpret_cast<const MSG*>(lParam);
             HandleHookMessage(message->hwnd, message->message, message->wParam);
@@ -862,28 +860,6 @@ static LRESULT CALLBACK HandlePaintMessage(int code, WPARAM wParam, LPARAM lPara
     }
     SetLastError(previousError);
     return CallNextHookEx(nullptr, code, wParam, lParam);
-}
-
-/// Refreshes the requested Pilox appearance state on one native window.
-static BOOL CALLBACK RefreshWindow(HWND window, LPARAM parameter) {
-    UNREFERENCED_PARAMETER(parameter);
-    DWORD_PTR result = 0;
-    HWND owner = controllerWindow.load(std::memory_order_relaxed);
-    SendMessageTimeoutW(window, refreshMessage, reinterpret_cast<WPARAM>(owner), 0, SMTO_ABORTIFHUNG, 200,
-        &result);
-    return TRUE;
-}
-
-/// Refreshes a window and its relevant child controls according to the active mode.
-static BOOL CALLBACK RefreshWindowTree(HWND window, LPARAM parameter) {
-    HWND owner = controllerWindow.load(std::memory_order_relaxed);
-    bool controls = GetPropW(owner, VisualStylesEnabledProperty)
-        || GetPropW(window, VisualStylesAppliedProperty) == owner;
-    RefreshWindow(window, parameter);
-    if (controls) {
-        EnumChildWindows(window, RefreshWindow, parameter);
-    }
-    return TRUE;
 }
 
 /// Applies the active hook state to a newly created eligible window.
@@ -990,15 +966,15 @@ extern "C" void CALLBACK RunVisualStylesHookW(HWND hostWindow, HINSTANCE instanc
     CloseHandle(readyEvent);
     while (IsWindow(owner) && GetPropW(owner, VisualStylesHostProperty)) {
         MSG message{};
-        while (PeekMessageW(&message, nullptr, 0, 0, PM_REMOVE)) {
+        if (PeekMessageW(&message, nullptr, 0, 0, PM_REMOVE)) {
             TranslateMessage(&message);
             DispatchMessageW(&message);
+        } else {
+            MsgWaitForMultipleObjects(0, nullptr, FALSE, 100, QS_ALLINPUT);
         }
-        MsgWaitForMultipleObjects(0, nullptr, FALSE, 100, QS_ALLINPUT);
     }
     UnhookWinEvent(creationHook);
     creationHook = nullptr;
-    EnumWindows(RefreshWindowTree, 0);
     UnhookWindowsHookEx(paintHook);
     paintHook = nullptr;
     UnhookWindowsHookEx(windowHook);
@@ -1068,7 +1044,8 @@ static HRESULT ApplyDotFilesHooks(HWND owner, bool wait) {
     } else if (!TryAcquireSRWLockExclusive(&dotFilesLock)) {
         return S_FALSE;
     }
-    bool enabled = IsWindow(owner)
+    bool enabled = !visualStylesStopping.load(std::memory_order_acquire)
+        && IsWindow(owner)
         && GetPropW(owner, VisualStylesHostProperty)
         && GetPropW(owner, DotFilesEnabledProperty);
     if (enabled
@@ -1166,6 +1143,7 @@ static DWORD WINAPI ApplyDeferredDotFilesHooks(void* parameter) {
             break;
         }
     }
+    visualStylesCallbacks.fetch_sub(1, std::memory_order_acq_rel);
     FreeLibraryAndExitThread(module, 0);
 }
 
@@ -1180,11 +1158,13 @@ static HRESULT QueueDotFilesUpdate() {
             reinterpret_cast<LPCWSTR>(ApplyDeferredDotFilesHooks), &module)) {
         result = HRESULT_FROM_WIN32(GetLastError());
     } else {
+        visualStylesCallbacks.fetch_add(1, std::memory_order_acq_rel);
         HANDLE worker = CreateThread(nullptr, 0, ApplyDeferredDotFilesHooks, module, 0, nullptr);
         if (worker) {
             CloseHandle(worker);
         } else {
             result = HRESULT_FROM_WIN32(GetLastError());
+            visualStylesCallbacks.fetch_sub(1, std::memory_order_acq_rel);
             FreeLibrary(module);
         }
     }

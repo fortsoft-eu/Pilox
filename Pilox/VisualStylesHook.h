@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.2.0.0
  */
 
 #pragma once
@@ -44,6 +44,7 @@ constexpr wchar_t VisualStylesWindowOverrideProperty[] = L"Pilox.VisualStyles.Wi
 constexpr wchar_t VisualStylesRefreshPendingProperty[] = L"Pilox.VisualStyles.RefreshPending";
 constexpr wchar_t VisualStylesFrameOverrideProperty[] = L"Pilox.VisualStyles.FrameOverride";
 constexpr wchar_t VisualStylesControlColorsProperty[] = L"Pilox.VisualStyles.ControlColors";
+constexpr wchar_t ControlColorsAttachedProperty[] = L"Pilox.ControlColors.Attached";
 constexpr wchar_t DotFilesEnabledProperty[] = L"Pilox.DotFiles.Enabled";
 constexpr wchar_t DotFilesErrorProperty[] = L"Pilox.DotFiles.Error";
 

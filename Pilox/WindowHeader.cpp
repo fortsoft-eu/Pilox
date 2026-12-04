@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.2.0.0
  */
 
 #include "WindowHeader.h"
@@ -177,6 +177,7 @@ HRESULT WindowHeader::Apply(HWND window, HWND owner, WindowHeaderStyle style) {
             }
             RemovePropW(window, VisualStylesFrameOverrideProperty);
         }
+        RemovePropW(window, WindowHeaderAppliedProperty);
         RecalculateFrame(window, client);
         return S_OK;
     }
@@ -200,7 +201,13 @@ HRESULT WindowHeader::Apply(HWND window, HWND owner, WindowHeaderStyle style) {
             delete header;
             return result;
         }
+        if (!SetPropW(window, WindowHeaderAppliedProperty, owner)) {
+            DWORD error = GetLastError();
+            delete header;
+            return HRESULT_FROM_WIN32(error);
+        }
         if (!SetWindowSubclass(window, Procedure, HeaderSubclassId, reinterpret_cast<DWORD_PTR>(header))) {
+            RemovePropW(window, WindowHeaderAppliedProperty);
             delete header;
             return E_FAIL;
         }
@@ -1140,6 +1147,7 @@ LRESULT CALLBACK WindowHeader::Procedure(HWND window, UINT message, WPARAM wPara
     if (message == WM_NCDESTROY) {
         LRESULT result = DefSubclassProc(window, message, wParam, lParam);
         if (RemoveWindowSubclass(window, Procedure, identifier)) {
+            RemovePropW(window, WindowHeaderAppliedProperty);
             Release(header);
         }
         return result;

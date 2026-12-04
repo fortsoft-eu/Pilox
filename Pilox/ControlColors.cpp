@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.2.0.0
  */
 
 #include "ControlColors.h"
@@ -158,10 +158,14 @@ ClassicControlColors* ClassicControlColors::Attach(HWND window, HWND owner) {
     if (!state) {
         return nullptr;
     }
-    bool subclassed = state->faceBrush
-        && state->backgroundBrush
-        && SetWindowSubclass(window, Procedure, ControlColorsSubclassId, reinterpret_cast<DWORD_PTR>(state));
-    if (!subclassed) {
+    if (!state->faceBrush
+            || !state->backgroundBrush
+            || !SetPropW(window, ControlColorsAttachedProperty, owner)) {
+        delete state;
+        return nullptr;
+    }
+    if (!SetWindowSubclass(window, Procedure, ControlColorsSubclassId, reinterpret_cast<DWORD_PTR>(state))) {
+        RemovePropW(window, ControlColorsAttachedProperty);
         delete state;
         return nullptr;
     }
@@ -265,6 +269,7 @@ void ClassicControlColors::Restore(HWND window) {
         OutputDebugStringW(L"Pilox could not detach its control-color subclass.\r\n");
         return;
     }
+    RemovePropW(window, ControlColorsAttachedProperty);
     if (state->target) {
         state->SetColors(false);
     }
@@ -375,6 +380,7 @@ LRESULT CALLBACK ClassicControlColors::Procedure(HWND window, UINT message, WPAR
     }
     if (message == WM_NCDESTROY) {
         if (RemoveWindowSubclass(window, Procedure, ControlColorsSubclassId)) {
+            RemovePropW(window, ControlColorsAttachedProperty);
             Release(state);
         }
         SetLastError(entryError);

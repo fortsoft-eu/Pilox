@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.1.0.0
+ * Last modified for version 1.2.0.0
  */
 
 #include "WindowAppearance.h"
@@ -46,12 +46,6 @@ constexpr const wchar_t* TaskbarCornerClasses[]{
     L"XamlExplorerHostIslandWindow",
     L"Xaml_WindowedPopupClass",
     L"TopLevelWindowForOverflowXamlIsland"
-};
-
-/// Fixed cached visual-style libraries released when their host processes stop.
-constexpr const wchar_t* VisualStylesFiles[]{
-    L"PiloxVisualStyles32.dll",
-    L"PiloxVisualStyles64.dll"
 };
 
 /// Native caption colors, fonts and border colors saved during appearance changes.
@@ -572,28 +566,18 @@ HRESULT VisualStylesController::EnsureHosts(HWND owner) {
         return HRESULT_FROM_WIN32(::GetLastError());
     }
     if (runtimeDirectory.empty()) {
-        lastError = InitializeRuntimeDirectory();
+        lastError = PreparePayloadDirectory(runtimeDirectory);
         if (SUCCEEDED(lastError)) {
-            std::wstring fileName;
 #ifdef _WIN64
-            lastError = ExtractHook(IDR_VISUAL_STYLES_HOOK64, L"PiloxVisualStyles64", fileName);
-            if (SUCCEEDED(lastError)) {
-                lastError = StartHost(0, fileName.c_str(), false);
-            }
+            lastError = StartHost(0, IDR_VISUAL_STYLES_HOOK64, L"PiloxVisualStyles64", false);
 #else
-            lastError = ExtractHook(IDR_VISUAL_STYLES_HOOK32, L"PiloxVisualStyles32", fileName);
-            if (SUCCEEDED(lastError)) {
-                lastError = StartHost(0, fileName.c_str(), false);
-            }
+            lastError = StartHost(0, IDR_VISUAL_STYLES_HOOK32, L"PiloxVisualStyles32", false);
             BOOL wow64 = FALSE;
             if (SUCCEEDED(lastError) && !IsWow64Process(GetCurrentProcess(), &wow64)) {
                 lastError = HRESULT_FROM_WIN32(::GetLastError());
             }
             if (SUCCEEDED(lastError) && wow64) {
-                lastError = ExtractHook(IDR_VISUAL_STYLES_HOOK64, L"PiloxVisualStyles64", fileName);
-                if (SUCCEEDED(lastError)) {
-                    lastError = StartHost(1, fileName.c_str(), true);
-                }
+                lastError = StartHost(1, IDR_VISUAL_STYLES_HOOK64, L"PiloxVisualStyles64", true);
             }
 #endif
         }
@@ -735,11 +719,14 @@ HRESULT VisualStylesController::Stop() {
         RemovePropW(controllerWindow, VisualStylesControlColorsProperty);
         RemovePropW(controllerWindow, VisualStylesEnabledProperty);
         lastError = S_OK;
-        EnumWindows(NotifyWindowTree, reinterpret_cast<LPARAM>(this));
-        Refresh();
     }
     if (!dotFilesHidden && !explorerMenusEnabled && headerStyle == WindowHeaderStyle::System) {
         StopHosts();
+        windowCount = 0;
+        headerWindowCount = 0;
+    } else if (controllerWindow) {
+        EnumWindows(NotifyWindowTree, reinterpret_cast<LPARAM>(this));
+        Refresh();
     }
     HRESULT result = SetCaptionStyle(false);
     if (FAILED(result)) {
@@ -805,30 +792,22 @@ void VisualStylesController::StopHosts() {
         host = nullptr;
     }
     if (stopped && !runtimeDirectory.empty()) {
-        for (const wchar_t* fileName : VisualStylesFiles) {
-            std::wstring path = runtimeDirectory + L"\\" + fileName;
-            HRESULT result = WaitForModuleRelease(path);
-            if (FAILED(result) && SUCCEEDED(lastError)) {
-                lastError = result;
-            }
-        }
+        PostMessageW(HWND_BROADCAST, WM_NULL, 0, 0);
         runtimeDirectory.clear();
     }
 }
 
 /// Restores system headers and stops visual-style, Explorer-menu and dot-file features.
 HRESULT VisualStylesController::StopAll() {
-    HRESULT headerResult = SetHeaderStyle(controllerWindow, WindowHeaderStyle::System);
-    HRESULT menusResult = SetExplorerMenus(controllerWindow, false);
-    HRESULT dotResult = SetDotFilesHidden(controllerWindow, false);
-    HRESULT result = Stop();
-    if (FAILED(headerResult)) {
-        return headerResult;
+    headerStyle = WindowHeaderStyle::System;
+    explorerMenusEnabled = false;
+    dotFilesHidden = false;
+    if (controllerWindow) {
+        RemovePropW(controllerWindow, WindowHeaderStyleProperty);
+        RemovePropW(controllerWindow, ExplorerMenusEnabledProperty);
+        RemovePropW(controllerWindow, DotFilesEnabledProperty);
     }
-    if (FAILED(menusResult)) {
-        return menusResult;
-    }
-    return FAILED(dotResult) ? dotResult : result;
+    return Stop();
 }
 
 /// Switches caption-only appearance independently of the experimental client-style mode.
@@ -940,11 +919,10 @@ HRESULT VisualStylesController::SetDotFilesHidden(HWND owner, bool enabled, bool
         RemovePropW(controllerWindow, DotFilesEnabledProperty);
     }
     dotFilesHidden = enabled;
-    if (applyExisting && controllerWindow) {
-        EnumWindows(NotifyDotFilesWindow, reinterpret_cast<LPARAM>(this));
-    }
     if (!dotFilesHidden && !running && !explorerMenusEnabled && headerStyle == WindowHeaderStyle::System) {
         StopHosts();
+    } else if (applyExisting && controllerWindow) {
+        EnumWindows(NotifyDotFilesWindow, reinterpret_cast<LPARAM>(this));
     }
     return enabled ? GetDotFilesError() : S_OK;
 }
@@ -972,11 +950,10 @@ HRESULT VisualStylesController::SetExplorerMenus(HWND owner, bool enabled, bool 
         RemovePropW(controllerWindow, ExplorerMenusErrorProperty);
     }
     explorerMenusEnabled = enabled;
-    if (applyExisting && controllerWindow) {
-        EnumWindows(NotifyExplorerMenusWindow, reinterpret_cast<LPARAM>(this));
-    }
     if (!explorerMenusEnabled && !running && !dotFilesHidden && headerStyle == WindowHeaderStyle::System) {
         StopHosts();
+    } else if (applyExisting && controllerWindow) {
+        EnumWindows(NotifyExplorerMenusWindow, reinterpret_cast<LPARAM>(this));
     }
     if (enabled) {
         return GetExplorerMenusError();
@@ -1125,21 +1102,21 @@ void VisualStylesController::Apply(HWND window) {
     }
 }
 
-/// Prepares the fixed runtime directory for visual-style hook payloads.
-HRESULT VisualStylesController::InitializeRuntimeDirectory() {
-    return PreparePayloadDirectory(runtimeDirectory);
-}
-
-/// Extracts the requested embedded visual-style hook using its fixed DLL filename.
-HRESULT VisualStylesController::ExtractHook(int resourceId, const wchar_t* name,
-        std::wstring& fileName) const {
-    fileName = std::wstring(name) + L".dll";
-    std::wstring path = runtimeDirectory + L"\\" + fileName;
-    return ExtractPayloadResource(resourceId, path);
+/// Starts the architecture-specific host with the current embedded hook image.
+HRESULT VisualStylesController::StartHost(size_t index, int resourceId, const wchar_t* name,
+        bool nativeHost) {
+    std::wstring path;
+    HANDLE imageFile = INVALID_HANDLE_VALUE;
+    HRESULT result = ExtractVisualStylesHook(resourceId, runtimeDirectory, name, path, imageFile);
+    if (SUCCEEDED(result)) {
+        result = LaunchHost(index, path, nativeHost);
+        CloseHandle(imageFile);
+    }
+    return result;
 }
 
 /// Starts an architecture-specific hook host and waits for its initialization result.
-HRESULT VisualStylesController::StartHost(size_t index, const wchar_t* fileName, bool nativeHost) {
+HRESULT VisualStylesController::LaunchHost(size_t index, const std::wstring& path, bool nativeHost) {
     wchar_t windowsDirectory[MAX_PATH]{};
     wchar_t desktopName[256]{};
     DWORD bytes = 0;
@@ -1162,7 +1139,7 @@ HRESULT VisualStylesController::StartHost(size_t index, const wchar_t* fileName,
     }
     RemovePropW(controllerWindow, VisualStylesErrorProperty);
     RemovePropW(controllerWindow, VisualStylesErrorStageProperty);
-    std::wstring commandLine = L"\"" + executable + L"\" \"" + runtimeDirectory + L"\\" + fileName
+    std::wstring commandLine = L"\"" + executable + L"\" \"" + path
         + L"\",RunVisualStylesHook " + std::to_wstring(reinterpret_cast<ULONG_PTR>(controllerWindow))
         + L" " + eventName;
     STARTUPINFOW startup{ sizeof(startup) };

@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.1.0.0
+ * Last modified for version 1.2.0.0
  */
 
 #include "Localization.h"
@@ -173,9 +173,6 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_COMPACT_TASKBAR, L"Kompaktní hlavní panel" },
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Použít retro ovladač hlasitosti" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Původní rohy oken" },
-        LocalizedText{ TXT_RESTART_REQUIRED,
-            L"Starší knihovny Piloxu jsou stále používány. Aktualizace se dokončí po restartování Windows."
-        },
         LocalizedText{ TXT_OPERATION_FAILED, L"Operaci se nepodařilo dokončit." },
         LocalizedText{ TXT_EXIT, L"Konec" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Čeština" },
@@ -333,9 +330,6 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_COMPACT_TASKBAR, L"Compact taskbar" },
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Use the old-school volume control" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Original window corners" },
-        LocalizedText{ TXT_RESTART_REQUIRED,
-            L"Older Pilox libraries are still in use. The update will be completed after Windows restarts."
-        },
         LocalizedText{ TXT_OPERATION_FAILED, L"The operation could not be completed." },
         LocalizedText{ TXT_EXIT, L"Exit" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"English (US)" },
@@ -493,9 +487,6 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_COMPACT_TASKBAR, L"Compact taskbar" },
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Use the old-school volume control" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Original window corners" },
-        LocalizedText{ TXT_RESTART_REQUIRED,
-            L"Older Pilox libraries are still in use. The update will be completed after Windows restarts."
-        },
         LocalizedText{ TXT_OPERATION_FAILED, L"The operation could not be completed." },
         LocalizedText{ TXT_EXIT, L"Exit" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"English (UK)" },
@@ -653,9 +644,6 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_COMPACT_TASKBAR, L"Compact taskbar" },
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Use the old-school volume control" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Original window corners" },
-        LocalizedText{ TXT_RESTART_REQUIRED,
-            L"Older Pilox libraries are still in use. The update will be completed after Windows restarts."
-        },
         LocalizedText{ TXT_OPERATION_FAILED, L"The operation could not be completed." },
         LocalizedText{ TXT_EXIT, L"Exit" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"English (Australia)" },
@@ -817,10 +805,6 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_COMPACT_TASKBAR, L"Kompakte Taskleiste" },
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Retro-Lautstärkeregelung verwenden" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Ursprüngliche Fensterecken" },
-        LocalizedText{ TXT_RESTART_REQUIRED,
-            L"Ältere Pilox-Bibliotheken werden noch verwendet. Die Aktualisierung wird nach einem Neustart "
-            L"von Windows abgeschlossen."
-        },
         LocalizedText{ TXT_OPERATION_FAILED, L"Der Vorgang konnte nicht abgeschlossen werden." },
         LocalizedText{ TXT_EXIT, L"Beenden" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Deutsch" },
@@ -998,10 +982,6 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_COMPACT_TASKBAR, L"Barre des tâches compacte" },
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Utiliser le réglage de volume rétro" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Coins de fenêtre d’origine" },
-        LocalizedText{ TXT_RESTART_REQUIRED,
-            L"Des bibliothèques Pilox plus anciennes sont encore utilisées. La mise à jour sera terminée "
-            L"après le redémarrage de Windows."
-        },
         LocalizedText{ TXT_OPERATION_FAILED, L"L’opération n’a pas pu être terminée." },
         LocalizedText{ TXT_EXIT, L"Quitter" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Français" },
@@ -1173,10 +1153,6 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_COMPACT_TASKBAR, L"Barra de tareas compacta" },
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Usar el control de volumen retro" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Esquinas de ventana originales" },
-        LocalizedText{ TXT_RESTART_REQUIRED,
-            L"Las bibliotecas anteriores de Pilox siguen en uso. La actualización se completará después de "
-            L"reiniciar Windows."
-        },
         LocalizedText{ TXT_OPERATION_FAILED, L"No se pudo completar la operación." },
         LocalizedText{ TXT_EXIT, L"Salir" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Español" },
@@ -1344,10 +1320,6 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_COMPACT_TASKBAR, L"Barra delle applicazioni compatta" },
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Usa il controllo del volume retrò" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Angoli delle finestre originali" },
-        LocalizedText{ TXT_RESTART_REQUIRED,
-            L"Le librerie precedenti di Pilox sono ancora in uso. L’aggiornamento verrà completato dopo il "
-            L"riavvio di Windows."
-        },
         LocalizedText{ TXT_OPERATION_FAILED, L"Impossibile completare l’operazione." },
         LocalizedText{ TXT_EXIT, L"Esci" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Italiano" },
@@ -1518,10 +1490,6 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_COMPACT_TASKBAR, L"Barra de tarefas compacta" },
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Usar o controlo de volume retro" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Cantos das janelas originais" },
-        LocalizedText{ TXT_RESTART_REQUIRED,
-            L"As bibliotecas anteriores do Pilox ainda estão em utilização. A atualização será concluída "
-            L"após reiniciar o Windows."
-        },
         LocalizedText{ TXT_OPERATION_FAILED, L"Não foi possível concluir a operação." },
         LocalizedText{ TXT_EXIT, L"Sair" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Português" },
@@ -1684,10 +1652,6 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_COMPACT_TASKBAR, L"Kompaktowy pasek zadań" },
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Używaj regulatora głośności w stylu retro" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Pierwotne narożniki okien" },
-        LocalizedText{ TXT_RESTART_REQUIRED,
-            L"Starsze biblioteki Pilox są nadal używane. Aktualizacja zostanie ukończona po ponownym "
-            L"uruchomieniu systemu Windows."
-        },
         LocalizedText{ TXT_OPERATION_FAILED, L"Nie można ukończyć operacji." },
         LocalizedText{ TXT_EXIT, L"Zakończ" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Polski" },
@@ -1848,9 +1812,6 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_COMPACT_TASKBAR, L"Kompaktný panel úloh" },
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Použiť retro ovládač hlasitosti" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Pôvodné rohy okien" },
-        LocalizedText{ TXT_RESTART_REQUIRED,
-            L"Staršie knižnice Piloxu sa stále používajú. Aktualizácia sa dokončí po reštartovaní Windows."
-        },
         LocalizedText{ TXT_OPERATION_FAILED, L"Operáciu sa nepodarilo dokončiť." },
         LocalizedText{ TXT_EXIT, L"Koniec" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Slovenčina" },
@@ -2008,9 +1969,6 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_COMPACT_TASKBAR, L"Kompakt proceslinje" },
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Brug lydstyrkekontrollen i retrostil" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Oprindelige vindueshjørner" },
-        LocalizedText{ TXT_RESTART_REQUIRED,
-            L"Ældre Pilox-biblioteker er stadig i brug. Opdateringen fuldføres, når Windows er genstartet."
-        },
         LocalizedText{ TXT_OPERATION_FAILED, L"Handlingen kunne ikke fuldføres." },
         LocalizedText{ TXT_EXIT, L"Afslut" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Dansk" },
@@ -2169,10 +2127,6 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_COMPACT_TASKBAR, L"Tiivis tehtäväpalkki" },
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Käytä retrotyylistä äänenvoimakkuuden säädintä" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Alkuperäiset ikkunankulmat" },
-        LocalizedText{ TXT_RESTART_REQUIRED,
-            L"Piloxin vanhemmat kirjastot ovat yhä käytössä. Päivitys valmistuu, kun Windows käynnistetään "
-            L"uudelleen."
-        },
         LocalizedText{ TXT_OPERATION_FAILED, L"Toimintoa ei voitu suorittaa loppuun." },
         LocalizedText{ TXT_EXIT, L"Lopeta" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Suomi" },
@@ -2340,10 +2294,6 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_COMPACT_TASKBAR, L"Þétt verkstika" },
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Nota hljóðstyrkstýringu í retróstíl" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Upprunaleg gluggahorn" },
-        LocalizedText{ TXT_RESTART_REQUIRED,
-            L"Eldri Pilox-söfn eru enn í notkun. Uppfærslunni verður lokið eftir að Windows hefur verið "
-            L"endurræst."
-        },
         LocalizedText{ TXT_OPERATION_FAILED, L"Ekki tókst að ljúka aðgerðinni." },
         LocalizedText{ TXT_EXIT, L"Loka" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Íslenska" },
@@ -2503,10 +2453,6 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_COMPACT_TASKBAR, L"Kompakt oppgavelinje" },
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Bruk volumkontrollen i retrostil" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Opprinnelige vindushjørner" },
-        LocalizedText{ TXT_RESTART_REQUIRED,
-            L"Eldre Pilox-biblioteker er fortsatt i bruk. Oppdateringen fullføres etter at Windows er "
-            L"startet på nytt."
-        },
         LocalizedText{ TXT_OPERATION_FAILED, L"Operasjonen kunne ikke fullføres." },
         LocalizedText{ TXT_EXIT, L"Avslutt" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Norsk (bokmål)" },
@@ -2667,9 +2613,6 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_COMPACT_TASKBAR, L"Kompakt aktivitetsfält" },
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Använd volymkontrollen i retrostil" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Ursprungliga fönsterhörn" },
-        LocalizedText{ TXT_RESTART_REQUIRED,
-            L"Äldre Pilox-bibliotek används fortfarande. Uppdateringen slutförs när Windows har startats om."
-        },
         LocalizedText{ TXT_OPERATION_FAILED, L"Åtgärden kunde inte slutföras." },
         LocalizedText{ TXT_EXIT, L"Avsluta" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Svenska" },
@@ -2828,10 +2771,6 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_COMPACT_TASKBAR, L"Kompakt görev çubuğu" },
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Retro ses düzeyi denetimini kullan" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Özgün pencere köşeleri" },
-        LocalizedText{ TXT_RESTART_REQUIRED,
-            L"Eski Pilox kitaplıkları hâlâ kullanımda. Güncelleme, Windows yeniden başlatıldıktan sonra "
-            L"tamamlanacak."
-        },
         LocalizedText{ TXT_OPERATION_FAILED, L"İşlem tamamlanamadı." },
         LocalizedText{ TXT_EXIT, L"Çıkış" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Türkçe" },
@@ -2991,10 +2930,6 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_COMPACT_TASKBAR, L"Kompaktne tegumiriba" },
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Kasuta retrostiilis helitugevuse regulaatorit" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Algsed aknanurgad" },
-        LocalizedText{ TXT_RESTART_REQUIRED,
-            L"Piloxi vanemad teegid on endiselt kasutusel. Värskendus viiakse lõpule pärast Windowsi "
-            L"taaskäivitamist."
-        },
         LocalizedText{ TXT_OPERATION_FAILED, L"Toimingut ei õnnestunud lõpule viia." },
         LocalizedText{ TXT_EXIT, L"Välju" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Eesti" },
@@ -3158,10 +3093,6 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_COMPACT_TASKBAR, L"Tascbharra dlúth" },
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Úsáid an rialtán fuaime i stíl retró" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Cúinní bunaidh fuinneog" },
-        LocalizedText{ TXT_RESTART_REQUIRED,
-            L"Tá leabharlanna níos sine de chuid Pilox fós in úsáid. Críochnófar an nuashonrú tar éis "
-            L"Windows a atosú."
-        },
         LocalizedText{ TXT_OPERATION_FAILED, L"Níorbh fhéidir an oibríocht a chríochnú." },
         LocalizedText{ TXT_EXIT, L"Scoir" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Gaeilge" },
@@ -3327,10 +3258,6 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_COMPACT_TASKBAR, L"Kompaktiška užduočių juosta" },
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Naudoti retro stiliaus garsumo valdiklį" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Pradiniai langų kampai" },
-        LocalizedText{ TXT_RESTART_REQUIRED,
-            L"Senesnės „Pilox“ bibliotekos vis dar naudojamos. Atnaujinimas bus baigtas paleidus „Windows“ "
-            L"iš naujo."
-        },
         LocalizedText{ TXT_OPERATION_FAILED, L"Nepavyko užbaigti operacijos." },
         LocalizedText{ TXT_EXIT, L"Išeiti" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Lietuvių" },
@@ -3491,10 +3418,6 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_COMPACT_TASKBAR, L"Kompakta uzdevumjosla" },
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Lietot retro stila skaļuma vadību" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Sākotnējie logu stūri" },
-        LocalizedText{ TXT_RESTART_REQUIRED,
-            L"Vecākās Pilox bibliotēkas joprojām tiek izmantotas. Atjaunināšana tiks pabeigta pēc Windows "
-            L"restartēšanas."
-        },
         LocalizedText{ TXT_OPERATION_FAILED, L"Darbību neizdevās pabeigt." },
         LocalizedText{ TXT_EXIT, L"Iziet" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Latviešu" },
@@ -3657,10 +3580,6 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_COMPACT_TASKBAR, L"Kompakt tálca" },
         LocalizedText{ TXT_CLASSIC_VOLUME, L"A retró hangerőszabályzó használata" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Eredeti ablaksarkok" },
-        LocalizedText{ TXT_RESTART_REQUIRED,
-            L"A Pilox régebbi könyvtárai még használatban vannak. A frissítés a Windows újraindítása után "
-            L"fejeződik be."
-        },
         LocalizedText{ TXT_OPERATION_FAILED, L"A művelet nem fejezhető be." },
         LocalizedText{ TXT_EXIT, L"Kilépés" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Magyar" },
@@ -3825,10 +3744,6 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_COMPACT_TASKBAR, L"Taskbar kompatta" },
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Uża l-kontroll tal-volum retro" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Kantunieri oriġinali tat-twieqi" },
-        LocalizedText{ TXT_RESTART_REQUIRED,
-            L"Libreriji eqdem ta’ Pilox għadhom qed jintużaw. L-aġġornament jitlesta wara li jerġa’ jinbeda "
-            L"Windows."
-        },
         LocalizedText{ TXT_OPERATION_FAILED, L"L-operazzjoni ma setgħetx titlesta." },
         LocalizedText{ TXT_EXIT, L"Oħroġ" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Malti" },
@@ -3993,10 +3908,6 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_COMPACT_TASKBAR, L"Compacte taakbalk" },
         LocalizedText{ TXT_CLASSIC_VOLUME, L"De volumeregeling in retrostijl gebruiken" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Oorspronkelijke vensterhoeken" },
-        LocalizedText{ TXT_RESTART_REQUIRED,
-            L"Oudere Pilox-bibliotheken zijn nog in gebruik. De update wordt voltooid nadat Windows opnieuw "
-            L"is opgestart."
-        },
         LocalizedText{ TXT_OPERATION_FAILED, L"De bewerking kon niet worden voltooid." },
         LocalizedText{ TXT_EXIT, L"Afsluiten" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Nederlands" },
@@ -4164,10 +4075,6 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_COMPACT_TASKBAR, L"Bară de activități compactă" },
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Folosește controlul retro al volumului" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Colțuri originale ale ferestrelor" },
-        LocalizedText{ TXT_RESTART_REQUIRED,
-            L"Bibliotecile Pilox mai vechi sunt încă în uz. Actualizarea se va finaliza după repornirea "
-            L"Windows."
-        },
         LocalizedText{ TXT_OPERATION_FAILED, L"Operația nu a putut fi finalizată." },
         LocalizedText{ TXT_EXIT, L"Ieșire" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Română" },
@@ -4333,10 +4240,6 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_COMPACT_TASKBAR, L"Συμπαγής γραμμή εργασιών" },
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Χρήση του ρετρό ελέγχου έντασης" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Αρχικές γωνίες παραθύρων" },
-        LocalizedText{ TXT_RESTART_REQUIRED,
-            L"Παλιότερες βιβλιοθήκες του Pilox εξακολουθούν να χρησιμοποιούνται. Η ενημέρωση θα ολοκληρωθεί "
-            L"μετά την επανεκκίνηση των Windows."
-        },
         LocalizedText{ TXT_OPERATION_FAILED, L"Δεν ήταν δυνατή η ολοκλήρωση της λειτουργίας." },
         LocalizedText{ TXT_EXIT, L"Έξοδος" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Ελληνικά" },
@@ -4507,10 +4410,6 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_COMPACT_TASKBAR, L"Kompaktna traka zadataka" },
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Koristi retro kontrolu jačine zvuka" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Izvorni uglovi prozora" },
-        LocalizedText{ TXT_RESTART_REQUIRED,
-            L"Starije biblioteke Piloxa još su u upotrebi. Ažuriranje će biti dovršeno nakon ponovnog "
-            L"pokretanja Windowsa."
-        },
         LocalizedText{ TXT_OPERATION_FAILED, L"Operaciju nije moguće dovršiti." },
         LocalizedText{ TXT_EXIT, L"Izlaz" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Bosanski" },
@@ -4670,10 +4569,6 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_COMPACT_TASKBAR, L"Kompaktna programska traka" },
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Koristi retro kontrolu glasnoće" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Izvorni kutovi prozora" },
-        LocalizedText{ TXT_RESTART_REQUIRED,
-            L"Starije biblioteke Piloxa još su u upotrebi. Ažuriranje će biti dovršeno nakon ponovnog "
-            L"pokretanja Windowsa."
-        },
         LocalizedText{ TXT_OPERATION_FAILED, L"Nije moguće dovršiti radnju." },
         LocalizedText{ TXT_EXIT, L"Izlaz" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Hrvatski" },
@@ -4835,10 +4730,6 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_COMPACT_TASKBAR, L"Kompaktna opravilna vrstica" },
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Uporabi retro nadzor glasnosti" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Prvotni vogali oken" },
-        LocalizedText{ TXT_RESTART_REQUIRED,
-            L"Starejše knjižnice Piloxa so še vedno v uporabi. Posodobitev bo dokončana po ponovnem zagonu "
-            L"sistema Windows."
-        },
         LocalizedText{ TXT_OPERATION_FAILED, L"Dejanja ni bilo mogoče dokončati." },
         LocalizedText{ TXT_EXIT, L"Izhod" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Slovenščina" },
@@ -4998,10 +4889,6 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_COMPACT_TASKBAR, L"Kompaktna traka zadataka" },
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Koristi retro kontrolu jačine zvuka" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Izvorni uglovi prozora" },
-        LocalizedText{ TXT_RESTART_REQUIRED,
-            L"Starije biblioteke Piloxa još su u upotrebi. Ažuriranje će biti dovršeno nakon ponovnog "
-            L"pokretanja Windowsa."
-        },
         LocalizedText{ TXT_OPERATION_FAILED, L"Operaciju nije moguće dovršiti." },
         LocalizedText{ TXT_EXIT, L"Izlaz" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Crnogorski" },
@@ -5159,10 +5046,6 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_COMPACT_TASKBAR, L"Кампактная панэль задач" },
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Выкарыстоўваць рэгулятар гучнасці ў стылі рэтра" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Першапачатковыя вуглы вокнаў" },
-        LocalizedText{ TXT_RESTART_REQUIRED,
-            L"Старыя бібліятэкі Pilox усё яшчэ выкарыстоўваюцца. Абнаўленне будзе завершана пасля "
-            L"перазапуску Windows."
-        },
         LocalizedText{ TXT_OPERATION_FAILED, L"Не ўдалося завяршыць аперацыю." },
         LocalizedText{ TXT_EXIT, L"Выйсці" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Беларуская" },
@@ -5321,10 +5204,6 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_COMPACT_TASKBAR, L"Компактна лента на задачите" },
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Използвай ретро регулатора на силата на звука" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Първоначални ъгли на прозорците" },
-        LocalizedText{ TXT_RESTART_REQUIRED,
-            L"По-стари библиотеки на Pilox все още се използват. Актуализацията ще завърши след рестартиране "
-            L"на Windows."
-        },
         LocalizedText{ TXT_OPERATION_FAILED, L"Операцията не можа да бъде завършена." },
         LocalizedText{ TXT_EXIT, L"Изход" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Български" },
@@ -5493,10 +5372,6 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_COMPACT_TASKBAR, L"Компактна лента со задачи" },
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Користи ја ретро контролата за јачина на звук" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Првобитни агли на прозорците" },
-        LocalizedText{ TXT_RESTART_REQUIRED,
-            L"Постарите библиотеки на Pilox сè уште се користат. Ажурирањето ќе заврши по рестартирањето на "
-            L"Windows."
-        },
         LocalizedText{ TXT_OPERATION_FAILED, L"Операцијата не можеше да се заврши." },
         LocalizedText{ TXT_EXIT, L"Излез" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Македонски" },
@@ -5661,10 +5536,6 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_COMPACT_TASKBAR, L"Компактна трака задатака" },
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Користи ретро контролу јачине звука" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Изворни углови прозора" },
-        LocalizedText{ TXT_RESTART_REQUIRED,
-            L"Старије библиотеке Pilox-а још су у употреби. Ажурирање ће бити довршено након поновног "
-            L"покретања Windows-а."
-        },
         LocalizedText{ TXT_OPERATION_FAILED, L"Операцију није могуће довршити." },
         LocalizedText{ TXT_EXIT, L"Излаз" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Српски" },
@@ -5823,10 +5694,6 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_COMPACT_TASKBAR, L"Компактна панель завдань" },
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Використовувати регулятор гучності в стилі ретро" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Початкові кути вікон" },
-        LocalizedText{ TXT_RESTART_REQUIRED,
-            L"Старіші бібліотеки Pilox досі використовуються. Оновлення буде завершено після перезапуску "
-            L"Windows."
-        },
         LocalizedText{ TXT_OPERATION_FAILED, L"Не вдалося завершити операцію." },
         LocalizedText{ TXT_EXIT, L"Вийти" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Українська" },
@@ -5989,9 +5856,6 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_COMPACT_TASKBAR, L"Компактная панель задач" },
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Использовать регулятор громкости в стиле ретро" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Исходные углы окон" },
-        LocalizedText{ TXT_RESTART_REQUIRED,
-            L"Старые библиотеки Pilox всё ещё используются. Обновление завершится после перезапуска Windows."
-        },
         LocalizedText{ TXT_OPERATION_FAILED, L"Не удалось завершить операцию." },
         LocalizedText{ TXT_EXIT, L"Выход" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Русский" },

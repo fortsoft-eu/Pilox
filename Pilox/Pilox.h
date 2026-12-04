@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.2.0.0
  */
 
 #pragma once
@@ -199,4 +199,6 @@ bool IsStartExplorerPatcherFile(const std::wstring& path);
 bool IsStartExplorerPatcherInstalled();
 HRESULT ReadPayloadResource(int identifier, std::vector<BYTE>& bytes);
 HRESULT ExtractPayloadResource(int identifier, const std::wstring& path);
+HRESULT ExtractVisualStylesHook(int identifier, const std::wstring& directory, const wchar_t* name,
+    std::wstring& path, HANDLE& imageFile);
 HRESULT PreparePayloadDirectory(std::wstring& directory);

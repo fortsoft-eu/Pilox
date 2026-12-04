@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.2.0.0
  */
 
 #pragma once
@@ -256,8 +256,7 @@ private:
     HRESULT EnsureHosts(HWND owner);
     HRESULT SetCaptionStyle(bool enabled, bool classicPalette = false);
     void StopHosts();
-    HRESULT InitializeRuntimeDirectory();
-    HRESULT ExtractHook(int resourceId, const wchar_t* name, std::wstring& fileName) const;
-    HRESULT StartHost(size_t index, const wchar_t* fileName, bool nativeHost);
+    HRESULT StartHost(size_t index, int resourceId, const wchar_t* name, bool nativeHost);
+    HRESULT LaunchHost(size_t index, const std::wstring& path, bool nativeHost);
     void Release();
 };

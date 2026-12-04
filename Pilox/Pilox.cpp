@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.1.0.0
+ * Last modified for version 1.2.0.0
  */
 
 #include "SettingsStorage.h"
@@ -315,7 +315,7 @@ static void UpdateTray() {
     }
 }
 
-/// Reports an operation failure or a pending library update through the notification-area icon.
+/// Reports an operation failure through the notification-area icon.
 static void ShowError(const wchar_t* action, HRESULT result) {
     NOTIFYICONDATAW data{};
     data.cbSize = sizeof(data);
@@ -323,16 +323,11 @@ static void ShowError(const wchar_t* action, HRESULT result) {
     data.uID = 1;
     data.uFlags = NIF_INFO;
     wcscpy_s(data.szInfoTitle, L"Pilox");
-    if (result == HRESULT_FROM_WIN32(ERROR_SUCCESS_REBOOT_REQUIRED)) {
-        data.dwInfoFlags = NIIF_INFO;
-        wcscpy_s(data.szInfo, T(TXT_RESTART_REQUIRED));
-    } else {
-        wchar_t systemMessage[256]{};
-        FormatMessageW(FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS, nullptr,
-            static_cast<DWORD>(result), 0, systemMessage, ARRAYSIZE(systemMessage), nullptr);
-        data.dwInfoFlags = NIIF_WARNING;
-        swprintf_s(data.szInfo, L"%s\n0x%08lX\n%.160s", action, result, systemMessage);
-    }
+    wchar_t systemMessage[256]{};
+    FormatMessageW(FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS, nullptr,
+        static_cast<DWORD>(result), 0, systemMessage, ARRAYSIZE(systemMessage), nullptr);
+    data.dwInfoFlags = NIIF_WARNING;
+    swprintf_s(data.szInfo, L"%s\n0x%08lX\n%.160s", action, result, systemMessage);
     OutputDebugStringW(data.szInfo);
     Shell_NotifyIconW(NIM_MODIFY, &data);
 }
@@ -3051,44 +3046,12 @@ static bool CachedPayloadMatches(const std::wstring& path, DWORD size, DWORD che
     return matches;
 }
 
-/// Queues removal of an in-use cached payload at reboot without renaming its loaded file.
-static HRESULT DeferCachedPayloadReplacement(const std::wstring& path, DWORD error) {
-    if (error != ERROR_ACCESS_DENIED
-            && error != ERROR_SHARING_VIOLATION
-            && error != ERROR_USER_MAPPED_FILE) {
-        return HRESULT_FROM_WIN32(error);
-    }
-    DWORD attributes = GetFileAttributesW(path.c_str());
-    if (attributes == INVALID_FILE_ATTRIBUTES || attributes & FILE_ATTRIBUTE_DIRECTORY) {
-        return HRESULT_FROM_WIN32(error);
-    }
-    if (!MoveFileExW(path.c_str(), nullptr, MOVEFILE_DELAY_UNTIL_REBOOT)) {
-        return HRESULT_FROM_WIN32(GetLastError());
-    }
-    return HRESULT_FROM_WIN32(ERROR_SUCCESS_REBOOT_REQUIRED);
-}
-
-/// Writes payload bytes directly to the fixed cache path and handles an in-use older file.
-static HRESULT WriteCachedPayload(const std::wstring& path, const std::vector<BYTE>& bytes) {
-    HANDLE file = CreateFileW(path.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS,
-        FILE_ATTRIBUTE_NORMAL, nullptr);
+/// Writes and flushes the unpacked bytes before publishing the temporary cache file.
+static HRESULT WritePayloadBytes(const wchar_t* path, const std::vector<BYTE>& bytes) {
+    HANDLE file = CreateFileW(path, GENERIC_WRITE, 0, nullptr, TRUNCATE_EXISTING, FILE_ATTRIBUTE_NORMAL,
+        nullptr);
     if (file == INVALID_HANDLE_VALUE) {
-        DWORD error = GetLastError();
-        if (error == ERROR_ACCESS_DENIED
-                || error == ERROR_SHARING_VIOLATION
-                || error == ERROR_USER_MAPPED_FILE) {
-            HRESULT released = WaitForModuleRelease(path);
-            if (SUCCEEDED(released)) {
-                file = CreateFileW(path.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS,
-                    FILE_ATTRIBUTE_NORMAL, nullptr);
-                if (file == INVALID_HANDLE_VALUE) {
-                    error = GetLastError();
-                }
-            }
-        }
-        if (file == INVALID_HANDLE_VALUE) {
-            return DeferCachedPayloadReplacement(path, error);
-        }
+        return HRESULT_FROM_WIN32(GetLastError());
     }
     HRESULT result = S_OK;
     DWORD size = static_cast<DWORD>(bytes.size());
@@ -3108,19 +3071,11 @@ static HRESULT WriteCachedPayload(const std::wstring& path, const std::vector<BY
     if (!CloseHandle(file) && SUCCEEDED(result)) {
         result = HRESULT_FROM_WIN32(GetLastError());
     }
-    if (FAILED(result) && !DeleteFileW(path.c_str())) {
-        DWORD error = GetLastError();
-        if (error != ERROR_FILE_NOT_FOUND && error != ERROR_PATH_NOT_FOUND) {
-            wchar_t message[128]{};
-            swprintf_s(message, L"Pilox could not remove its incomplete cached library: 0x%08lX\n", error);
-            OutputDebugStringW(message);
-        }
-    }
     return result;
 }
 
-/// Reuses a matching cached payload or extracts the embedded resource to the fixed path.
-HRESULT ExtractPayloadResource(int identifier, const std::wstring& path) {
+/// Reads the embedded length and checksum shared by cache validation and hook image selection.
+static HRESULT ReadPayloadIdentity(int identifier, DWORD& size, DWORD& checksum) {
     HINSTANCE instance = GetModuleHandleW(nullptr);
     HRSRC resource = FindResourceW(instance, MAKEINTRESOURCEW(identifier), RT_RCDATA);
     HGLOBAL loaded = resource ? LoadResource(instance, resource) : nullptr;
@@ -3130,14 +3085,47 @@ HRESULT ExtractPayloadResource(int identifier, const std::wstring& path) {
         return HRESULT_FROM_WIN32(ERROR_RESOURCE_DATA_NOT_FOUND);
     }
     DWORD signature = 0;
-    DWORD size = 0;
-    DWORD checksum = 0;
     std::memcpy(&signature, packed, sizeof(signature));
     std::memcpy(&size, packed + 4, sizeof(size));
     std::memcpy(&checksum, packed + 8, sizeof(checksum));
     if (signature != 0x4D494450 || !size || size > 128UL * 1024 * 1024) {
         return HRESULT_FROM_WIN32(ERROR_INVALID_DATA);
     }
+    return S_OK;
+}
+
+/// Installs a complete file or reuses the same payload published concurrently by another session.
+static HRESULT InstallCachedPayload(const wchar_t* temporary, const std::wstring& path, DWORD size,
+        DWORD checksum, bool waitForRelease) {
+    constexpr DWORD flags = MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH;
+    if (MoveFileExW(temporary, path.c_str(), flags)) {
+        return S_OK;
+    }
+    DWORD error = GetLastError();
+    if (CachedPayloadMatches(path, size, checksum)) {
+        return S_FALSE;
+    }
+    if (waitForRelease
+            && (error == ERROR_SHARING_VIOLATION
+                || error == ERROR_USER_MAPPED_FILE
+                || error == ERROR_ACCESS_DENIED)) {
+        HRESULT released = WaitForModuleRelease(path);
+        if (SUCCEEDED(released)) {
+            if (MoveFileExW(temporary, path.c_str(), flags)) {
+                return S_OK;
+            }
+            error = GetLastError();
+            if (CachedPayloadMatches(path, size, checksum)) {
+                return S_FALSE;
+            }
+        }
+    }
+    return HRESULT_FROM_WIN32(error);
+}
+
+/// Publishes only complete files and accepts a matching image installed by another session.
+static HRESULT PublishCachedPayload(int identifier, const std::wstring& path, DWORD size, DWORD checksum,
+        bool waitForRelease) {
     if (CachedPayloadMatches(path, size, checksum)) {
         return S_OK;
     }
@@ -3151,7 +3139,107 @@ HRESULT ExtractPayloadResource(int identifier, const std::wstring& path) {
     if (created != ERROR_SUCCESS && created != ERROR_ALREADY_EXISTS) {
         return HRESULT_FROM_WIN32(created);
     }
-    return WriteCachedPayload(path, bytes);
+    wchar_t temporary[MAX_PATH]{};
+    if (!GetTempFileNameW(parent.c_str(), L"plx", 0, temporary)) {
+        return HRESULT_FROM_WIN32(GetLastError());
+    }
+    result = WritePayloadBytes(temporary, bytes);
+    if (SUCCEEDED(result)) {
+        result = InstallCachedPayload(temporary, path, size, checksum, waitForRelease);
+        if (result == S_OK) {
+            return S_OK;
+        }
+    }
+    if (!DeleteFileW(temporary)) {
+        wchar_t message[128]{};
+        swprintf_s(message, L"Pilox could not remove its temporary payload: 0x%08lX\n", GetLastError());
+        OutputDebugStringW(message);
+    }
+    return FAILED(result) ? result : S_OK;
+}
+
+/// Reuses a matching cached payload or extracts the embedded resource to the fixed path.
+HRESULT ExtractPayloadResource(int identifier, const std::wstring& path) {
+    DWORD size = 0;
+    DWORD checksum = 0;
+    HRESULT result = ReadPayloadIdentity(identifier, size, checksum);
+    return FAILED(result) ? result : PublishCachedPayload(identifier, path, size, checksum, true);
+}
+
+/// Removes old hook images when Windows allows it, including files left by earlier releases.
+static void RemoveOldHookImage(const std::wstring& path) {
+    if (!DeleteFileW(path.c_str())) {
+        DWORD error = GetLastError();
+        if (error != ERROR_FILE_NOT_FOUND
+                && error != ERROR_SHARING_VIOLATION
+                && error != ERROR_ACCESS_DENIED
+                && error != ERROR_USER_MAPPED_FILE) {
+            wchar_t message[128]{};
+            swprintf_s(message, L"Pilox could not remove an obsolete hook image: 0x%08lX\n", error);
+            OutputDebugStringW(message);
+        }
+    }
+}
+
+/// Prunes only this architecture's obsolete cache files, skipping images still in use.
+static void CleanVisualStylesCache(const std::wstring& directory, const wchar_t* name,
+        const std::wstring& current) {
+    std::wstring base = directory + L"\\" + name;
+    RemoveOldHookImage(base + L".dll");
+    WIN32_FIND_DATAW entry{};
+    HANDLE search = FindFirstFileW((base + L"-????????-????????.dll").c_str(), &entry);
+    if (search == INVALID_HANDLE_VALUE) {
+        return;
+    }
+    const size_t prefix = wcslen(name);
+    do {
+        const wchar_t* file = entry.cFileName;
+        if (!(entry.dwFileAttributes & (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_REPARSE_POINT))
+                && wcslen(file) == prefix + 22
+                && wcsncmp(file, name, prefix) == 0
+                && file[prefix] == L'-'
+                && wcsspn(file + prefix + 1, L"0123456789ABCDEF") == 8
+                && file[prefix + 9] == L'-'
+                && wcsspn(file + prefix + 10, L"0123456789ABCDEF") == 8
+                && wcscmp(file + prefix + 18, L".dll") == 0) {
+            std::wstring path = directory + L"\\" + file;
+            if (path != current) {
+                RemoveOldHookImage(path);
+            }
+        }
+    } while (FindNextFileW(search, &entry));
+    FindClose(search);
+}
+
+/// Keeps the selected hook image available through host startup even during another session's cleanup.
+HRESULT ExtractVisualStylesHook(int identifier, const std::wstring& directory, const wchar_t* name,
+        std::wstring& path, HANDLE& imageFile) {
+    DWORD size = 0;
+    DWORD checksum = 0;
+    imageFile = INVALID_HANDLE_VALUE;
+    HRESULT result = ReadPayloadIdentity(identifier, size, checksum);
+    if (FAILED(result)) {
+        return result;
+    }
+    wchar_t suffix[24]{};
+    swprintf_s(suffix, L"-%08lX-%08lX.dll", size, checksum);
+    path = directory + L"\\" + name + suffix;
+    while(true) {
+        result = PublishCachedPayload(identifier, path, size, checksum, false);
+        if (FAILED(result)) {
+            return result;
+        }
+        imageFile = CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING,
+            FILE_ATTRIBUTE_NORMAL, nullptr);
+        if (imageFile != INVALID_HANDLE_VALUE) {
+            CleanVisualStylesCache(directory, name, path);
+            return S_OK;
+        }
+        DWORD error = GetLastError();
+        if (error != ERROR_FILE_NOT_FOUND) {
+            return HRESULT_FROM_WIN32(error);
+        }
+    }
 }
 
 /// Captures the active report and attaches the printer selected through the classic print dialog.
