@@ -21,9 +21,9 @@ Zaženite Pilox.exe. Pilox deluje v območju za obvestila. Z desnim klikom njego
 
 Nastavitve · Pomoč · O programu · Izhod
 
-Privzeto vklopljene možnosti v sistemu Windows 11: Alt+Tab v slogu sistema Windows 10; Ostri vogali oken;
-Kompaktna opravilna vrstica; Strnjen meni Start; Potopni priročni meniji sistema Windows 10; Skrij datoteke in
-mape, katerih ime se začne s piko. Videz oken: Sistemski.
+Glavne funkcije, ki so privzeto vklopljene v sistemu Windows 11 x64: Alt+Tab v slogu sistema Windows 10; Ostri
+vogali oken; Kompaktna opravilna vrstica; Strnjen meni Start; Potopni priročni meniji sistema Windows 10;
+Skrij datoteke in mape, katerih ime se začne s piko. Videz oken: Sistemski.
 
 ## Nastavitve
 
@@ -39,7 +39,7 @@ mape, katerih ime se začne s piko. Videz oken: Sistemski.
 
 **Shrani:** Shrani in uveljavi nastavitve ter zapre okno.
 
-**Prekliči:** Zavrže spremembe, ki še niso bile uporabljene.
+**Prekliči:** Zapre nastavitve. Če se prikaže vprašanje, lahko spremembe shranite ali zavržete.
 
 **Uporabi:** Shrani in uveljavi nastavitve ter pusti okno odprto.
 
@@ -137,8 +137,9 @@ Skrije naslov in ikono v naslovnih vrsticah oken map Raziskovalca.
 
 ### Jezik programa
 
-Pilox ponuja 36 jezikovnih različic. Jezik izberite v nastavitvah; izbira se shrani za naslednji zagon.
-Sprva se uporabi jezik vmesnika Windows ali ameriška angleščina. Vgrajena pomoč deluje brez interneta.
+Pilox ponuja 36 jezikovnih različic. Jezik izberite v nastavitvah. Sprememba začne veljati takoj, ko uporabite
+nastavitve, in se shrani za prihodnje zagone. Sprva se uporabi jezik vmesnika Windows ali ameriška angleščina.
+Vgrajena pomoč deluje brez interneta.
 
 ### Shranjuj nastavitve v obliki XML
 
@@ -184,8 +185,10 @@ Glave Windows Basic; Glave Windows Standard; Glave Windows Classic; Skrij naslov
 ## Gradnja
 
 Odprite Pilox.slnx v Visual Studiu z orodji MSVC v145 za x86/x64 in Windows SDK 10.0.26100.0 ali uporabite
-spodnje
-ukaze. Statično povezano izvajalno okolje ne potrebuje ločene namestitve. Izhod: Release\Pilox.exe.
+spodnje ukaze. Statično povezano izvajalno okolje ne potrebuje ločene namestitve. Izhod: `Release\Pilox.exe` /
+`Debug\Pilox.exe`.
+
+[Zahteve za gradnjo in podpisovanje](../README.md#build)
 
 ```powershell
 msbuild Pilox.slnx /p:Configuration=Release /p:Platform=x86

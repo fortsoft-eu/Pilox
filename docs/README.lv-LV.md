@@ -22,9 +22,9 @@ uz tā ikonas.
 
 Iestatījumi · Palīdzība · Par programmu · Iziet
 
-Sistēmā Windows 11 pēc noklusējuma iespējotās opcijas: Alt+Tab Windows 10 stilā; Taisni logu stūri; Kompakta
-uzdevumjosla; Kompakta sākuma izvēlne; Ieskaujošās Windows 10 kontekstizvēlnes; Slēpt failus un mapes, kuru
-nosaukums sākas ar punktu. Logu izskats: Sistēmas.
+Galvenās funkcijas, kas sistēmā Windows 11 x64 ir iespējotas pēc noklusējuma: Alt+Tab Windows 10 stilā; Taisni
+logu stūri; Kompakta uzdevumjosla; Kompakta sākuma izvēlne; Ieskaujošās Windows 10 kontekstizvēlnes; Slēpt
+failus un mapes, kuru nosaukums sākas ar punktu. Logu izskats: Sistēmas.
 
 ## Iestatījumi
 
@@ -39,7 +39,7 @@ nosaukums sākas ar punktu. Logu izskats: Sistēmas.
 
 **Saglabāt:** Saglabā un lieto iestatījumus un aizver logu.
 
-**Atcelt:** Atmet vēl nelietotās izmaiņas.
+**Atcelt:** Aizver iestatījumus. Ja tiek parādīts jautājums, varat izvēlēties, vai saglabāt izmaiņas.
 
 **Lietot:** Saglabā un lieto iestatījumus un atstāj logu atvērtu.
 
@@ -139,9 +139,9 @@ Paslēpj virsrakstu un ikonu Failu pārlūka mapju logu virsrakstjoslās.
 
 ### Programmas valoda
 
-Pilox piedāvā 36 valodu variantus. Izvēlieties valodu iestatījumos; tā tiks saglabāta nākamajai
-palaišanai. Sākumā tiek izmantota Windows saskarnes valoda vai ASV angļu valoda. Iebūvētā palīdzība
-darbojas bez interneta.
+Pilox piedāvā 36 valodu variantus. Izvēlieties valodu iestatījumos. Valoda mainās, tiklīdz lietojat
+iestatījumus, un izvēle tiek saglabāta nākamajām palaišanas reizēm. Sākumā tiek izmantota Windows saskarnes
+valoda vai ASV angļu valoda. Iebūvētā palīdzība darbojas bez interneta.
 
 ### Saglabāt iestatījumus XML formātā
 
@@ -189,7 +189,9 @@ virsraksti; Windows Standard virsraksti; Windows Classic virsraksti; Paslēpt Ex
 
 Atveriet Pilox.slnx programmā Visual Studio ar MSVC v145 x86/x64 rīkiem un Windows SDK 10.0.26100.0 vai
 izmantojiet tālāk norādītās komandas. Statiski saistītajai izpildlaika videi nav nepieciešama atsevišķa
-instalēšana. Rezultāts: Release\Pilox.exe.
+instalēšana. Rezultāts: `Release\Pilox.exe` / `Debug\Pilox.exe`.
+
+[Būvēšanas prasības un parakstīšana](../README.md#build)
 
 ```powershell
 msbuild Pilox.slnx /p:Configuration=Release /p:Platform=x86

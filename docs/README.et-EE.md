@@ -21,9 +21,9 @@ Käivitage Pilox.exe. Pilox töötab teavitusalal. Menüü avamiseks paremklõps
 
 Sätted · Spikker · Teave · Välju
 
-Windows 11-s vaikimisi lubatud valikud: Alt+Tab Windows 10 stiilis; Kandilised aknanurgad; Kompaktne
-tegumiriba; Kompaktne Start-menüü; Windows 10 kaasahaaravad kontekstimenüüd; Peida punktiga algavad failid ja
-kaustad. Akende kujundus: Süsteemne.
+Windows 11 x64 vaikimisi lubatud põhifunktsioonid: Alt+Tab Windows 10 stiilis; Kandilised aknanurgad;
+Kompaktne tegumiriba; Kompaktne Start-menüü; Windows 10 kaasahaaravad kontekstimenüüd; Peida punktiga algavad
+failid ja kaustad. Akende kujundus: Süsteemne.
 
 ## Sätted
 
@@ -39,7 +39,7 @@ kaustad. Akende kujundus: Süsteemne.
 
 **Salvesta:** Salvestab ja rakendab sätted ning sulgeb akna.
 
-**Loobu:** Loobub muudatustest, mida pole veel rakendatud.
+**Loobu:** Sulgeb sätted. Kui küsitakse kinnitust, saate valida, kas muudatused salvestada.
 
 **Rakenda:** Salvestab ja rakendab sätted ning jätab akna avatuks.
 
@@ -138,9 +138,9 @@ Peidab tiitli ja ikooni File Exploreri kaustaakende tiitliribadel.
 
 ### Rakenduse keel
 
-Pilox pakub 36 keelevarianti. Valige keel sätetest; valik salvestatakse järgmiseks käivituseks. Algul
-kasutatakse Windowsi kasutajaliidese keelt või USA inglise keelt. Sisseehitatud abi töötab
-võrguühenduseta.
+Pilox pakub 36 keelevarianti. Valige keel sätetest. Keel muutub sätete rakendamisel ja valik salvestatakse
+järgmisteks käivitusteks. Algul kasutatakse Windowsi kasutajaliidese keelt või USA inglise keelt.
+Sisseehitatud abi töötab võrguühenduseta.
 
 ### Salvesta sätted XML-vormingus
 
@@ -188,7 +188,9 @@ tiitliribad; Windows Standard tiitliribad; Windows Classic tiitliribad; Peida Ex
 
 Avage Pilox.slnx Visual Studios koos MSVC v145 x86/x64 tööriistade ja Windows SDK 10.0.26100.0-ga või kasutage
 allolevaid käske. Staatiliselt lingitud käituskeskkond ei vaja eraldi paigaldamist. Väljund:
-Release\Pilox.exe.
+`Release\Pilox.exe` / `Debug\Pilox.exe`.
+
+[Koostamisnõuded ja allkirjastamine](../README.md#build)
 
 ```powershell
 msbuild Pilox.slnx /p:Configuration=Release /p:Platform=x86

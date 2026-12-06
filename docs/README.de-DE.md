@@ -21,9 +21,9 @@ Starten Sie Pilox.exe. Pilox läuft im Infobereich. Ein Rechtsklick auf das Symb
 
 Einstellungen · Hilfe · Info · Beenden
 
-Unter Windows 11 standardmäßig aktivierte Optionen: Alt+Tab im Stil von Windows 10; Eckige Fenster; Kompakte
-Taskleiste; Kompaktes Startmenü; Immersive Windows-10-Kontextmenüs; Dateien und Ordner mit führendem Punkt
-ausblenden. Fensterdarstellung: Systemstandard.
+Unter Windows 11 x64 standardmäßig aktivierte Hauptfunktionen: Alt+Tab im Stil von Windows 10; Eckige Fenster;
+Kompakte Taskleiste; Kompaktes Startmenü; Immersive Windows-10-Kontextmenüs; Dateien und Ordner mit führendem
+Punkt ausblenden. Fensterdarstellung: Systemstandard.
 
 ## Einstellungen
 
@@ -39,7 +39,8 @@ ausblenden. Fensterdarstellung: Systemstandard.
 
 **Speichern:** Speichert und übernimmt die Einstellungen und schließt das Fenster.
 
-**Abbrechen:** Verwirft noch nicht angewendete Änderungen.
+**Abbrechen:** Schließt die Einstellungen. Bei einer Rückfrage können Sie die Änderungen speichern oder
+verwerfen.
 
 **Übernehmen:** Speichert und übernimmt die Einstellungen und lässt das Fenster geöffnet.
 
@@ -140,9 +141,9 @@ Blendet Titel und Symbol in den Titelleisten der Explorer-Ordnerfenster aus.
 
 ### Anwendungssprache
 
-Pilox bietet 36 Sprachvarianten. Wählen Sie die Sprache in den Einstellungen; die Auswahl wird für den
-nächsten Start gespeichert. Anfangs gilt die Sprache der Windows-Oberfläche, ersatzweise US-Englisch. Die
-eingebettete Hilfe funktioniert ohne Internetverbindung.
+Pilox bietet 36 Sprachvarianten. Wählen Sie die Sprache in den Einstellungen. Sie wird beim Anwenden sofort
+übernommen und für spätere Starts gespeichert. Anfangs gilt die Sprache der Windows-Oberfläche, ersatzweise
+US-Englisch. Die eingebettete Hilfe funktioniert ohne Internetverbindung.
 
 ### Einstellungen in XML speichern
 
@@ -191,7 +192,9 @@ Windows Standard-Titelleisten; Windows Classic-Titelleisten; Explorer-Titel und 
 
 Öffnen Sie Pilox.slnx in Visual Studio mit den MSVC-v145-Werkzeugen für x86/x64 und Windows SDK 10.0.26100.0
 oder verwenden Sie die folgenden Befehle. Die statisch eingebundene Laufzeit benötigt keine separate
-Installation. Ausgabe: Release\Pilox.exe.
+Installation. Ausgabe: `Release\Pilox.exe` / `Debug\Pilox.exe`.
+
+[Voraussetzungen und Signierung](../README.md#build)
 
 ```powershell
 msbuild Pilox.slnx /p:Configuration=Release /p:Platform=x86

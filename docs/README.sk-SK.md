@@ -21,8 +21,9 @@ Spustite Pilox.exe. Pilox beží v oblasti oznámení. Kliknutím pravým tlači
 
 Nastavenia · Pomoc · O programe · Koniec
 
-Predvolene zapnuté voľby vo Windows 11: Alt+Tab v štýle Windows 10; Ostré rohy okien; Kompaktný panel úloh;
-Kompaktná ponuka Štart; Pohlcujúce kontextové ponuky Windows 10; Skryť súbory a priečinky začínajúce bodkou.
+Hlavné funkcie predvolene zapnuté vo Windows 11 x64: Alt+Tab v štýle Windows 10; Ostré rohy okien; Kompaktný
+panel úloh; Kompaktná ponuka Štart; Pohlcujúce kontextové ponuky Windows 10; Skryť súbory a priečinky
+začínajúce bodkou.
 Vzhľad okien: Systémový.
 
 ## Nastavenia
@@ -38,7 +39,7 @@ Vzhľad okien: Systémový.
 
 **Uložiť:** Uloží a použije nastavenia a zavrie okno.
 
-**Zrušiť:** Zahodí zmeny, ktoré ešte neboli použité.
+**Zrušiť:** Zavrie Nastavenia. Ak sa zobrazí otázka, zmeny môžete uložiť alebo zahodiť.
 
 **Použiť:** Uloží a použije nastavenia a ponechá okno otvorené.
 
@@ -135,9 +136,9 @@ Skryje titulok a ikonu v záhlaví okien priečinkov Prieskumníka.
 
 ### Jazyk aplikácie
 
-Pilox ponúka 36 jazykových variantov. Jazyk vyberiete v Nastaveniach; voľba sa uloží na ďalšie spustenie.
-Prvýkrát sa použije jazyk rozhrania Windows alebo americká angličtina. Zabudovaný pomocník funguje bez
-internetu.
+Pilox ponúka 36 jazykových variantov. Jazyk vyberiete v Nastaveniach. Zmena sa prejaví hneď po použití
+nastavení a zostane uložená aj pri ďalšom spustení. Prvýkrát sa použije jazyk rozhrania Windows alebo americká
+angličtina. Zabudovaný pomocník funguje bez internetu.
 
 ### Nastavenia ukladať do XML
 
@@ -184,7 +185,10 @@ Standard; Záhlavia Windows Classic; Skryť titulok a ikonu Prieskumníka.
 ## Zostavenie
 
 Otvorte Pilox.slnx vo Visual Studiu s nástrojmi MSVC v145 pre x86/x64 a Windows SDK 10.0.26100.0 alebo použite
-príkazy nižšie. Staticky pripojený runtime nevyžaduje ďalšiu inštaláciu. Výstup: Release\Pilox.exe.
+príkazy nižšie. Staticky pripojený runtime nevyžaduje ďalšiu inštaláciu. Výstup: `Release\Pilox.exe` /
+`Debug\Pilox.exe`.
+
+[Požiadavky na zostavenie a podpisovanie](../README.md#build)
 
 ```powershell
 msbuild Pilox.slnx /p:Configuration=Release /p:Platform=x86

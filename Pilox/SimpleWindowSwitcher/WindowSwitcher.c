@@ -15,7 +15,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. See license.txt.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.2.1.0
  */
 
 #include "WindowSwitcher.h"
@@ -743,7 +743,7 @@ static RGBQUAD _sws_WindowSwitcher_FlashColor(sws_tshwnd* tshWnd, RGBQUAD rgbSta
     if (!tshWnd) {
         return rgbStart;
     }
-    RGBQUAD rgbFinal;
+    RGBQUAD rgbFinal = { 0 };
     if (sws_WindowHelpers_AreAnimationsAllowed()) {
         rgbFinal.rgbRed = (BYTE)sws_linear(sws_easing_easeOutQuad(tshWnd->cbFlashAnimationState),
             rgbStart.rgbRed, rgbEnd.rgbRed);
@@ -811,9 +811,7 @@ static BOOL _sws_WindowSwitcher_StepFlash(sws_tshwnd* tshWnd, DWORD dwFlags) {
 /// Owns the temporary bitmap and DC used by the existing unthemed text drawing path.
 static void _sws_WindowSwitcher_AlphaText(HDC destination, HFONT font, const WCHAR* title, DWORD flags,
         const RECT* rectangle, COLORREF color) {
-    SIZE size;
-    size.cx = rectangle->right - rectangle->left;
-    size.cy = rectangle->bottom - rectangle->top;
+    SIZE size = { rectangle->right - rectangle->left, rectangle->bottom - rectangle->top };
     HBITMAP bitmap = sws_WindowHelpers_CreateAlphaTextBitmap(title, font, flags, size, color);
     if (!bitmap) {
         return;
@@ -821,15 +819,13 @@ static void _sws_WindowSwitcher_AlphaText(HDC destination, HFONT font, const WCH
     HDC memory = CreateCompatibleDC(destination);
     HBITMAP previous = (HBITMAP)SelectObject(memory, bitmap);
     if (previous) {
-        BITMAP info;
-        GetObjectW(bitmap, sizeof(BITMAP), &info);
-        BLENDFUNCTION blend;
-        blend.BlendOp = AC_SRC_OVER;
-        blend.BlendFlags = 0;
-        blend.SourceConstantAlpha = 0xFF;
-        blend.AlphaFormat = AC_SRC_ALPHA;
-        GdiAlphaBlend(destination, rectangle->left, rectangle->top, info.bmWidth, info.bmHeight,
-            memory, 0, 0, info.bmWidth, info.bmHeight, blend);
+        BITMAP info = { 0 };
+        int bytes = GetObjectW(bitmap, sizeof(info), &info);
+        if (bytes == (int)sizeof(info)) {
+            BLENDFUNCTION blend = { AC_SRC_OVER, 0, 0xFF, AC_SRC_ALPHA };
+            GdiAlphaBlend(destination, rectangle->left, rectangle->top, info.bmWidth, info.bmHeight,
+                memory, 0, 0, info.bmWidth, info.bmHeight, blend);
+        }
         SelectObject(memory, previous);
     }
     DeleteObject(bitmap);
@@ -915,12 +911,14 @@ static void _sws_WindowSwitcher_DrawTitle(sws_WindowSwitcher* _this, sws_PaintSt
     DWORD dwFlags = paint->flags;
     RECT rc;
     rc = pWindowList[i].rcWindow;
-    DTTOPTS DttOpts, DttOpts2;
+    DTTOPTS DttOpts = { 0 };
+    DTTOPTS DttOpts2 = { 0 };
     DttOpts.dwSize = sizeof(DTTOPTS);
     DttOpts.dwFlags = DTT_COMPOSITED | DTT_TEXTCOLOR;
     DttOpts.crText = _this->bIsDarkMode ? SWS_WINDOWSWITCHER_TEXT_COLOR : SWS_WINDOWSWITCHER_TEXT_COLOR_LIGHT;
     DWORD dwTextFlags = DT_SINGLELINE | DT_VCENTER | DT_END_ELLIPSIS | DT_HIDEPREFIX;
-    RECT rcText, rcText2;
+    RECT rcText = { 0 };
+    RECT rcText2 = { 0 };
     rcText.left = rc.left + _this->layout.cbLeftPadding + pWindowList[i].szIcon
         + _this->layout.cbRightPadding;
     rcText.top = rc.top + _this->layout.cbTopPadding;
@@ -935,10 +933,12 @@ static void _sws_WindowSwitcher_DrawTitle(sws_WindowSwitcher* _this, sws_PaintSt
             BOOL bIsCompositionEnabled = FALSE;
             DwmIsCompositionEnabled(&bIsCompositionEnabled);
             if (bIsCompositionEnabled) {
-                RECT rcTitle;
-                DwmGetWindowAttribute(pWindowList[i].hWnd, DWMWA_CAPTION_BUTTON_BOUNDS, &rcTitle,
-                    sizeof(RECT));
-                dwTitleHeight = rcTitle.bottom - rcTitle.top;
+                RECT rcTitle = { 0 };
+                HRESULT result = DwmGetWindowAttribute(pWindowList[i].hWnd, DWMWA_CAPTION_BUTTON_BOUNDS,
+                    &rcTitle, sizeof(rcTitle));
+                if (SUCCEEDED(result)) {
+                    dwTitleHeight = rcTitle.bottom - rcTitle.top;
+                }
             }
             int thPad = MulDiv(SWS_WINDOWSWITCHERLAYOUT_EMPTYWINDOW_THUMBNAILPADDING_LEFT,
                 _this->layout.cbDpiY, (int)DEFAULT_DPI_Y);
@@ -999,30 +999,29 @@ static void _sws_WindowSwitcher_DrawIcon(sws_WindowSwitcher* _this, sws_PaintSta
     } else {
         backgroundBrush = _this->hBackgroundBrush;
     }
-    sws_IconPainter_DrawIcon(pWindowList[i].hIcon, hdcPaint, backgroundBrush,
-        pGdipGraphics, x, y, w, h, bkcol2, TRUE);
+    sws_IconPainter_DrawIcon(pWindowList[i].hIcon, hdcPaint, backgroundBrush, pGdipGraphics,
+        x, y, w, h, bkcol2, TRUE);
     if (pWindowList[i].dwWindowFlags & SWS_WINDOWSWITCHERLAYOUT_WINDOWFLAGS_ISEMPTY) {
-        ICONINFO ii;
-        GetIconInfo(pWindowList[i].hIcon, &ii);
-        if (ii.hbmColor) {
-            BITMAP bm;
-            GetObjectW(ii.hbmColor, sizeof(BITMAP), &bm);
-            if (bm.bmWidth && bm.bmHeight) {
-                w = bm.bmWidth;
-                h = bm.bmHeight;
+        ICONINFO ii = { 0 };
+        if (GetIconInfo(pWindowList[i].hIcon, &ii)) {
+            if (ii.hbmColor) {
+                BITMAP bm = { 0 };
+                int bytes = GetObjectW(ii.hbmColor, sizeof(bm), &bm);
+                if (bytes == (int)sizeof(bm) && bm.bmWidth && bm.bmHeight) {
+                    w = bm.bmWidth;
+                    h = bm.bmHeight;
+                }
+                DeleteBitmap(ii.hbmColor);
             }
-            DeleteBitmap(ii.hbmColor);
+            if (ii.hbmMask) {
+                DeleteBitmap(ii.hbmMask);
+            }
         }
-        if (ii.hbmMask) {
-            DeleteBitmap(ii.hbmMask);
-        }
-        sws_IconPainter_DrawIcon(pWindowList[i].hIcon, hdcPaint, NULL, pGdipGraphics,
-            pWindowList[i].rcThumbnail.left
-            + (pWindowList[i].rcThumbnail.right - pWindowList[i].rcThumbnail.left) / 2
-            - w / 2,
-            pWindowList[i].rcThumbnail.top
-            + (pWindowList[i].rcThumbnail.bottom - pWindowList[i].rcThumbnail.top) / 2,
-            w, h, bkcol2, FALSE);
+        const RECT thumbnail = pWindowList[i].rcThumbnail;
+        INT thumbnailX = thumbnail.left + (thumbnail.right - thumbnail.left) / 2 - w / 2;
+        INT thumbnailY = thumbnail.top + (thumbnail.bottom - thumbnail.top) / 2;
+        sws_IconPainter_DrawIcon(pWindowList[i].hIcon, hdcPaint, NULL, pGdipGraphics, thumbnailX,
+            thumbnailY, w, h, bkcol2, FALSE);
     }
 }
 
@@ -1033,7 +1032,7 @@ static void _sws_WindowSwitcher_DrawCloseButton(sws_WindowSwitcher* _this, sws_P
     DWORD dwFlags = paint->flags;
     RECT rc;
     rc = pWindowList[_this->cwIndex].rcWindow;
-    DTTOPTS DttOpts;
+    DTTOPTS DttOpts = { 0 };
     DttOpts.dwSize = sizeof(DTTOPTS);
     DttOpts.dwFlags = DTT_COMPOSITED | DTT_TEXTCOLOR;
     DWORD dwTextFlags = DT_SINGLELINE | DT_VCENTER | DT_CENTER;
@@ -1309,39 +1308,30 @@ static void _sws_WindowSwitcher_RequestIcon(sws_WindowSwitcher* _this,
     }
 }
 
+/// Resolves the optional desktop preview without recreating Explorer windows during a visible refresh.
+static HWND _sws_WindowSwitcher_FindWallpaper(sws_WindowSwitcher* _this, BOOL visible) {
+    if (!_this->bIncludeWallpaper || _this->dwWallpaperSupport != SWS_WALLPAPERSUPPORT_EXPLORER) {
+        return NULL;
+    }
+    HWND wallpaper = sws_WindowHelpers_GetWallpaperHWND();
+    if (!wallpaper && !visible) {
+        sws_WindowHelpers_EnsureWallpaperHWND();
+        wallpaper = sws_WindowHelpers_GetWallpaperHWND();
+    }
+    return wallpaper;
+}
+
 /// Rebuilds, displays and starts icon requests for the existing switcher layout.
 static void WINAPI _sws_WindowSwitcher_Show(sws_WindowSwitcher* _this) {
     long long a1 = sws_milliseconds_now();
-    if (_this->dwWallpaperSupport == SWS_WALLPAPERSUPPORT_EXPLORER) {
-        LONG_PTR atom = 0;
-        RECT rc;
-        SetRect(&rc, 0, 0, 0, 0);
-        BOOL bIsWindowWallpaperWindow = IsWindow(_this->hWndWallpaper);
-        if (bIsWindowWallpaperWindow) {
-            GetWindowRect(_this->hWndWallpaper, &rc);
-            atom = GetClassWord(_this->hWndWallpaper, GCW_ATOM);
-        }
-        if (!bIsWindowWallpaperWindow
-                || rc.right - rc.left == 0
-                || rc.bottom - rc.top == 0
-                || atom != RegisterWindowMessageW(L"WorkerW")) {
-            _this->hWndWallpaper = NULL;
-            if (sws_WindowHelpers_EnsureWallpaperHWND()) {
-                _this->hWndWallpaper = sws_WindowHelpers_GetWallpaperHWND();
-            } else {
-                _this->dwWallpaperSupport = SWS_WALLPAPERSUPPORT_NONE;
-            }
-        }
-    }
+    BOOL visible = IsWindowVisible(_this->hWnd);
+    _this->hWndWallpaper = _sws_WindowSwitcher_FindWallpaper(_this, visible);
     if (_this->hLastClosedWnds) {
         DPA_Destroy(_this->hLastClosedWnds);
         _this->hLastClosedWnds = NULL;
     }
-    POINT pt;
-    if (_this->bPrimaryOnly) {
-        pt.x = 0;
-        pt.y = 0;
-    } else {
+    POINT pt = { 0 };
+    if (!_this->bPrimaryOnly) {
         GetCursorPos(&pt);
     }
     BOOL bIsMonitorValid = FALSE;
@@ -1367,7 +1357,7 @@ static void WINAPI _sws_WindowSwitcher_Show(sws_WindowSwitcher* _this) {
             }
         }
     }
-    sws_WindowSwitcherLayout_Clear(&_this->layout);
+    sws_WindowSwitcherLayout previousLayout = _this->layout;
     sws_vector_Clear(&_this->pHWNDList);
     sws_vector_Initialize(&_this->pHWNDList, sizeof(sws_window));
     HDPA hdpa = DPA_Create(SWS_VECTOR_CAPACITY);
@@ -1403,6 +1393,7 @@ static void WINAPI _sws_WindowSwitcher_Show(sws_WindowSwitcher* _this) {
         free(pOldHWNDs);
     }
     if (_this->layout.pWindowList.cbSize == 0) {
+        sws_WindowSwitcherLayout_Clear(&previousLayout);
         ShowWindow(_this->hWnd, SW_HIDE);
         return;
     }
@@ -1452,8 +1443,7 @@ static void WINAPI _sws_WindowSwitcher_Show(sws_WindowSwitcher* _this) {
     if (tshwnd2) {
         free(tshwnd2);
     }
-    _sws_WindowsSwitcher_DecideThumbnails(_this, _this->mode);
-    if (!IsWindowVisible(_this->hWnd) && _this->dwShowDelay) {
+    if (!visible && _this->dwShowDelay) {
         BOOL bCloak = TRUE;
         DwmSetWindowAttribute(_this->hWnd, DWMWA_CLOAK, &bCloak, sizeof(BOOL));
         SetEvent(_this->hShowSignal);
@@ -1466,9 +1456,13 @@ static void WINAPI _sws_WindowSwitcher_Show(sws_WindowSwitcher* _this) {
         SetEvent(_this->hFlashAnimationSignal);
     }
     SetWindowPos(_this->hWnd, 0, _this->layout.iX, _this->layout.iY, _this->layout.iWidth,
-        _this->layout.iHeight, SWP_NOZORDER);
-    ShowWindow(_this->hWnd, SW_SHOW);
-    SetForegroundWindow(_this->hWnd);
+        _this->layout.iHeight, SWP_NOZORDER | SWP_NOACTIVATE);
+    _sws_WindowsSwitcher_DecideThumbnails(_this, _this->mode);
+    sws_WindowSwitcherLayout_Clear(&previousLayout);
+    if (!visible) {
+        ShowWindow(_this->hWnd, SW_SHOW);
+        SetForegroundWindow(_this->hWnd);
+    }
     if (_this->dwTheme == SWS_WINDOWSWITCHER_THEME_NONE) {
         sws_WindowSwitcher_Paint(_this, SWS_WINDOWSWITCHER_PAINTFLAGS_REDRAWENTIRE);
     } else {
@@ -1653,48 +1647,13 @@ static void _sws_WindowSwitcher_StartWindowFlash(sws_WindowSwitcher* _this, LPAR
     free(tshWnd);
 }
 
-/// Handles the existing discovershellwindows shell notification stage.
-/// Marks enumerated candidates already represented by a displayed layout window.
-static void _sws_WindowSwitcher_MarkKnownCandidate(HDPA hdpa, HWND window) {
-    for (unsigned int j = 0; j < (UINT)DPA_GetPtrCount(hdpa); ++j) {
-        sws_tshwnd* tshWnd = DPA_FastGetPtr(hdpa, j);
-        if (tshWnd->hWnd == window) {
-            tshWnd->hWnd = NULL;
-        }
-    }
-}
-
-/// Releases enumeration records and reports whether an undisplayed window remains.
-static BOOL _sws_WindowSwitcher_ReleaseCandidates(HDPA hdpa) {
-    BOOL bShouldShow = FALSE;
-    for (unsigned j = 0; j < (UINT)DPA_GetPtrCount(hdpa); ++j) {
-        sws_tshwnd* tshWnd = DPA_FastGetPtr(hdpa, j);
-        if (tshWnd->hWnd) {
-            bShouldShow = TRUE;
-        }
-        free(tshWnd);
-    }
-    return bShouldShow;
-}
-
-/// Rebuilds the visible switcher when enumeration finds a new window.
-static void _sws_WindowSwitcher_DiscoverShellWindows(sws_WindowSwitcher* _this, LPARAM lParam) {
+/// Rebuilds the visible switcher when the shell reports a window absent from the source list.
+static void _sws_WindowSwitcher_DiscoverShellWindow(sws_WindowSwitcher* _this, HWND window) {
     if (IsWindowVisible(_this->hWnd)
-            && (HWND)lParam != _this->hWnd
-            && sws_WindowHelpers_IsAltTabWindow((HWND)lParam)) {
-        HDPA hdpa = DPA_Create(SWS_VECTOR_CAPACITY);
-        EnumWindows(sws_WindowHelpers_AddAltTabWindowsToTimeStampedHWNDList, (LPARAM)hdpa);
-        sws_WindowSwitcherLayoutWindow* pWindowList = _this->layout.pWindowList.pList;
-        if (pWindowList) {
-            for (unsigned int i = 0; i < (UINT)_this->layout.pWindowList.cbSize; ++i) {
-                _sws_WindowSwitcher_MarkKnownCandidate(hdpa, pWindowList[i].hWnd);
-            }
-            BOOL bShouldShow = _sws_WindowSwitcher_ReleaseCandidates(hdpa);
-            if (bShouldShow) {
-                _sws_WindowSwitcher_Show(_this);
-            }
-            DPA_Destroy(hdpa);
-        }
+            && window != _this->hWnd
+            && !_sws_WindowSwitcher_FindWindow(_this, window)
+            && sws_WindowHelpers_IsAltTabWindow(window)) {
+        _sws_WindowSwitcher_Show(_this);
     }
 }
 
@@ -2178,7 +2137,7 @@ static LRESULT _sws_WindowSwitcher_OnShellMessage(sws_WindowSwitcher* _this, HWN
     if (wParam == HSHELL_WINDOWCREATED
             || wParam == HSHELL_WINDOWACTIVATED
             || wParam == HSHELL_RUDEAPPACTIVATED) {
-        _sws_WindowSwitcher_DiscoverShellWindows(_this, lParam);
+        _sws_WindowSwitcher_DiscoverShellWindow(_this, (HWND)lParam);
     }
     return DefWindowProcW(hWnd, uMsg, wParam, lParam);
 }
@@ -2475,29 +2434,6 @@ static void _sws_WindowSwitcher_RegistryChanged(void* context) {
     sws_WindowSwitcher_RefreshTheme((sws_WindowSwitcher*)context);
 }
 
-/// Waits for the existing Explorer wallpaper window before refreshing its theme.
-static void _sws_WindowSwitcher_InitializeWallpaper(sws_WindowSwitcher* _this) {
-    int k = 0;
-    while (!sws_WindowHelpers_EnsureWallpaperHWND()) {
-        k++;
-        if (k == 100) {
-            break;
-        }
-        Sleep(100);
-    }
-    Sleep(100);
-    _this->hWndWallpaper = sws_WindowHelpers_GetWallpaperHWND();
-    if (_this->hWndWallpaper) {
-        RECT rc;
-        GetWindowRect(_this->hWndWallpaper, &rc);
-        printf("[sws] Wallpaper RECT %d %d %d %d\n", rc.left, rc.top, rc.right - rc.left,
-            rc.bottom - rc.top);
-        sws_WindowSwitcher_RefreshTheme(_this);
-    } else {
-        _this->dwWallpaperSupport = SWS_WALLPAPERSUPPORT_NONE;
-    }
-}
-
 __declspec(dllexport) sws_error_t sws_WindowSwitcher_Initialize(sws_WindowSwitcher** __this,
         BOOL bWithRegMon) {
     sws_error_t rv = SWS_ERROR_SUCCESS;
@@ -2664,7 +2600,7 @@ __declspec(dllexport) sws_error_t sws_WindowSwitcher_Initialize(sws_WindowSwitch
             &IID_IAccPropServices, &_this->pAccPropServices));
     }
     if (!rv) {
-        VARIANT var;
+        VARIANT var = { 0 };
         var.vt = VT_I4;
         var.lVal = 2;
         rv = sws_error_GetFromHRESULT(_this->pAccPropServices->lpVtbl->SetHwndProp(_this->pAccPropServices,
@@ -2681,9 +2617,12 @@ __declspec(dllexport) sws_error_t sws_WindowSwitcher_Initialize(sws_WindowSwitch
                 (BYTE*)&dwInitial, dwSize, _sws_WindowSwitcher_RegistryChanged, _this, _this->hEvExit);
             DWORD blur = (DWORD)(dwInitial / 100.0 * 255);
             if (_this->hTheme) {
-                DWORD backgroundColor = _this->bIsDarkMode
-                    ? SWS_WINDOWSWITCHER_BACKGROUND_COLOR
-                    : SWS_WINDOWSWITCHER_BACKGROUND_COLOR_LIGHT;
+                DWORD backgroundColor;
+                if (_this->bIsDarkMode) {
+                    backgroundColor = SWS_WINDOWSWITCHER_BACKGROUND_COLOR;
+                } else {
+                    backgroundColor = SWS_WINDOWSWITCHER_BACKGROUND_COLOR_LIGHT;
+                }
                 sws_WindowHelpers_SetWindowBlur(_this->hWnd, 4, backgroundColor, blur);
             }
         }
@@ -2694,11 +2633,7 @@ __declspec(dllexport) sws_error_t sws_WindowSwitcher_Initialize(sws_WindowSwitch
         DwmSetWindowAttribute(_this->hWnd, DWMWA_EXCLUDED_FROM_PEEK, &bExcludedFromPeek, sizeof(BOOL));
     }
     if (!rv) {
-        if (_this->dwWallpaperSupport == SWS_WALLPAPERSUPPORT_EXPLORER) {
-            _sws_WindowSwitcher_InitializeWallpaper(_this);
-        }
-    }
-    if (!rv) {
+        sws_WindowSwitcher_RefreshTheme(_this);
         _this->bIsInitialized = TRUE;
     }
     if (rv && *__this && (*__this)->bIsDynamic) {

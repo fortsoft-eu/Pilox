@@ -22,9 +22,9 @@ otworzyć menu.
 
 Ustawienia · Pomoc · O programie · Zakończ
 
-Opcje domyślnie włączone w Windows 11: Alt+Tab w stylu Windows 10; Ostre narożniki okien; Kompaktowy pasek
-zadań; Kompaktowe menu Start; Immersyjne menu kontekstowe Windows 10; Ukrywaj pliki i foldery z nazwą
-zaczynającą się od kropki. Wygląd okien: Systemowy.
+Główne funkcje domyślnie włączone w Windows 11 x64: Alt+Tab w stylu Windows 10; Ostre narożniki okien;
+Kompaktowy pasek zadań; Kompaktowe menu Start; Immersyjne menu kontekstowe Windows 10; Ukrywaj pliki i foldery
+z nazwą zaczynającą się od kropki. Wygląd okien: Systemowy.
 
 ## Ustawienia
 
@@ -40,7 +40,7 @@ zaczynającą się od kropki. Wygląd okien: Systemowy.
 
 **Zapisz:** Zapisuje i stosuje ustawienia oraz zamyka okno.
 
-**Anuluj:** Odrzuca zmiany, które nie zostały jeszcze zastosowane.
+**Anuluj:** Zamyka ustawienia. Jeśli pojawi się pytanie, można zapisać albo odrzucić oczekujące zmiany.
 
 **Zastosuj:** Zapisuje i stosuje ustawienia oraz pozostawia okno otwarte.
 
@@ -139,9 +139,9 @@ Ukrywa tytuł i ikonę na paskach tytułu okien folderów Eksploratora.
 
 ### Język aplikacji
 
-Pilox oferuje 36 wariantów językowych. Wybierz język w ustawieniach; wybór zostanie zapisany na następne
-uruchomienie. Początkowo używany jest język interfejsu Windows lub amerykański angielski. Wbudowana pomoc
-działa bez Internetu.
+Pilox oferuje 36 wariantów językowych. Wybierz język w ustawieniach. Zmiana obowiązuje od razu po zastosowaniu
+ustawień i zostaje zapisana na kolejne uruchomienia. Początkowo używany jest język interfejsu Windows lub
+amerykański angielski. Wbudowana pomoc działa bez Internetu.
 
 ### Zapisuj ustawienia w formacie XML
 
@@ -188,8 +188,10 @@ Paski tytułu Windows Standard; Paski tytułu Windows Classic; Ukryj tytuł i ik
 ## Budowanie
 
 Otwórz Pilox.slnx w Visual Studio z narzędziami MSVC v145 x86/x64 i Windows SDK 10.0.26100.0 albo użyj
-poniższych
-poleceń. Statycznie połączone środowisko wykonawcze nie wymaga osobnej instalacji. Wynik: Release\Pilox.exe.
+poniższych poleceń. Statycznie połączone środowisko wykonawcze nie wymaga osobnej instalacji. Wynik:
+`Release\Pilox.exe` / `Debug\Pilox.exe`.
+
+[Wymagania kompilacji i podpisywanie](../README.md#build)
 
 ```powershell
 msbuild Pilox.slnx /p:Configuration=Release /p:Platform=x86

@@ -21,8 +21,9 @@ Run Pilox.exe. Pilox runs in the notification area. Right-click its icon to open
 
 Settings · Help · About · Exit
 
-Options enabled by default on Windows 11: Alt+Tab in the style of Windows 10; Sharp window corners; Compact
-taskbar; Compact Start menu; Windows 10 immersive context menus; Hide files and folders starting with a dot.
+Main features enabled by default on Windows 11 x64: Alt+Tab in the style of Windows 10; Sharp window corners;
+Compact taskbar; Compact Start menu; Windows 10 immersive context menus; Hide files and folders starting with
+a dot.
 Window appearance: System default.
 
 ## Settings
@@ -38,14 +39,14 @@ Window appearance: System default.
 
 **Save:** Saves and applies the settings and closes the window.
 
-**Cancel:** Discards changes that have not been applied.
+**Cancel:** Closes Settings. If prompted, choose whether to save pending changes.
 
 **Apply:** Saves and applies the settings and keeps the window open.
 
 Activation failures do not discard saved choices.
 
-The selected tab and window state are saved in the chosen storage. The wheel over overflowing tab headers
-scrolls the headers without changing the selected tab.
+Pilox saves the selected tab and window state in the chosen storage. When the tab headers do not fit, use the
+mouse wheel over them to scroll. The current tab stays selected.
 
 ## Windows
 
@@ -137,9 +138,9 @@ Hides the title and icon in the title bars of Explorer folder windows.
 
 ### Application language
 
-Pilox provides 36 language variants. Choose a language in Settings; your selection is saved for the next
-launch. The initial language follows the Windows interface, falling back to US English. Help is embedded
-in the application and works offline.
+Pilox provides 36 language variants. Choose a language in Settings. It takes effect when you apply your
+settings and is saved for future launches. The initial language follows the Windows interface, falling back to
+US English. Help is embedded in the application and works offline.
 
 ### Save settings to XML
 
@@ -168,8 +169,8 @@ F1 — Help.
 In Help and About, Ctrl+F opens Find, F3 and Shift+F3 find the next and previous match, and Ctrl+P opens
 printing. Closing these forms leaves Pilox running.
 
-Searches the text in the current Help or About window. You can match case or whole words, limit matches to the
-beginning or end of a line, use a regular expression, and search backward.
+Find searches the text in the current Help or About window. You can match case or whole words, limit matches
+to the beginning or end of a line, use a regular expression, and search backward.
 
 Find remembers up to 30 expressions and their search options for the current session.
 
@@ -186,7 +187,10 @@ Standard title bars; Windows Classic title bars; Hide Explorer title and icon.
 ## Build
 
 Open Pilox.slnx in Visual Studio with the MSVC v145 x86/x64 tools and Windows SDK 10.0.26100.0, or use the
-commands below. The statically linked runtime requires no separate installation. Output is Release\Pilox.exe.
+commands below. The statically linked runtime requires no separate installation. Output is `Release\Pilox.exe`
+/ `Debug\Pilox.exe`.
+
+[Build requirements and signing](../README.md#build)
 
 ```powershell
 msbuild Pilox.slnx /p:Configuration=Release /p:Platform=x86

@@ -22,9 +22,9 @@ openen.
 
 Instellingen · Help · Info · Afsluiten
 
-Standaard ingeschakelde opties in Windows 11: Alt+Tab in Windows 10-stijl; Rechte vensterhoeken; Compacte
-taakbalk; Compact startmenu; Immersieve contextmenu’s van Windows 10; Bestanden en mappen die met een punt
-beginnen verbergen. Vensterweergave: Systeemstandaard.
+Belangrijkste functies die standaard zijn ingeschakeld in Windows 11 x64: Alt+Tab in Windows 10-stijl; Rechte
+vensterhoeken; Compacte taakbalk; Compact startmenu; Immersieve contextmenu’s van Windows 10; Bestanden en
+mappen die met een punt beginnen verbergen. Vensterweergave: Systeemstandaard.
 
 ## Instellingen
 
@@ -40,7 +40,8 @@ beginnen verbergen. Vensterweergave: Systeemstandaard.
 
 **Opslaan:** Slaat de instellingen op, past ze toe en sluit het venster.
 
-**Annuleren:** Verwerpt wijzigingen die nog niet zijn toegepast.
+**Annuleren:** Sluit de instellingen. Als er een vraag verschijnt, kunt u de openstaande wijzigingen opslaan
+of verwerpen.
 
 **Toepassen:** Slaat de instellingen op, past ze toe en houdt het venster open.
 
@@ -139,9 +140,9 @@ Verbergt de titel en het pictogram in de titelbalken van mapvensters van Verkenn
 
 ### Taal van toepassing
 
-Pilox biedt 36 taalvarianten. Kies de taal in de instellingen; de keuze wordt voor de volgende start
-opgeslagen. Aanvankelijk wordt de taal van de Windows-interface gebruikt, met Amerikaans Engels als
-alternatief. De ingebouwde help werkt offline.
+Pilox biedt 36 taalvarianten. Kies de taal in de instellingen. De taal verandert zodra u de instellingen
+toepast en de keuze blijft bewaard voor volgende starts. Aanvankelijk wordt de taal van de Windows-interface
+gebruikt, met Amerikaans Engels als alternatief. De ingebouwde help werkt offline.
 
 ### Instellingen opslaan in XML
 
@@ -190,9 +191,10 @@ verbergen.
 ## Bouwen
 
 Open Pilox.slnx in Visual Studio met MSVC v145-hulpmiddelen voor x86/x64 en Windows SDK 10.0.26100.0, of
-gebruik
-onderstaande opdrachten. De statisch gekoppelde runtime vereist geen aparte installatie. Uitvoer:
-Release\Pilox.exe.
+gebruik onderstaande opdrachten. De statisch gekoppelde runtime vereist geen aparte installatie. Uitvoer:
+`Release\Pilox.exe` / `Debug\Pilox.exe`.
+
+[Bouwvereisten en ondertekening](../README.md#build)
 
 ```powershell
 msbuild Pilox.slnx /p:Configuration=Release /p:Platform=x86

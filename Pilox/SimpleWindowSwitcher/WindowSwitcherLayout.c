@@ -15,7 +15,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. See license.txt.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.2.1.0
  */
 
 #include "WindowSwitcherLayout.h"
@@ -807,7 +807,7 @@ sws_error_t sws_WindowSwitcherLayout_Initialize(sws_WindowSwitcherLayout* _this,
         _this->bWallpaperAlwaysLast = SWS_WINDOWSWITCHERLAYOUT_WALLPAPER_ALWAYS_LAST;
         _this->bIncludeWallpaper = SWS_WINDOWSWITCHERLAYOUT_INCLUDE_WALLPAPER;
         if (settings) {
-            _this->bIncludeWallpaper = settings[3] && settings[9];
+            _this->bIncludeWallpaper = hWndWallpaper && settings[3] && settings[9];
         }
         _this->bWallpaperToggleBehavior = SWS_WINDOWSWITCHERLAYOUT_WALLPAPER_TOGGLE;
         _this->hWndWallpaper = hWndWallpaper;

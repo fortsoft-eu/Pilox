@@ -22,9 +22,9 @@ menu.
 
 Definições · Ajuda · Acerca de · Sair
 
-Opções ativadas por predefinição no Windows 11: Alt+Tab ao estilo do Windows 10; Cantos das janelas quadrados;
-Barra de tarefas compacta; Menu Iniciar compacto; Menus de contexto imersivos do Windows 10; Ocultar ficheiros
-e pastas cujo nome começa por um ponto. Aspeto das janelas: Sistema.
+Principais funcionalidades ativadas por predefinição no Windows 11 x64: Alt+Tab ao estilo do Windows 10;
+Cantos das janelas quadrados; Barra de tarefas compacta; Menu Iniciar compacto; Menus de contexto imersivos do
+Windows 10; Ocultar ficheiros e pastas cujo nome começa por um ponto. Aspeto das janelas: Sistema.
 
 ## Definições
 
@@ -40,7 +40,8 @@ e pastas cujo nome começa por um ponto. Aspeto das janelas: Sistema.
 
 **Guardar:** Guarda e aplica as definições e fecha a janela.
 
-**Cancelar:** Descarta as alterações que ainda não foram aplicadas.
+**Cancelar:** Fecha as definições. Se for pedida confirmação, escolha se pretende guardar as alterações
+pendentes.
 
 **Aplicar:** Guarda e aplica as definições e mantém a janela aberta.
 
@@ -139,9 +140,9 @@ Oculta o título e o ícone nas barras de título das janelas de pastas do Explo
 
 ### Idioma da aplicação
 
-O Pilox oferece 36 variantes de idioma. Escolha o idioma nas definições; a seleção será guardada.
-Inicialmente é usado o idioma da interface do Windows ou, se não for suportado, o inglês dos Estados
-Unidos. A ajuda integrada funciona sem ligação à Internet.
+O Pilox oferece 36 variantes de idioma. Escolha o idioma nas definições. A alteração tem efeito ao aplicar as
+definições e fica guardada para os próximos arranques. Inicialmente é usado o idioma da interface do Windows
+ou, se não for suportado, o inglês dos Estados Unidos. A ajuda integrada funciona sem ligação à Internet.
 
 ### Guardar as definições em XML
 
@@ -190,7 +191,10 @@ Explorador.
 ## Compilação
 
 Abra Pilox.slnx no Visual Studio com as ferramentas MSVC v145 x86/x64 e Windows SDK 10.0.26100.0 ou utilize os
-comandos abaixo. O runtime ligado estaticamente dispensa uma instalação separada. Saída: Release\Pilox.exe.
+comandos abaixo. O runtime ligado estaticamente dispensa uma instalação separada. Saída: `Release\Pilox.exe` /
+`Debug\Pilox.exe`.
+
+[Requisitos de compilação e assinatura](../README.md#build)
 
 ```powershell
 msbuild Pilox.slnx /p:Configuration=Release /p:Platform=x86

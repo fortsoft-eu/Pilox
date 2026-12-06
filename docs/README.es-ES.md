@@ -22,9 +22,9 @@ para abrir el menú.
 
 Configuración · Ayuda · Acerca de · Salir
 
-Opciones activadas por defecto en Windows 11: Alt+Tab al estilo de Windows 10; Esquinas de ventana cuadradas;
-Barra de tareas compacta; Menú Inicio compacto; Menús contextuales inmersivos de Windows 10; Ocultar archivos
-y carpetas que empiezan por un punto. Apariencia de las ventanas: Sistema.
+Funciones principales activadas por defecto en Windows 11 x64: Alt+Tab al estilo de Windows 10; Esquinas de
+ventana cuadradas; Barra de tareas compacta; Menú Inicio compacto; Menús contextuales inmersivos de Windows
+10; Ocultar archivos y carpetas que empiezan por un punto. Apariencia de las ventanas: Sistema.
 
 ## Configuración
 
@@ -40,7 +40,8 @@ y carpetas que empiezan por un punto. Apariencia de las ventanas: Sistema.
 
 **Guardar:** Guarda y aplica la configuración y cierra la ventana.
 
-**Cancelar:** Descarta los cambios que aún no se han aplicado.
+**Cancelar:** Cierra Configuración. Si se solicita confirmación, elija si desea guardar los cambios
+pendientes.
 
 **Aplicar:** Guarda y aplica la configuración y mantiene la ventana abierta.
 
@@ -138,9 +139,9 @@ Oculta el título y el icono en las barras de título de las ventanas de carpeta
 
 ### Idioma de la aplicación
 
-Pilox ofrece 36 variantes de idioma. Seleccione el idioma en Configuración; se guardará para el próximo
-inicio. Inicialmente se usa el idioma de la interfaz de Windows o, si no es compatible, el inglés de
-Estados Unidos. La ayuda integrada funciona sin conexión.
+Pilox ofrece 36 variantes de idioma. Seleccione el idioma en Configuración. El cambio surte efecto al aplicar
+los ajustes y se guarda para los próximos inicios. Inicialmente se usa el idioma de la interfaz de Windows o,
+si no es compatible, el inglés de Estados Unidos. La ayuda integrada funciona sin conexión.
 
 ### Guardar la configuración en XML
 
@@ -190,9 +191,10 @@ icono del Explorador.
 ## Compilación
 
 Abra Pilox.slnx en Visual Studio con las herramientas MSVC v145 x86/x64 y Windows SDK 10.0.26100.0, o utilice
-los
-comandos siguientes. El runtime enlazado estáticamente no necesita una instalación aparte. Salida:
-Release\Pilox.exe.
+los comandos siguientes. El runtime enlazado estáticamente no necesita una instalación aparte. Salida:
+`Release\Pilox.exe` / `Debug\Pilox.exe`.
+
+[Requisitos de compilación y firma](../README.md#build)
 
 ```powershell
 msbuild Pilox.slnx /p:Configuration=Release /p:Platform=x86

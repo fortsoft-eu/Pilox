@@ -21,9 +21,9 @@ Starta Pilox.exe. Pilox körs i meddelandefältet. Högerklicka på ikonen för 
 
 Inställningar · Hjälp · Om · Avsluta
 
-Alternativ som är aktiverade som standard i Windows 11: Alt+Tab i Windows 10-stil; Fyrkantiga fönsterhörn;
-Kompakt aktivitetsfält; Kompakt Start-meny; Windows 10:s immersiva snabbmenyer; Dölj filer och mappar som
-börjar med en punkt. Fönsterutseende: Systemstandard.
+Huvudfunktioner som är aktiverade som standard i Windows 11 x64: Alt+Tab i Windows 10-stil; Fyrkantiga
+fönsterhörn; Kompakt aktivitetsfält; Kompakt Start-meny; Windows 10:s immersiva snabbmenyer; Dölj filer och
+mappar som börjar med en punkt. Fönsterutseende: Systemstandard.
 
 ## Inställningar
 
@@ -39,7 +39,7 @@ börjar med en punkt. Fönsterutseende: Systemstandard.
 
 **Spara:** Sparar och verkställer inställningarna och stänger fönstret.
 
-**Avbryt:** Ignorerar ändringar som ännu inte har verkställts.
+**Avbryt:** Stänger inställningarna. Om en fråga visas kan du välja om ändringarna ska sparas.
 
 **Verkställ:** Sparar och verkställer inställningarna och håller fönstret öppet.
 
@@ -137,9 +137,9 @@ Döljer titel och ikon i namnlisterna på Utforskarens mappfönster.
 
 ### Programspråk
 
-Pilox erbjuder 36 språkvarianter. Välj språk i inställningarna; valet sparas till nästa start. Första
-gången används Windows-gränssnittets språk eller amerikansk engelska. Den inbyggda hjälpen fungerar utan
-internetanslutning.
+Pilox erbjuder 36 språkvarianter. Välj språk i inställningarna. Språket ändras när du verkställer
+inställningarna och valet sparas till kommande starter. Första gången används Windows-gränssnittets språk
+eller amerikansk engelska. Den inbyggda hjälpen fungerar utan internetanslutning.
 
 ### Spara inställningar i XML
 
@@ -187,7 +187,9 @@ Basic-namnlister; Windows Standard-namnlister; Windows Classic-namnlister; Dölj
 
 Öppna Pilox.slnx i Visual Studio med MSVC v145-verktyg för x86/x64 och Windows SDK 10.0.26100.0, eller använd
 kommandona nedan. Den statiskt länkade körmiljön kräver ingen separat installation. Resultat:
-Release\Pilox.exe.
+`Release\Pilox.exe` / `Debug\Pilox.exe`.
+
+[Byggkrav och signering](../README.md#build)
 
 ```powershell
 msbuild Pilox.slnx /p:Configuration=Release /p:Platform=x86

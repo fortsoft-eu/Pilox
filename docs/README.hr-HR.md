@@ -21,9 +21,9 @@ Pokrenite Pilox.exe. Pilox radi u području obavijesti. Desnim klikom na njegovu
 
 Postavke · Pomoć · O programu · Izlaz
 
-Mogućnosti uključene prema zadanim postavkama u sustavu Windows 11: Alt+Tab u stilu Windowsa 10; Oštri kutovi
-prozora; Kompaktna programska traka; Kompaktni izbornik Start; Uranjajući kontekstni izbornici sustava Windows
-10; Sakrij datoteke i mape čiji naziv počinje točkom. Izgled prozora: Sistemski.
+Glavne funkcije uključene prema zadanim postavkama u sustavu Windows 11 x64: Alt+Tab u stilu Windowsa 10;
+Oštri kutovi prozora; Kompaktna programska traka; Kompaktni izbornik Start; Uranjajući kontekstni izbornici
+sustava Windows 10; Sakrij datoteke i mape čiji naziv počinje točkom. Izgled prozora: Sistemski.
 
 ## Postavke
 
@@ -39,7 +39,7 @@ prozora; Kompaktna programska traka; Kompaktni izbornik Start; Uranjajući konte
 
 **Spremi:** Sprema i primjenjuje postavke i zatvara prozor.
 
-**Odustani:** Odbacuje promjene koje još nisu primijenjene.
+**Odustani:** Zatvara postavke. Ako se prikaže upit, možete spremiti ili odbaciti promjene.
 
 **Primijeni:** Sprema i primjenjuje postavke i ostavlja prozor otvorenim.
 
@@ -138,8 +138,9 @@ Skriva naslov i ikonu u naslovnim trakama prozora mapa Explorera.
 
 ### Jezik programa
 
-Pilox nudi 36 jezičnih varijanti. Odaberite jezik u postavkama; odabir se sprema za sljedeće pokretanje.
-Prvi se put koristi jezik sučelja Windowsa ili američki engleski. Ugrađena pomoć radi bez interneta.
+Pilox nudi 36 jezičnih varijanti. Odaberite jezik u postavkama. Jezik se mijenja čim primijenite postavke, a
+odabir se sprema za buduća pokretanja. Prvi se put koristi jezik sučelja Windowsa ili američki engleski.
+Ugrađena pomoć radi bez interneta.
 
 ### Spremaj postavke u XML formatu
 
@@ -189,7 +190,9 @@ Explorera.
 
 Otvorite Pilox.slnx u Visual Studiju s alatima MSVC v145 za x86/x64 i Windows SDK 10.0.26100.0 ili koristite
 naredbe u nastavku. Statički povezano izvršno okruženje ne zahtijeva zasebnu instalaciju. Izlaz:
-Release\Pilox.exe.
+`Release\Pilox.exe` / `Debug\Pilox.exe`.
+
+[Zahtjevi za izgradnju i potpisivanje](../README.md#build)
 
 ```powershell
 msbuild Pilox.slnx /p:Configuration=Release /p:Platform=x86

@@ -21,9 +21,9 @@ Pilox.exe dosyasını çalıştırın. Pilox bildirim alanında çalışır. Men
 
 Ayarlar · Yardım · Hakkında · Çıkış
 
-Windows 11’de varsayılan olarak etkin seçenekler: Windows 10 tarzında Alt+Tab; Kare pencere köşeleri; Kompakt
-görev çubuğu; Kompakt Başlat menüsü; Windows 10 sürükleyici bağlam menüleri; Noktayla başlayan dosya ve
-klasörleri gizle. Pencere görünümü: Sistem.
+Windows 11 x64’te varsayılan olarak etkin olan başlıca özellikler: Windows 10 tarzında Alt+Tab; Kare pencere
+köşeleri; Kompakt görev çubuğu; Kompakt Başlat menüsü; Windows 10 sürükleyici bağlam menüleri; Noktayla
+başlayan dosya ve klasörleri gizle. Pencere görünümü: Sistem.
 
 ## Ayarlar
 
@@ -38,7 +38,7 @@ klasörleri gizle. Pencere görünümü: Sistem.
 
 **Kaydet:** Ayarları kaydeder, uygular ve pencereyi kapatır.
 
-**İptal:** Henüz uygulanmamış değişiklikleri iptal eder.
+**İptal:** Ayarları kapatır. Sorulduğunda bekleyen değişiklikleri kaydetmeyi veya atmayı seçebilirsiniz.
 
 **Uygula:** Ayarları kaydeder, uygular ve pencereyi açık tutar.
 
@@ -136,9 +136,9 @@ Dosya Gezgini klasör pencerelerinin başlık çubuklarındaki başlığı ve si
 
 ### Uygulama dili
 
-Pilox 36 dil seçeneği sunar. Ayarlardan dili seçin; seçiminiz sonraki başlatma için kaydedilir.
-Başlangıçta Windows arayüzünün dili, desteklenmiyorsa ABD İngilizcesi kullanılır. Yerleşik yardım
-çevrimdışı çalışır.
+Pilox 36 dil seçeneği sunar. Dili ayarlardan seçin. Değişiklik, ayarları uyguladığınızda hemen geçerli olur ve
+sonraki açılışlar için kaydedilir. Başlangıçta Windows arayüzünün dili, desteklenmiyorsa ABD İngilizcesi
+kullanılır. Yerleşik yardım çevrimdışı çalışır.
 
 ### Ayarları XML biçiminde kaydet
 
@@ -187,7 +187,9 @@ gizle.
 
 Pilox.slnx dosyasını MSVC v145 x86/x64 araçları ve Windows SDK 10.0.26100.0 yüklü Visual Studio’da açın veya
 aşağıdaki komutları kullanın. Statik bağlanan çalışma zamanı ayrı kurulum gerektirmez. Çıktı:
-Release\Pilox.exe.
+`Release\Pilox.exe` / `Debug\Pilox.exe`.
+
+[Derleme gereksinimleri ve imzalama](../README.md#build)
 
 ```powershell
 msbuild Pilox.slnx /p:Configuration=Release /p:Platform=x86

@@ -22,9 +22,9 @@ meniul.
 
 Setări · Ajutor · Despre · Ieșire
 
-Opțiuni activate implicit în Windows 11: Alt+Tab în stilul Windows 10; Colțuri drepte ale ferestrelor; Bară de
-activități compactă; Meniu Start compact; Meniuri contextuale imersive din Windows 10; Ascunde fișierele și
-folderele care încep cu punct. Aspectul ferestrelor: Sistem.
+Funcții principale activate implicit în Windows 11 x64: Alt+Tab în stilul Windows 10; Colțuri drepte ale
+ferestrelor; Bară de activități compactă; Meniu Start compact; Meniuri contextuale imersive din Windows 10;
+Ascunde fișierele și folderele care încep cu punct. Aspectul ferestrelor: Sistem.
 
 ## Setări
 
@@ -40,7 +40,7 @@ folderele care încep cu punct. Aspectul ferestrelor: Sistem.
 
 **Salvare:** Salvează și aplică setările și închide fereastra.
 
-**Anulare:** Renunță la modificările care nu au fost încă aplicate.
+**Anulare:** Închide setările. Dacă apare o întrebare, puteți alege dacă salvați modificările în așteptare.
 
 **Se aplică:** Salvează și aplică setările și păstrează fereastra deschisă.
 
@@ -140,9 +140,9 @@ Ascunde titlul și pictograma din barele de titlu ale ferestrelor de foldere din
 
 ### Limba aplicației
 
-Pilox oferă 36 de variante lingvistice. Alegeți limba din setări; selecția este salvată pentru următoarea
-pornire. Inițial se folosește limba interfeței Windows sau engleza americană. Ajutorul integrat
-funcționează fără internet.
+Pilox oferă 36 de variante lingvistice. Alegeți limba din setări. Limba se schimbă imediat ce aplicați
+setările, iar alegerea se păstrează pentru pornirile ulterioare. Inițial se folosește limba interfeței Windows
+sau engleza americană. Ajutorul integrat funcționează fără internet.
 
 ### Salvează setările în XML
 
@@ -191,7 +191,9 @@ Explorer.
 
 Deschideți Pilox.slnx în Visual Studio cu instrumentele MSVC v145 x86/x64 și Windows SDK 10.0.26100.0 sau
 utilizați comenzile de mai jos. Mediul de execuție legat static nu necesită instalare separată. Rezultat:
-Release\Pilox.exe.
+`Release\Pilox.exe` / `Debug\Pilox.exe`.
+
+[Cerințe de compilare și semnare](../README.md#build)
 
 ```powershell
 msbuild Pilox.slnx /p:Configuration=Release /p:Platform=x86

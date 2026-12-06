@@ -22,7 +22,7 @@ painikkeella.
 
 Asetukset · Ohje · Tietoja · Lopeta
 
-Windows 11:ssä oletuksena käytössä olevat asetukset: Alt+Tab Windows 10 -tyyliin; Suorakulmaiset
+Windows 11 x64:ssä oletusarvoisesti käytössä olevat päätoiminnot: Alt+Tab Windows 10 -tyyliin; Suorakulmaiset
 ikkunankulmat; Tiivis tehtäväpalkki; Kompakti Käynnistä-valikko; Windows 10:n immersiiviset pikavalikot;
 Piilota pisteellä alkavat tiedostot ja kansiot. Ikkunoiden ulkoasu: Järjestelmä.
 
@@ -40,7 +40,7 @@ Piilota pisteellä alkavat tiedostot ja kansiot. Ikkunoiden ulkoasu: Järjestelm
 
 **Tallenna:** Tallentaa ja ottaa asetukset käyttöön sekä sulkee ikkunan.
 
-**Peruuta:** Hylkää muutokset, joita ei ole vielä otettu käyttöön.
+**Peruuta:** Sulkee asetukset. Jos ohjelma kysyy, voit tallentaa tai hylätä odottavat muutokset.
 
 **Käytä:** Tallentaa ja ottaa asetukset käyttöön sekä jättää ikkunan auki.
 
@@ -141,9 +141,9 @@ Piilottaa otsikon ja kuvakkeen Resurssienhallinnan kansioikkunoiden otsikkopalke
 
 ### Sovelluksen kieli
 
-Piloxissa on 36 kielivaihtoehtoa. Valitse kieli asetuksista; valinta tallennetaan seuraavaa käynnistystä
-varten. Aluksi käytetään Windowsin käyttöliittymän kieltä tai amerikanenglantia. Sisäinen ohje toimii
-ilman verkkoyhteyttä.
+Piloxissa on 36 kielivaihtoehtoa. Valitse kieli asetuksista. Kieli vaihtuu, kun otat asetukset käyttöön, ja
+valinta tallennetaan seuraavia käynnistyskertoja varten. Aluksi käytetään Windowsin käyttöliittymän kieltä tai
+amerikanenglantia. Sisäinen ohje toimii ilman verkkoyhteyttä.
 
 ### Tallenna asetukset XML-muodossa
 
@@ -192,7 +192,9 @@ Piilota Resurssienhallinnan nimi ja kuvake.
 
 Avaa Pilox.slnx Visual Studiossa, jossa on MSVC v145:n x86/x64-työkalut ja Windows SDK 10.0.26100.0, tai käytä
 alla olevia komentoja. Staattisesti linkitetty ajonaikainen kirjasto ei vaadi erillistä asennusta. Tuloste:
-Release\Pilox.exe.
+`Release\Pilox.exe` / `Debug\Pilox.exe`.
+
+[Käännösvaatimukset ja allekirjoitus](../README.md#build)
 
 ```powershell
 msbuild Pilox.slnx /p:Configuration=Release /p:Platform=x86

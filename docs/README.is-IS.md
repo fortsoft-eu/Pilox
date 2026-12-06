@@ -21,9 +21,9 @@ Ræstu Pilox.exe. Pilox keyrir á tilkynningasvæðinu. Hægrismelltu á tákni�
 
 Stillingar · Hjálp · Um · Loka
 
-Valkostir sem eru sjálfgefið virkir í Windows 11: Alt+Tab í stíl Windows 10; Rétt horn á gluggum; Þétt
-verkstika; Þétt upphafsvalmynd; Yfirgripsmiklar samhengisvalmyndir Windows 10; Fela skrár og möppur sem byrja
-á punkti. Útlit glugga: Kerfissjálfgefið.
+Helstu eiginleikar sem eru sjálfgefið virkir í Windows 11 x64: Alt+Tab í stíl Windows 10; Rétt horn á gluggum;
+Þétt verkstika; Þétt upphafsvalmynd; Yfirgripsmiklar samhengisvalmyndir Windows 10; Fela skrár og möppur sem
+byrja á punkti. Útlit glugga: Kerfissjálfgefið.
 
 ## Stillingar
 
@@ -38,7 +38,7 @@ verkstika; Þétt upphafsvalmynd; Yfirgripsmiklar samhengisvalmyndir Windows 10;
 
 **Vista:** Vistar og virkjar stillingarnar og lokar glugganum.
 
-**Hætta við:** Hendir breytingum sem hafa ekki verið virkjaðar.
+**Hætta við:** Lokar stillingunum. Ef spurt er má velja hvort vista eigi óvistaðar breytingar.
 
 **Nota:** Vistar og virkjar stillingarnar og heldur glugganum opnum.
 
@@ -134,8 +134,9 @@ Felur titil og tákn á titilstikum möppuglugga Skráarkönnuðar.
 
 ### Tungumál forrits
 
-Pilox býður 36 tungumálaútgáfur. Veldu tungumál í stillingum; valið vistast fyrir næstu ræsingu. Fyrst er
-notað tungumál Windows-viðmótsins eða bandarísk enska. Innbyggð hjálp virkar án nettengingar.
+Pilox býður 36 tungumálaútgáfur. Veldu tungumál í stillingum. Breytingin tekur gildi þegar stillingunum er
+beitt og valið helst við næstu ræsingu. Fyrst er notað tungumál Windows-viðmótsins eða bandarísk enska.
+Innbyggð hjálp virkar án nettengingar.
 
 ### Vista stillingar á XML-sniði
 
@@ -183,7 +184,9 @@ Windows Standard titilstikur; Windows Classic titilstikur; Fela titil og tákn �
 
 Opnaðu Pilox.slnx í Visual Studio með MSVC v145 x86/x64-verkfærunum og Windows SDK 10.0.26100.0 eða notaðu
 skipanirnar hér að neðan. Stöðugt tengt keyrsluumhverfi þarf ekki sérstaka uppsetningu. Úttak:
-Release\Pilox.exe.
+`Release\Pilox.exe` / `Debug\Pilox.exe`.
+
+[Kröfur fyrir smíði og undirritun](../README.md#build)
 
 ```powershell
 msbuild Pilox.slnx /p:Configuration=Release /p:Platform=x86

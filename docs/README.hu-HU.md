@@ -22,7 +22,7 @@ gombbal az ikonjára.
 
 Beállítások · Súgó · Névjegy · Kilépés
 
-A Windows 11 alatt alapértelmezés szerint engedélyezett beállítások: Alt+Tab a Windows 10 stílusában;
+A Windows 11 x64 rendszeren alapértelmezés szerint engedélyezett fő funkciók: Alt+Tab a Windows 10 stílusában;
 Szögletes ablaksarkok; Kompakt tálca; Kompakt Start menü; A Windows 10 immerzív helyi menüi; Ponttal kezdődő
 fájlok és mappák elrejtése. Ablakok megjelenése: Rendszer szerinti.
 
@@ -39,7 +39,7 @@ fájlok és mappák elrejtése. Ablakok megjelenése: Rendszer szerinti.
 
 **Mentés:** Menti és alkalmazza a beállításokat, majd bezárja az ablakot.
 
-**Mégse:** Elveti a még nem alkalmazott módosításokat.
+**Mégse:** Bezárja a beállításokat. Ha a program rákérdez, eldöntheti, hogy menti-e a módosításokat.
 
 **Alkalmaz:** Menti és alkalmazza a beállításokat, és nyitva hagyja az ablakot.
 
@@ -137,9 +137,9 @@ Elrejti a címet és az ikont a Fájlkezelő mappaablakainak címsorában.
 
 ### Alkalmazás nyelve
 
-A Pilox 36 nyelvi változatot kínál. Válasszon nyelvet a beállításokban; a választás a következő indításra
-is megmarad. Kezdetben a Windows felületének nyelve vagy az amerikai angol használatos. A beépített súgó
-internet nélkül is működik.
+A Pilox 36 nyelvi változatot kínál. Válasszon nyelvet a beállításokban. A nyelv a beállítások alkalmazásakor
+azonnal megváltozik, és a választás megmarad a későbbi indításokra. Kezdetben a Windows felületének nyelve
+vagy az amerikai angol használatos. A beépített súgó internet nélkül is működik.
 
 ### Beállítások mentése XML-formátumban
 
@@ -187,9 +187,10 @@ Standard-címsorok; Windows Classic-címsorok; Intéző címének és ikonjának
 ## Fordítás
 
 Nyissa meg a Pilox.slnx fájlt a Visual Studióban az MSVC v145 x86/x64 eszközökkel és a Windows SDK
-10.0.26100.0
-csomaggal, vagy használja az alábbi parancsokat. A statikusan csatolt futtatókörnyezet nem igényel külön
-telepítést. Kimenet: Release\Pilox.exe.
+10.0.26100.0 csomaggal, vagy használja az alábbi parancsokat. A statikusan csatolt futtatókörnyezet nem
+igényel külön telepítést. Kimenet: `Release\Pilox.exe` / `Debug\Pilox.exe`.
+
+[Fordítási követelmények és aláírás](../README.md#build)
 
 ```powershell
 msbuild Pilox.slnx /p:Configuration=Release /p:Platform=x86

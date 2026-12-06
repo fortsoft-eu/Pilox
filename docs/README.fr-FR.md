@@ -21,9 +21,9 @@ Lancez Pilox.exe. Pilox s’exécute dans la zone de notification. Un clic droit
 
 Paramètres · Aide · À propos · Quitter
 
-Options activées par défaut sous Windows 11: Alt+Tab dans le style de Windows 10; Coins de fenêtre carrés;
-Barre des tâches compacte; Menu Démarrer compact; Menus contextuels immersifs de Windows 10; Masquer les
-fichiers et dossiers commençant par un point. Apparence des fenêtres: Système.
+Principales fonctions activées par défaut sous Windows 11 x64: Alt+Tab dans le style de Windows 10; Coins de
+fenêtre carrés; Barre des tâches compacte; Menu Démarrer compact; Menus contextuels immersifs de Windows 10;
+Masquer les fichiers et dossiers commençant par un point. Apparence des fenêtres: Système.
 
 ## Paramètres
 
@@ -39,7 +39,8 @@ fichiers et dossiers commençant par un point. Apparence des fenêtres: Système
 
 **Enregistrer :** Enregistre et applique les paramètres, puis ferme la fenêtre.
 
-**Annuler :** Abandonne les modifications qui n’ont pas encore été appliquées.
+**Annuler :** Ferme les paramètres. Si une confirmation s’affiche, choisissez d’enregistrer ou d’abandonner
+les modifications.
 
 **Appliquer :** Enregistre et applique les paramètres sans fermer la fenêtre.
 
@@ -139,9 +140,9 @@ Masque le titre et l’icône dans les barres de titre des fenêtres de dossiers
 
 ### Langue de l’application
 
-Pilox propose 36 variantes linguistiques. Choisissez la langue dans les paramètres ; votre choix sera
-conservé. La langue initiale suit l’interface Windows, avec l’anglais américain en secours. L’aide
-intégrée fonctionne hors connexion.
+Pilox propose 36 variantes linguistiques. Choisissez la langue dans les paramètres. Elle change dès que vous
+appliquez les paramètres et le choix est conservé. La langue initiale suit l’interface Windows, avec l’anglais
+américain en secours. L’aide intégrée fonctionne hors connexion.
 
 ### Enregistrer les paramètres au format XML
 
@@ -191,9 +192,10 @@ Masquer le titre et l’icône de l’Explorateur.
 ## Compilation
 
 Ouvrez Pilox.slnx dans Visual Studio avec les outils MSVC v145 x86/x64 et Windows SDK 10.0.26100.0, ou
-utilisez
-les commandes ci-dessous. Le runtime lié statiquement ne nécessite aucune installation supplémentaire. Sortie
-: Release\Pilox.exe.
+utilisez les commandes ci-dessous. Le runtime lié statiquement ne nécessite aucune installation
+supplémentaire. Sortie : `Release\Pilox.exe` / `Debug\Pilox.exe`.
+
+[Prérequis de compilation et signature](../README.md#build)
 
 ```powershell
 msbuild Pilox.slnx /p:Configuration=Release /p:Platform=x86

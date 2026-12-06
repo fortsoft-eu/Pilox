@@ -22,9 +22,9 @@ piktogramą.
 
 Parametrai · Žinynas · Apie · Išeiti
 
-Windows 11 pagal numatytąsias nuostatas įjungtos parinktys: Windows 10 stiliaus Alt+Tab; Statūs langų kampai;
-Kompaktiška užduočių juosta; Kompaktiškas meniu Pradėti; Įtraukieji Windows 10 kontekstiniai meniu; Slėpti
-tašku prasidedančius failus ir aplankus. Langų išvaizda: Sistemos.
+Pagrindinės funkcijos, įjungtos pagal numatytąsias nuostatas sistemoje Windows 11 x64: Windows 10 stiliaus
+Alt+Tab; Statūs langų kampai; Kompaktiška užduočių juosta; Kompaktiškas meniu Pradėti; Įtraukieji Windows 10
+kontekstiniai meniu; Slėpti tašku prasidedančius failus ir aplankus. Langų išvaizda: Sistemos.
 
 ## Parametrai
 
@@ -40,7 +40,7 @@ tašku prasidedančius failus ir aplankus. Langų išvaizda: Sistemos.
 
 **Įrašyti:** Išsaugo ir pritaiko nuostatas bei užveria langą.
 
-**Atšaukti:** Atmeta dar nepritaikytus pakeitimus.
+**Atšaukti:** Užveria nuostatas. Jei rodoma užklausa, galite išsaugoti arba atmesti pakeitimus.
 
 **Taikyti:** Išsaugo ir pritaiko nuostatas bei palieka langą atvertą.
 
@@ -139,8 +139,9 @@ Paslepia pavadinimą ir piktogramą Failų naršyklės aplankų langų pavadinim
 
 ### Programos kalba
 
-Pilox siūlo 36 kalbos variantus. Kalbą pasirinkite nuostatose; pasirinkimas išsaugomas kitam paleidimui.
-Iš pradžių naudojama Windows sąsajos kalba arba JAV anglų kalba. Įtaisytasis žinynas veikia be interneto.
+Pilox siūlo 36 kalbos variantus. Kalbą pasirinkite nuostatose. Pritaikius nuostatas kalba iškart pasikeičia, o
+pasirinkimas išsaugomas kitiems paleidimams. Iš pradžių naudojama Windows sąsajos kalba arba JAV anglų kalba.
+Įtaisytasis žinynas veikia be interneto.
 
 ### Įrašyti parametrus XML formatu
 
@@ -189,7 +190,9 @@ antraštės; Windows Standard antraštės; Windows Classic antraštės; Slėpti 
 
 Atverkite Pilox.slnx programoje Visual Studio su MSVC v145 x86/x64 įrankiais ir Windows SDK 10.0.26100.0 arba
 naudokite toliau pateiktas komandas. Statiškai susietai vykdymo aplinkai nereikia atskiro diegimo. Rezultatas:
-Release\Pilox.exe.
+`Release\Pilox.exe` / `Debug\Pilox.exe`.
+
+[Kompiliavimo reikalavimai ir pasirašymas](../README.md#build)
 
 ```powershell
 msbuild Pilox.slnx /p:Configuration=Release /p:Platform=x86

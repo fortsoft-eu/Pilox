@@ -21,9 +21,9 @@ Rith Pilox.exe. Ritheann Pilox sa limistéar fógraí. Deaschliceáil ar a dheil
 
 Socruithe · Cabhair · Maidir leis · Scoir
 
-Roghanna atá cumasaithe de réir réamhshocraithe ar Windows 11: Alt+Tab i stíl Windows 10; Cúinní cearnacha
-fuinneog; Tascbharra dlúth; Roghchlár Tosaigh dlúth; Roghchláir chomhthéacs tumthacha Windows 10; Folaigh
-comhaid agus fillteáin a thosaíonn le ponc. Cuma na bhfuinneog: Réamhshocrú córais.
+Príomhghnéithe atá cumasaithe de réir réamhshocraithe ar Windows 11 x64: Alt+Tab i stíl Windows 10; Cúinní
+cearnacha fuinneog; Tascbharra dlúth; Roghchlár Tosaigh dlúth; Roghchláir chomhthéacs tumthacha Windows 10;
+Folaigh comhaid agus fillteáin a thosaíonn le ponc. Cuma na bhfuinneog: Réamhshocrú córais.
 
 ## Socruithe
 
@@ -39,7 +39,8 @@ comhaid agus fillteáin a thosaíonn le ponc. Cuma na bhfuinneog: Réamhshocrú 
 
 **Sábháil:** Sábhálann agus cuireann sé na socruithe i bhfeidhm, agus dúnann sé an fhuinneog.
 
-**Cealaigh:** Cuireann sé athruithe nár cuireadh i bhfeidhm fós ar ceal.
+**Cealaigh:** Dúnann sé na socruithe. Má iarrtar ort é, is féidir na hathruithe a shábháil nó a chaitheamh i
+leataobh.
 
 **Cuir i bhfeidhm:** Sábhálann agus cuireann sé na socruithe i bhfeidhm, agus coinníonn sé an fhuinneog ar
 oscailt.
@@ -140,9 +141,9 @@ Folaíonn sé an teideal agus an deilbhín i mbarraí teidil fhuinneoga fillteá
 
 ### Teanga an fheidhmchláir
 
-Tá 36 leagan teanga ag Pilox. Roghnaigh an teanga sna socruithe; sábhálfar í don chéad tosú eile.
-Úsáidtear teanga chomhéadan Windows ar dtús, nó Béarla SAM mura dtacaítear léi. Oibríonn an chabhair
-ionsuite as líne.
+Tá 36 leagan teanga ag Pilox. Roghnaigh an teanga sna socruithe. Athraíonn sí nuair a chuireann tú na
+socruithe i bhfeidhm agus coinnítear an rogha do thosuithe ina dhiaidh sin. Úsáidtear teanga chomhéadan
+Windows ar dtús, nó Béarla SAM mura dtacaítear léi. Oibríonn an chabhair ionsuite as líne.
 
 ### Sábháil socruithe in XML
 
@@ -192,8 +193,10 @@ deilbhín Explorer.
 ## Tiomsú
 
 Oscail Pilox.slnx in Visual Studio leis na huirlisí MSVC v145 x86/x64 agus Windows SDK 10.0.26100.0, nó úsáid
-na
-horduithe thíos. Ní gá suiteáil ar leith don am rite atá nasctha go statach. Aschur: Release\Pilox.exe.
+na horduithe thíos. Ní gá suiteáil ar leith don am rite atá nasctha go statach. Aschur: `Release\Pilox.exe` /
+`Debug\Pilox.exe`.
+
+[Riachtanais tiomsaithe agus síniú](../README.md#build)
 
 ```powershell
 msbuild Pilox.slnx /p:Configuration=Release /p:Platform=x86

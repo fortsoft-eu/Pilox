@@ -22,9 +22,9 @@ il-menu.
 
 Issettjar · Għajnuna · Dwar · Oħroġ
 
-Għażliet attivati b’mod awtomatiku fuq Windows 11: Alt+Tab fl-istil ta’ Windows 10; Kantunieri kwadri
-tat-twieqi; Taskbar kompatta; Menu Start kompatt; Menus tal-kuntest immersivi ta’ Windows 10; Aħbi fajls u
-folders li jibdew b’punt. Dehra tat-twieqi: Tas-sistema.
+Funzjonijiet ewlenin attivati b’mod awtomatiku fuq Windows 11 x64: Alt+Tab fl-istil ta’ Windows 10; Kantunieri
+kwadri tat-twieqi; Taskbar kompatta; Menu Start kompatt; Menus tal-kuntest immersivi ta’ Windows 10; Aħbi
+fajls u folders li jibdew b’punt. Dehra tat-twieqi: Tas-sistema.
 
 ## Issettjar
 
@@ -39,7 +39,8 @@ folders li jibdew b’punt. Dehra tat-twieqi: Tas-sistema.
 
 **Issejvja:** Isalva u japplika s-settings u jagħlaq it-tieqa.
 
-**Ikkanċella:** Jarmi l-bidliet li għadhom ma ġewx applikati.
+**Ikkanċella:** Jagħlaq is-settings. Jekk tidher mistoqsija, tista’ tagħżel jekk tridx issalva l-bidliet
+pendenti.
 
 **Applika:** Isalva u japplika s-settings u jżomm it-tieqa miftuħa.
 
@@ -138,9 +139,9 @@ Jaħbi t-titlu u l-ikona fl-istrixxi tat-titlu tat-twieqi tal-folders tal-Explor
 
 ### Lingwa tal-applikazzjoni
 
-Pilox joffri 36 varjant lingwistiku. Agħżel il-lingwa mis-settings; l-għażla tiġi ssejvjata għall-bidu li
-jmiss. Għall-ewwel tintuża l-lingwa tal-interface tal-Windows, jew l-Ingliż Amerikan. L-għajnuna
-integrata taħdem mingħajr internet.
+Pilox joffri 36 varjant lingwistiku. Agħżel il-lingwa mis-settings. Il-lingwa tinbidel meta tapplika
+s-settings u l-għażla tinżamm għad-darba li jmiss. Għall-ewwel tintuża l-lingwa tal-interface tal-Windows, jew
+l-Ingliż Amerikan. L-għajnuna integrata taħdem mingħajr internet.
 
 ### Issejvja s-settings f’XML
 
@@ -188,8 +189,10 @@ Windows Basic; Titli Windows Standard; Titli Windows Classic; Aħbi t-titlu u l-
 ## Kompilazzjoni
 
 Iftaħ Pilox.slnx f’Visual Studio bl-għodod MSVC v145 x86/x64 u Windows SDK 10.0.26100.0, jew uża l-kmandi ta’
-hawn
-taħt. Ir-runtime marbut statikament ma jeħtieġx installazzjoni separata. Riżultat: Release\Pilox.exe.
+hawn taħt. Ir-runtime marbut statikament ma jeħtieġx installazzjoni separata. Riżultat: `Release\Pilox.exe` /
+`Debug\Pilox.exe`.
+
+[Rekwiżiti għall-kompilazzjoni u ffirmar](../README.md#build)
 
 ```powershell
 msbuild Pilox.slnx /p:Configuration=Release /p:Platform=x86

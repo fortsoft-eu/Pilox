@@ -21,8 +21,9 @@ Spusťte Pilox.exe. Pilox běží v oznamovací oblasti. Pravým tlačítkem na 
 
 Nastavení · Nápověda · O programu · Konec
 
-Výchozí zapnuté volby ve Windows 11: Alt+Tab ve stylu Windows 10; Ostré rohy oken; Kompaktní hlavní panel;
-Kompaktní nabídka Start; Pohlcující kontextové menu Windows 10; Skrýt soubory a složky začínající tečkou.
+Hlavní funkce zapnuté ve výchozím stavu ve Windows 11 x64: Alt+Tab ve stylu Windows 10; Ostré rohy oken;
+Kompaktní hlavní panel; Kompaktní nabídka Start; Pohlcující kontextové menu Windows 10; Skrýt soubory a složky
+začínající tečkou.
 Vzhled oken: Systémový.
 
 ## Nastavení
@@ -38,14 +39,14 @@ Vzhled oken: Systémový.
 
 **Uložit:** Uloží a použije nastavení a zavře okno.
 
-**Zrušit:** Zahodí změny, které ještě nebyly použity.
+**Zrušit:** Zavře Nastavení. Pokud se zobrazí dotaz, můžete změny uložit nebo zahodit.
 
 **Použít:** Uloží a použije nastavení a ponechá okno otevřené.
 
-Selhání aktivace nemaže uložené volby.
+Pokud se některou funkci nepodaří zapnout, její nastavení se přesto uloží.
 
-Zvolená karta a stav oken se ukládají do vybraného úložiště. Kolečko nad přetečenými záhlavími karet posouvá
-záhlaví bez změny vybrané karty.
+Vybraná karta a stav oken se ukládají do zvoleného úložiště. Když se všechna záhlaví karet nevejdou, můžete je
+posouvat kolečkem myši. Vybraná karta se přitom nezmění.
 
 ## Okna
 
@@ -123,8 +124,9 @@ Použije pro soubory a složky kontextové nabídky ve stylu Windows 10.
 
 ### Skrýt soubory a složky začínající tečkou
 
-Názvy začínající tečkou (např. .git) se ve výpisech hlásí jako skryté. Atributy na disku se nemění. Volba se
-ukládá a je zpočátku zapnutá. Po přepnutí obnovte pohled složky; zobrazení skrytých souborů je dál zpřístupní.
+Ve výpisech se soubory a složky s názvem začínajícím tečkou (např. .git) označí jako skryté. Atributy na disku
+se nemění. Volba je ve výchozím stavu zapnutá. Po změně obnovte zobrazení složky. Tyto položky uvidíte, když
+zapnete zobrazení skrytých souborů.
 
 ### Skrýt titulek a ikonu Průzkumníka
 
@@ -134,9 +136,9 @@ Skryje titulek a ikonu v záhlaví oken složek Průzkumníka.
 
 ### Jazyk aplikace
 
-Pilox nabízí 36 jazykových variant. Jazyk vyberete v Nastavení; volba se ukládá pro příští spuštění.
-Poprvé se použije jazyk rozhraní Windows, případně americká angličtina. Nápověda je součástí programu a
-funguje bez připojení k internetu.
+Pilox nabízí 36 jazykových variant. Jazyk vyberete v Nastavení. Změna se projeví hned po použití nastavení a
+zachová se při dalším spuštění. Poprvé se použije jazyk rozhraní Windows, případně americká angličtina.
+Nápověda je součástí programu a funguje bez připojení k internetu.
 
 ### Nastavení ukládat do XML
 
@@ -165,8 +167,8 @@ F1 — Nápověda.
 V nápovědě a O programu otevře Ctrl+F hledání, F3 a Shift+F3 hledají další a předchozí shodu a Ctrl+P otevře
 tisk. Zavření těchto formulářů neukončí Pilox.
 
-Hledá v textu právě otevřené nápovědy nebo okna O programu. Lze rozlišovat velikost písmen, hledat celá slova,
-omezit shodu na začátek či konec řádku, použít regulární výraz a hledat zpětně.
+Text můžete vyhledávat v otevřeném okně Nápověda nebo O programu. Lze rozlišovat velikost písmen,
+hledat celá slova, omezit shodu na začátek či konec řádku, použít regulární výraz a hledat zpětně.
 
 Hledání si během aktuálního spuštění pamatuje až 30 výrazů včetně voleb hledání.
 
@@ -183,7 +185,10 @@ Záhlaví Windows Classic; Skrýt titulek a ikonu Průzkumníka.
 ## Sestavení
 
 Otevřete Pilox.slnx ve Visual Studiu s nástroji MSVC v145 pro x86/x64 a Windows SDK 10.0.26100.0 nebo použijte
-níže uvedené příkazy. Staticky připojený runtime nevyžaduje další instalaci. Výstupem je Release\Pilox.exe.
+níže uvedené příkazy. Běhové knihovny jsou součástí programu. Podle konfigurace vznikne
+`Release\Pilox.exe` nebo `Debug\Pilox.exe`.
+
+[Požadavky na sestavení a podepisování](../README.md#build)
 
 ```powershell
 msbuild Pilox.slnx /p:Configuration=Release /p:Platform=x86

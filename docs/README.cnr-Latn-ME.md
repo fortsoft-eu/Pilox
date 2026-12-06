@@ -21,9 +21,9 @@ Pokrenite Pilox.exe. Pilox radi u oblasti obavještenja. Desnim klikom na njegov
 
 Podešavanja · Pomoć · O programu · Izlaz
 
-Opcije podrazumijevano uključene u Windowsu 11: Alt+Tab u stilu Windowsa 10; Oštri uglovi prozora; Kompaktna
-traka zadataka; Kompaktni meni Start; Imerzivni kontekstni meniji Windowsa 10; Sakrij datoteke i fascikle čiji
-naziv počinje tačkom. Izgled prozora: Sistemski.
+Glavne funkcije podrazumijevano uključene u Windowsu 11 x64: Alt+Tab u stilu Windowsa 10; Oštri uglovi
+prozora; Kompaktna traka zadataka; Kompaktni meni Start; Imerzivni kontekstni meniji Windowsa 10; Sakrij
+datoteke i fascikle čiji naziv počinje tačkom. Izgled prozora: Sistemski.
 
 ## Podešavanja
 
@@ -39,7 +39,7 @@ naziv počinje tačkom. Izgled prozora: Sistemski.
 
 **Sačuvaj:** Čuva i primjenjuje podešavanja i zatvara prozor.
 
-**Otkaži:** Odbacuje izmjene koje još nijesu primijenjene.
+**Otkaži:** Zatvara podešavanja. Ako se pojavi upit, možete sačuvati ili odbaciti izmjene.
 
 **Primijeni:** Čuva i primjenjuje podešavanja i ostavlja prozor otvorenim.
 
@@ -138,8 +138,9 @@ Skriva naslov i ikonu u naslovnim trakama prozora fascikli Explorera.
 
 ### Jezik programa
 
-Pilox nudi 36 jezičkih varijanti. Izaberite jezik u podešavanjima; izbor se čuva za sljedeće pokretanje.
-Prvi put koristi se jezik Windows interfejsa ili američki engleski. Ugrađena pomoć radi bez interneta.
+Pilox nudi 36 jezičkih varijanti. Izaberite jezik u podešavanjima. Jezik se mijenja čim primijenite
+podešavanja, a izbor se čuva za naredna pokretanja. Prvi put koristi se jezik Windows interfejsa ili američki
+engleski. Ugrađena pomoć radi bez interneta.
 
 ### Čuvaj podešavanja u XML formatu
 
@@ -187,7 +188,10 @@ Zaglavlja Windows Standard; Zaglavlja Windows Classic; Sakrij naslov i ikonu Exp
 ## Izgradnja
 
 Otvorite Pilox.slnx u Visual Studiju s alatima MSVC v145 za x86/x64 i Windows SDK 10.0.26100.0 ili koristite
-naredbe ispod. Statički povezano izvršno okruženje ne zahtijeva posebnu instalaciju. Izlaz: Release\Pilox.exe.
+naredbe ispod. Statički povezano izvršno okruženje ne zahtijeva posebnu instalaciju. Izlaz:
+`Release\Pilox.exe` / `Debug\Pilox.exe`.
+
+[Zahtjevi za izgradnju i potpisivanje](../README.md#build)
 
 ```powershell
 msbuild Pilox.slnx /p:Configuration=Release /p:Platform=x86

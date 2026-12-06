@@ -21,9 +21,9 @@ Start Pilox.exe. Pilox kjører i systemstatusfeltet. Høyreklikk på ikonet for 
 
 Innstillinger · Hjelp · Om · Avslutt
 
-Alternativer aktivert som standard i Windows 11: Alt+Tab i Windows 10-stil; Firkantede vindushjørner; Kompakt
-oppgavelinje; Kompakt Start-meny; Engasjerende hurtigmenyer fra Windows 10; Skjul filer og mapper som begynner
-med punktum. Vindusutseende: Systemstandard.
+Hovedfunksjoner som er aktivert som standard i Windows 11 x64: Alt+Tab i Windows 10-stil; Firkantede
+vindushjørner; Kompakt oppgavelinje; Kompakt Start-meny; Engasjerende hurtigmenyer fra Windows 10; Skjul filer
+og mapper som begynner med punktum. Vindusutseende: Systemstandard.
 
 ## Innstillinger
 
@@ -38,7 +38,7 @@ med punktum. Vindusutseende: Systemstandard.
 
 **Lagre:** Lagrer og tar i bruk innstillingene og lukker vinduet.
 
-**Avbryt:** Forkaster endringer som ikke er tatt i bruk.
+**Avbryt:** Lukker innstillingene. Hvis du får spørsmål, kan du velge om endringene skal lagres.
 
 **Bruk:** Lagrer og tar i bruk innstillingene og holder vinduet åpent.
 
@@ -136,9 +136,9 @@ Skjuler tittel og ikon i tittellinjene til Filutforskers mappevinduer.
 
 ### Programspråk
 
-Pilox tilbyr 36 språkvarianter. Velg språk i innstillingene; valget lagres til neste oppstart. Første
-gang brukes språket i Windows-grensesnittet eller amerikansk engelsk. Den innebygde hjelpen fungerer uten
-nettforbindelse.
+Pilox tilbyr 36 språkvarianter. Velg språk i innstillingene. Språket endres når du tar innstillingene i bruk,
+og valget lagres for senere oppstarter. Første gang brukes språket i Windows-grensesnittet eller amerikansk
+engelsk. Den innebygde hjelpen fungerer uten nettforbindelse.
 
 ### Lagre innstillinger i XML
 
@@ -188,7 +188,9 @@ Filutforsker.
 
 Åpne Pilox.slnx i Visual Studio med MSVC v145-verktøyene for x86/x64 og Windows SDK 10.0.26100.0, eller bruk
 kommandoene nedenfor. Det statisk lenkede kjøremiljøet krever ingen egen installasjon. Resultat:
-Release\Pilox.exe.
+`Release\Pilox.exe` / `Debug\Pilox.exe`.
+
+[Byggekrav og signering](../README.md#build)
 
 ```powershell
 msbuild Pilox.slnx /p:Configuration=Release /p:Platform=x86
