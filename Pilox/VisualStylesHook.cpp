@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.0.0
+ * Last modified for version 1.2.1.0
  */
 
 #include "VisualStylesHook.h"
@@ -899,7 +899,7 @@ extern "C" void CALLBACK RunVisualStylesHookW(HWND hostWindow, HINSTANCE instanc
     controllerWindow.store(owner, std::memory_order_relaxed);
     HANDLE readyEvent = OpenEventW(EVENT_MODIFY_STATE, FALSE, arguments[1]);
     LocalFree(arguments);
-    if (!readyEvent || !IsWindow(owner)) {
+    if (!owner || !readyEvent || !IsWindow(owner)) {
         if (readyEvent) {
             CloseHandle(readyEvent);
         }

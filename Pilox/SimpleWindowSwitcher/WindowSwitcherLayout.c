@@ -292,9 +292,11 @@ static void _sws_WindowSwitcherLayout_SetBounds(sws_WindowSwitcherLayout* _this,
     pWindowList[iCurrentWindow].rcThumbnail.right = state->left + width;
     if (pWindowList[iCurrentWindow].dwWindowFlags
             & SWS_WINDOWSWITCHERLAYOUT_WINDOWFLAGS_ISTOOSMALLHORIZONTAL) {
-        SIZE szTemp;
-        DwmQueryThumbnailSourceSize(pWindowList[iCurrentWindow].hThumbnail, &szTemp);
-        pWindowList[iCurrentWindow].rcThumbnail.right = state->left + szTemp.cx;
+        SIZE sourceSize = { 0 };
+        HRESULT result = DwmQueryThumbnailSourceSize(pWindowList[iCurrentWindow].hThumbnail, &sourceSize);
+        if (SUCCEEDED(result)) {
+            pWindowList[iCurrentWindow].rcThumbnail.right = state->left + sourceSize.cx;
+        }
     }
     pWindowList[iCurrentWindow].rcThumbnail.bottom = state->top + _this->cbThumbnailAvailableHeight;
     if (original_width) {
@@ -305,9 +307,11 @@ static void _sws_WindowSwitcherLayout_SetBounds(sws_WindowSwitcherLayout* _this,
     }
     if (pWindowList[iCurrentWindow].dwWindowFlags
             & SWS_WINDOWSWITCHERLAYOUT_WINDOWFLAGS_ISTOOSMALLVERTICAL) {
-        SIZE szTemp;
-        DwmQueryThumbnailSourceSize(pWindowList[iCurrentWindow].hThumbnail, &szTemp);
-        pWindowList[iCurrentWindow].rcThumbnail.right = state->left + szTemp.cy;
+        SIZE sourceSize = { 0 };
+        HRESULT result = DwmQueryThumbnailSourceSize(pWindowList[iCurrentWindow].hThumbnail, &sourceSize);
+        if (SUCCEEDED(result)) {
+            pWindowList[iCurrentWindow].rcThumbnail.right = state->left + sourceSize.cy;
+        }
     }
     pWindowList[iCurrentWindow].rcWindow.left = state->left
         - _sws_WindowSwitcherLayout_GetInitialLeft(_this) + _this->cbElementLeftPadding;

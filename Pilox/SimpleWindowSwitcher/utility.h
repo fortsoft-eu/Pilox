@@ -15,7 +15,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. See license.txt.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.2.1.0
  */
 
 #ifndef _H_SWS_UTILITY_H_
@@ -45,7 +45,7 @@ inline long long sws_milliseconds_now() {
 // Slept without problems
 inline BOOLEAN sws_nanosleep(LONGLONG ns) {
     HANDLE timer;
-    LARGE_INTEGER li;
+    LARGE_INTEGER li = { 0 };
     if (!(timer = CreateWaitableTimer(NULL, TRUE, NULL))) {
         return FALSE;
     }

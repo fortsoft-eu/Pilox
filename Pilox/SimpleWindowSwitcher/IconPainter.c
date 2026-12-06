@@ -15,7 +15,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. See license.txt.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.2.1.0
  */
 
 #include "IconPainter.h"
@@ -221,9 +221,7 @@ static IShellItemImageFactory* _sws_IconPainter_GetImageFactory(HWND window) {
     if (FAILED(result)) {
         return NULL;
     }
-    PROPERTYKEY key;
-    key.fmtid = __uuidof_AppUserModelIdProperty;
-    key.pid = 5;
+    PROPERTYKEY key = { __uuidof_AppUserModelIdProperty, 5 };
     PROPVARIANT property = { 0 };
     store->lpVtbl->GetValue(store, &key, &property);
     store->lpVtbl->Release(store);
@@ -274,9 +272,7 @@ static BOOL _sws_IconPainter_LoadUwpIcon(HWND owner, sws_WindowSwitcherLayoutWin
     }
     double factor = SWS_UWP_ICON_SCALE_FACTOR;
     INT iconSize = (INT)(window->szIcon / factor);
-    SIZE size;
-    size.cx = iconSize;
-    size.cy = iconSize;
+    SIZE size = { iconSize, iconSize };
     HBITMAP bitmap = NULL;
     HRESULT result = factory->lpVtbl->GetImage(factory, size, SIIGBF_RESIZETOFIT | SIIGBF_ICONBACKGROUND,
         &bitmap);
