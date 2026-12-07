@@ -1151,7 +1151,9 @@ static LRESULT CALLBACK InformationFormSubclassProc(HWND window, UINT message, W
 static LRESULT CALLBACK InformationCommandWindowProc(HWND window, UINT message, WPARAM wParam,
         LPARAM lParam) {
     if (message == findVisibilityChangedMessage) {
-        PrepareInformationFindState(find.GetWindow());
+        if (!PrepareInformationFindState(find.GetWindow())) {
+            return FALSE;
+        }
         UpdateInformationWindowsTopmost(window);
         return TRUE;
     }
@@ -2331,26 +2333,32 @@ static void SaveFindWindowState(PersistWindowState* sender, const PersistWindowS
     }
 }
 
-/// Loads Find placement and configures its placement-change callback.
-void PrepareInformationFindState(HWND window) {
+/// Restores Find form placement and configures its save callback.
+bool PrepareInformationFindState(HWND window) {
     if (!window) {
-        return;
+        return true;
     }
     PersistWindowState* placement = static_cast<PersistWindowState*>(GetPropW(window,
         L"FortSoft.PersistWindowState"));
     if (!placement) {
         OutputDebugStringW(L"Pilox: The Find window has no attached window-state tracker.\r\n");
-        return;
+        return false;
     }
     placement->SetSavingOptions(PersistWindowStateSavingOptions::None);
-    placement->SetSavedHandler(SaveFindWindowState);
     PersistWindowStateData saved = placement->GetState();
     HRESULT result = ReadWindowSettings(informationRegistryPath.c_str(), L"FindForm", saved);
     if (result == S_OK) {
+        placement->Detach();
         placement->Load(saved);
+        if (!placement->Attach(window, "FindForm")) {
+            OutputDebugStringW(L"Pilox: Could not apply the Find window placement.\r\n");
+            return false;
+        }
     } else if (FAILED(result)) {
         OutputDebugStringW(L"Pilox: Could not load the Find window position.\r\n");
     }
+    placement->SetSavedHandler(SaveFindWindowState);
+    return true;
 }
 
 /// Matches information-form topmost state to the owner and attaches command routing.

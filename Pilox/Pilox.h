@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.0.0
+ * Last modified for version 1.2.2.0
  */
 
 #pragma once
@@ -128,7 +128,7 @@ void InitializeInformationWindows(HINSTANCE instance, const wchar_t* registryPat
     bool separateProcess = false);
 
 void ShowInformationWindow(bool help);
-void PrepareInformationFindState(HWND window);
+bool PrepareInformationFindState(HWND window);
 void RefreshInformationWindows();
 void RefreshInformationWindows(HWND owner);
 bool TranslateInformationMessage(MSG* message);
