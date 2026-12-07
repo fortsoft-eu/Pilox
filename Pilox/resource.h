@@ -68,6 +68,7 @@
 #define ID_SETTINGS_WARN_UNSAVED                4130
 #define ID_SETTINGS_IMPORT                      4131
 #define ID_SETTINGS_EXPORT                      4132
+#define ID_SETTINGS_MICROPHONE                  4133
 #define IDR_SWITCHER_HOST64                     111
 #define IDM_TOGGLE_COMPACT_START                1012
 #define DIALOG_BUTTON_WIDTH_DLU                 43
@@ -112,7 +113,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE                121
 #define _APS_NEXT_COMMAND_VALUE                 40028
-#define _APS_NEXT_CONTROL_VALUE                 4133
+#define _APS_NEXT_CONTROL_VALUE                 4134
 #define _APS_NEXT_SYMED_VALUE                   116
 #endif
 #endif

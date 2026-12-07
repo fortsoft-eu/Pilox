@@ -59,14 +59,18 @@ Zmniejsza pasek zadań systemu Windows 11. Wyłączenie lub zamknięcie przywrac
 
 Przy pierwszym użyciu może być konieczne pobranie plików z Internetu.
 
+### Animuj strzałkę ukrytych ikon
+
+Wyłączenie pozostawia strzałkę ukrytych ikon nieruchomą.
+
+### Ikona mikrofonu w stylu Windows 10
+
+Wyświetla ikonę w stylu Windows 10, gdy mikrofon jest używany. Opcja jest domyślnie włączona.
+
 ### Używaj regulatora głośności w stylu retro
 
 Zaznaczone: oryginalny regulator głośności Windows 7. Niezaznaczone: regulator Windows 10. Wymaga kompaktowego
 paska zadań.
-
-### Animuj strzałkę ukrytych ikon
-
-Wyłączenie pozostawia strzałkę ukrytych ikon nieruchomą.
 
 ## Menu Start
 

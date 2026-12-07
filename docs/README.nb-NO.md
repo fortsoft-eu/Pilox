@@ -58,14 +58,18 @@ oppsettet. Krever Windows 11 x64.
 
 Ved første bruk kan det være nødvendig å laste ned filer fra internett.
 
+### Animer pilen for skjulte ikoner
+
+Deaktivering holder pilen for skjulte ikoner i ro.
+
+### Mikrofonikon i Windows 10-stil
+
+Viser et ikon i Windows 10-stil når mikrofonen er i bruk. Alternativet er slått på som standard.
+
 ### Bruk volumkontrollen i retrostil
 
 Avkrysset: den opprinnelige volumkontrollen fra Windows 7. Ikke avkrysset: kontrollen fra Windows 10. Krever
 den kompakte oppgavelinjen.
-
-### Animer pilen for skjulte ikoner
-
-Deaktivering holder pilen for skjulte ikoner i ro.
 
 ## Start-meny
 

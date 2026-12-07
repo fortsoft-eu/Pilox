@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.1.0.0
+ * Last modified for version 1.2.2.0
  */
 
 #include "SettingsStorage.h"
@@ -1073,6 +1073,7 @@ AppearanceSettings AvailableAppearanceSettings(const AppearanceSettings& request
         settings.classicExplorer = false;
         settings.classicVolume = false;
         settings.animateTrayChevron = false;
+        settings.classicMicrophone = false;
         settings.disableSmoothScroll = false;
         settings.alwaysShowScrollBars = false;
         settings.showStartSettingsIcon = false;
@@ -1142,6 +1143,7 @@ HRESULT LoadAppearanceSettings(const wchar_t* path, AppearanceSettings& settings
     settings.showStartSettingsIcon = (flags & HideStartSettingsIconFlag) == 0;
     settings.alwaysShowStartFileLocation = (flags & HideStartFileLocationFlag) == 0;
     settings.animateTrayChevron = (flags & DisableTrayChevronAnimationFlag) == 0;
+    settings.classicMicrophone = (flags & ModernMicrophoneFlag) == 0;
     settings.warnOnUnsavedChanges = (flags & DisableUnsavedWarningFlag) == 0;
     return S_OK;
 }
@@ -1206,6 +1208,9 @@ HRESULT SaveAppearanceSettings(const wchar_t* path, const AppearanceSettings& se
     }
     if (!settings.animateTrayChevron) {
         flags |= DisableTrayChevronAnimationFlag;
+    }
+    if (!settings.classicMicrophone) {
+        flags |= ModernMicrophoneFlag;
     }
     if (!settings.warnOnUnsavedChanges) {
         flags |= DisableUnsavedWarningFlag;

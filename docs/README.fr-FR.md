@@ -60,14 +60,18 @@ initiale. Nécessite Windows 11 x64.
 
 Lors de la première utilisation, des fichiers nécessaires peuvent devoir être téléchargés depuis Internet.
 
+### Animer la flèche des icônes masquées
+
+La désactivation laisse immobile la flèche des icônes masquées.
+
+### Icône de microphone de style Windows 10
+
+Affiche une icône de style Windows 10 lorsque le microphone est utilisé. Cette option est activée par défaut.
+
 ### Utiliser le réglage de volume rétro
 
 Coché : contrôle du volume d’origine de Windows 7. Décoché : contrôle de Windows 10. Nécessite la barre des
 tâches compacte.
-
-### Animer la flèche des icônes masquées
-
-La désactivation laisse immobile la flèche des icônes masquées.
 
 ## Menu Démarrer
 

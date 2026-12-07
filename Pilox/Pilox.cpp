@@ -162,6 +162,7 @@ bool alwaysShowScrollBars = true;
 bool showStartSettingsIcon = true;
 bool alwaysShowStartFileLocation = true;
 bool animateTrayChevron = true;
+bool classicMicrophone = true;
 bool startWithWindows = false;
 bool startupRegistered = false;
 bool startupPreferenceChanged = false;
@@ -499,6 +500,7 @@ static AppearanceSettings ReadCurrentAppearance() {
         showStartSettingsIcon,
         alwaysShowStartFileLocation,
         animateTrayChevron,
+        classicMicrophone,
         visualStylesController.GetHeaderStyle()
     };
     return settings;
@@ -693,9 +695,11 @@ static void ApplyAppearancePreferences() {
         SetExplorerTitleHidden(settings.hideExplorerTitleIcon);
     }
     animateTrayChevron = settings.animateTrayChevron;
+    classicMicrophone = settings.classicMicrophone;
     disableSmoothScroll = settings.disableSmoothScroll;
     UpdateTray();
-    if (current.animateTrayChevron != settings.animateTrayChevron) {
+    if (current.animateTrayChevron != settings.animateTrayChevron
+            || current.classicMicrophone != settings.classicMicrophone) {
         shellError = shellController.RefreshFonts();
     }
     if (startPreferencesChanged
@@ -751,6 +755,7 @@ static void InitializeAppearance(const AppearanceSettings& requested) {
     showStartSettingsIcon = settings.showStartSettingsIcon;
     alwaysShowStartFileLocation = settings.alwaysShowStartFileLocation;
     animateTrayChevron = settings.animateTrayChevron;
+    classicMicrophone = settings.classicMicrophone;
     disableSmoothScroll = settings.disableSmoothScroll;
     if (settings.classic) {
         ClassicMode mode = ClassicMode::Standard;

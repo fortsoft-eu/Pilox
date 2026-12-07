@@ -59,14 +59,19 @@ Windows 11 x64 szükséges.
 
 Első használatkor szükség lehet fájlok letöltésére az internetről.
 
+### Rejtett ikonok nyilának animálása
+
+Kikapcsolva a rejtett ikonok nyila mozdulatlan marad.
+
+### Windows 10 stílusú mikrofonikon
+
+A mikrofon használatakor Windows 10 stílusú ikont jelenít meg. A beállítás alapértelmezés szerint be van
+kapcsolva.
+
 ### A retró hangerőszabályzó használata
 
 Bejelölve: az eredeti Windows 7-es hangerőszabályzó. Nincs bejelölve: a Windows 10-es szabályzó. Kompakt
 tálcát igényel.
-
-### Rejtett ikonok nyilának animálása
-
-Kikapcsolva a rejtett ikonok nyila mozdulatlan marad.
 
 ## Start menü
 

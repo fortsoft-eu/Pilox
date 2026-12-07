@@ -57,14 +57,18 @@ Zmenší panel úloh Windows 11. Vypnutie alebo ukončenie obnoví pôvodné roz
 
 Pri prvom použití môže byť potrebné stiahnuť súbory z internetu.
 
+### Animovať šípku skrytých ikon
+
+Vypnutie ponechá šípku skrytých ikon bez animácie.
+
+### Ikona mikrofónu v štýle Windows 10
+
+Pri používaní mikrofónu zobrazí ikonu v štýle Windows 10. Voľba je predvolene zapnutá.
+
 ### Použiť retro ovládač hlasitosti
 
 Začiarknuté: pôvodný ovládač hlasitosti Windows 7. Nezačiarknuté: ovládač Windows 10. Vyžaduje kompaktný panel
 úloh.
-
-### Animovať šípku skrytých ikon
-
-Vypnutie ponechá šípku skrytých ikon bez animácie.
 
 ## Ponuka Štart
 

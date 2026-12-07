@@ -62,13 +62,18 @@ nó nuair a scoirtear. Teastaíonn Windows 11 x64.
 
 Ar an gcéad úsáid, d’fhéadfadh go mbeadh gá comhaid a íoslódáil ón idirlíon.
 
-### Úsáid an rialtán fuaime i stíl retró
-
-Ticeáilte: bunrialtán airde fuaime Windows 7. Gan tic: rialtán Windows 10. Teastaíonn an tascbharra dlúth.
-
 ### Beoigh saighead na ndeilbhíní folaithe
 
 Fágann díchumasú an tsaighead deilbhíní folaithe ina stad.
+
+### Deilbhín micreafóin i stíl Windows 10
+
+Taispeánann sé deilbhín i stíl Windows 10 nuair a bhíonn an micreafón in úsáid. Bíonn an rogha seo ar siúl de
+réir réamhshocraithe.
+
+### Úsáid an rialtán fuaime i stíl retró
+
+Ticeáilte: bunrialtán airde fuaime Windows 7. Gan tic: rialtán Windows 10. Teastaíonn an tascbharra dlúth.
 
 ## Roghchlár Tosaigh
 

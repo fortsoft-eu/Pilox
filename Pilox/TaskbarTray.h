@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.2.2.0
  */
 
 #pragma once
@@ -146,13 +146,21 @@ private:
     bool visible = true;
 };
 
-/// Loads native volume icon pixels for the notification area.
-class TaskbarTrayVolumeIcon {
+/// Identifies the legacy sound icon shown by a native tray view.
+enum class TaskbarTrayAudioIconKind {
+    Volume,
+    Microphone
+};
+
+/// Displays a native sound icon while preserving the original tray control.
+class TaskbarTrayAudioIcon {
 
 public:
-    explicit TaskbarTrayVolumeIcon(const winrt::Windows::UI::Xaml::FrameworkElement& view);
-    ~TaskbarTrayVolumeIcon();
+    TaskbarTrayAudioIcon(const winrt::Windows::UI::Xaml::FrameworkElement& view,
+        TaskbarTrayAudioIconKind kind);
+    ~TaskbarTrayAudioIcon();
     winrt::Windows::UI::Xaml::FrameworkElement View() const;
+    TaskbarTrayAudioIconKind Kind() const;
     void Update();
     void Detach();
 
@@ -163,8 +171,10 @@ private:
     winrt::Windows::UI::Xaml::Controls::Image image{ nullptr };
     winrt::Windows::UI::Composition::Visual native{ nullptr };
     HMODULE resources = nullptr;
+    TaskbarTrayAudioIconKind kind;
     UINT identifier = 0;
     UINT dpi = 0;
+    bool light = false;
     bool visible = true;
 };
 
@@ -432,7 +442,7 @@ private:
     std::vector<std::shared_ptr<TaskbarTrayPowerIcon>> powerIcons;
     std::vector<std::shared_ptr<TaskbarTrayNotificationIcon>> notificationIcons;
     std::vector<std::shared_ptr<TaskbarTrayText>> labels;
-    std::vector<std::shared_ptr<TaskbarTrayVolumeIcon>> volumeIcons;
+    std::vector<std::shared_ptr<TaskbarTrayAudioIcon>> audioIcons;
     std::vector<std::shared_ptr<TaskbarTrayNetworkIcon>> networkIcons;
     std::vector<std::shared_ptr<TaskbarTrayIconHighlight>> highlights;
     winrt::Windows::UI::Xaml::Media::RectangleGeometry systemBackgroundClip;
@@ -440,6 +450,7 @@ private:
     winrt::event_token layoutToken{};
     UINT dpi = 0;
     bool attached = false;
+    bool classicMicrophone = true;
     HRESULT error = S_OK;
 
     void Set(const winrt::Windows::UI::Xaml::FrameworkElement& element,
@@ -453,7 +464,8 @@ private:
     void ApplySystemOrder(const winrt::Windows::UI::Xaml::Controls::Panel& panel);
     void ApplyIconHighlight(const winrt::Windows::UI::Xaml::FrameworkElement& element);
     void ApplyNetworkIcon(const winrt::Windows::UI::Xaml::FrameworkElement& element);
-    void ApplyVolumeIcon(const winrt::Windows::UI::Xaml::FrameworkElement& element);
+    void ApplyAudioIcon(const winrt::Windows::UI::Xaml::FrameworkElement& element,
+        TaskbarTrayAudioIconKind kind);
     void ApplyPowerIcon(const winrt::Windows::UI::Xaml::FrameworkElement& element);
     void ApplyClock(const winrt::Windows::UI::Xaml::FrameworkElement& element);
     void ApplyChevron(const winrt::Windows::UI::Xaml::FrameworkElement& element);

@@ -60,14 +60,18 @@ Makes the Windows 11 taskbar more compact. Disabling or exiting restores the ori
 
 Pilox may need an internet connection the first time you use the compact taskbar.
 
+### Animate the hidden icons arrow
+
+Disabling this leaves the hidden icons arrow stationary.
+
+### Windows 10-style microphone icon
+
+Shows a Windows 10-style icon when the microphone is in use. This option is on by default.
+
 ### Use the old-school volume control
 
 Checked: the original Windows 7 volume control. Unchecked: the Windows 10 control. Requires the compact
 taskbar.
-
-### Animate the hidden icons arrow
-
-Disabling this leaves the hidden icons arrow stationary.
 
 ## Start menu
 

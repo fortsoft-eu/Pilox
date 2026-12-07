@@ -60,14 +60,19 @@ oriġinali. Jeħtieġ Windows 11 x64.
 
 Mal-ewwel użu jista’ jkun meħtieġ li jitniżżlu fajls mill-internet.
 
+### Anima l-vleġġa tal-ikoni moħbija
+
+Meta tkun mitfija, il-vleġġa tal-ikoni moħbija tibqa’ wieqfa.
+
+### Ikona tal-mikrofonu fl-istil ta’ Windows 10
+
+Juri ikona fl-istil ta’ Windows 10 meta l-mikrofonu jkun qed jintuża. Din l-għażla tkun mixgħula b’mod
+awtomatiku.
+
 ### Uża l-kontroll tal-volum retro
 
 Immarkat: il-kontroll oriġinali tal-volum ta’ Windows 7. Mhux immarkat: il-kontroll ta’ Windows 10. Jeħtieġ
 l-istrixxa tal-kompiti kompatta.
-
-### Anima l-vleġġa tal-ikoni moħbija
-
-Meta tkun mitfija, il-vleġġa tal-ikoni moħbija tibqa’ wieqfa.
 
 ## Menu Start
 

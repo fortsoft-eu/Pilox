@@ -57,14 +57,18 @@ Zmenší hlavní panel Windows 11. Vypnutí nebo ukončení obnoví původní ro
 
 Při prvním použití může Pilox potřebovat připojení k internetu.
 
+### Animovat šipku skrytých ikon
+
+Vypnutí ponechá šipku skrytých ikon bez animace.
+
+### Ikona mikrofonu ve stylu Windows 10
+
+Při používání mikrofonu zobrazuje ikonu ve stylu Windows 10. Volba je ve výchozím stavu zapnutá.
+
 ### Použít retro ovladač hlasitosti
 
 Zaškrtnuto: původní ovladač hlasitosti Windows 7. Nezaškrtnuto: ovladač Windows 10. Vyžaduje kompaktní hlavní
 panel.
-
-### Animovat šipku skrytých ikon
-
-Vypnutí ponechá šipku skrytých ikon bez animace.
 
 ## Nabídka Start
 

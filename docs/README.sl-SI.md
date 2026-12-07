@@ -58,14 +58,18 @@ x64.
 
 Ob prvi uporabi bo morda treba prenesti datoteke iz interneta.
 
+### Animiraj puščico skritih ikon
+
+Če možnost izklopite, ostane puščica skritih ikon nepremična.
+
+### Ikona mikrofona v slogu sistema Windows 10
+
+Med uporabo mikrofona prikaže ikono v slogu sistema Windows 10. Možnost je privzeto vklopljena.
+
 ### Uporabi retro nadzor glasnosti
 
 Označeno: izvirni nadzor glasnosti iz sistema Windows 7. Neoznačeno: nadzor iz sistema Windows 10. Zahteva
 strnjeno opravilno vrstico.
-
-### Animiraj puščico skritih ikon
-
-Če možnost izklopite, ostane puščica skritih ikon nepremična.
 
 ## Meni Start
 

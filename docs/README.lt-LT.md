@@ -59,14 +59,19 @@ Windows 11 x64.
 
 Pirmą kartą naudojant gali prireikti atsisiųsti failų iš interneto.
 
+### Animuoti paslėptų piktogramų rodyklę
+
+Išjungus paslėptų piktogramų rodyklė lieka nejudanti.
+
+### „Windows 10“ stiliaus mikrofono piktograma
+
+Kai mikrofonas naudojamas, rodoma „Windows 10“ stiliaus piktograma. Parinktis įjungta pagal numatytuosius
+parametrus.
+
 ### Naudoti retro stiliaus garsumo valdiklį
 
 Pažymėta: originalus Windows 7 garsumo valdiklis. Nepažymėta: Windows 10 valdiklis. Reikalinga kompaktiška
 užduočių juosta.
-
-### Animuoti paslėptų piktogramų rodyklę
-
-Išjungus paslėptų piktogramų rodyklė lieka nejudanti.
 
 ## Pradžios meniu
 

@@ -59,14 +59,18 @@ inițial. Necesită Windows 11 x64.
 
 La prima utilizare poate fi necesară descărcarea unor fișiere de pe internet.
 
+### Animează săgeata pictogramelor ascunse
+
+Dezactivarea lasă nemișcată săgeata pictogramelor ascunse.
+
+### Pictogramă de microfon în stilul Windows 10
+
+Afișează o pictogramă în stilul Windows 10 când microfonul este în uz. Opțiunea este activată implicit.
+
 ### Folosește controlul retro al volumului
 
 Bifat: controlul de volum original din Windows 7. Debifat: controlul din Windows 10. Necesită bara de
 activități compactă.
-
-### Animează săgeata pictogramelor ascunse
-
-Dezactivarea lasă nemișcată săgeata pictogramelor ascunse.
 
 ## Meniu Start
 

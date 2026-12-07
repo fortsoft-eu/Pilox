@@ -58,14 +58,18 @@ x64.
 
 Pri prvoj upotrebi možda će biti potrebno preuzeti datoteke s interneta.
 
+### Animiraj strelicu skrivenih ikona
+
+Isključivanje ostavlja strelicu skrivenih ikona nepomičnom.
+
+### Ikona mikrofona u stilu Windowsa 10
+
+Prikazuje ikonu u stilu Windowsa 10 dok se mikrofon koristi. Opcija je podrazumijevano uključena.
+
 ### Koristi retro kontrolu jačine zvuka
 
 Označeno: izvorna kontrola jačine zvuka iz Windowsa 7. Neoznačeno: kontrola iz Windowsa 10. Zahtijeva
 kompaktnu traku zadataka.
-
-### Animiraj strelicu skrivenih ikona
-
-Isključivanje ostavlja strelicu skrivenih ikona nepomičnom.
 
 ## Meni Start
 

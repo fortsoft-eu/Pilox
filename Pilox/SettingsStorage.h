@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.2.2.0
  */
 
 #pragma once
@@ -59,6 +59,7 @@ struct AppearanceSettings {
     bool showStartSettingsIcon = true;
     bool alwaysShowStartFileLocation = true;
     bool animateTrayChevron = true;
+    bool classicMicrophone = true;
     WindowHeaderStyle headerStyle = WindowHeaderStyle::System;
     bool warnOnUnsavedChanges = true;
 };
@@ -76,6 +77,7 @@ constexpr DWORD AutoHideStartScrollBarsFlag = 0x8000;
 constexpr DWORD HideStartSettingsIconFlag = 0x10000;
 constexpr DWORD HideStartFileLocationFlag = 0x20000;
 constexpr DWORD DisableTrayChevronAnimationFlag = 0x40000;
+constexpr DWORD ModernMicrophoneFlag = 0x800000;
 
 /// Windows Standard and Windows Classic caption palettes.
 inline constexpr COLORREF StandardCaptionColors[]{

@@ -58,13 +58,17 @@ x64 gerektirir.
 
 İlk kullanımda gerekli dosyaların internetten indirilmesi gerekebilir.
 
-### Retro ses düzeyi denetimini kullan
-
-İşaretli: özgün Windows 7 ses denetimi. İşaretsiz: Windows 10 denetimi. Kompakt görev çubuğu gerektirir.
-
 ### Gizli simgeler okunu canlandır
 
 Kapatıldığında gizli simgeler oku sabit kalır.
+
+### Windows 10 tarzı mikrofon simgesi
+
+Mikrofon kullanıldığında Windows 10 tarzı bir simge gösterir. Bu seçenek varsayılan olarak açıktır.
+
+### Retro ses düzeyi denetimini kullan
+
+İşaretli: özgün Windows 7 ses denetimi. İşaretsiz: Windows 10 denetimi. Kompakt görev çubuğu gerektirir.
 
 ## Başlat menüsü
 

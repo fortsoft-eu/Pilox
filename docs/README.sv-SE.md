@@ -58,14 +58,18 @@ layouten. Kräver Windows 11 x64.
 
 Vid första användningen kan filer behöva hämtas från internet.
 
+### Animera pilen för dolda ikoner
+
+Om alternativet stängs av förblir pilen för dolda ikoner stilla.
+
+### Mikrofonikon i Windows 10-stil
+
+Visar en ikon i Windows 10-stil när mikrofonen används. Alternativet är aktiverat som standard.
+
 ### Använd volymkontrollen i retrostil
 
 Markerat: den ursprungliga volymkontrollen i Windows 7. Avmarkerat: kontrollen i Windows 10. Kräver det
 kompakta aktivitetsfältet.
-
-### Animera pilen för dolda ikoner
-
-Om alternativet stängs av förblir pilen för dolda ikoner stilla.
 
 ## Start-menyn
 

@@ -58,14 +58,18 @@ Windows 11 x64.
 
 Esimesel kasutamisel võib olla vaja faile internetist alla laadida.
 
+### Animeeri peidetud ikoonide noolt
+
+Keelamisel jääb peidetud ikoonide nool liikumatuks.
+
+### Windows 10 stiilis mikrofoniikoon
+
+Kuvab Windows 10 stiilis ikooni, kui mikrofon on kasutusel. Valik on vaikimisi sisse lülitatud.
+
 ### Kasuta retrostiilis helitugevuse regulaatorit
 
 Märgitud: Windows 7 algne helitugevuse juhtimine. Märkimata: Windows 10 juhtimine. Vajab kompaktset
 tegumiriba.
-
-### Animeeri peidetud ikoonide noolt
-
-Keelamisel jääb peidetud ikoonide nool liikumatuks.
 
 ## Menüü Start
 

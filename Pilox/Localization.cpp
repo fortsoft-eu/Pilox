@@ -133,6 +133,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_REGEX_RANGE, L"Neplatný rozsah znaků." },
         LocalizedText{ TXT_REGEX_COMPLEXITY, L"Výraz je pro vyhodnocení příliš složitý." },
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animovat šipku skrytých ikon" },
+        LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Ikona mikrofonu ve stylu Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab ve stylu Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Pohlcující kontextové menu Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Skrýt titulek a ikonu Průzkumníka" },
@@ -188,10 +189,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L" na ostré.\r\n\r\nVzhled oken\r\n„Systémový“ obnoví systémový rám. Ostatní volby mění titulky a"
             L" rámy podporovaných oken. Okna složek Průzkumníka a konzolová okna si zachovají svůj vzhled."
             L"\r\n\r\nHLAVNÍ PANEL\r\nKompaktní hlavní panel\r\nZmenší hlavní panel Windows 11. Vypnutí nebo "
-            L"ukončení obnoví původní rozložení. Vyžaduje Windows 11 x64.\r\n\r\nPoužít retro ovladač "
-            L"hlasitosti\r\nZaškrtnuto: původní ovladač hlasitosti Windows 7. Nezaškrtnuto: ovladač Windows "
-            L"10. Vyžaduje kompaktní hlavní panel.\r\n\r\nAnimovat šipku skrytých ikon\r\nVypnutí ponechá "
-            L"šipku skrytých ikon bez animace.\r\n\r\nPři prvním použití může Pilox potřebovat připojení k "
+            L"ukončení obnoví původní rozložení. Vyžaduje Windows 11 x64.\r\n\r\nAnimovat šipku skrytých ikon"
+            L"\r\nVypnutí ponechá šipku skrytých ikon bez animace.\r\n\r\nIkona mikrofonu ve stylu Windows 10"
+            L"\r\nPři používání mikrofonu zobrazuje ikonu ve stylu Windows 10. Volba je ve výchozím stavu "
+            L"zapnutá.\r\n\r\nPoužít retro ovladač hlasitosti\r\nZaškrtnuto: původní ovladač hlasitosti "
+            L"Windows 7. Nezaškrtnuto: ovladač Windows 10. Vyžaduje kompaktní hlavní panel.\r\n\r\nPři prvním"
+            L" použití může Pilox potřebovat připojení k "
             L"internetu.\r\n\r\nNABÍDKA START\r\nKompaktní nabídka Start\r\nZobrazí nabídku Start s "
             L"dlaždicemi ve stylu Windows 10. Funguje s oběma rozloženími hlavního panelu. Vypnutím volby "
             L"nebo ukončením Piloxu obnovíte původní nabídku Start. Vyžaduje Windows 11 x64.\r\n\r\nVypnout "
@@ -275,6 +278,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_REGEX_RANGE, L"Invalid character range." },
         LocalizedText{ TXT_REGEX_COMPLEXITY, L"The expression is too complex to evaluate." },
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animate the hidden icons arrow" },
+        LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Windows 10-style microphone icon" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab in the style of Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Windows 10 immersive context menus" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Hide Explorer title and icon" },
@@ -333,10 +337,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L" restores the system frame. The other options change the title bars and frames of supported "
             L"windows. File Explorer folders and console windows keep their usual appearance.\r\n\r\nTASKBAR"
             L"\r\nCompact taskbar\r\nMakes the Windows 11 taskbar more compact. Disabling or exiting restores"
-            L" the original layout. Requires Windows 11 x64.\r\n\r\nUse the old-school volume control\r\n"
-            L"Checked: the original Windows 7 volume control. Unchecked: the Windows 10 control. Requires the"
-            L" compact taskbar.\r\n\r\nAnimate the hidden icons arrow\r\nDisabling this leaves the hidden "
-            L"icons arrow stationary.\r\n\r\nPilox may need an internet connection the first time you use the"
+            L" the original layout. Requires Windows 11 x64.\r\n\r\nAnimate the hidden icons arrow\r\n"
+            L"Disabling this leaves the hidden icons arrow stationary.\r\n\r\nWindows 10-style microphone "
+            L"icon\r\nShows a Windows 10-style icon when the microphone is in use. This option is on by "
+            L"default.\r\n\r\nUse the old-school volume control\r\nChecked: the original Windows 7 volume "
+            L"control. Unchecked: the Windows 10 control. Requires the compact taskbar.\r\n\r\nPilox may need"
+            L" an internet connection the first time you use the"
             L" compact taskbar.\r\n\r\nSTART MENU\r\nCompact Start menu\r\nShows a Windows 10-style Start "
             L"menu with tiles. It works with either taskbar layout. Disabling it or exiting restores the "
             L"previous mode. Requires Windows 11 x64.\r\n\r\nDisable smooth scrolling\r\nThe mouse wheel "
@@ -419,6 +425,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_REGEX_RANGE, L"Invalid character range." },
         LocalizedText{ TXT_REGEX_COMPLEXITY, L"The expression is too complex to evaluate." },
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animate the hidden icons arrow" },
+        LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Windows 10-style microphone icon" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab in the style of Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Windows 10 immersive context menus" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Hide Explorer title and icon" },
@@ -477,10 +484,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L" restores the system frame. The other options change the title bars and frames of supported "
             L"windows. File Explorer folders and console windows keep their usual appearance.\r\n\r\nTASKBAR"
             L"\r\nCompact taskbar\r\nMakes the Windows 11 taskbar more compact. Disabling or exiting restores"
-            L" the original layout. Requires Windows 11 x64.\r\n\r\nUse the old-school volume control\r\n"
-            L"Checked: the original Windows 7 volume control. Unchecked: the Windows 10 control. Requires the"
-            L" compact taskbar.\r\n\r\nAnimate the hidden icons arrow\r\nDisabling this leaves the hidden "
-            L"icons arrow stationary.\r\n\r\nPilox may need an internet connection the first time you use the"
+            L" the original layout. Requires Windows 11 x64.\r\n\r\nAnimate the hidden icons arrow\r\n"
+            L"Disabling this leaves the hidden icons arrow stationary.\r\n\r\nWindows 10-style microphone "
+            L"icon\r\nShows a Windows 10-style icon when the microphone is in use. This option is on by "
+            L"default.\r\n\r\nUse the old-school volume control\r\nChecked: the original Windows 7 volume "
+            L"control. Unchecked: the Windows 10 control. Requires the compact taskbar.\r\n\r\nPilox may need"
+            L" an internet connection the first time you use the"
             L" compact taskbar.\r\n\r\nSTART MENU\r\nCompact Start menu\r\nShows a Windows 10-style Start "
             L"menu with tiles. It works with either taskbar layout. Disabling it or exiting restores the "
             L"previous mode. Requires Windows 11 x64.\r\n\r\nDisable smooth scrolling\r\nThe mouse wheel "
@@ -563,6 +572,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_REGEX_RANGE, L"Invalid character range." },
         LocalizedText{ TXT_REGEX_COMPLEXITY, L"The expression is too complex to evaluate." },
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animate the hidden icons arrow" },
+        LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Windows 10-style microphone icon" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab in the style of Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Windows 10 immersive context menus" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Hide Explorer title and icon" },
@@ -621,10 +631,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L" restores the system frame. The other options change the title bars and frames of supported "
             L"windows. File Explorer folders and console windows keep their usual appearance.\r\n\r\nTASKBAR"
             L"\r\nCompact taskbar\r\nMakes the Windows 11 taskbar more compact. Disabling or exiting restores"
-            L" the original layout. Requires Windows 11 x64.\r\n\r\nUse the old-school volume control\r\n"
-            L"Checked: the original Windows 7 volume control. Unchecked: the Windows 10 control. Requires the"
-            L" compact taskbar.\r\n\r\nAnimate the hidden icons arrow\r\nDisabling this leaves the hidden "
-            L"icons arrow stationary.\r\n\r\nPilox may need an internet connection the first time you use the"
+            L" the original layout. Requires Windows 11 x64.\r\n\r\nAnimate the hidden icons arrow\r\n"
+            L"Disabling this leaves the hidden icons arrow stationary.\r\n\r\nWindows 10-style microphone "
+            L"icon\r\nShows a Windows 10-style icon when the microphone is in use. This option is on by "
+            L"default.\r\n\r\nUse the old-school volume control\r\nChecked: the original Windows 7 volume "
+            L"control. Unchecked: the Windows 10 control. Requires the compact taskbar.\r\n\r\nPilox may need"
+            L" an internet connection the first time you use the"
             L" compact taskbar.\r\n\r\nSTART MENU\r\nCompact Start menu\r\nShows a Windows 10-style Start "
             L"menu with tiles. It works with either taskbar layout. Disabling it or exiting restores the "
             L"previous mode. Requires Windows 11 x64.\r\n\r\nDisable smooth scrolling\r\nThe mouse wheel "
@@ -707,6 +719,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_REGEX_RANGE, L"Ungültiger Zeichenbereich." },
         LocalizedText{ TXT_REGEX_COMPLEXITY, L"Der Ausdruck ist zu komplex." },
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Pfeil für ausgeblendete Symbole animieren" },
+        LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Mikrofonsymbol im Stil von Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab im Stil von Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Immersive Windows-10-Kontextmenüs" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Explorer-Titel und -Symbol ausblenden" },
@@ -771,10 +784,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L" ändern Titelleisten und Rahmen unterstützter Fenster. Ordnerfenster im Explorer und "
             L"Konsolenfenster behalten ihr gewohntes Aussehen.\r\n\r\nTASKLEISTE\r\nKompakte Taskleiste\r\n"
             L"Macht die Taskleiste von Windows 11 kompakter. Ausschalten oder Beenden stellt das "
-            L"ursprüngliche Layout wieder her. Erfordert Windows 11 x64.\r\n\r\nRetro-Lautstärkeregelung "
+            L"ursprüngliche Layout wieder her. Erfordert Windows 11 x64.\r\n\r\nPfeil für ausgeblendete "
+            L"Symbole animieren\r\nOhne diese Option bleibt der Pfeil für ausgeblendete Symbole unbewegt.\r\n"
+            L"\r\nMikrofonsymbol im Stil von Windows 10\r\nZeigt bei Verwendung des Mikrofons ein Symbol im "
+            L"Stil von Windows 10. Die Option ist standardmäßig aktiviert.\r\n\r\nRetro-Lautstärkeregelung "
             L"verwenden\r\nAktiviert: ursprünglicher Lautstärkeregler von Windows 7. Deaktiviert: Regler von "
-            L"Windows 10. Erfordert die kompakte Taskleiste.\r\n\r\nPfeil für ausgeblendete Symbole animieren"
-            L"\r\nOhne diese Option bleibt der Pfeil für ausgeblendete Symbole unbewegt.\r\n\r\nBei der "
+            L"Windows 10. Erfordert die kompakte Taskleiste.\r\n\r\nBei der "
             L"ersten Verwendung müssen gegebenenfalls benötigte Dateien aus dem Internet heruntergeladen "
             L"werden.\r\n\r\nSTARTMENÜ\r\nKompaktes Startmenü\r\nZeigt ein Startmenü mit Kacheln im Stil von "
             L"Windows 10. Es funktioniert mit beiden Taskleistenlayouts. Beim Ausschalten oder Beenden wird "
@@ -868,6 +883,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_REGEX_RANGE, L"Plage de caractères incorrecte." },
         LocalizedText{ TXT_REGEX_COMPLEXITY, L"L’expression est trop complexe." },
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animer la flèche des icônes masquées" },
+        LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Icône de microphone de style Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab dans le style de Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Menus contextuels immersifs de Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Masquer le titre et l’icône de l’Explorateur" },
@@ -933,10 +949,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"des fenêtres prises en charge. Les fenêtres de dossiers de l’Explorateur et les consoles "
             L"gardent leur apparence habituelle.\r\n\r\nBARRE DES TÂCHES\r\nBarre des tâches compacte\r\nRend"
             L" la barre des tâches de Windows 11 plus compacte. La désactivation ou la fermeture rétablit la "
-            L"disposition initiale. Nécessite Windows 11 x64.\r\n\r\nUtiliser le réglage de volume rétro\r\n"
-            L"Coché : contrôle du volume d’origine de Windows 7. Décoché : contrôle de Windows 10. Nécessite "
-            L"la barre des tâches compacte.\r\n\r\nAnimer la flèche des icônes masquées\r\nLa désactivation "
-            L"laisse immobile la flèche des icônes masquées.\r\n\r\nLors de la première utilisation, des "
+            L"disposition initiale. Nécessite Windows 11 x64.\r\n\r\nAnimer la flèche des icônes masquées\r\n"
+            L"La désactivation laisse immobile la flèche des icônes masquées.\r\n\r\nIcône de microphone de "
+            L"style Windows 10\r\nAffiche une icône de style Windows 10 lorsque le microphone est utilisé. "
+            L"Cette option est activée par défaut.\r\n\r\nUtiliser le réglage de volume rétro\r\nCoché : "
+            L"contrôle du volume d’origine de Windows 7. Décoché : contrôle de Windows 10. Nécessite la barre"
+            L" des tâches compacte.\r\n\r\nLors de la première utilisation, des "
             L"fichiers nécessaires peuvent devoir être téléchargés depuis Internet.\r\n\r\nMENU DÉMARRER\r\n"
             L"Menu Démarrer compact\r\nAffiche un menu Démarrer à vignettes dans le style de Windows 10. Il "
             L"fonctionne avec les deux dispositions de la barre des tâches. La désactivation ou la fermeture "
@@ -1029,6 +1047,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_REGEX_RANGE, L"Intervalo de caracteres no válido." },
         LocalizedText{ TXT_REGEX_COMPLEXITY, L"La expresión es demasiado compleja." },
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animar la flecha de iconos ocultos" },
+        LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Icono del micrófono al estilo de Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab al estilo de Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Menús contextuales inmersivos de Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Ocultar título e icono del Explorador" },
@@ -1092,10 +1111,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"compatibles. Las ventanas de carpetas del Explorador y las consolas conservan su aspecto "
             L"habitual.\r\n\r\nBARRA DE TAREAS\r\nBarra de tareas compacta\r\nHace más compacta la barra de "
             L"tareas de Windows 11. Al desactivar o salir se restaura la distribución original. Requiere "
-            L"Windows 11 x64.\r\n\r\nUsar el control de volumen retro\r\nMarcado: control de volumen original"
+            L"Windows 11 x64.\r\n\r\nAnimar la flecha de iconos ocultos\r\nAl desactivarla, la flecha de "
+            L"iconos ocultos permanece inmóvil.\r\n\r\nIcono del micrófono al estilo de Windows 10\r\nMuestra"
+            L" un icono al estilo de Windows 10 cuando se usa el micrófono. La opción está activada de forma "
+            L"predeterminada.\r\n\r\nUsar el control de volumen retro\r\nMarcado: control de volumen original"
             L" de Windows 7. Desmarcado: control de Windows 10. Requiere la barra de tareas compacta.\r\n\r\n"
-            L"Animar la flecha de iconos ocultos\r\nAl desactivarla, la flecha de iconos ocultos permanece "
-            L"inmóvil.\r\n\r\nEn el primer uso puede ser necesario descargar archivos de Internet.\r\n\r\n"
+            L"En el primer uso puede ser necesario descargar archivos de Internet.\r\n\r\n"
             L"MENÚ INICIO\r\nMenú Inicio compacto\r\nMuestra un menú Inicio con mosaicos al estilo de Windows"
             L" 10. Funciona con ambos diseños de la barra de tareas. Al desactivarlo o salir se restaura el "
             L"modo anterior. Requiere Windows 11 x64.\r\n\r\nDesactivar el desplazamiento suave\r\nLa rueda "
@@ -1184,6 +1205,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_REGEX_RANGE, L"Intervallo di caratteri non valido." },
         LocalizedText{ TXT_REGEX_COMPLEXITY, L"L’espressione è troppo complessa." },
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Anima la freccia delle icone nascoste" },
+        LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Icona del microfono in stile Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab nello stile di Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Menu contestuali immersivi di Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Nascondi titolo e icona di Esplora file" },
@@ -1246,10 +1268,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"mantengono il loro aspetto abituale.\r\n\r\nBARRA DELLE APPLICAZIONI\r\nBarra delle "
             L"applicazioni compatta\r\nRende più compatta la barra delle applicazioni di Windows 11. La "
             L"disattivazione o la chiusura ripristina la disposizione originale. Richiede Windows 11 x64.\r\n"
-            L"\r\nUsa il controllo del volume retrò\r\nSelezionato: controllo del volume originale di Windows"
-            L" 7. Non selezionato: controllo di Windows 10. Richiede la barra delle applicazioni compatta."
-            L"\r\n\r\nAnima la freccia delle icone nascoste\r\nDisattivando l’opzione, la freccia delle icone"
-            L" nascoste rimane ferma.\r\n\r\nAl primo utilizzo potrebbe essere necessario scaricare dei file "
+            L"\r\nAnima la freccia delle icone nascoste\r\nDisattivando l’opzione, la freccia delle icone "
+            L"nascoste rimane ferma.\r\n\r\nIcona del microfono in stile Windows 10\r\nMostra un’icona in "
+            L"stile Windows 10 quando il microfono è in uso. L’opzione è attiva per impostazione predefinita."
+            L"\r\n\r\nUsa il controllo del volume retrò\r\nSelezionato: controllo del volume originale di "
+            L"Windows 7. Non selezionato: controllo di Windows 10. Richiede la barra delle applicazioni "
+            L"compatta.\r\n\r\nAl primo utilizzo potrebbe essere necessario scaricare dei file "
             L"da Internet.\r\n\r\nMENU START\r\nMenu Start compatto\r\nMostra un menu Start con riquadri in "
             L"stile Windows 10. Funziona con entrambi i layout della barra delle applicazioni. Disattivandolo"
             L" o uscendo si ripristina la modalità precedente. Richiede Windows 11 x64.\r\n\r\nDisattiva lo "
@@ -1338,6 +1362,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_REGEX_RANGE, L"Intervalo de caracteres inválido." },
         LocalizedText{ TXT_REGEX_COMPLEXITY, L"A expressão é demasiado complexa." },
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animar a seta dos ícones ocultos" },
+        LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Ícone do microfone ao estilo do Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab ao estilo do Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Menus de contexto imersivos do Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Ocultar título e ícone do Explorador" },
@@ -1400,10 +1425,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L" as barras de título e as molduras das janelas compatíveis. As janelas de pastas do Explorador "
             L"de Ficheiros e as consolas mantêm o aspeto habitual.\r\n\r\nBARRA DE TAREFAS\r\nBarra de "
             L"tarefas compacta\r\nTorna a barra de tarefas do Windows 11 mais compacta. Desativar ou sair "
-            L"repõe a disposição original. Requer Windows 11 x64.\r\n\r\nUsar o controlo de volume retro\r\n"
-            L"Selecionado: controlo de volume original do Windows 7. Não selecionado: controlo do Windows 10."
-            L" Requer a barra de tarefas compacta.\r\n\r\nAnimar a seta dos ícones ocultos\r\nDesativar "
-            L"mantém imóvel a seta dos ícones ocultos.\r\n\r\nNa primeira utilização poderá ser necessário "
+            L"repõe a disposição original. Requer Windows 11 x64.\r\n\r\nAnimar a seta dos ícones ocultos\r\n"
+            L"Desativar mantém imóvel a seta dos ícones ocultos.\r\n\r\nÍcone do microfone ao estilo do "
+            L"Windows 10\r\nMostra um ícone ao estilo do Windows 10 quando o microfone está a ser utilizado. "
+            L"A opção está ativa por predefinição.\r\n\r\nUsar o controlo de volume retro\r\nSelecionado: "
+            L"controlo de volume original do Windows 7. Não selecionado: controlo do Windows 10. Requer a "
+            L"barra de tarefas compacta.\r\n\r\nNa primeira utilização poderá ser necessário "
             L"descarregar ficheiros da Internet.\r\n\r\nMENU INICIAR\r\nMenu Iniciar compacto\r\nMostra um "
             L"menu Iniciar com mosaicos ao estilo do Windows 10. Funciona com ambas as disposições da barra "
             L"de tarefas. Desativar ou sair restaura o modo anterior. Requer Windows 11 x64.\r\n\r\nDesativar"
@@ -1492,6 +1519,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_REGEX_RANGE, L"Nieprawidłowy zakres znaków." },
         LocalizedText{ TXT_REGEX_COMPLEXITY, L"Wyrażenie jest zbyt złożone." },
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animuj strzałkę ukrytych ikon" },
+        LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Ikona mikrofonu w stylu Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab w stylu Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Immersyjne menu kontekstowe Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Ukryj tytuł i ikonę Eksploratora" },
@@ -1549,10 +1577,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Pozostałe opcje zmieniają paski tytułu i obramowania obsługiwanych okien. Okna folderów "
             L"Eksploratora plików i okna konsoli zachowują swój zwykły wygląd.\r\n\r\nPASEK ZADAŃ\r\n"
             L"Kompaktowy pasek zadań\r\nZmniejsza pasek zadań systemu Windows 11. Wyłączenie lub zamknięcie "
-            L"przywraca pierwotny układ. Wymaga Windows 11 x64.\r\n\r\nUżywaj regulatora głośności w stylu "
-            L"retro\r\nZaznaczone: oryginalny regulator głośności Windows 7. Niezaznaczone: regulator Windows"
-            L" 10. Wymaga kompaktowego paska zadań.\r\n\r\nAnimuj strzałkę ukrytych ikon\r\nWyłączenie "
-            L"pozostawia strzałkę ukrytych ikon nieruchomą.\r\n\r\nPrzy pierwszym użyciu może być konieczne "
+            L"przywraca pierwotny układ. Wymaga Windows 11 x64.\r\n\r\nAnimuj strzałkę ukrytych ikon\r\n"
+            L"Wyłączenie pozostawia strzałkę ukrytych ikon nieruchomą.\r\n\r\nIkona mikrofonu w stylu Windows"
+            L" 10\r\nWyświetla ikonę w stylu Windows 10, gdy mikrofon jest używany. Opcja jest domyślnie "
+            L"włączona.\r\n\r\nUżywaj regulatora głośności w stylu retro\r\nZaznaczone: oryginalny regulator "
+            L"głośności Windows 7. Niezaznaczone: regulator Windows 10. Wymaga kompaktowego paska zadań.\r\n"
+            L"\r\nPrzy pierwszym użyciu może być konieczne "
             L"pobranie plików z Internetu.\r\n\r\nMENU START\r\nKompaktowe menu Start\r\nWyświetla menu Start"
             L" z kafelkami w stylu Windows 10. Działa z oboma układami paska zadań. Wyłączenie lub "
             L"zakończenie przywraca poprzedni tryb. Wymaga Windows 11 x64.\r\n\r\nWyłącz płynne przewijanie"
@@ -1639,6 +1669,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_REGEX_RANGE, L"Neplatný rozsah znakov." },
         LocalizedText{ TXT_REGEX_COMPLEXITY, L"Výraz je na vyhodnotenie príliš zložitý." },
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animovať šípku skrytých ikon" },
+        LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Ikona mikrofónu v štýle Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab v štýle Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Pohlcujúce kontextové ponuky Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Skryť titulok a ikonu Prieskumníka" },
@@ -1694,10 +1725,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"rohy okien na ostré.\r\n\r\nVzhľad okien\r\n„Systémový“ obnoví systémový rám. Ostatné voľby "
             L"menia titulky a rámy podporovaných okien. Okná priečinkov Prieskumníka a konzolové okná si "
             L"zachovajú svoj vzhľad.\r\n\r\nPANEL ÚLOH\r\nKompaktný panel úloh\r\nZmenší panel úloh Windows "
-            L"11. Vypnutie alebo ukončenie obnoví pôvodné rozloženie. Vyžaduje Windows 11 x64.\r\n\r\nPoužiť "
-            L"retro ovládač hlasitosti\r\nZačiarknuté: pôvodný ovládač hlasitosti Windows 7. Nezačiarknuté: "
-            L"ovládač Windows 10. Vyžaduje kompaktný panel úloh.\r\n\r\nAnimovať šípku skrytých ikon\r\n"
-            L"Vypnutie ponechá šípku skrytých ikon bez animácie.\r\n\r\nPri prvom použití môže byť potrebné "
+            L"11. Vypnutie alebo ukončenie obnoví pôvodné rozloženie. Vyžaduje Windows 11 x64.\r\n\r\n"
+            L"Animovať šípku skrytých ikon\r\nVypnutie ponechá šípku skrytých ikon bez animácie.\r\n\r\nIkona"
+            L" mikrofónu v štýle Windows 10\r\nPri používaní mikrofónu zobrazí ikonu v štýle Windows 10. "
+            L"Voľba je predvolene zapnutá.\r\n\r\nPoužiť retro ovládač hlasitosti\r\nZačiarknuté: pôvodný "
+            L"ovládač hlasitosti Windows 7. Nezačiarknuté: ovládač Windows 10. Vyžaduje kompaktný panel úloh."
+            L"\r\n\r\nPri prvom použití môže byť potrebné "
             L"stiahnuť súbory z internetu.\r\n\r\nPONUKA ŠTART\r\nKompaktná ponuka Štart\r\nZobrazí ponuku "
             L"Štart s dlaždicami v štýle Windows 10. Funguje s oboma rozloženiami panela úloh. Vypnutie alebo"
             L" ukončenie obnoví predchádzajúci režim. Vyžaduje Windows 11 x64.\r\n\r\nVypnúť plynulé "
@@ -1782,6 +1815,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_REGEX_RANGE, L"Ugyldigt tegninterval." },
         LocalizedText{ TXT_REGEX_COMPLEXITY, L"Udtrykket er for komplekst." },
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animér pilen for skjulte ikoner" },
+        LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Mikrofonikon i Windows 10-stil" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab i Windows 10-stil" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Fordybende genvejsmenuer fra Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Skjul Stifinders titel og ikon" },
@@ -1842,9 +1876,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"i understøttede vinduer. Mappevinduer i Stifinder og konsolvinduer beholder deres sædvanlige "
             L"udseende.\r\n\r\nPROCESLINJE\r\nKompakt proceslinje\r\nGør proceslinjen i Windows 11 mere "
             L"kompakt. Deaktivering eller afslutning gendanner det oprindelige layout. Kræver Windows 11 x64."
-            L"\r\n\r\nBrug lydstyrkekontrollen i retrostil\r\nMarkeret: den oprindelige lydstyrkekontrol fra "
-            L"Windows 7. Ikke markeret: kontrollen fra Windows 10. Kræver den kompakte proceslinje.\r\n\r\n"
-            L"Animér pilen for skjulte ikoner\r\nDeaktivering holder pilen til skjulte ikoner stille.\r\n\r\n"
+            L"\r\n\r\nAnimér pilen for skjulte ikoner\r\nDeaktivering holder pilen til skjulte ikoner stille."
+            L"\r\n\r\nMikrofonikon i Windows 10-stil\r\nViser et ikon i Windows 10-stil, når mikrofonen er i "
+            L"brug. Indstillingen er slået til som standard.\r\n\r\nBrug lydstyrkekontrollen i retrostil\r\n"
+            L"Markeret: den oprindelige lydstyrkekontrol fra Windows 7. Ikke markeret: kontrollen fra Windows"
+            L" 10. Kræver den kompakte proceslinje.\r\n\r\n"
             L"Ved første brug kan det være nødvendigt at hente filer fra internettet.\r\n\r\nMENUEN START\r\n"
             L"Kompakt startmenu\r\nViser en Start-menu med felter i Windows 10-stil. Den fungerer med begge "
             L"proceslinjens layout. Deaktivering eller afslutning gendanner den tidligere tilstand. Kræver "
@@ -1931,6 +1967,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_REGEX_RANGE, L"Virheellinen merkkialue." },
         LocalizedText{ TXT_REGEX_COMPLEXITY, L"Lauseke on liian monimutkainen." },
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animoi piilotettujen kuvakkeiden nuoli" },
+        LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Windows 10 -tyylinen mikrofonikuvake" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab Windows 10 -tyyliin" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Windows 10:n immersiiviset pikavalikot" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Piilota Resurssienhallinnan nimi ja kuvake" },
@@ -1989,10 +2026,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"tuettujen ikkunoiden otsikkorivejä ja kehyksiä. Resurssienhallinnan kansioikkunat ja "
             L"konsoli-ikkunat säilyttävät tavallisen ulkoasunsa.\r\n\r\nTEHTÄVÄPALKKI\r\nTiivis tehtäväpalkki"
             L"\r\nTekee Windows 11:n tehtäväpalkista pienemmän. Poistaminen käytöstä tai sulkeminen palauttaa"
-            L" alkuperäisen asettelun. Vaatii Windows 11 x64:n.\r\n\r\nKäytä retrotyylistä äänenvoimakkuuden "
+            L" alkuperäisen asettelun. Vaatii Windows 11 x64:n.\r\n\r\nAnimoi piilotettujen kuvakkeiden nuoli"
+            L"\r\nKun asetus on pois käytöstä, piilotettujen kuvakkeiden nuoli pysyy paikallaan.\r\n\r\n"
+            L"Windows 10 -tyylinen mikrofonikuvake\r\nNäyttää Windows 10 -tyylisen kuvakkeen, kun mikrofoni "
+            L"on käytössä. Asetus on oletusarvoisesti käytössä.\r\n\r\nKäytä retrotyylistä äänenvoimakkuuden "
             L"säädintä\r\nValittu: alkuperäinen Windows 7:n äänenvoimakkuussäädin. Ei valittu: Windows 10:n "
-            L"säädin. Edellyttää tiivistä tehtäväpalkkia.\r\n\r\nAnimoi piilotettujen kuvakkeiden nuoli\r\n"
-            L"Kun asetus on pois käytöstä, piilotettujen kuvakkeiden nuoli pysyy paikallaan.\r\n\r\n"
+            L"säädin. Edellyttää tiivistä tehtäväpalkkia.\r\n\r\n"
             L"Ensimmäisellä käyttökerralla tarvittavia tiedostoja on ehkä ladattava internetistä.\r\n\r\n"
             L"KÄYNNISTÄ-VALIKKO\r\nKompakti Käynnistä-valikko\r\nNäyttää Windows 10 -tyylisen "
             L"Käynnistä-valikon, jossa on ruutuja. Valikko toimii tehtäväpalkin kummankin asettelun kanssa. "
@@ -2081,6 +2120,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_REGEX_RANGE, L"Ógilt stafabil." },
         LocalizedText{ TXT_REGEX_COMPLEXITY, L"Segðin er of flókin." },
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Hreyfa ör falinna tákna" },
+        LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Hljóðnematákn í stíl Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab í stíl Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Yfirgripsmiklar samhengisvalmyndir Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Fela titil og tákn í File Explorer" },
@@ -2139,10 +2179,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Útlit glugga\r\nKerfissjálfgefið endurheimtir kerfisrammann. Hinir valkostirnir breyta "
             L"titilstikum og römmum glugga sem eru studdir. Möppugluggar í Skráasafni og skipanalínugluggar "
             L"halda venjulegu útliti.\r\n\r\nVERKSTIKA\r\nÞétt verkstika\r\nGerir verkstiku Windows 11 "
-            L"þéttari. Slökkt er á breytingunum við afvirkjun eða lokun. Krefst Windows 11 x64.\r\n\r\nNota "
-            L"hljóðstyrkstýringu í retróstíl\r\nValið: upprunaleg hljóðstyrksstýring Windows 7. Óvalið: "
-            L"stýring Windows 10. Krefst þéttrar verkstiku.\r\n\r\nHreyfa ör falinna tákna\r\nÞegar slökkt er"
-            L" á valkostinum helst örin fyrir falin tákn kyrr.\r\n\r\nVið fyrstu notkun gæti þurft að sækja "
+            L"þéttari. Slökkt er á breytingunum við afvirkjun eða lokun. Krefst Windows 11 x64.\r\n\r\nHreyfa"
+            L" ör falinna tákna\r\nÞegar slökkt er á valkostinum helst örin fyrir falin tákn kyrr.\r\n\r\n"
+            L"Hljóðnematákn í stíl Windows 10\r\nSýnir tákn í stíl Windows 10 þegar hljóðneminn er í notkun. "
+            L"Sjálfgefið er kveikt á valkostinum.\r\n\r\nNota hljóðstyrkstýringu í retróstíl\r\nValið: "
+            L"upprunaleg hljóðstyrksstýring Windows 7. Óvalið: stýring Windows 10. Krefst þéttrar verkstiku."
+            L"\r\n\r\nVið fyrstu notkun gæti þurft að sækja "
             L"skrár af internetinu.\r\n\r\nUPPHAFSVALMYND\r\nÞétt upphafsvalmynd\r\nSýnir upphafsvalmynd með "
             L"reitum í stíl Windows 10. Hún virkar með báðum útlitum verkstikunnar. Þegar slökkt er á henni "
             L"eða forritinu lokað er fyrri stilling endurheimt. Krefst Windows 11 x64.\r\n\r\nSlökkva á "
@@ -2227,6 +2269,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_REGEX_RANGE, L"Ugyldig tegnområde." },
         LocalizedText{ TXT_REGEX_COMPLEXITY, L"Uttrykket er for komplisert." },
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animer pilen for skjulte ikoner" },
+        LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Mikrofonikon i Windows 10-stil" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab i Windows 10-stil" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Engasjerende hurtigmenyer fra Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Skjul tittel og ikon i Filutforsker" },
@@ -2287,9 +2330,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Mappevinduer i Filutforsker og konsollvinduer beholder det vanlige utseendet.\r\n\r\n"
             L"OPPGAVELINJE\r\nKompakt oppgavelinje\r\nGjør oppgavelinjen i Windows 11 mer kompakt. "
             L"Deaktivering eller avslutning gjenoppretter det opprinnelige oppsettet. Krever Windows 11 x64."
-            L"\r\n\r\nBruk volumkontrollen i retrostil\r\nAvkrysset: den opprinnelige volumkontrollen fra "
-            L"Windows 7. Ikke avkrysset: kontrollen fra Windows 10. Krever den kompakte oppgavelinjen.\r\n"
-            L"\r\nAnimer pilen for skjulte ikoner\r\nDeaktivering holder pilen for skjulte ikoner i ro.\r\n"
+            L"\r\n\r\nAnimer pilen for skjulte ikoner\r\nDeaktivering holder pilen for skjulte ikoner i ro."
+            L"\r\n\r\nMikrofonikon i Windows 10-stil\r\nViser et ikon i Windows 10-stil når mikrofonen er i "
+            L"bruk. Alternativet er slått på som standard.\r\n\r\nBruk volumkontrollen i retrostil\r\n"
+            L"Avkrysset: den opprinnelige volumkontrollen fra Windows 7. Ikke avkrysset: kontrollen fra "
+            L"Windows 10. Krever den kompakte oppgavelinjen.\r\n"
             L"\r\nVed første bruk kan det være nødvendig å laste ned filer fra internett.\r\n\r\nSTART-MENY"
             L"\r\nKompakt Start-meny\r\nViser en Start-meny med fliser i Windows 10-stil. Den fungerer med "
             L"begge oppsett for oppgavelinjen. Deaktivering eller avslutning gjenoppretter forrige modus. "
@@ -2375,6 +2420,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_REGEX_RANGE, L"Ogiltigt teckenintervall." },
         LocalizedText{ TXT_REGEX_COMPLEXITY, L"Uttrycket är för komplext." },
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animera pilen för dolda ikoner" },
+        LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Mikrofonikon i Windows 10-stil" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab i Windows 10-stil" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Windows 10:s immersiva snabbmenyer" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Dölj Utforskarens titel och ikon" },
@@ -2435,9 +2481,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"stöds. Mappfönster i Utforskaren och konsolfönster behåller sitt vanliga utseende.\r\n\r\n"
             L"AKTIVITETSFÄLT\r\nKompakt aktivitetsfält\r\nGör aktivitetsfältet i Windows 11 mer kompakt. "
             L"Inaktivering eller avslut återställer den ursprungliga layouten. Kräver Windows 11 x64.\r\n\r\n"
-            L"Använd volymkontrollen i retrostil\r\nMarkerat: den ursprungliga volymkontrollen i Windows 7. "
-            L"Avmarkerat: kontrollen i Windows 10. Kräver det kompakta aktivitetsfältet.\r\n\r\nAnimera pilen"
-            L" för dolda ikoner\r\nOm alternativet stängs av förblir pilen för dolda ikoner stilla.\r\n\r\n"
+            L"Animera pilen för dolda ikoner\r\nOm alternativet stängs av förblir pilen för dolda ikoner "
+            L"stilla.\r\n\r\nMikrofonikon i Windows 10-stil\r\nVisar en ikon i Windows 10-stil när mikrofonen"
+            L" används. Alternativet är aktiverat som standard.\r\n\r\nAnvänd volymkontrollen i retrostil\r\n"
+            L"Markerat: den ursprungliga volymkontrollen i Windows 7. Avmarkerat: kontrollen i Windows 10. "
+            L"Kräver det kompakta aktivitetsfältet.\r\n\r\n"
             L"Vid första användningen kan filer behöva hämtas från internet.\r\n\r\nSTART-MENYN\r\nKompakt "
             L"Start-meny\r\nVisar en Start-meny med paneler i Windows 10-stil. Den fungerar med båda "
             L"layouterna för aktivitetsfältet. Avaktivering eller avslutning återställer föregående läge. "
@@ -2523,6 +2571,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_REGEX_RANGE, L"Geçersiz karakter aralığı." },
         LocalizedText{ TXT_REGEX_COMPLEXITY, L"İfade değerlendirilemeyecek kadar karmaşık." },
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Gizli simgeler okunu canlandır" },
+        LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Windows 10 tarzı mikrofon simgesi" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Windows 10 tarzında Alt+Tab" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Windows 10 sürükleyici bağlam menüleri" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Dosya Gezgini başlığını ve simgesini gizle" },
@@ -2581,9 +2630,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"ve çerçevelerini değiştirir. Dosya Gezgini klasör pencereleri ve konsol pencereleri normal "
             L"görünümlerini korur.\r\n\r\nGÖREV ÇUBUĞU\r\nKompakt görev çubuğu\r\nWindows 11 görev çubuğunu "
             L"daha kompakt hâle getirir. Kapatma veya çıkış özgün düzeni geri yükler. Windows 11 x64 "
-            L"gerektirir.\r\n\r\nRetro ses düzeyi denetimini kullan\r\nİşaretli: özgün Windows 7 ses "
-            L"denetimi. İşaretsiz: Windows 10 denetimi. Kompakt görev çubuğu gerektirir.\r\n\r\nGizli "
-            L"simgeler okunu canlandır\r\nKapatıldığında gizli simgeler oku sabit kalır.\r\n\r\nİlk "
+            L"gerektirir.\r\n\r\nGizli simgeler okunu canlandır\r\nKapatıldığında gizli simgeler oku sabit "
+            L"kalır.\r\n\r\nWindows 10 tarzı mikrofon simgesi\r\nMikrofon kullanıldığında Windows 10 tarzı "
+            L"bir simge gösterir. Bu seçenek varsayılan olarak açıktır.\r\n\r\nRetro ses düzeyi denetimini "
+            L"kullan\r\nİşaretli: özgün Windows 7 ses denetimi. İşaretsiz: Windows 10 denetimi. Kompakt görev"
+            L" çubuğu gerektirir.\r\n\r\nİlk "
             L"kullanımda gerekli dosyaların internetten indirilmesi gerekebilir.\r\n\r\nBAŞLAT MENÜSÜ\r\n"
             L"Kompakt Başlat menüsü\r\nKutucuklu, Windows 10 tarzı bir Başlat menüsü gösterir. Her iki görev "
             L"çubuğu düzeniyle de çalışır. Devre dışı bırakmak veya çıkmak önceki modu geri yükler. Windows "
@@ -2670,6 +2721,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_REGEX_RANGE, L"Vigane märgivahemik." },
         LocalizedText{ TXT_REGEX_COMPLEXITY, L"Avaldis on liiga keeruline." },
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animeeri peidetud ikoonide noolt" },
+        LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Windows 10 stiilis mikrofoniikoon" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab Windows 10 stiilis" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Windows 10 kaasahaaravad kontekstimenüüd" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Peida Exploreri pealkiri ja ikoon" },
@@ -2727,9 +2779,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"tiitliribasid ja raame. Failihalduri kaustaaknad ja konsooliaknad säilitavad tavapärase "
             L"välimuse.\r\n\r\nTEGUMIRIBA\r\nKompaktne tegumiriba\r\nMuudab Windows 11 tegumiriba "
             L"kompaktsemaks. Keelamine või väljumine taastab algse paigutuse. Vajalik on Windows 11 x64.\r\n"
-            L"\r\nKasuta retrostiilis helitugevuse regulaatorit\r\nMärgitud: Windows 7 algne helitugevuse "
-            L"juhtimine. Märkimata: Windows 10 juhtimine. Vajab kompaktset tegumiriba.\r\n\r\nAnimeeri "
-            L"peidetud ikoonide noolt\r\nKeelamisel jääb peidetud ikoonide nool liikumatuks.\r\n\r\nEsimesel "
+            L"\r\nAnimeeri peidetud ikoonide noolt\r\nKeelamisel jääb peidetud ikoonide nool liikumatuks.\r\n"
+            L"\r\nWindows 10 stiilis mikrofoniikoon\r\nKuvab Windows 10 stiilis ikooni, kui mikrofon on "
+            L"kasutusel. Valik on vaikimisi sisse lülitatud.\r\n\r\nKasuta retrostiilis helitugevuse "
+            L"regulaatorit\r\nMärgitud: Windows 7 algne helitugevuse juhtimine. Märkimata: Windows 10 "
+            L"juhtimine. Vajab kompaktset tegumiriba.\r\n\r\nEsimesel "
             L"kasutamisel võib olla vaja faile internetist alla laadida.\r\n\r\nMENÜÜ START\r\nKompaktne "
             L"Start-menüü\r\nKuvab Windows 10 stiilis paanidega Start-menüü. See töötab tegumiriba mõlema "
             L"paigutusega. Väljalülitamine või väljumine taastab eelmise režiimi. Vajalik on Windows 11 x64."
@@ -2814,6 +2868,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_REGEX_RANGE, L"Raon carachtar neamhbhailí." },
         LocalizedText{ TXT_REGEX_COMPLEXITY, L"Tá an slonn róchasta." },
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Beoigh saighead na ndeilbhíní folaithe" },
+        LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Deilbhín micreafóin i stíl Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab i stíl Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Roghchláir chomhthéacs tumthacha Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Folaigh teideal agus deilbhín Explorer" },
@@ -2880,9 +2935,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"fuinneoga fillteán an Taiscéalaí agus fuinneoga an chonsóil a ngnáthchuma.\r\n\r\nTASCBHARRA"
             L"\r\nTascbharra dlúth\r\nDéanann sé tascbharra Windows 11 níos dlúithe. Athchóirítear an leagan "
             L"amach bunaidh nuair a dhíchumasaítear é nó nuair a scoirtear. Teastaíonn Windows 11 x64.\r\n"
-            L"\r\nÚsáid an rialtán fuaime i stíl retró\r\nTiceáilte: bunrialtán airde fuaime Windows 7. Gan "
-            L"tic: rialtán Windows 10. Teastaíonn an tascbharra dlúth.\r\n\r\nBeoigh saighead na ndeilbhíní "
-            L"folaithe\r\nFágann díchumasú an tsaighead deilbhíní folaithe ina stad.\r\n\r\nAr an gcéad "
+            L"\r\nBeoigh saighead na ndeilbhíní folaithe\r\nFágann díchumasú an tsaighead deilbhíní folaithe "
+            L"ina stad.\r\n\r\nDeilbhín micreafóin i stíl Windows 10\r\nTaispeánann sé deilbhín i stíl "
+            L"Windows 10 nuair a bhíonn an micreafón in úsáid. Bíonn an rogha seo ar siúl de réir "
+            L"réamhshocraithe.\r\n\r\nÚsáid an rialtán fuaime i stíl retró\r\nTiceáilte: bunrialtán airde "
+            L"fuaime Windows 7. Gan tic: rialtán Windows 10. Teastaíonn an tascbharra dlúth.\r\n\r\nAr an "
+            L"gcéad "
             L"úsáid, d’fhéadfadh go mbeadh gá comhaid a íoslódáil ón idirlíon.\r\n\r\nROGHCHLÁR TOSAIGH\r\n"
             L"Roghchlár Tosaigh dlúth\r\nTaispeánann sé roghchlár Tosaigh le tíleanna i stíl Windows 10. "
             L"Oibríonn sé leis an dá leagan amach den tascbharra. Athchóirítear an modh roimhe nuair a "
@@ -2973,6 +3031,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_REGEX_RANGE, L"Netinkamas simbolių intervalas." },
         LocalizedText{ TXT_REGEX_COMPLEXITY, L"Reiškinys per sudėtingas." },
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animuoti paslėptų piktogramų rodyklę" },
+        LocalizedText{ TXT_CLASSIC_MICROPHONE, L"„Windows 10“ stiliaus mikrofono piktograma" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Windows 10 stiliaus Alt+Tab" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Įtraukieji Windows 10 kontekstiniai meniu" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Slėpti naršyklės pavadinimą ir piktogramą" },
@@ -3030,10 +3089,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"sistemos rėmelį. Kitos parinktys keičia palaikomų langų pavadinimo juostas ir rėmelius. Failų "
             L"naršyklės aplankų langai ir konsolės langai išlaiko įprastą išvaizdą.\r\n\r\nUŽDUOČIŲ JUOSTA"
             L"\r\nKompaktiška užduočių juosta\r\nPadaro „Windows 11“ užduočių juostą kompaktiškesnę. Išjungus"
-            L" ar užvėrus atkuriamas pradinis išdėstymas. Reikia Windows 11 x64.\r\n\r\nNaudoti retro "
-            L"stiliaus garsumo valdiklį\r\nPažymėta: originalus Windows 7 garsumo valdiklis. Nepažymėta: "
-            L"Windows 10 valdiklis. Reikalinga kompaktiška užduočių juosta.\r\n\r\nAnimuoti paslėptų "
-            L"piktogramų rodyklę\r\nIšjungus paslėptų piktogramų rodyklė lieka nejudanti.\r\n\r\nPirmą kartą "
+            L" ar užvėrus atkuriamas pradinis išdėstymas. Reikia Windows 11 x64.\r\n\r\nAnimuoti paslėptų "
+            L"piktogramų rodyklę\r\nIšjungus paslėptų piktogramų rodyklė lieka nejudanti.\r\n\r\n„Windows 10“"
+            L" stiliaus mikrofono piktograma\r\nKai mikrofonas naudojamas, rodoma „Windows 10“ stiliaus "
+            L"piktograma. Parinktis įjungta pagal numatytuosius parametrus.\r\n\r\nNaudoti retro stiliaus "
+            L"garsumo valdiklį\r\nPažymėta: originalus Windows 7 garsumo valdiklis. Nepažymėta: Windows 10 "
+            L"valdiklis. Reikalinga kompaktiška užduočių juosta.\r\n\r\nPirmą kartą "
             L"naudojant gali prireikti atsisiųsti failų iš interneto.\r\n\r\nPRADŽIOS MENIU\r\nKompaktiškas "
             L"meniu Pradėti\r\nRodo „Windows 10“ stiliaus Pradžios meniu su plytelėmis. Jis veikia su abiem "
             L"užduočių juostos išdėstymais. Išjungus arba uždarius atkuriamas ankstesnis režimas. Reikia "
@@ -3121,6 +3182,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_REGEX_RANGE, L"Nederīgs rakstzīmju diapazons." },
         LocalizedText{ TXT_REGEX_COMPLEXITY, L"Izteiksme ir pārāk sarežģīta." },
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animēt slēpto ikonu bultiņu" },
+        LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Windows 10 stila mikrofona ikona" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab Windows 10 stilā" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Ieskaujošās Windows 10 kontekstizvēlnes" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Paslēpt Explorer virsrakstu un ikonu" },
@@ -3178,10 +3240,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"„Sistēmas“ atjauno sistēmas rāmi. Pārējās opcijas maina atbalstīto logu virsrakstjoslas un "
             L"rāmjus. Failu pārlūka mapju logi un konsoles logi saglabā ierasto izskatu.\r\n\r\nUZDEVUMJOSLA"
             L"\r\nKompakta uzdevumjosla\r\nPadara Windows 11 uzdevumjoslu kompaktāku. Izslēgšana vai "
-            L"aizvēršana atjauno sākotnējo izkārtojumu. Nepieciešama Windows 11 x64.\r\n\r\nLietot retro "
-            L"stila skaļuma vadību\r\nAtzīmēts: sākotnējā Windows 7 skaļuma vadīkla. Nav atzīmēts: Windows 10"
-            L" vadīkla. Nepieciešama kompaktā uzdevumjosla.\r\n\r\nAnimēt slēpto ikonu bultiņu\r\nIzslēdzot "
-            L"šo opciju, paslēpto ikonu bultiņa paliek nekustīga.\r\n\r\nPirmajā lietošanas reizē var būt "
+            L"aizvēršana atjauno sākotnējo izkārtojumu. Nepieciešama Windows 11 x64.\r\n\r\nAnimēt slēpto "
+            L"ikonu bultiņu\r\nIzslēdzot šo opciju, paslēpto ikonu bultiņa paliek nekustīga.\r\n\r\nWindows "
+            L"10 stila mikrofona ikona\r\nRāda Windows 10 stila ikonu, kad mikrofons tiek lietots. Šī opcija "
+            L"ir ieslēgta pēc noklusējuma.\r\n\r\nLietot retro stila skaļuma vadību\r\nAtzīmēts: sākotnējā "
+            L"Windows 7 skaļuma vadīkla. Nav atzīmēts: Windows 10 vadīkla. Nepieciešama kompaktā "
+            L"uzdevumjosla.\r\n\r\nPirmajā lietošanas reizē var būt "
             L"nepieciešams lejupielādēt failus no interneta.\r\n\r\nSĀKUMA IZVĒLNE\r\nKompakta sākuma izvēlne"
             L"\r\nRāda Windows 10 stila Sākuma izvēlni ar elementu mozaīku. Tā darbojas ar abiem "
             L"uzdevumjoslas izkārtojumiem. Izslēdzot vai aizverot tiek atjaunots iepriekšējais režīms. "
@@ -3269,6 +3333,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_REGEX_RANGE, L"Érvénytelen karaktertartomány." },
         LocalizedText{ TXT_REGEX_COMPLEXITY, L"A kifejezés túl összetett." },
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Rejtett ikonok nyilának animálása" },
+        LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Windows 10 stílusú mikrofonikon" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab a Windows 10 stílusában" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"A Windows 10 immerzív helyi menüi" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Intéző címének és ikonjának elrejtése" },
@@ -3329,10 +3394,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"beállítás a támogatott ablakok címsorát és keretét módosítja. A Fájlkezelő mappaablakai és a "
             L"konzolablakok megőrzik megszokott megjelenésüket.\r\n\r\nTÁLCA\r\nKompakt tálca\r\nKompaktabbá "
             L"teszi a Windows 11 tálcáját. Kikapcsoláskor vagy kilépéskor visszaáll az eredeti elrendezés. "
-            L"Windows 11 x64 szükséges.\r\n\r\nA retró hangerőszabályzó használata\r\nBejelölve: az eredeti "
-            L"Windows 7-es hangerőszabályzó. Nincs bejelölve: a Windows 10-es szabályzó. Kompakt tálcát "
-            L"igényel.\r\n\r\nRejtett ikonok nyilának animálása\r\nKikapcsolva a rejtett ikonok nyila "
-            L"mozdulatlan marad.\r\n\r\nElső használatkor szükség lehet fájlok letöltésére az internetről."
+            L"Windows 11 x64 szükséges.\r\n\r\nRejtett ikonok nyilának animálása\r\nKikapcsolva a rejtett "
+            L"ikonok nyila mozdulatlan marad.\r\n\r\nWindows 10 stílusú mikrofonikon\r\nA mikrofon "
+            L"használatakor Windows 10 stílusú ikont jelenít meg. A beállítás alapértelmezés szerint be van "
+            L"kapcsolva.\r\n\r\nA retró hangerőszabályzó használata\r\nBejelölve: az eredeti Windows 7-es "
+            L"hangerőszabályzó. Nincs bejelölve: a Windows 10-es szabályzó. Kompakt tálcát igényel.\r\n\r\n"
+            L"Első használatkor szükség lehet fájlok letöltésére az internetről."
             L"\r\n\r\nSTART MENÜ\r\nKompakt Start menü\r\nA Windows 10 stílusú, csempés Start menüt jeleníti "
             L"meg. A tálca mindkét elrendezésével működik. Kikapcsoláskor vagy kilépéskor visszaáll az előző "
             L"mód. Windows 11 x64 szükséges.\r\n\r\nFinom görgetés kikapcsolása\r\nAz egérgörgő animáció "
@@ -3420,6 +3487,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_REGEX_RANGE, L"Firxa ta’ karattri mhux valida." },
         LocalizedText{ TXT_REGEX_COMPLEXITY, L"L-espressjoni hija kumplessa wisq." },
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Anima l-vleġġa tal-ikoni moħbija" },
+        LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Ikona tal-mikrofonu fl-istil ta’ Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab fl-istil ta’ Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Menus tal-kuntest immersivi ta’ Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Aħbi t-titlu u l-ikona ta’ Explorer" },
@@ -3481,9 +3549,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"tal-folders fl-Esploratur u t-twieqi tal-konsola jżommu d-dehra tas-soltu.\r\n\r\nSTRIXXA "
             L"TAL-KOMPITI\r\nTaskbar kompatta\r\nJagħmel it-taskbar ta’ Windows 11 aktar kompatta. "
             L"Id-diżattivazzjoni jew il-ħruġ jirrestawra t-tqassim oriġinali. Jeħtieġ Windows 11 x64.\r\n\r\n"
-            L"Uża l-kontroll tal-volum retro\r\nImmarkat: il-kontroll oriġinali tal-volum ta’ Windows 7. Mhux"
-            L" immarkat: il-kontroll ta’ Windows 10. Jeħtieġ l-istrixxa tal-kompiti kompatta.\r\n\r\nAnima "
-            L"l-vleġġa tal-ikoni moħbija\r\nMeta tkun mitfija, il-vleġġa tal-ikoni moħbija tibqa’ wieqfa.\r\n"
+            L"Anima l-vleġġa tal-ikoni moħbija\r\nMeta tkun mitfija, il-vleġġa tal-ikoni moħbija tibqa’ "
+            L"wieqfa.\r\n\r\nIkona tal-mikrofonu fl-istil ta’ Windows 10\r\nJuri ikona fl-istil ta’ Windows "
+            L"10 meta l-mikrofonu jkun qed jintuża. Din l-għażla tkun mixgħula b’mod awtomatiku.\r\n\r\nUża "
+            L"l-kontroll tal-volum retro\r\nImmarkat: il-kontroll oriġinali tal-volum ta’ Windows 7. Mhux "
+            L"immarkat: il-kontroll ta’ Windows 10. Jeħtieġ l-istrixxa tal-kompiti kompatta.\r\n"
             L"\r\nMal-ewwel użu jista’ jkun meħtieġ li jitniżżlu fajls mill-internet.\r\n\r\nMENU START\r\n"
             L"Menu Start kompatt\r\nJuri menu Start bil-madum fl-istil ta’ Windows 10. Jaħdem biż-żewġ "
             L"arranġamenti tal-istrixxa tal-kompiti. Meta jiġi diżattivat jew jingħalaq il-programm, jerġa’ "
@@ -3571,6 +3641,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_REGEX_RANGE, L"Ongeldig tekenbereik." },
         LocalizedText{ TXT_REGEX_COMPLEXITY, L"De expressie is te complex." },
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Pijl voor verborgen pictogrammen animeren" },
+        LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Microfoonpictogram in Windows 10-stijl" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab in Windows 10-stijl" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Immersieve contextmenu’s van Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Titel en pictogram van Verkenner verbergen" },
@@ -3631,11 +3702,13 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L" het systeemkader. De overige opties wijzigen de titelbalken en randen van ondersteunde "
             L"vensters. Mapvensters in Verkenner en consolevensters behouden hun gebruikelijke uiterlijk.\r\n"
             L"\r\nTAAKBALK\r\nCompacte taakbalk\r\nMaakt de taakbalk van Windows 11 compacter. Uitschakelen "
-            L"of afsluiten herstelt de oorspronkelijke indeling. Vereist Windows 11 x64.\r\n\r\nDe "
-            L"volumeregeling in retrostijl gebruiken\r\nAangevinkt: de oorspronkelijke volumeregeling van "
+            L"of afsluiten herstelt de oorspronkelijke indeling. Vereist Windows 11 x64.\r\n\r\nPijl voor "
+            L"verborgen pictogrammen animeren\r\nBij uitschakeling blijft het pijltje voor verborgen "
+            L"pictogrammen stilstaan.\r\n\r\nMicrofoonpictogram in Windows 10-stijl\r\nToont een pictogram in"
+            L" Windows 10-stijl wanneer de microfoon in gebruik is. Deze optie staat standaard aan.\r\n\r\nDe"
+            L" volumeregeling in retrostijl gebruiken\r\nAangevinkt: de oorspronkelijke volumeregeling van "
             L"Windows 7. Niet aangevinkt: de regeling van Windows 10. Vereist de compacte taakbalk.\r\n\r\n"
-            L"Pijl voor verborgen pictogrammen animeren\r\nBij uitschakeling blijft het pijltje voor "
-            L"verborgen pictogrammen stilstaan.\r\n\r\nBij het eerste gebruik moeten mogelijk bestanden van "
+            L"Bij het eerste gebruik moeten mogelijk bestanden van "
             L"internet worden gedownload.\r\n\r\nSTARTMENU\r\nCompact startmenu\r\nToont een Startmenu met "
             L"tegels in de stijl van Windows 10. Het werkt met beide taakbalkindelingen. Uitschakelen of "
             L"afsluiten herstelt de vorige modus. Vereist Windows 11 x64.\r\n\r\nVloeiend scrollen "
@@ -3724,6 +3797,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_REGEX_RANGE, L"Interval de caractere nevalid." },
         LocalizedText{ TXT_REGEX_COMPLEXITY, L"Expresia este prea complexă." },
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animează săgeata pictogramelor ascunse" },
+        LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Pictogramă de microfon în stilul Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab în stilul Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Meniuri contextuale imersive din Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Ascunde titlul și pictograma Explorer" },
@@ -3784,10 +3858,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L" de titlu și cadrele ferestrelor compatibile. Ferestrele de foldere din Explorator și "
             L"ferestrele consolei își păstrează aspectul obișnuit.\r\n\r\nBARĂ DE ACTIVITĂȚI\r\nBară de "
             L"activități compactă\r\nFace bara de activități din Windows 11 mai compactă. Dezactivarea sau "
-            L"închiderea restabilește aspectul inițial. Necesită Windows 11 x64.\r\n\r\nFolosește controlul "
-            L"retro al volumului\r\nBifat: controlul de volum original din Windows 7. Debifat: controlul din "
-            L"Windows 10. Necesită bara de activități compactă.\r\n\r\nAnimează săgeata pictogramelor ascunse"
-            L"\r\nDezactivarea lasă nemișcată săgeata pictogramelor ascunse.\r\n\r\nLa prima utilizare poate "
+            L"închiderea restabilește aspectul inițial. Necesită Windows 11 x64.\r\n\r\nAnimează săgeata "
+            L"pictogramelor ascunse\r\nDezactivarea lasă nemișcată săgeata pictogramelor ascunse.\r\n\r\n"
+            L"Pictogramă de microfon în stilul Windows 10\r\nAfișează o pictogramă în stilul Windows 10 când "
+            L"microfonul este în uz. Opțiunea este activată implicit.\r\n\r\nFolosește controlul retro al "
+            L"volumului\r\nBifat: controlul de volum original din Windows 7. Debifat: controlul din Windows "
+            L"10. Necesită bara de activități compactă.\r\n\r\nLa prima utilizare poate "
             L"fi necesară descărcarea unor fișiere de pe internet.\r\n\r\nMENIU START\r\nMeniu Start compact"
             L"\r\nAfișează un meniu Start cu dale în stilul Windows 10. Funcționează cu ambele aspecte ale "
             L"barei de activități. Dezactivarea sau închiderea restabilește modul anterior. Necesită Windows "
@@ -3875,6 +3951,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_REGEX_RANGE, L"Μη έγκυρο εύρος χαρακτήρων." },
         LocalizedText{ TXT_REGEX_COMPLEXITY, L"Η έκφραση είναι υπερβολικά σύνθετη." },
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Κίνηση του βέλους κρυφών εικονιδίων" },
+        LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Εικονίδιο μικροφώνου στο στιλ των Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab στο στυλ των Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Καθηλωτικά μενού περιβάλλοντος των Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Απόκρυψη τίτλου και εικονιδίου Εξερεύνησης" },
@@ -3938,10 +4015,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"τίτλου και τα περιγράμματα των υποστηριζόμενων παραθύρων. Τα παράθυρα φακέλων στην Εξερεύνηση "
             L"αρχείων και τα παράθυρα κονσόλας διατηρούν τη συνηθισμένη τους εμφάνιση.\r\n\r\nΓΡΑΜΜΗ ΕΡΓΑΣΙΩΝ"
             L"\r\nΣυμπαγής γραμμή εργασιών\r\nΚάνει τη γραμμή εργασιών των Windows 11 πιο συμπαγή. Η "
-            L"απενεργοποίηση ή έξοδος επαναφέρει την αρχική διάταξη. Απαιτούνται Windows 11 x64.\r\n\r\nΧρήση"
-            L" του ρετρό ελέγχου έντασης\r\nΕπιλεγμένο: ο αρχικός έλεγχος έντασης των Windows 7. Μη "
-            L"επιλεγμένο: ο έλεγχος των Windows 10. Απαιτεί τη συμπαγή γραμμή εργασιών.\r\n\r\nΚίνηση του "
-            L"βέλους κρυφών εικονιδίων\r\nΗ απενεργοποίηση αφήνει ακίνητο το βέλος των κρυφών εικονιδίων.\r\n"
+            L"απενεργοποίηση ή έξοδος επαναφέρει την αρχική διάταξη. Απαιτούνται Windows 11 x64.\r\n\r\n"
+            L"Κίνηση του βέλους κρυφών εικονιδίων\r\nΗ απενεργοποίηση αφήνει ακίνητο το βέλος των κρυφών "
+            L"εικονιδίων.\r\n\r\nΕικονίδιο μικροφώνου στο στιλ των Windows 10\r\nΕμφανίζει εικονίδιο στο στιλ"
+            L" των Windows 10 όταν χρησιμοποιείται το μικρόφωνο. Η επιλογή είναι ενεργοποιημένη από "
+            L"προεπιλογή.\r\n\r\nΧρήση του ρετρό ελέγχου έντασης\r\nΕπιλεγμένο: ο αρχικός έλεγχος έντασης των"
+            L" Windows 7. Μη επιλεγμένο: ο έλεγχος των Windows 10. Απαιτεί τη συμπαγή γραμμή εργασιών.\r\n"
             L"\r\nΚατά την πρώτη χρήση μπορεί να χρειαστεί λήψη αρχείων από το διαδίκτυο.\r\n\r\nΜΕΝΟΥ ΕΝΑΡΞΗ"
             L"\r\nΣυμπαγές μενού Έναρξη\r\nΕμφανίζει μενού Έναρξη με πλακίδια στο στιλ των Windows 10. "
             L"Λειτουργεί και με τις δύο διατάξεις της γραμμής εργασιών. Η απενεργοποίηση ή η έξοδος "
@@ -4033,6 +4112,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_REGEX_RANGE, L"Neispravan raspon znakova." },
         LocalizedText{ TXT_REGEX_COMPLEXITY, L"Izraz je previše složen." },
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animiraj strelicu skrivenih ikona" },
+        LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Ikona mikrofona u stilu Windowsa 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab u stilu Windowsa 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Imerzivni kontekstni meniji Windowsa 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Sakrij naslov i ikonu Explorera" },
@@ -4094,10 +4174,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"mijenjaju naslovne trake i okvire podržanih prozora. Prozori mapa u Istraživaču i prozori "
             L"konzole zadržavaju uobičajeni izgled.\r\n\r\nTRAKA ZADATAKA\r\nKompaktna traka zadataka\r\n"
             L"Smanjuje traku zadataka u Windowsu 11. Isključivanje ili izlazak vraća izvorni raspored. "
-            L"Zahtijeva Windows 11 x64.\r\n\r\nKoristi retro kontrolu jačine zvuka\r\nOznačeno: izvorna "
-            L"kontrola glasnoće iz Windowsa 7. Neoznačeno: kontrola iz Windowsa 10. Zahtijeva kompaktnu traku"
-            L" zadataka.\r\n\r\nAnimiraj strelicu skrivenih ikona\r\nIsključivanje ostavlja strelicu "
-            L"skrivenih ikona nepomičnom.\r\n\r\nPri prvoj upotrebi možda će biti potrebno preuzeti datoteke "
+            L"Zahtijeva Windows 11 x64.\r\n\r\nAnimiraj strelicu skrivenih ikona\r\nIsključivanje ostavlja "
+            L"strelicu skrivenih ikona nepomičnom.\r\n\r\nIkona mikrofona u stilu Windowsa 10\r\nPrikazuje "
+            L"ikonu u stilu Windowsa 10 dok se mikrofon koristi. Opcija je uključena prema zadanim "
+            L"postavkama.\r\n\r\nKoristi retro kontrolu jačine zvuka\r\nOznačeno: izvorna kontrola glasnoće "
+            L"iz Windowsa 7. Neoznačeno: kontrola iz Windowsa 10. Zahtijeva kompaktnu traku zadataka.\r\n\r\n"
+            L"Pri prvoj upotrebi možda će biti potrebno preuzeti datoteke "
             L"s interneta.\r\n\r\nMENI START\r\nKompaktni meni Start\r\nPrikazuje meni Start s pločicama u "
             L"stilu Windowsa 10. Radi s oba rasporeda trake zadataka. Isključivanje ili izlazak vraća "
             L"prethodni režim. Zahtijeva Windows 11 x64.\r\n\r\nIsključi glatko pomicanje\r\nTočkić miša "
@@ -4182,6 +4264,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_REGEX_RANGE, L"Neispravan raspon znakova." },
         LocalizedText{ TXT_REGEX_COMPLEXITY, L"Izraz je previše složen." },
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animiraj strelicu skrivenih ikona" },
+        LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Ikona mikrofona u stilu sustava Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab u stilu Windowsa 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Uranjajući kontekstni izbornici sustava Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Sakrij naslov i ikonu Explorera" },
@@ -4241,10 +4324,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"mijenjaju naslovne trake i okvire podržanih prozora. Prozori mapa u Eksploreru i prozori "
             L"konzole zadržavaju uobičajeni izgled.\r\n\r\nPROGRAMSKA TRAKA\r\nKompaktna programska traka\r\n"
             L"Smanjuje programsku traku u sustavu Windows 11. Isključivanje ili izlazak vraća izvorni "
-            L"raspored. Zahtijeva Windows 11 x64.\r\n\r\nKoristi retro kontrolu glasnoće\r\nOznačeno: izvorna"
-            L" kontrola glasnoće iz sustava Windows 7. Neoznačeno: kontrola iz sustava Windows 10. Zahtijeva "
-            L"kompaktnu programsku traku.\r\n\r\nAnimiraj strelicu skrivenih ikona\r\nIsključivanje ostavlja "
-            L"strelicu skrivenih ikona nepomičnom.\r\n\r\nPri prvoj upotrebi možda će biti potrebno preuzeti "
+            L"raspored. Zahtijeva Windows 11 x64.\r\n\r\nAnimiraj strelicu skrivenih ikona\r\nIsključivanje "
+            L"ostavlja strelicu skrivenih ikona nepomičnom.\r\n\r\nIkona mikrofona u stilu sustava Windows 10"
+            L"\r\nPrikazuje ikonu u stilu sustava Windows 10 dok se mikrofon koristi. Mogućnost je uključena "
+            L"prema zadanim postavkama.\r\n\r\nKoristi retro kontrolu glasnoće\r\nOznačeno: izvorna kontrola "
+            L"glasnoće iz sustava Windows 7. Neoznačeno: kontrola iz sustava Windows 10. Zahtijeva kompaktnu "
+            L"programsku traku.\r\n\r\nPri prvoj upotrebi možda će biti potrebno preuzeti "
             L"datoteke s interneta.\r\n\r\nIZBORNIK START\r\nKompaktni izbornik Start\r\nPrikazuje izbornik "
             L"Start s pločicama u stilu sustava Windows 10. Radi s oba rasporeda programske trake. "
             L"Isključivanje ili izlazak vraća prethodni način rada. Zahtijeva Windows 11 x64.\r\n\r\nIsključi"
@@ -4330,6 +4415,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_REGEX_RANGE, L"Neveljaven obseg znakov." },
         LocalizedText{ TXT_REGEX_COMPLEXITY, L"Izraz je preveč zapleten." },
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animiraj puščico skritih ikon" },
+        LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Ikona mikrofona v slogu sistema Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab v slogu sistema Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Potopni priročni meniji sistema Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Skrij naslov in ikono Raziskovalca" },
@@ -4389,9 +4475,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"vrstice in okvirje podprtih oken. Okna map v Raziskovalcu in okna konzole ohranijo običajen "
             L"videz.\r\n\r\nOPRAVILNA VRSTICA\r\nKompaktna opravilna vrstica\r\nZmanjša opravilno vrstico "
             L"sistema Windows 11. Izklop ali izhod obnovi prvotno postavitev. Zahteva Windows 11 x64.\r\n\r\n"
-            L"Uporabi retro nadzor glasnosti\r\nOznačeno: izvirni nadzor glasnosti iz sistema Windows 7. "
-            L"Neoznačeno: nadzor iz sistema Windows 10. Zahteva strnjeno opravilno vrstico.\r\n\r\nAnimiraj "
-            L"puščico skritih ikon\r\nČe možnost izklopite, ostane puščica skritih ikon nepremična.\r\n\r\nOb"
+            L"Animiraj puščico skritih ikon\r\nČe možnost izklopite, ostane puščica skritih ikon nepremična."
+            L"\r\n\r\nIkona mikrofona v slogu sistema Windows 10\r\nMed uporabo mikrofona prikaže ikono v "
+            L"slogu sistema Windows 10. Možnost je privzeto vklopljena.\r\n\r\nUporabi retro nadzor glasnosti"
+            L"\r\nOznačeno: izvirni nadzor glasnosti iz sistema Windows 7. Neoznačeno: nadzor iz sistema "
+            L"Windows 10. Zahteva strnjeno opravilno vrstico.\r\n\r\nOb"
             L" prvi uporabi bo morda treba prenesti datoteke iz interneta.\r\n\r\nMENI START\r\nStrnjen meni "
             L"Start\r\nPrikaže meni Start s ploščicami v slogu sistema Windows 10. Deluje z obema "
             L"postavitvama opravilne vrstice. Izklop ali izhod obnovi prejšnji način. Zahteva Windows 11 x64."
@@ -4477,6 +4565,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_REGEX_RANGE, L"Neispravan opseg znakova." },
         LocalizedText{ TXT_REGEX_COMPLEXITY, L"Izraz je previše složen." },
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animiraj strelicu skrivenih ikona" },
+        LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Ikona mikrofona u stilu Windowsa 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab u stilu Windowsa 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Imerzivni kontekstni meniji Windowsa 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Sakrij naslov i ikonu Explorera" },
@@ -4536,10 +4625,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Ostale opcije mijenjaju naslovne trake i okvire podržanih prozora. Prozori fascikli u "
             L"Istraživaču i prozori konzole zadržavaju uobičajeni izgled.\r\n\r\nTRAKA ZADATAKA\r\nKompaktna "
             L"traka zadataka\r\nSmanjuje traku zadataka u Windowsu 11. Isključivanje ili izlazak vraća "
-            L"izvorni raspored. Zahtijeva Windows 11 x64.\r\n\r\nKoristi retro kontrolu jačine zvuka\r\n"
-            L"Označeno: izvorna kontrola jačine zvuka iz Windowsa 7. Neoznačeno: kontrola iz Windowsa 10. "
-            L"Zahtijeva kompaktnu traku zadataka.\r\n\r\nAnimiraj strelicu skrivenih ikona\r\nIsključivanje "
-            L"ostavlja strelicu skrivenih ikona nepomičnom.\r\n\r\nPri prvoj upotrebi možda će biti potrebno "
+            L"izvorni raspored. Zahtijeva Windows 11 x64.\r\n\r\nAnimiraj strelicu skrivenih ikona\r\n"
+            L"Isključivanje ostavlja strelicu skrivenih ikona nepomičnom.\r\n\r\nIkona mikrofona u stilu "
+            L"Windowsa 10\r\nPrikazuje ikonu u stilu Windowsa 10 dok se mikrofon koristi. Opcija je "
+            L"podrazumijevano uključena.\r\n\r\nKoristi retro kontrolu jačine zvuka\r\nOznačeno: izvorna "
+            L"kontrola jačine zvuka iz Windowsa 7. Neoznačeno: kontrola iz Windowsa 10. Zahtijeva kompaktnu "
+            L"traku zadataka.\r\n\r\nPri prvoj upotrebi možda će biti potrebno "
             L"preuzeti datoteke s interneta.\r\n\r\nMENI START\r\nKompaktni meni Start\r\nPrikazuje meni "
             L"Start s pločicama u stilu Windowsa 10. Radi s oba rasporeda trake zadataka. Isključivanje ili "
             L"izlazak vraća prethodni režim. Zahtijeva Windows 11 x64.\r\n\r\nIsključi glatko pomjeranje\r\n"
@@ -4625,6 +4716,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_REGEX_RANGE, L"Няправільны дыяпазон сімвалаў." },
         LocalizedText{ TXT_REGEX_COMPLEXITY, L"Выраз занадта складаны." },
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Анімаваць стрэлку схаваных значкоў" },
+        LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Значок мікрафона ў стылі Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab у стылі Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Імерсіўныя кантэкстныя меню Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Схаваць загаловак і значок Правадыра" },
@@ -4682,10 +4774,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"параметры змяняюць загалоўкі і рамкі вокнаў, якія падтрымліваюцца. Вокны папак Правадыра і "
             L"вокны кансолі захоўваюць звычайны выгляд.\r\n\r\nПАНЭЛЬ ЗАДАЧ\r\nКампактная панэль задач\r\n"
             L"Робіць панэль задач Windows 11 больш кампактнай. Адключэнне або выхад аднаўляе зыходнае "
-            L"размяшчэнне. Патрабуецца Windows 11 x64.\r\n\r\nВыкарыстоўваць рэгулятар гучнасці ў стылі рэтра"
-            L"\r\nПазначана: зыходны рэгулятар гучнасці Windows 7. Не пазначана: рэгулятар Windows 10. "
-            L"Патрабуе кампактнай панэлі задач.\r\n\r\nАнімаваць стрэлку схаваных значкоў\r\nПры адключэнні "
-            L"стрэлка схаваных значкоў застаецца нерухомай.\r\n\r\nПры першым выкарыстанні можа спатрэбіцца "
+            L"размяшчэнне. Патрабуецца Windows 11 x64.\r\n\r\nАнімаваць стрэлку схаваных значкоў\r\nПры "
+            L"адключэнні стрэлка схаваных значкоў застаецца нерухомай.\r\n\r\nЗначок мікрафона ў стылі "
+            L"Windows 10\r\nПаказвае значок у стылі Windows 10, калі мікрафон выкарыстоўваецца. Параметр "
+            L"уключаны па змаўчанні.\r\n\r\nВыкарыстоўваць рэгулятар гучнасці ў стылі рэтра\r\nПазначана: "
+            L"зыходны рэгулятар гучнасці Windows 7. Не пазначана: рэгулятар Windows 10. Патрабуе кампактнай "
+            L"панэлі задач.\r\n\r\nПры першым выкарыстанні можа спатрэбіцца "
             L"спампаваць файлы з інтэрнэту.\r\n\r\nМЕНЮ «ПУСК»\r\nКампактнае меню Пуск\r\nПаказвае меню "
             L"«Пуск» з пліткамі ў стылі Windows 10. Працуе з абодвума варыянтамі панэлі задач. Выключэнне або"
             L" выхад аднаўляе папярэдні рэжым. Патрабуецца Windows 11 x64.\r\n\r\nАдключыць плаўную пракрутку"
@@ -4771,6 +4865,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_REGEX_RANGE, L"Невалиден диапазон от знаци." },
         LocalizedText{ TXT_REGEX_COMPLEXITY, L"Изразът е твърде сложен." },
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Анимирай стрелката на скритите икони" },
+        LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Икона на микрофона в стил Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab в стила на Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Поглъщащи контекстни менюта на Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Скриване на заглавието и иконата на Explorer" },
@@ -4830,10 +4925,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"мениджър и прозорците на конзолата запазват обичайния си вид.\r\n\r\nЛЕНТА НА ЗАДАЧИТЕ\r\n"
             L"Компактна лента на задачите\r\nПрави лентата на задачите в Windows 11 по-компактна. "
             L"Изключването или изходът възстановява първоначалното оформление. Изисква Windows 11 x64.\r\n"
-            L"\r\nИзползвай ретро регулатора на силата на звука\r\nОтметнато: оригиналното управление на "
-            L"силата на звука от Windows 7. Неотметнато: управлението от Windows 10. Изисква компактната "
-            L"лента на задачите.\r\n\r\nАнимирай стрелката на скритите икони\r\nИзключването оставя стрелката"
-            L" на скритите икони неподвижна.\r\n\r\nПри първа употреба може да се наложи изтегляне на файлове"
+            L"\r\nАнимирай стрелката на скритите икони\r\nИзключването оставя стрелката на скритите икони "
+            L"неподвижна.\r\n\r\nИкона на микрофона в стил Windows 10\r\nПоказва икона в стил Windows 10, "
+            L"когато микрофонът се използва. Опцията е включена по подразбиране.\r\n\r\nИзползвай ретро "
+            L"регулатора на силата на звука\r\nОтметнато: оригиналното управление на силата на звука от "
+            L"Windows 7. Неотметнато: управлението от Windows 10. Изисква компактната лента на задачите.\r\n"
+            L"\r\nПри първа употреба може да се наложи изтегляне на файлове"
             L" от интернет.\r\n\r\nМЕНЮ „СТАРТ“\r\nКомпактно меню Старт\r\nПоказва меню „Старт“ с плочки в "
             L"стила на Windows 10. Работи и с двете оформления на лентата на задачите. Изключването или "
             L"излизането възстановява предишния режим. Изисква Windows 11 x64.\r\n\r\nИзключване на плавното "
@@ -4921,6 +5018,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_REGEX_RANGE, L"Неважечки опсег на знаци." },
         LocalizedText{ TXT_REGEX_COMPLEXITY, L"Изразот е премногу сложен." },
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Анимирај ја стрелката за скриени икони" },
+        LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Икона за микрофон во стилот на Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab во стилот на Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Имерзивни контекстни менија на Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Скриј наслов и икона на Explorer" },
@@ -4985,10 +5083,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"насловните ленти и рамките на поддржаните прозорци. Прозорците со папки во Истражувачот и "
             L"прозорците на конзолата го задржуваат вообичаениот изглед.\r\n\r\nЛЕНТА СО ЗАДАЧИ\r\nКомпактна "
             L"лента со задачи\r\nЈа прави лентата со задачи во Windows 11 покомпактна. Исклучувањето или "
-            L"излезот го враќа првобитниот распоред. Потребен е Windows 11 x64.\r\n\r\nКористи ја ретро "
-            L"контролата за јачина на звук\r\nОзначено: првичната контрола за јачина на звукот од Windows 7. "
-            L"Неозначено: контролата од Windows 10. Ја бара компактната лента со задачи.\r\n\r\nАнимирај ја "
-            L"стрелката за скриени икони\r\nИсклучувањето ја остава стрелката на скриените икони неподвижна."
+            L"излезот го враќа првобитниот распоред. Потребен е Windows 11 x64.\r\n\r\nАнимирај ја стрелката "
+            L"за скриени икони\r\nИсклучувањето ја остава стрелката на скриените икони неподвижна.\r\n\r\n"
+            L"Икона за микрофон во стилот на Windows 10\r\nПрикажува икона во стилот на Windows 10 кога се "
+            L"користи микрофонот. Опцијата е стандардно вклучена.\r\n\r\nКористи ја ретро контролата за "
+            L"јачина на звук\r\nОзначено: првичната контрола за јачина на звукот од Windows 7. Неозначено: "
+            L"контролата од Windows 10. Ја бара компактната лента со задачи."
             L"\r\n\r\nПри првата употреба може да биде потребно преземање датотеки од интернет.\r\n\r\nМЕНИ "
             L"СТАРТ\r\nКомпактно мени Старт\r\nПрикажува мени Старт со плочки во стилот на Windows 10. Работи"
             L" со двата распореда на лентата со задачи. Исклучувањето или излезот го враќа претходниот режим."
@@ -5077,6 +5177,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_REGEX_RANGE, L"Неисправан опсег знакова." },
         LocalizedText{ TXT_REGEX_COMPLEXITY, L"Израз је превише сложен." },
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Анимирај стрелицу скривених икона" },
+        LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Икона микрофона у стилу система Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab у стилу Windowsa 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Имерзивни контекстни менији Windows-а 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Сакриј наслов и икону Explorera" },
@@ -5136,9 +5237,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"оквире подржаних прозора. Прозори фасцикли у Истраживачу и прозори конзоле задржавају "
             L"уобичајени изглед.\r\n\r\nТРАКА ЗАДАТАКА\r\nКомпактна трака задатака\r\nСмањује траку задатака "
             L"у Windows-у 11. Искључивање или излазак враћа изворни распоред. Захтева Windows 11 x64.\r\n\r\n"
-            L"Користи ретро контролу јачине звука\r\nОзначено: изворна контрола јачине звука из Windows-а 7. "
-            L"Неозначено: контрола из Windows-а 10. Захтева компактну траку задатака.\r\n\r\nАнимирај "
-            L"стрелицу скривених икона\r\nИскључивање оставља стрелицу скривених икона непомичном.\r\n\r\nПри"
+            L"Анимирај стрелицу скривених икона\r\nИскључивање оставља стрелицу скривених икона непомичном."
+            L"\r\n\r\nИкона микрофона у стилу система Windows 10\r\nПриказује икону у стилу система Windows "
+            L"10 док се микрофон користи. Опција је подразумевано укључена.\r\n\r\nКористи ретро контролу "
+            L"јачине звука\r\nОзначено: изворна контрола јачине звука из Windows-а 7. Неозначено: контрола из"
+            L" Windows-а 10. Захтева компактну траку задатака.\r\n\r\nПри"
             L" првој употреби можда ће бити потребно преузети датотеке с интернета.\r\n\r\nМЕНИ СТАРТ\r\n"
             L"Компактни мени Старт\r\nПриказује мени Старт с плочицама у стилу Windowsa 10. Ради с оба "
             L"распореда траке задатака. Искључивање или излазак враћа претходни режим. Захтева Windows 11 "
@@ -5223,6 +5326,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_REGEX_RANGE, L"Неприпустимий діапазон символів." },
         LocalizedText{ TXT_REGEX_COMPLEXITY, L"Вираз надто складний." },
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Анімувати стрілку прихованих піктограм" },
+        LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Піктограма мікрофона в стилі Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab у стилі Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Імерсивні контекстні меню Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Приховати заголовок і піктограму Провідника" },
@@ -5282,11 +5386,13 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"«Системний» відновлює системну рамку. Інші параметри змінюють заголовки й рамки підтримуваних "
             L"вікон. Вікна папок у Провіднику та вікна консолі зберігають звичний вигляд.\r\n\r\nПАНЕЛЬ "
             L"ЗАВДАНЬ\r\nКомпактна панель завдань\r\nРобить панель завдань Windows 11 компактнішою. Вимкнення"
-            L" або вихід відновлює початкове розташування. Потрібна Windows 11 x64.\r\n\r\nВикористовувати "
-            L"регулятор гучності в стилі ретро\r\nПозначено: початковий регулятор гучності Windows 7. Не "
-            L"позначено: регулятор Windows 10. Потребує компактної панелі завдань.\r\n\r\nАнімувати стрілку "
+            L" або вихід відновлює початкове розташування. Потрібна Windows 11 x64.\r\n\r\nАнімувати стрілку "
             L"прихованих піктограм\r\nЯкщо вимкнути цю опцію, стрілка прихованих піктограм залишається "
-            L"нерухомою.\r\n\r\nПід час першого використання може знадобитися завантаження файлів з "
+            L"нерухомою.\r\n\r\nПіктограма мікрофона в стилі Windows 10\r\nПоказує піктограму в стилі Windows"
+            L" 10, коли мікрофон використовується. Параметр увімкнено за замовчуванням.\r\n\r\n"
+            L"Використовувати регулятор гучності в стилі ретро\r\nПозначено: початковий регулятор гучності "
+            L"Windows 7. Не позначено: регулятор Windows 10. Потребує компактної панелі завдань.\r\n\r\nПід "
+            L"час першого використання може знадобитися завантаження файлів з "
             L"інтернету.\r\n\r\nМЕНЮ «ПУСК»\r\nКомпактне меню Пуск\r\nПоказує меню «Пуск» із плитками в стилі"
             L" Windows 10. Працює з обома варіантами панелі завдань. Вимкнення або вихід відновлює попередній"
             L" режим. Потрібна Windows 11 x64.\r\n\r\nВимкнути плавне прокручування\r\nКоліщатко миші "
@@ -5373,6 +5479,7 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_REGEX_RANGE, L"Недопустимый диапазон символов." },
         LocalizedText{ TXT_REGEX_COMPLEXITY, L"Выражение слишком сложное." },
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Анимировать стрелку скрытых значков" },
+        LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Значок микрофона в стиле Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab в стиле Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Иммерсивные контекстные меню Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Скрыть заголовок и значок Проводника" },
@@ -5432,10 +5539,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"восстанавливает системную рамку. Остальные параметры меняют заголовки и рамки поддерживаемых "
             L"окон. Окна папок Проводника и окна консоли сохраняют привычный вид.\r\n\r\nПАНЕЛЬ ЗАДАЧ\r\n"
             L"Компактная панель задач\r\nДелает панель задач Windows 11 компактнее. Отключение или выход "
-            L"восстанавливает исходное расположение. Требуется Windows 11 x64.\r\n\r\nИспользовать регулятор "
-            L"громкости в стиле ретро\r\nОтмечено: исходный регулятор громкости Windows 7. Не отмечено: "
-            L"регулятор Windows 10. Требуется компактная панель задач.\r\n\r\nАнимировать стрелку скрытых "
-            L"значков\r\nПри отключении стрелка скрытых значков остаётся неподвижной.\r\n\r\nПри первом "
+            L"восстанавливает исходное расположение. Требуется Windows 11 x64.\r\n\r\nАнимировать стрелку "
+            L"скрытых значков\r\nПри отключении стрелка скрытых значков остаётся неподвижной.\r\n\r\nЗначок "
+            L"микрофона в стиле Windows 10\r\nПоказывает значок в стиле Windows 10, когда используется "
+            L"микрофон. Параметр включён по умолчанию.\r\n\r\nИспользовать регулятор громкости в стиле ретро"
+            L"\r\nОтмечено: исходный регулятор громкости Windows 7. Не отмечено: регулятор Windows 10. "
+            L"Требуется компактная панель задач.\r\n\r\nПри первом "
             L"использовании может потребоваться загрузка файлов из интернета.\r\n\r\nМЕНЮ «ПУСК»\r\n"
             L"Компактное меню Пуск\r\nПоказывает меню «Пуск» с плитками в стиле Windows 10. Работает с обоими"
             L" вариантами панели задач. Отключение или выход восстанавливает предыдущий режим. Требуется "

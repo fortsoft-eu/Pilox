@@ -59,14 +59,18 @@ her. Erfordert Windows 11 x64.
 
 Bei der ersten Verwendung müssen gegebenenfalls benötigte Dateien aus dem Internet heruntergeladen werden.
 
+### Pfeil für ausgeblendete Symbole animieren
+
+Ohne diese Option bleibt der Pfeil für ausgeblendete Symbole unbewegt.
+
+### Mikrofonsymbol im Stil von Windows 10
+
+Zeigt bei Verwendung des Mikrofons ein Symbol im Stil von Windows 10. Die Option ist standardmäßig aktiviert.
+
 ### Retro-Lautstärkeregelung verwenden
 
 Aktiviert: ursprünglicher Lautstärkeregler von Windows 7. Deaktiviert: Regler von Windows 10. Erfordert die
 kompakte Taskleiste.
-
-### Pfeil für ausgeblendete Symbole animieren
-
-Ohne diese Option bleibt der Pfeil für ausgeblendete Symbole unbewegt.
 
 ## Startmenü
 

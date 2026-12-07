@@ -60,14 +60,19 @@ original. Requiere Windows 11 x64.
 
 En el primer uso puede ser necesario descargar archivos de Internet.
 
+### Animar la flecha de iconos ocultos
+
+Al desactivarla, la flecha de iconos ocultos permanece inmóvil.
+
+### Icono del micrófono al estilo de Windows 10
+
+Muestra un icono al estilo de Windows 10 cuando se usa el micrófono. La opción está activada de forma
+predeterminada.
+
 ### Usar el control de volumen retro
 
 Marcado: control de volumen original de Windows 7. Desmarcado: control de Windows 10. Requiere la barra de
 tareas compacta.
-
-### Animar la flecha de iconos ocultos
-
-Al desactivarla, la flecha de iconos ocultos permanece inmóvil.
 
 ## Menú Inicio
 

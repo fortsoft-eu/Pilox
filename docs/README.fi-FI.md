@@ -59,14 +59,18 @@ asettelun. Vaatii Windows 11 x64:n.
 
 Ensimmäisellä käyttökerralla tarvittavia tiedostoja on ehkä ladattava internetistä.
 
+### Animoi piilotettujen kuvakkeiden nuoli
+
+Kun asetus on pois käytöstä, piilotettujen kuvakkeiden nuoli pysyy paikallaan.
+
+### Windows 10 -tyylinen mikrofonikuvake
+
+Näyttää Windows 10 -tyylisen kuvakkeen, kun mikrofoni on käytössä. Asetus on oletusarvoisesti käytössä.
+
 ### Käytä retrotyylistä äänenvoimakkuuden säädintä
 
 Valittu: alkuperäinen Windows 7:n äänenvoimakkuussäädin. Ei valittu: Windows 10:n säädin. Edellyttää tiivistä
 tehtäväpalkkia.
-
-### Animoi piilotettujen kuvakkeiden nuoli
-
-Kun asetus on pois käytöstä, piilotettujen kuvakkeiden nuoli pysyy paikallaan.
 
 ## Käynnistä-valikko
 

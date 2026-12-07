@@ -58,14 +58,18 @@ Kræver Windows 11 x64.
 
 Ved første brug kan det være nødvendigt at hente filer fra internettet.
 
+### Animér pilen for skjulte ikoner
+
+Deaktivering holder pilen til skjulte ikoner stille.
+
+### Mikrofonikon i Windows 10-stil
+
+Viser et ikon i Windows 10-stil, når mikrofonen er i brug. Indstillingen er slået til som standard.
+
 ### Brug lydstyrkekontrollen i retrostil
 
 Markeret: den oprindelige lydstyrkekontrol fra Windows 7. Ikke markeret: kontrollen fra Windows 10. Kræver den
 kompakte proceslinje.
-
-### Animér pilen for skjulte ikoner
-
-Deaktivering holder pilen til skjulte ikoner stille.
 
 ## Menuen Start
 

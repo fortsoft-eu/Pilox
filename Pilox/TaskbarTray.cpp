@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.1.0.0
+ * Last modified for version 1.2.2.0
  */
 
 #include "TaskbarModel.h"
@@ -267,8 +267,8 @@ void TaskbarTrayChevron::Detach() {
     dpi = 0;
 }
 
-/// Reads the persisted chevron-animation preference and updates animation handling.
-void TaskbarTrayChevron::Refresh() {
+/// Reads the persisted appearance flags shared by the tray controls.
+static DWORD ReadTrayAppearanceFlags() {
     DWORD flags = 0;
     DWORD size = sizeof(flags);
     LSTATUS result = ReadSettingsValue(HKEY_CURRENT_USER, L"Software\\FortSoft\\Pilox", L"Options",
@@ -276,7 +276,12 @@ void TaskbarTrayChevron::Refresh() {
     if (result != ERROR_SUCCESS && result != ERROR_FILE_NOT_FOUND && result != ERROR_PATH_NOT_FOUND) {
         winrt::throw_hresult(HRESULT_FROM_WIN32(result));
     }
-    SetAnimationEnabled((flags & DisableTrayChevronAnimationFlag) == 0);
+    return flags;
+}
+
+/// Reads the persisted chevron-animation preference and updates animation handling.
+void TaskbarTrayChevron::Refresh() {
+    SetAnimationEnabled((ReadTrayAppearanceFlags() & DisableTrayChevronAnimationFlag) == 0);
 }
 
 /// Updates whether native chevron animation is allowed and reconciles the current state.
@@ -611,15 +616,15 @@ HRESULT ReadTaskbarTrayHighlightPixels(UINT dpi, int state, const SIZE& size, st
     return result;
 }
 
-/// Finds a named native child within the tray network-icon hierarchy.
-static FrameworkElement FindNetworkPart(const FrameworkElement& root, const wchar_t* name) {
+/// Finds a named native child within the tray icon hierarchy.
+static FrameworkElement FindTrayIconPart(const FrameworkElement& root, const wchar_t* name) {
     if (root.Name() == name || winrt::get_class_name(root) == name) {
         return root;
     }
     int count = VisualTreeHelper::GetChildrenCount(root);
     for (int index = 0; index < count; ++index) {
         FrameworkElement child = VisualTreeHelper::GetChild(root, index).try_as<FrameworkElement>();
-        FrameworkElement found = child ? FindNetworkPart(child, name) : nullptr;
+        FrameworkElement found = child ? FindTrayIconPart(child, name) : nullptr;
         if (found) {
             return found;
         }
@@ -627,8 +632,8 @@ static FrameworkElement FindNetworkPart(const FrameworkElement& root, const wcha
     return nullptr;
 }
 
-/// Reads the single-character glyph represented by a native network text element.
-static wchar_t ReadNetworkGlyph(const FrameworkElement& root) {
+/// Reads the single-character glyph represented by a native tray text element.
+static wchar_t ReadTrayIconGlyph(const FrameworkElement& root) {
     TextBlock text = root.try_as<TextBlock>();
     if (text) {
         return text.Text().size() == 1 ? text.Text()[0] : 0;
@@ -636,7 +641,7 @@ static wchar_t ReadNetworkGlyph(const FrameworkElement& root) {
     int count = VisualTreeHelper::GetChildrenCount(root);
     for (int index = 0; index < count; ++index) {
         FrameworkElement child = VisualTreeHelper::GetChild(root, index).try_as<FrameworkElement>();
-        wchar_t found = child ? ReadNetworkGlyph(child) : 0;
+        wchar_t found = child ? ReadTrayIconGlyph(child) : 0;
         if (found) {
             return found;
         }
@@ -644,11 +649,11 @@ static wchar_t ReadNetworkGlyph(const FrameworkElement& root) {
     return 0;
 }
 
-/// Finds a named network-icon part and reads its current glyph.
-static wchar_t ReadNetworkPartGlyph(const FrameworkElement& root, const wchar_t* name) {
-    FrameworkElement part = FindNetworkPart(root, name);
+/// Finds a named tray icon part and reads its current glyph.
+static wchar_t ReadTrayIconPartGlyph(const FrameworkElement& root, const wchar_t* name) {
+    FrameworkElement part = FindTrayIconPart(root, name);
     if (part) {
-        return ReadNetworkGlyph(part);
+        return ReadTrayIconGlyph(part);
     }
     return 0;
 }
@@ -663,18 +668,18 @@ FrameworkElement TaskbarTrayNetworkIcon::View() const {
 
 /// Synchronizes the network-icon replacement with its native glyph and current dimensions.
 void TaskbarTrayNetworkIcon::Update() {
-    FrameworkElement found = FindNetworkPart(view, L"SystemTray.TextIconContent");
+    FrameworkElement found = FindTrayIconPart(view, L"SystemTray.TextIconContent");
     if (!found) {
-        found = FindNetworkPart(view, L"TextIconContent");
+        found = FindTrayIconPart(view, L"TextIconContent");
     }
     if (image && found != content) {
         Detach();
     }
     UINT current = 0;
     if (found) {
-        wchar_t base = ReadNetworkPartGlyph(found, L"Base");
-        wchar_t underlay = ReadNetworkPartGlyph(found, L"Underlay");
-        wchar_t overlay = ReadNetworkPartGlyph(found, L"AccentOverlay");
+        wchar_t base = ReadTrayIconPartGlyph(found, L"Base");
+        wchar_t underlay = ReadTrayIconPartGlyph(found, L"Underlay");
+        wchar_t overlay = ReadTrayIconPartGlyph(found, L"AccentOverlay");
         current = TaskbarNetworkResource(base, underlay, overlay);
     }
     if (!current) {
@@ -739,20 +744,38 @@ void TaskbarTrayNetworkIcon::Detach() {
     dpi = 0;
 }
 
-/// Finds the native content associated with a tray volume icon.
-static FrameworkElement FindVolumeContent(const FrameworkElement& root) {
-    if (winrt::get_class_name(root) == L"SystemTray.TextIconContent" || root.Name() == L"TextIconContent") {
-        return root;
-    }
-    int count = VisualTreeHelper::GetChildrenCount(root);
-    for (int index = 0; index < count; ++index) {
-        FrameworkElement child = VisualTreeHelper::GetChild(root, index).try_as<FrameworkElement>();
-        FrameworkElement found = child ? FindVolumeContent(child) : nullptr;
-        if (found) {
-            return found;
+/// Recognizes the native stack containing the microphone activity indicator.
+static bool IsMainTrayIcon(const FrameworkElement& view) {
+    DependencyObject parent = VisualTreeHelper::GetParent(view);
+    while (parent) {
+        FrameworkElement element = parent.try_as<FrameworkElement>();
+        if (element && element.Name() == L"MainStack") {
+            return true;
         }
+        parent = VisualTreeHelper::GetParent(parent);
     }
-    return nullptr;
+    return false;
+}
+
+/// Finds the native text content rendered by a tray icon.
+static FrameworkElement FindTrayAudioContent(const FrameworkElement& view) {
+    FrameworkElement content = FindTrayIconPart(view, L"SystemTray.TextIconContent");
+    if (!content) {
+        content = FindTrayIconPart(view, L"TextIconContent");
+    }
+    return content;
+}
+
+/// Maps standalone microphone glyphs to the corresponding legacy audio resources.
+static UINT FindMicrophoneResource(const FrameworkElement& content) {
+    switch (ReadTrayIconPartGlyph(content, L"Base")) {
+        case 0xE720:
+            return 140;
+        case 0xEC71:
+            return 141;
+        default:
+            return 0;
+    }
 }
 
 /// Maps the current native volume glyph to its shell icon resource.
@@ -778,41 +801,56 @@ static UINT FindVolumeResource(const FrameworkElement& root) {
     return 0;
 }
 
-/// Records the native volume view and its property-change owner.
-TaskbarTrayVolumeIcon::TaskbarTrayVolumeIcon(const FrameworkElement& suppliedView) : view(suppliedView) {}
+/// Records the native view that owns the sound icon.
+TaskbarTrayAudioIcon::TaskbarTrayAudioIcon(const FrameworkElement& suppliedView,
+    TaskbarTrayAudioIconKind suppliedKind) : view(suppliedView), kind(suppliedKind) {}
 
-/// Releases resources owned by the volume-icon replacement.
-TaskbarTrayVolumeIcon::~TaskbarTrayVolumeIcon() {
+/// Releases resources owned by the sound icon replacement.
+TaskbarTrayAudioIcon::~TaskbarTrayAudioIcon() {
     if (resources) {
         FreeLibrary(resources);
     }
 }
 
-/// Returns the native tray volume view associated with this state.
-FrameworkElement TaskbarTrayVolumeIcon::View() const {
+/// Returns the native tray view associated with this icon.
+FrameworkElement TaskbarTrayAudioIcon::View() const {
     return view;
 }
 
-/// Synchronizes the volume-icon replacement with its native glyph and current dimensions.
-void TaskbarTrayVolumeIcon::Update() {
-    FrameworkElement found = FindVolumeContent(view);
+/// Returns the kind of sound icon represented by the native view.
+TaskbarTrayAudioIconKind TaskbarTrayAudioIcon::Kind() const {
+    return kind;
+}
+
+/// Synchronizes the replacement with the native glyph, theme and dimensions.
+void TaskbarTrayAudioIcon::Update() {
+    FrameworkElement found = FindTrayAudioContent(view);
     if (image && found != content) {
         Detach();
     }
-    UINT current = found ? FindVolumeResource(found) : 0;
+    bool microphone = kind == TaskbarTrayAudioIconKind::Microphone;
+    UINT current = 0;
+    if (found && microphone && found.Visibility() == Visibility::Visible) {
+        current = FindMicrophoneResource(found);
+    } else if (found && !microphone) {
+        current = FindVolumeResource(found);
+    }
     if (!current) {
-        if (image) {
+        if (microphone) {
+            Detach();
+        } else if (image) {
             native.IsVisible(visible);
             image.Opacity(0);
         }
         return;
     }
-    if (view.ActualTheme() == winrt::Windows::UI::Xaml::ElementTheme::Light) {
+    bool currentLight = view.ActualTheme() == winrt::Windows::UI::Xaml::ElementTheme::Light;
+    if (currentLight && !microphone) {
         current += 5;
     }
     double scale = view.XamlRoot() ? view.XamlRoot().RasterizationScale() : 1.0;
     UINT currentDpi = static_cast<UINT>(std::lround(96 * scale));
-    if (image && identifier == current && dpi == currentDpi) {
+    if (image && identifier == current && dpi == currentDpi && light == currentLight) {
         native.IsVisible(false);
         image.Opacity(1);
         return;
@@ -828,12 +866,24 @@ void TaskbarTrayVolumeIcon::Update() {
     HICON icon = static_cast<HICON>(LoadImageW(resources, MAKEINTRESOURCEW(current), IMAGE_ICON,
         pixels, pixels, 0));
     if (!icon) {
-        winrt::throw_last_error();
+        DWORD error = GetLastError();
+        if (microphone && error == ERROR_RESOURCE_NAME_NOT_FOUND) {
+            Detach();
+            return;
+        }
+        winrt::throw_hresult(HRESULT_FROM_WIN32(error));
     }
     std::vector<BYTE> data;
     HRESULT result = ReadTaskbarSmallIconPixels(icon, pixels, data);
     DestroyIcon(icon);
     winrt::check_hresult(result);
+    if (microphone && currentLight) {
+        for (size_t position = 0; position < data.size(); position += 4) {
+            for (size_t channel = 0; channel < 3; ++channel) {
+                data[position + channel] = static_cast<BYTE>(data[position + 3] - data[position + channel]);
+            }
+        }
+    }
     WriteableBitmap bitmap{ nullptr };
     winrt::check_hresult(CreateTaskbarSmallIconBitmap(pixels, data, bitmap));
     if (!image) {
@@ -842,7 +892,11 @@ void TaskbarTrayVolumeIcon::Update() {
             return;
         }
         Image replacement;
-        replacement.Name(L"PiloxVolumeIcon");
+        if (microphone) {
+            replacement.Name(L"PiloxMicrophoneIcon");
+        } else {
+            replacement.Name(L"PiloxVolumeIcon");
+        }
         replacement.Width(pixels / scale);
         replacement.Height(pixels / scale);
         replacement.IsHitTestVisible(false);
@@ -860,10 +914,11 @@ void TaskbarTrayVolumeIcon::Update() {
     native.IsVisible(false);
     identifier = current;
     dpi = currentDpi;
+    light = currentLight;
 }
 
-/// Removes the volume replacement and restores its recorded native properties.
-void TaskbarTrayVolumeIcon::Detach() {
+/// Removes the sound icon replacement and restores native visibility.
+void TaskbarTrayAudioIcon::Detach() {
     if (image) {
         uint32_t index = 0;
         if (parent.Children().IndexOf(image, index)) {
@@ -2679,14 +2734,20 @@ void TaskbarTrayLayout::ApplyNetworkIcon(const FrameworkElement& element) {
     networkIcons.push_back(std::make_shared<TaskbarTrayNetworkIcon>(element));
 }
 
-/// Attaches the volume-icon replacement to the supported native tray view.
-void TaskbarTrayLayout::ApplyVolumeIcon(const FrameworkElement& element) {
-    for (const std::shared_ptr<TaskbarTrayVolumeIcon>& icon : volumeIcons) {
+/// Attaches a sound icon replacement to its native tray view.
+void TaskbarTrayLayout::ApplyAudioIcon(const FrameworkElement& element, TaskbarTrayAudioIconKind kind) {
+    for (const std::shared_ptr<TaskbarTrayAudioIcon>& icon : audioIcons) {
         if (icon->View() == element) {
             return;
         }
     }
-    volumeIcons.push_back(std::make_shared<TaskbarTrayVolumeIcon>(element));
+    if (kind == TaskbarTrayAudioIconKind::Microphone) {
+        FrameworkElement content = FindTrayAudioContent(element);
+        if (!content || !FindMicrophoneResource(content)) {
+            return;
+        }
+    }
+    audioIcons.push_back(std::make_shared<TaskbarTrayAudioIcon>(element, kind));
 }
 
 /// Attaches the power-icon replacement to the supported native tray view.
@@ -2785,10 +2846,15 @@ void TaskbarTrayLayout::Visit(const FrameworkElement& element, bool text, bool g
         ApplyPowerIcon(element);
     }
     if (type == L"SystemTray.IconView" && ReadNativeTrayIconRole(element) == NativeTrayIconRole::Volume) {
-        ApplyVolumeIcon(element);
+        ApplyAudioIcon(element, TaskbarTrayAudioIconKind::Volume);
     }
     if (type == L"SystemTray.IconView" && ReadNativeTrayIconRole(element) == NativeTrayIconRole::Network) {
         ApplyNetworkIcon(element);
+    }
+    if (classicMicrophone
+            && (type == L"SystemTray.IconView" || name == L"SystemTrayIcon")
+            && IsMainTrayIcon(element)) {
+        ApplyAudioIcon(element, TaskbarTrayAudioIconKind::Microphone);
     }
     bool chevronRoot = type == L"SystemTray.ChevronIconView" || name == L"ChevronIconView";
     if (chevronRoot) {
@@ -3052,10 +3118,10 @@ HRESULT TaskbarTrayLayout::Detach() {
                 power->Detach();
             }
             powerIcons.clear();
-            for (const std::shared_ptr<TaskbarTrayVolumeIcon>& icon : volumeIcons) {
+            for (const std::shared_ptr<TaskbarTrayAudioIcon>& icon : audioIcons) {
                 icon->Detach();
             }
-            volumeIcons.clear();
+            audioIcons.clear();
             for (const std::shared_ptr<TaskbarTrayNetworkIcon>& icon : networkIcons) {
                 icon->Detach();
             }
@@ -3084,6 +3150,7 @@ HRESULT TaskbarTrayLayout::Detach() {
 
 /// Reloads native tray measurements and refreshes owned tray style objects.
 void TaskbarTrayLayout::Refresh() {
+    classicMicrophone = (ReadTrayAppearanceFlags() & ModernMicrophoneFlag) == 0;
     double scale = frame.XamlRoot() ? frame.XamlRoot().RasterizationScale() : 1.0;
     dpi = static_cast<UINT>(std::lround(scale * 96.0));
     bool light = frame.ActualTheme() == winrt::Windows::UI::Xaml::ElementTheme::Light;
@@ -3183,14 +3250,19 @@ void TaskbarTrayLayout::Update() {
             icon->Update();
         }
     }
-    size_t volumeIndex = volumeIcons.size();
-    while (volumeIndex > 0) {
-        --volumeIndex;
-        std::shared_ptr<TaskbarTrayVolumeIcon> icon = volumeIcons[volumeIndex];
-        if (std::find(found.begin(), found.end(), icon->View()) == found.end()
-                || ReadNativeTrayIconRole(icon->View()) != NativeTrayIconRole::Volume) {
+    size_t audioIndex = audioIcons.size();
+    while (audioIndex > 0) {
+        --audioIndex;
+        std::shared_ptr<TaskbarTrayAudioIcon> icon = audioIcons[audioIndex];
+        bool present = std::find(found.begin(), found.end(), icon->View()) != found.end();
+        if (present && icon->Kind() == TaskbarTrayAudioIconKind::Microphone) {
+            present = classicMicrophone && IsMainTrayIcon(icon->View());
+        } else if (present) {
+            present = ReadNativeTrayIconRole(icon->View()) == NativeTrayIconRole::Volume;
+        }
+        if (!present) {
             icon->Detach();
-            volumeIcons.erase(volumeIcons.begin() + static_cast<ptrdiff_t>(volumeIndex));
+            audioIcons.erase(audioIcons.begin() + static_cast<ptrdiff_t>(audioIndex));
         } else {
             icon->Update();
         }

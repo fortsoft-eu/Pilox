@@ -60,14 +60,19 @@ Windows 11 x64.
 
 Na primeira utilização poderá ser necessário descarregar ficheiros da Internet.
 
+### Animar a seta dos ícones ocultos
+
+Desativar mantém imóvel a seta dos ícones ocultos.
+
+### Ícone do microfone ao estilo do Windows 10
+
+Mostra um ícone ao estilo do Windows 10 quando o microfone está a ser utilizado. A opção está ativa por
+predefinição.
+
 ### Usar o controlo de volume retro
 
 Selecionado: controlo de volume original do Windows 7. Não selecionado: controlo do Windows 10. Requer a barra
 de tarefas compacta.
-
-### Animar a seta dos ícones ocultos
-
-Desativar mantém imóvel a seta dos ícones ocultos.
 
 ## Menu Iniciar
 

@@ -61,14 +61,18 @@ Vereist Windows 11 x64.
 
 Bij het eerste gebruik moeten mogelijk bestanden van internet worden gedownload.
 
+### Pijl voor verborgen pictogrammen animeren
+
+Bij uitschakeling blijft het pijltje voor verborgen pictogrammen stilstaan.
+
+### Microfoonpictogram in Windows 10-stijl
+
+Toont een pictogram in Windows 10-stijl wanneer de microfoon in gebruik is. Deze optie staat standaard aan.
+
 ### De volumeregeling in retrostijl gebruiken
 
 Aangevinkt: de oorspronkelijke volumeregeling van Windows 7. Niet aangevinkt: de regeling van Windows 10.
 Vereist de compacte taakbalk.
-
-### Pijl voor verborgen pictogrammen animeren
-
-Bij uitschakeling blijft het pijltje voor verborgen pictogrammen stilstaan.
 
 ## Startmenu
 

@@ -61,14 +61,19 @@ disposizione originale. Richiede Windows 11 x64.
 
 Al primo utilizzo potrebbe essere necessario scaricare dei file da Internet.
 
+### Anima la freccia delle icone nascoste
+
+Disattivando l’opzione, la freccia delle icone nascoste rimane ferma.
+
+### Icona del microfono in stile Windows 10
+
+Mostra un’icona in stile Windows 10 quando il microfono è in uso. L’opzione è attiva per impostazione
+predefinita.
+
 ### Usa il controllo del volume retrò
 
 Selezionato: controllo del volume originale di Windows 7. Non selezionato: controllo di Windows 10. Richiede
 la barra delle applicazioni compatta.
-
-### Anima la freccia delle icone nascoste
-
-Disattivando l’opzione, la freccia delle icone nascoste rimane ferma.
 
 ## Menu Start
 

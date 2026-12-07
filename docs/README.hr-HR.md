@@ -58,14 +58,19 @@ Windows 11 x64.
 
 Pri prvoj upotrebi možda će biti potrebno preuzeti datoteke s interneta.
 
+### Animiraj strelicu skrivenih ikona
+
+Isključivanje ostavlja strelicu skrivenih ikona nepomičnom.
+
+### Ikona mikrofona u stilu sustava Windows 10
+
+Prikazuje ikonu u stilu sustava Windows 10 dok se mikrofon koristi. Mogućnost je uključena prema zadanim
+postavkama.
+
 ### Koristi retro kontrolu glasnoće
 
 Označeno: izvorna kontrola glasnoće iz sustava Windows 7. Neoznačeno: kontrola iz sustava Windows 10.
 Zahtijeva kompaktnu programsku traku.
-
-### Animiraj strelicu skrivenih ikona
-
-Isključivanje ostavlja strelicu skrivenih ikona nepomičnom.
 
 ## Izbornik Start
 

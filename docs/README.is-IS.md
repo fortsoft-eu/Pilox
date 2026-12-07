@@ -57,13 +57,17 @@ Gerir verkstiku Windows 11 þéttari. Slökkt er á breytingunum við afvirkjun 
 
 Við fyrstu notkun gæti þurft að sækja skrár af internetinu.
 
-### Nota hljóðstyrkstýringu í retróstíl
-
-Valið: upprunaleg hljóðstyrksstýring Windows 7. Óvalið: stýring Windows 10. Krefst þéttrar verkstiku.
-
 ### Hreyfa ör falinna tákna
 
 Þegar slökkt er á valkostinum helst örin fyrir falin tákn kyrr.
+
+### Hljóðnematákn í stíl Windows 10
+
+Sýnir tákn í stíl Windows 10 þegar hljóðneminn er í notkun. Sjálfgefið er kveikt á valkostinum.
+
+### Nota hljóðstyrkstýringu í retróstíl
+
+Valið: upprunaleg hljóðstyrksstýring Windows 7. Óvalið: stýring Windows 10. Krefst þéttrar verkstiku.
 
 ## Upphafsvalmynd
 

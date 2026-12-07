@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.1.0.0
+ * Last modified for version 1.2.2.0
  */
 
 #include "SettingsForm.h"
@@ -401,7 +401,12 @@ static void AlignSettingsControlRows(HWND window, const int* ids, std::size_t co
 /// Positions authored control rows using the common rounded pixel row step.
 static void LayoutSettingsControlRows(HWND window, bool allOptions) {
     const int windowRows[]{ ID_SETTINGS_SWITCHER, ID_SETTINGS_SHARP };
-    const int taskbarRows[]{ ID_SETTINGS_TASKBAR, ID_SETTINGS_VOLUME, ID_SETTINGS_CHEVRON };
+    const int taskbarRows[]{
+        ID_SETTINGS_TASKBAR,
+        ID_SETTINGS_CHEVRON,
+        ID_SETTINGS_MICROPHONE,
+        ID_SETTINGS_VOLUME
+    };
     const int generalRows[]{ ID_SETTINGS_XML, ID_SETTINGS_AUTOSTART, ID_SETTINGS_WARN_UNSAVED };
     const int startRows[]{
         ID_SETTINGS_START,
@@ -667,8 +672,9 @@ void SettingsForm::UpdateCaptions() {
     SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_CLASSIC_HEADER), T(TXT_CLASSIC_TITLE_BARS));
     SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_DOTFILES), T(TXT_HIDE_DOTFILES));
     SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_TASKBAR), T(TXT_COMPACT_TASKBAR));
-    SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_VOLUME), T(TXT_CLASSIC_VOLUME));
     SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_CHEVRON), T(TXT_ANIMATE_TRAY_CHEVRON));
+    SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_MICROPHONE), T(TXT_CLASSIC_MICROPHONE));
+    SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_VOLUME), T(TXT_CLASSIC_VOLUME));
     SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_START), T(TXT_COMPACT_START));
     SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_SMOOTH_SCROLL), T(TXT_DISABLE_SMOOTH_SCROLL));
     SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_SCROLLBARS), T(TXT_ALWAYS_SHOW_SCROLLBARS));
@@ -726,8 +732,9 @@ void SettingsForm::UpdateAvailability() {
     const int requiredWindows11[] = {
         ID_SETTINGS_SHARP,
         ID_SETTINGS_TASKBAR,
-        ID_SETTINGS_VOLUME,
         ID_SETTINGS_CHEVRON,
+        ID_SETTINGS_MICROPHONE,
+        ID_SETTINGS_VOLUME,
         ID_SETTINGS_START,
         ID_SETTINGS_SMOOTH_SCROLL,
         ID_SETTINGS_SCROLLBARS,
@@ -740,8 +747,9 @@ void SettingsForm::UpdateAvailability() {
         SetSettingsSupported(window, identifier, windows11);
     }
     bool taskbar = windows11 && IsSettingsChecked(window, ID_SETTINGS_TASKBAR);
-    EnableWindow(GetSettingsControl(window, ID_SETTINGS_VOLUME), taskbar);
     EnableWindow(GetSettingsControl(window, ID_SETTINGS_CHEVRON), taskbar);
+    EnableWindow(GetSettingsControl(window, ID_SETTINGS_MICROPHONE), taskbar);
+    EnableWindow(GetSettingsControl(window, ID_SETTINGS_VOLUME), taskbar);
     bool start = windows11 && IsSettingsChecked(window, ID_SETTINGS_START);
     EnableWindow(GetSettingsControl(window, ID_SETTINGS_SMOOTH_SCROLL), start);
     EnableWindow(GetSettingsControl(window, ID_SETTINGS_SCROLLBARS), start);
@@ -764,12 +772,15 @@ void SettingsForm::LoadControls() {
         settings.hideDotFiles ? BST_CHECKED : BST_UNCHECKED, 0);
     SendMessageW(GetSettingsControl(window, ID_SETTINGS_TASKBAR), BM_SETCHECK,
         settings.compactTaskbar ? BST_CHECKED : BST_UNCHECKED, 0);
-    SendMessageW(GetSettingsControl(window, ID_SETTINGS_VOLUME), BM_SETCHECK,
-        settings.classicVolume ? BST_CHECKED : BST_UNCHECKED, 0);
-    EnableWindow(GetSettingsControl(window, ID_SETTINGS_VOLUME), settings.compactTaskbar);
     SendMessageW(GetSettingsControl(window, ID_SETTINGS_CHEVRON), BM_SETCHECK,
         settings.animateTrayChevron ? BST_CHECKED : BST_UNCHECKED, 0);
     EnableWindow(GetSettingsControl(window, ID_SETTINGS_CHEVRON), settings.compactTaskbar);
+    SendMessageW(GetSettingsControl(window, ID_SETTINGS_MICROPHONE), BM_SETCHECK,
+        settings.classicMicrophone ? BST_CHECKED : BST_UNCHECKED, 0);
+    EnableWindow(GetSettingsControl(window, ID_SETTINGS_MICROPHONE), settings.compactTaskbar);
+    SendMessageW(GetSettingsControl(window, ID_SETTINGS_VOLUME), BM_SETCHECK,
+        settings.classicVolume ? BST_CHECKED : BST_UNCHECKED, 0);
+    EnableWindow(GetSettingsControl(window, ID_SETTINGS_VOLUME), settings.compactTaskbar);
     SendMessageW(GetSettingsControl(window, ID_SETTINGS_START), BM_SETCHECK,
         settings.compactStart ? BST_CHECKED : BST_UNCHECKED, 0);
     SendMessageW(GetSettingsControl(window, ID_SETTINGS_SMOOTH_SCROLL), BM_SETCHECK,
@@ -843,8 +854,9 @@ AppearanceSettings SettingsForm::ReadControls() const {
     if (windows11) {
         settings.sharpCorners = IsSettingsChecked(window, ID_SETTINGS_SHARP);
         settings.compactTaskbar = IsSettingsChecked(window, ID_SETTINGS_TASKBAR);
-        settings.classicVolume = IsSettingsChecked(window, ID_SETTINGS_VOLUME);
         settings.animateTrayChevron = IsSettingsChecked(window, ID_SETTINGS_CHEVRON);
+        settings.classicMicrophone = IsSettingsChecked(window, ID_SETTINGS_MICROPHONE);
+        settings.classicVolume = IsSettingsChecked(window, ID_SETTINGS_VOLUME);
         settings.compactStart = IsSettingsChecked(window, ID_SETTINGS_START);
         settings.disableSmoothScroll = IsSettingsChecked(window, ID_SETTINGS_SMOOTH_SCROLL);
         settings.alwaysShowScrollBars = IsSettingsChecked(window, ID_SETTINGS_SCROLLBARS);

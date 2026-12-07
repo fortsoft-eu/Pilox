@@ -59,14 +59,18 @@ Nepieciešama Windows 11 x64.
 
 Pirmajā lietošanas reizē var būt nepieciešams lejupielādēt failus no interneta.
 
+### Animēt slēpto ikonu bultiņu
+
+Izslēdzot šo opciju, paslēpto ikonu bultiņa paliek nekustīga.
+
+### Windows 10 stila mikrofona ikona
+
+Rāda Windows 10 stila ikonu, kad mikrofons tiek lietots. Šī opcija ir ieslēgta pēc noklusējuma.
+
 ### Lietot retro stila skaļuma vadību
 
 Atzīmēts: sākotnējā Windows 7 skaļuma vadīkla. Nav atzīmēts: Windows 10 vadīkla. Nepieciešama kompaktā
 uzdevumjosla.
-
-### Animēt slēpto ikonu bultiņu
-
-Izslēdzot šo opciju, paslēpto ikonu bultiņa paliek nekustīga.
 
 ## Sākuma izvēlne
 
