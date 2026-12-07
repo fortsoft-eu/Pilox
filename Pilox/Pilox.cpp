@@ -222,6 +222,7 @@ static BOOL CALLBACK ApplyAppearanceWindow(HWND window, LPARAM parameter);
 static AppearanceSettings ReadCurrentAppearance();
 static HRESULT WriteStartupPreference(bool enabled);
 static void SettingsLanguageChanged();
+static bool RestoreInformationFindPlacement(HWND window);
 static void PrintReport();
 
 static PrintJob* ChooseReportPrinter(HWND owner, HWND edit, const wchar_t* title, PrintSettings& settings,
@@ -1151,7 +1152,7 @@ static LRESULT CALLBACK InformationFormSubclassProc(HWND window, UINT message, W
 static LRESULT CALLBACK InformationCommandWindowProc(HWND window, UINT message, WPARAM wParam,
         LPARAM lParam) {
     if (message == findVisibilityChangedMessage) {
-        if (!PrepareInformationFindState(find.GetWindow())) {
+        if (!RestoreInformationFindPlacement(find.GetWindow())) {
             return FALSE;
         }
         UpdateInformationWindowsTopmost(window);
@@ -2334,7 +2335,7 @@ static void SaveFindWindowState(PersistWindowState* sender, const PersistWindowS
 }
 
 /// Restores Find form placement and configures its save callback.
-bool PrepareInformationFindState(HWND window) {
+static bool RestoreInformationFindPlacement(HWND window) {
     if (!window) {
         return true;
     }

@@ -128,7 +128,6 @@ void InitializeInformationWindows(HINSTANCE instance, const wchar_t* registryPat
     bool separateProcess = false);
 
 void ShowInformationWindow(bool help);
-bool PrepareInformationFindState(HWND window);
 void RefreshInformationWindows();
 void RefreshInformationWindows(HWND owner);
 bool TranslateInformationMessage(MSG* message);
