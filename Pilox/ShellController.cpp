@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.1.0.0
+ * Last modified for version 1.2.2.0
  */
 
 #include "ShellController.h"
@@ -44,6 +44,7 @@
 constexpr wchar_t SwitcherClass[] = L"SimpleWindowSwitcher_{BEA057BB-66C7-4758-A610-FAE6013E9F98}";
 constexpr wchar_t ProfilePath[] = L"Software\\FortSoft\\Pilox\\WindowSwitcher";
 constexpr wchar_t StartSettingsPath[] = L"Software\\FortSoft\\Pilox";
+constexpr ULONGLONG StartLogonTimeout = 60000;
 constexpr wchar_t StartHostName[] = L"StartMenuExperienceHost.exe";
 constexpr wchar_t StartHostDirectory[] =
     L"\\SystemApps\\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy";
@@ -798,6 +799,18 @@ static HRESULT WriteStartSwitch(bool value) {
     return WriteStartSetting(L"StartMenuEnabled", REG_DWORD, &data, sizeof(data));
 }
 
+/// Reads the initialization result published by the Start-menu hook.
+static HRESULT ReadStartHookStatus() {
+    DWORD value = 0;
+    DWORD size = sizeof(value);
+    LSTATUS status = ReadSettingsValue(HKEY_CURRENT_USER, StartSettingsPath, L"StartMenuStatus",
+        RRF_RT_REG_DWORD, nullptr, &value, &size);
+    if (status == ERROR_SUCCESS) {
+        return static_cast<HRESULT>(value);
+    }
+    return HRESULT_FROM_WIN32(status);
+}
+
 /// Stores a path used by Start-menu installation or restoration.
 static HRESULT WriteStartPath(const wchar_t* name, const std::wstring& value) {
     DWORD size = static_cast<DWORD>((value.size() + 1) * sizeof(wchar_t));
@@ -935,7 +948,7 @@ HRESULT StartMenuController::Prepare() {
 }
 
 /// Records the previous local proxy and enables the bundled Start-menu integration.
-HRESULT StartMenuController::Install() {
+HRESULT StartMenuController::Install(bool waitForHook) {
     std::wstring proxy = hostDirectory + L"\\wincorlib.dll";
     std::wstring source = payload.Directory() + L"\\wincorlib.dll";
     std::wstring previousInstallation;
@@ -964,11 +977,8 @@ HRESULT StartMenuController::Install() {
         status = WriteStartPath(L"StartPayloadPath", payload.Directory());
     }
     if (SUCCEEDED(status)) {
-        DWORD pending = S_FALSE;
+        DWORD pending = static_cast<DWORD>(E_PENDING);
         status = WriteStartSetting(L"StartMenuStatus", REG_DWORD, &pending, sizeof(pending));
-    }
-    if (SUCCEEDED(status)) {
-        status = WriteStartSwitch(true);
     }
     if (SUCCEEDED(status)) {
         status = StopStartHosts(hostDirectory);
@@ -992,15 +1002,28 @@ HRESULT StartMenuController::Install() {
         status = integration.Activate();
     }
     if (SUCCEEDED(status)) {
+        status = WriteStartSwitch(true);
+    }
+    if (SUCCEEDED(status)) {
+        status = StopStartHosts(hostDirectory);
+    }
+    if (SUCCEEDED(status) && waitForHook) {
         status = PrepareStartMenuHost();
     }
     if (FAILED(status)) {
-        HRESULT restored = Restore();
-        if (FAILED(restored)) {
-            OutputDebugStringW(L"Pilox Start could not roll back its failed installation.\n");
-        }
+        RollBackInstallation();
     }
     return status;
+}
+
+/// Rolls back Start-menu integration after an installation or activation failure.
+void StartMenuController::RollBackInstallation() {
+    HRESULT status = Restore();
+    if (SUCCEEDED(status)) {
+        enabled = false;
+    } else {
+        OutputDebugStringW(L"Pilox Start could not roll back its failed installation.\n");
+    }
 }
 
 /// Restores the previous local proxy and recorded Start-menu integration state.
@@ -1060,14 +1083,31 @@ HRESULT StartMenuController::Restore() {
     return ReleaseRuntime();
 }
 
-/// Applies the requested compact Start-menu preference.
-HRESULT StartMenuController::SetEnabled(bool value) {
-    if (enabled == value) {
+/// Applies the requested compact Start-menu preference or defers it until the shell starts.
+HRESULT StartMenuController::SetEnabled(bool value, bool atLogon) {
+    if (IsEnabled() == value) {
         return S_FALSE;
     }
+    if (!value) {
+        startupDeadline = 0;
+        if (enabled) {
+            return Apply(false, true);
+        } else {
+            return Recover();
+        }
+    }
+    if (atLogon) {
+        startupDeadline = GetTickCount64() + StartLogonTimeout;
+        return S_FALSE;
+    }
+    return Apply(true, true);
+}
+
+/// Prepares and applies the requested Start-menu integration.
+HRESULT StartMenuController::Apply(bool value, bool waitForHook) {
     HRESULT status = Prepare();
     if (SUCCEEDED(status)) {
-        status = value ? Install() : Restore();
+        status = value ? Install(waitForHook) : Restore();
     }
     if (SUCCEEDED(status)) {
         enabled = value;
@@ -1093,6 +1133,7 @@ HRESULT StartMenuController::Restart() const {
 
 /// Stops the compact Start menu and restores the recorded native integration.
 HRESULT StartMenuController::Stop() {
+    startupDeadline = 0;
     if (enabled) {
         return SetEnabled(false);
     }
@@ -1101,11 +1142,18 @@ HRESULT StartMenuController::Stop() {
 
 /// Returns whether compact Start-menu integration is requested.
 bool StartMenuController::IsEnabled() const {
-    return enabled;
+    return enabled || startupDeadline != 0;
 }
 
-/// Checks the Start-menu integration and refreshes its recorded status.
-HRESULT StartMenuController::Refresh() const {
+/// Checks the Start-menu integration and advances a pending logon activation on the refresh timer.
+HRESULT StartMenuController::Refresh(bool timer) {
+    if (startupDeadline) {
+        if (timer) {
+            return RefreshAtLogon();
+        } else {
+            return S_FALSE;
+        }
+    }
     if (!enabled) {
         return S_FALSE;
     }
@@ -1113,11 +1161,56 @@ HRESULT StartMenuController::Refresh() const {
     if (GetFileAttributesW(proxy.c_str()) == INVALID_FILE_ATTRIBUTES) {
         return HRESULT_FROM_WIN32(GetLastError());
     }
-    DWORD value = S_FALSE;
-    DWORD size = sizeof(value);
-    LSTATUS status = ReadSettingsValue(HKEY_CURRENT_USER, StartSettingsPath, L"StartMenuStatus",
-        RRF_RT_REG_DWORD, nullptr, &value, &size);
-    return status == ERROR_SUCCESS ? static_cast<HRESULT>(value) : HRESULT_FROM_WIN32(status);
+    HRESULT status = ReadStartHookStatus();
+    if (status == E_PENDING) {
+        return HRESULT_FROM_WIN32(ERROR_TIMEOUT);
+    }
+    return status;
+}
+
+/// Waits for Explorer at logon and retries prelaunch while the hook is still initializing.
+HRESULT StartMenuController::RefreshAtLogon() {
+    if (!enabled && GetShellWindow() && FindWindowW(L"Shell_TrayWnd", nullptr)) {
+        HRESULT installed = Apply(true, false);
+        if (FAILED(installed)) {
+            startupDeadline = 0;
+            return installed;
+        }
+    }
+    HRESULT status;
+    if (enabled) {
+        status = ReadStartHookStatus();
+    } else {
+        status = E_PENDING;
+    }
+    if (status == E_PENDING) {
+        HRESULT launched;
+        if (enabled) {
+            launched = PrepareStartMenuHost(false);
+        } else {
+            launched = S_FALSE;
+        }
+        if (GetTickCount64() < startupDeadline) {
+            return S_FALSE;
+        }
+        if (enabled) {
+            status = ReadStartHookStatus();
+        } else {
+            status = E_PENDING;
+        }
+        if (status == E_PENDING) {
+            if (FAILED(launched)) {
+                status = launched;
+            } else {
+                status = HRESULT_FROM_WIN32(ERROR_TIMEOUT);
+            }
+        }
+    }
+    startupDeadline = 0;
+    if (enabled && FAILED(status)) {
+        RollBackInstallation();
+    }
+    return status;
 }
 
 /// Recovers the previously recorded Start-menu integration state.
@@ -1159,7 +1252,11 @@ HRESULT StartMenuController::ReleaseRuntime() {
     DWORD attributes = GetFileAttributesW(runtime.c_str());
     if (attributes == INVALID_FILE_ATTRIBUTES) {
         DWORD error = GetLastError();
-        return error == ERROR_FILE_NOT_FOUND ? S_FALSE : HRESULT_FROM_WIN32(error);
+        if (error == ERROR_FILE_NOT_FOUND) {
+            return S_FALSE;
+        } else {
+            return HRESULT_FROM_WIN32(error);
+        }
     }
     std::wstring source = payload.Directory() + L"\\PiloxStartRuntime.dll";
     HRESULT status = CompareStartFiles(runtime, source);
@@ -1329,6 +1426,14 @@ static bool IsStartHostWindow(HWND window) {
 static HRESULT WaitForStartMenuHost() {
     ULONGLONG deadline = GetTickCount64() + 5000;
     while (GetTickCount64() < deadline) {
+        HRESULT status = ReadStartHookStatus();
+        if (status == E_PENDING) {
+            Sleep(50);
+            continue;
+        }
+        if (FAILED(status)) {
+            return status;
+        }
         HWND window = nullptr;
         while (true) {
             window = FindWindowExW(nullptr, window, L"Windows.UI.Core.CoreWindow", nullptr);
@@ -1363,9 +1468,6 @@ static HRESULT OperateStartMenuHost(bool prepare) {
             status = launcher->DismissSynchronouslyWithoutTransition();
         }
     }
-    if (SUCCEEDED(status) && prepare) {
-        status = WaitForStartMenuHost();
-    }
     return status;
 }
 
@@ -1382,9 +1484,13 @@ static HRESULT BeginStartMenuOperation(bool prepare) {
     return status;
 }
 
-/// Prepares the compact Start-menu host for display.
-HRESULT PrepareStartMenuHost() {
-    return BeginStartMenuOperation(true);
+/// Prelaunches the Start host and optionally waits for confirmation from the hook and host window.
+HRESULT PrepareStartMenuHost(bool waitForHook) {
+    HRESULT status = BeginStartMenuOperation(true);
+    if (SUCCEEDED(status) && waitForHook) {
+        return WaitForStartMenuHost();
+    }
+    return status;
 }
 
 /// Dismisses the compact Start-menu host.

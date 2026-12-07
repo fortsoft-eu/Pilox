@@ -28,31 +28,20 @@ Window appearance: System default.
 
 ## Settings
 
-- **Windows:** Alt+Tab in the style of Windows 10; Sharp window corners; Window appearance.
-- **Taskbar:** Compact taskbar; Use the old-school volume control; Animate the hidden icons arrow.
-- **Start menu:** Compact Start menu; Disable smooth scrolling; Always show scrollbars; Always offer Open file
-  location; Settings icon.
-- **Explorer:** Windows 10 immersive context menus; Hide files and folders starting with a dot; Hide Explorer
-  title and icon.
-- **General:** Application language; Save settings to XML; Start with Windows; Warn about unsaved changes;
-  Import XML…; Export XML…
-
 **Save:** Saves and applies the settings and closes the window.
 
 **Cancel:** Closes Settings. If prompted, choose whether to save pending changes.
 
 **Apply:** Saves and applies the settings and keeps the window open.
 
-Activation failures do not discard saved choices.
-
-Pilox saves the selected tab and window state in the chosen storage. When the tab headers do not fit, use the
-mouse wheel over them to scroll. The current tab stays selected.
+If the tabs do not fit, scroll the tab strip with the mouse wheel.
 
 ## Windows
 
 ### Alt+Tab in the style of Windows 10
 
-Independent Alt+Tab in the style of Windows 10. Disabling restores the previous switcher.
+Press Alt+Tab to switch between windows with previews. Disabling restores the previous switcher. Requires
+Windows 11 x64.
 
 ### Sharp window corners
 
@@ -60,32 +49,15 @@ Changes rounded window corners to sharp corners.
 
 ### Window appearance
 
-1. System default
-2. Unthemed title bars
-3. Windows Basic title bars
-4. Windows Standard title bars
-5. Windows Classic title bars
-
-System default restores the system frame. Windows Basic title bars, Windows Standard title bars, and Windows
-Classic title bars change only title bars and frames, leaving client controls unchanged.
-
-### Windows Basic title bars
-
-Windows Basic skips console windows (PowerShell and Command Prompt), Windows Terminal, UWP/WinUI windows, and
-windows without a standard caption. Explorer folder windows remain excluded.
-
-### Unthemed title bars
-
-Changes only title bars and window frames. Client controls remain unchanged.
+System default restores the system frame. The other options change the title bars and frames of supported
+windows. File Explorer folders and console windows keep their usual appearance.
 
 ## Taskbar
 
 Makes the Windows 11 taskbar more compact. Disabling or exiting restores the original layout. Requires Windows
 11 x64.
 
-Required files may need to be downloaded from the internet on first use. A manual launch shows download
-progress and the estimated time remaining. The window stays hidden when Pilox starts automatically with
-Windows.
+Pilox may need an internet connection the first time you use the compact taskbar.
 
 ### Use the old-school volume control
 
@@ -98,37 +70,37 @@ Disabling this leaves the hidden icons arrow stationary.
 
 ## Start menu
 
-Displays the original Windows 10 Start menu independently of the taskbar. Disabling it or exiting restores the
-previous mode. Requires Windows 11 x64.
+Shows a Windows 10-style Start menu with tiles. It works with either taskbar layout. Disabling it or exiting
+restores the previous mode. Requires Windows 11 x64.
 
-In Compact Start, “Disable smooth scrolling” disables smooth scrolling with the mouse wheel; leave it
-unchecked to keep the original scrolling behavior.
+### Disable smooth scrolling
+
+The mouse wheel scrolls in steps without animation.
 
 ### Always show scrollbars
 
-Enabled by default. Scrollbars for scrollable content stay visible in Compact Start without hovering. Turn
-this off to follow the Windows setting. Applying this change reloads Start.
+Scrollbars for scrollable content stay visible in Compact Start without hovering. Turn this off to follow the
+Windows setting.
 
 ### Always offer Open file location
 
-Adds a command to an application’s menu to open its file location.
+Adds the command to an app’s right-click menu when Pilox can find its file or folder.
 
 ### Settings icon
 
-Enabled by default. Shows the native Settings button in the left rail of Compact Start. It opens the same
-Windows Settings as Win+I.
+Shows the native Settings button in the left rail of Compact Start. It opens the same Windows Settings as
+Win+I.
 
 ## Explorer
 
 ### Windows 10 immersive context menus
 
-Uses Windows 10-style context menus for files and folders.
+Uses Windows 10-style context menus for files and folders. Requires Windows 11 x64.
 
 ### Hide files and folders starting with a dot
 
-Names starting with a dot (such as .git) are reported as hidden in directory listings. Attributes on disk are
-unchanged. The choice is saved and initially enabled. Refresh the folder after toggling; showing hidden files
-still reveals these items.
+Hides items whose names start with a dot, such as .git, in File Explorer. Refresh the folder after changing
+this setting. Turn on Show hidden items to see them.
 
 ### Hide Explorer title and icon
 
@@ -138,14 +110,12 @@ Hides the title and icon in the title bars of Explorer folder windows.
 
 ### Application language
 
-Pilox provides 36 language variants. Choose a language in Settings. It takes effect when you apply your
-settings and is saved for future launches. The initial language follows the Windows interface, falling back to
-US English. Help is embedded in the application and works offline.
+Choose a language in Settings. It takes effect when you apply your settings and is saved for future launches.
+The initial language follows the Windows interface, falling back to US English.
 
 ### Save settings to XML
 
-When enabled, settings and window positions are saved to %AppData%\FortSoft\Pilox\settings.xml. Otherwise,
-they are saved in the Windows registry.
+When enabled, settings and window positions are saved to `%AppData%\FortSoft\Pilox\settings.xml`.
 
 ### Import XML… / Export XML…
 
@@ -159,30 +129,22 @@ automatic startup again.
 
 ### Warn about unsaved changes
 
-Closing Settings with unsaved changes asks whether to save them. This warning is enabled by default and can be
-turned off on the General tab.
+Closing Settings with unsaved changes asks whether to save them.
 
 ## Help
 
-F1 — Help.
+Press F1 in Settings to open Help.
 
-In Help and About, Ctrl+F opens Find, F3 and Shift+F3 find the next and previous match, and Ctrl+P opens
-printing. Closing these forms leaves Pilox running.
+In Help and About, press Ctrl+F to open Find or Ctrl+P to print. Press F3 for the next match or Shift+F3 for
+the previous one.
 
 Find searches the text in the current Help or About window. You can match case or whole words, limit matches
 to the beginning or end of a line, use a regular expression, and search backward.
-
-Find remembers up to 30 expressions and their search options for the current session.
 
 ## Compatibility
 
 Pilox is intended for Windows 8, Windows Server 2012 and later. Some features require Windows 11 x64. Options
 that do not apply to the current system are greyed out and unavailable.
-
-Windows 8 / 8.1 / 10; Windows Server 2012 / 2012 R2 — unavailable options: Sharp window corners; Taskbar;
-Start menu; Alt+Tab in the style of Windows 10; Windows 10 immersive context menus. Available options: Hide
-files and folders starting with a dot; System default; Unthemed title bars; Windows Basic title bars; Windows
-Standard title bars; Windows Classic title bars; Hide Explorer title and icon.
 
 ## Build
 

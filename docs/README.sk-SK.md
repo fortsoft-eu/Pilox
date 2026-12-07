@@ -28,31 +28,19 @@ Vzhľad okien: Systémový.
 
 ## Nastavenia
 
-- **Okná:** Alt+Tab v štýle Windows 10; Ostré rohy okien; Vzhľad okien.
-- **Panel úloh:** Kompaktný panel úloh; Použiť retro ovládač hlasitosti; Animovať šípku skrytých ikon.
-- **Ponuka Štart:** Kompaktná ponuka Štart; Vypnúť plynulé posúvanie; Vždy zobrazovať posúvače; Vždy ponúkať
-  otvorenie umiestnenia súboru; Ikona Nastavenia.
-- **Prieskumník:** Pohlcujúce kontextové ponuky Windows 10; Skryť súbory a priečinky začínajúce bodkou; Skryť
-  titulok a ikonu Prieskumníka.
-- **Všeobecné:** Jazyk aplikácie; Nastavenia ukladať do XML; Spúšťať s Windows; Upozorniť na neuložené zmeny;
-  Importovať XML…; Exportovať XML…
-
 **Uložiť:** Uloží a použije nastavenia a zavrie okno.
 
 **Zrušiť:** Zavrie Nastavenia. Ak sa zobrazí otázka, zmeny môžete uložiť alebo zahodiť.
 
 **Použiť:** Uloží a použije nastavenia a ponechá okno otvorené.
 
-Zlyhanie aktivácie nemaže uložené voľby.
-
-Zvolená karta a stav okien sa ukladajú do vybraného úložiska. Koliesko nad pretekajúcimi záhlaviami kariet
-posúva záhlavia bez zmeny vybranej karty.
+Ak sa všetky karty nezmestia, posuňte ich záhlavia kolieskom myši.
 
 ## Okná
 
 ### Alt+Tab v štýle Windows 10
 
-Samostatný prepínač Alt+Tab v štýle Windows 10. Vypnutie obnoví predchádzajúci prepínač.
+Alt+Tab zobrazí pri prepínaní náhľady okien. Vypnutie obnoví predchádzajúci prepínač. Vyžaduje Windows 11 x64.
 
 ### Ostré rohy okien
 
@@ -60,30 +48,14 @@ Zmení zaoblené rohy okien na ostré.
 
 ### Vzhľad okien
 
-1. Systémový
-2. Záhlavia bez motívu
-3. Záhlavia Windows Basic
-4. Záhlavia Windows Standard
-5. Záhlavia Windows Classic
-
-„Systémový“ obnoví systémový rám. „Záhlavia Windows Basic“, „Záhlavia Windows Standard“ a „Záhlavia Windows
-Classic“ menia iba záhlavia a rámy, nie vnútorné ovládacie prvky.
-
-### Záhlavia Windows Basic
-
-Windows Basic vynecháva konzolové okná (PowerShell a Príkazový riadok), Windows Terminal, okná UWP/WinUI a
-okná bez štandardného záhlavia. Okná priečinkov Prieskumníka zostávajú vynechané.
-
-### Záhlavia bez motívu
-
-Mení iba záhlavia a rámy okien. Vnútorné ovládacie prvky zostávajú bez zmeny.
+„Systémový“ obnoví systémový rám. Ostatné voľby menia titulky a rámy podporovaných okien. Okná priečinkov
+Prieskumníka a konzolové okná si zachovajú svoj vzhľad.
 
 ## Panel úloh
 
 Zmenší panel úloh Windows 11. Vypnutie alebo ukončenie obnoví pôvodné rozloženie. Vyžaduje Windows 11 x64.
 
-Pri prvom použití môže byť potrebné stiahnuť súbory z internetu. Po ručnom spustení sa pri sťahovaní zobrazí
-priebeh a odhad zostávajúceho času. Pri automatickom spustení s Windows sa okno nezobrazuje.
+Pri prvom použití môže byť potrebné stiahnuť súbory z internetu.
 
 ### Použiť retro ovládač hlasitosti
 
@@ -96,37 +68,37 @@ Vypnutie ponechá šípku skrytých ikon bez animácie.
 
 ## Ponuka Štart
 
-Zobrazí pôvodnú ponuku Štart Windows 10 nezávisle od hlavného panela. Vypnutie alebo ukončenie obnoví
-predchádzajúci režim. Vyžaduje Windows 11 x64.
+Zobrazí ponuku Štart s dlaždicami v štýle Windows 10. Funguje s oboma rozloženiami panela úloh. Vypnutie alebo
+ukončenie obnoví predchádzajúci režim. Vyžaduje Windows 11 x64.
 
-V kompaktnej ponuke Štart voľba „Vypnúť plynulé posúvanie“ vypína plynulé posúvanie kolieskom; nezaškrtnutá
-zachová pôvodné posúvanie.
+### Vypnúť plynulé posúvanie
+
+Koliesko myši posúva ponuku po krokoch bez animácie.
 
 ### Vždy zobrazovať posúvače
 
-Predvolene zapnuté. V kompaktnej ponuke Štart zostávajú potrebné posúvače viditeľné bez prejdenia myšou. Po
-vypnutí sa použije nastavenie Windows. Použitie tejto zmeny znovu načíta ponuku Štart.
+V kompaktnej ponuke Štart zostávajú potrebné posúvače viditeľné bez prejdenia myšou. Po vypnutí sa použije
+nastavenie Windows.
 
 ### Vždy ponúkať otvorenie umiestnenia súboru
 
-Pridá do ponuky aplikácie príkaz na otvorenie umiestnenia jej súboru.
+Pridá príkaz do kontextovej ponuky aplikácie, ak Pilox dokáže nájsť jej súbor alebo priečinok.
 
 ### Ikona Nastavenia
 
-Predvolene zapnuté. Zobrazuje pôvodné tlačidlo Nastavenia v ľavom stĺpci kompaktnej ponuky Štart. Otvorí
-rovnaké systémové Nastavenia ako Win+I.
+Zobrazuje pôvodné tlačidlo Nastavenia v ľavom stĺpci kompaktnej ponuky Štart. Otvorí rovnaké systémové
+Nastavenia ako Win+I.
 
 ## Prieskumník
 
 ### Pohlcujúce kontextové ponuky Windows 10
 
-Použije pre súbory a priečinky kontextové ponuky v štýle Windows 10.
+Použije pre súbory a priečinky kontextové ponuky v štýle Windows 10. Vyžaduje Windows 11 x64.
 
 ### Skryť súbory a priečinky začínajúce bodkou
 
-Názvy začínajúce bodkou (napr. .git) sa vo výpisoch hlásia ako skryté. Atribúty na disku sa nemenia. Voľba sa
-ukladá a je spočiatku zapnutá. Po prepnutí obnovte priečinok; zobrazenie skrytých súborov ich naďalej
-sprístupní.
+Skryje v Prieskumníkovi položky, ktorých názov sa začína bodkou, napríklad .git. Po zmene nastavenia obnovte
+priečinok. Položky uvidíte po zapnutí zobrazenia skrytých položiek.
 
 ### Skryť titulok a ikonu Prieskumníka
 
@@ -136,14 +108,12 @@ Skryje titulok a ikonu v záhlaví okien priečinkov Prieskumníka.
 
 ### Jazyk aplikácie
 
-Pilox ponúka 36 jazykových variantov. Jazyk vyberiete v Nastaveniach. Zmena sa prejaví hneď po použití
-nastavení a zostane uložená aj pri ďalšom spustení. Prvýkrát sa použije jazyk rozhrania Windows alebo americká
-angličtina. Zabudovaný pomocník funguje bez internetu.
+Jazyk vyberiete v Nastaveniach. Zmena sa prejaví hneď po použití nastavení a zostane uložená aj pri ďalšom
+spustení. Prvýkrát sa použije jazyk rozhrania Windows alebo americká angličtina.
 
 ### Nastavenia ukladať do XML
 
-Pri zapnutej voľbe sa nastavenia a polohy okien ukladajú do %AppData%\FortSoft\Pilox\settings.xml. Pri
-vypnutej voľbe sa ukladajú do registra Windows.
+Pri zapnutej voľbe sa nastavenia a polohy okien ukladajú do `%AppData%\FortSoft\Pilox\settings.xml`.
 
 ### Importovať XML… / Exportovať XML…
 
@@ -157,12 +127,11 @@ automatické spúšťanie znova zapnúť.
 
 ### Upozorniť na neuložené zmeny
 
-Pri zatváraní nastavení s neuloženými zmenami sa zobrazí otázka, či sa majú uložiť. Upozornenie je predvolene
-zapnuté a možno ho vypnúť na karte Všeobecné.
+Pri zatváraní nastavení s neuloženými zmenami sa zobrazí otázka, či sa majú uložiť.
 
 ## Pomoc
 
-F1 — Pomoc.
+Stlačením F1 v Nastaveniach otvoríte pomoc.
 
 V Pomoci a O programe otvorí Ctrl+F hľadanie, F3 a Shift+F3 hľadajú ďalšiu a predchádzajúcu zhodu a Ctrl+P
 otvorí tlač. Zatvorenie týchto formulárov neukončí Pilox.
@@ -170,17 +139,10 @@ otvorí tlač. Zatvorenie týchto formulárov neukončí Pilox.
 Hľadá v texte práve otvorenej Pomoci alebo okna O programe. Možno rozlišovať veľkosť písmen, hľadať celé
 slová, obmedziť zhodu na začiatok či koniec riadka, použiť regulárny výraz a hľadať spätne.
 
-Vyhľadávanie si počas aktuálneho spustenia pamätá najviac 30 výrazov vrátane volieb vyhľadávania.
-
 ## Kompatibilita
 
 Pilox je určený pre Windows 8, Windows Server 2012 a novšie. Niektoré funkcie vyžadujú Windows 11 x64. Voľby
 nepoužiteľné v danom systéme sú sivé a neaktívne.
-
-Windows 8 / 8.1 / 10; Windows Server 2012 / 2012 R2 — nedostupné voľby: Ostré rohy okien; Panel úloh; Ponuka
-Štart; Alt+Tab v štýle Windows 10; Pohlcujúce kontextové ponuky Windows 10. Dostupné voľby: Skryť súbory a
-priečinky začínajúce bodkou; Systémový; Záhlavia bez motívu; Záhlavia Windows Basic; Záhlavia Windows
-Standard; Záhlavia Windows Classic; Skryť titulok a ikonu Prieskumníka.
 
 ## Zostavenie
 

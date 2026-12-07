@@ -27,32 +27,20 @@ datoteke i mape čiji naziv počinje tačkom. Izgled prozora: Sistemski.
 
 ## Postavke
 
-- **Prozori:** Alt+Tab u stilu Windowsa 10; Oštri uglovi prozora; Izgled prozora.
-- **Traka zadataka:** Kompaktna traka zadataka; Koristi retro kontrolu jačine zvuka; Animiraj strelicu
-  skrivenih ikona.
-- **Meni Start:** Kompaktni meni Start; Isključi glatko pomicanje; Uvijek prikazuj klizače; Uvijek ponudi
-  otvaranje lokacije datoteke; Ikona postavki.
-- **Istraživač:** Imerzivni kontekstni meniji Windowsa 10; Sakrij datoteke i mape čiji naziv počinje tačkom;
-  Sakrij naslov i ikonu Explorera.
-- **Općenito:** Jezik programa; Čuvaj postavke u XML formatu; Pokreni uz Windows; Upozori na nesačuvane
-  promjene; Uvezi XML…; Izvezi XML…
-
 **Sačuvaj:** Čuva i primjenjuje postavke i zatvara prozor.
 
 **Otkaži:** Zatvara postavke. Ako se pojavi upit, možete sačuvati ili odbaciti promjene.
 
 **Primijeni:** Čuva i primjenjuje postavke i ostavlja prozor otvorenim.
 
-Greške pri aktiviranju ne brišu spremljeni odabir.
-
-Odabrana kartica i stanje prozora čuvaju se u odabranom spremištu. Točkić miša iznad zaglavlja kartica koja ne
-stanu pomjera zaglavlja bez promjene odabrane kartice.
+Točkić miša iznad zaglavlja kartica koja ne stanu pomjera zaglavlja bez promjene odabrane kartice.
 
 ## Prozori
 
 ### Alt+Tab u stilu Windowsa 10
 
-Nezavisni Alt+Tab prebacivač s pregledima prozora. Isključivanje vraća prethodni prebacivač.
+Pritisnite Alt+Tab da prelazite s jednog prozora na drugi uz pretpregled. Isključivanje vraća prethodni
+prebacivač. Zahtijeva Windows 11 x64.
 
 ### Oštri uglovi prozora
 
@@ -60,32 +48,15 @@ Mijenja zaobljene uglove prozora u oštre.
 
 ### Izgled prozora
 
-1. Sistemski
-2. Naslovne trake bez teme
-3. Zaglavlja Windows Basic
-4. Zaglavlja Windows Standard
-5. Zaglavlja Windows Classic
-
-„Sistemski“ vraća sistemski okvir. „Zaglavlja Windows Basic“, „Zaglavlja Windows Standard“ i „Zaglavlja
-Windows Classic“ mijenjaju samo naslovne trake i okvire, a ne unutrašnje kontrole prozora.
-
-### Zaglavlja Windows Basic
-
-Windows Basic izuzima konzolne prozore (PowerShell i Command Prompt), Windows Terminal, UWP/WinUI prozore i
-prozore bez standardnog naslova. Prozori mapa Explorera ostaju izuzeti.
-
-### Naslovne trake bez teme
-
-Mijenja samo naslovne trake i okvire prozora. Unutrašnje kontrole ostaju nepromijenjene.
+„Sistemski“ vraća sistemski okvir. Ostale opcije mijenjaju naslovne trake i okvire podržanih prozora. Prozori
+mapa u Istraživaču i prozori konzole zadržavaju uobičajeni izgled.
 
 ## Traka zadataka
 
 Smanjuje traku zadataka u Windowsu 11. Isključivanje ili izlazak vraća izvorni raspored. Zahtijeva Windows 11
 x64.
 
-Pri prvoj upotrebi možda će biti potrebno preuzeti datoteke s interneta. Nakon ručnog pokretanja prikazuju se
-napredak preuzimanja i procijenjeno preostalo vrijeme. Prozor ostaje skriven pri automatskom pokretanju uz
-Windows.
+Pri prvoj upotrebi možda će biti potrebno preuzeti datoteke s interneta.
 
 ### Koristi retro kontrolu jačine zvuka
 
@@ -98,37 +69,36 @@ Isključivanje ostavlja strelicu skrivenih ikona nepomičnom.
 
 ## Meni Start
 
-Prikazuje izvorni meni Start sistema Windows 10 nezavisno od trake zadataka. Isključivanje ili izlazak vraća
-prethodni režim. Zahtijeva Windows 11 x64.
+Prikazuje meni Start s pločicama u stilu Windowsa 10. Radi s oba rasporeda trake zadataka. Isključivanje ili
+izlazak vraća prethodni režim. Zahtijeva Windows 11 x64.
 
-U kompaktnom meniju Start opcija „Isključi glatko pomicanje“ isključuje glatko pomicanje kotačićem miša;
-ostavite je neoznačenu za izvorno pomicanje.
+### Isključi glatko pomicanje
+
+Točkić miša pomjera meni u koracima, bez animacije.
 
 ### Uvijek prikazuj klizače
 
-Početno uključeno. Potrebni klizači u kompaktnom Startu ostaju vidljivi bez prelaska pokazivačem. Isključite
-za korištenje postavke Windowsa. Primjena promjene ponovo učitava Start.
+Potrebni klizači u kompaktnom Startu ostaju vidljivi bez prelaska pokazivačem. Isključite za korištenje
+postavke Windowsa.
 
 ### Uvijek ponudi otvaranje lokacije datoteke
 
-Dodaje u meni aplikacije naredbu za otvaranje lokacije njene datoteke.
+Dodaje naredbu u kontekstni meni aplikacije ako Pilox može pronaći njenu datoteku ili mapu.
 
 ### Ikona postavki
 
-Početno uključeno. Prikazuje izvorno dugme postavki u lijevoj koloni kompaktnog Starta. Otvara iste postavke
-Windowsa kao Win+I.
+Prikazuje izvorno dugme postavki u lijevoj koloni kompaktnog Starta. Otvara iste postavke Windowsa kao Win+I.
 
 ## Istraživač
 
 ### Imerzivni kontekstni meniji Windowsa 10
 
-Koristi kontekstne menije u stilu Windowsa 10 za datoteke i fascikle.
+Koristi kontekstne menije u stilu Windowsa 10 za datoteke i fascikle. Zahtijeva Windows 11 x64.
 
 ### Sakrij datoteke i mape čiji naziv počinje tačkom
 
-Nazivi koji počinju tačkom (npr. .git) prijavljuju se kao skriveni u listama direktorija. Atributi na disku
-ostaju nepromijenjeni. Izbor se čuva i početno je uključen. Nakon promjene osvježite mapu; prikaz skrivenih
-datoteka i dalje otkriva ove stavke.
+Skriva u Istraživaču stavke čiji naziv počinje tačkom, kao što je .git. Osvježite mapu nakon promjene
+postavke. Uključite prikaz skrivenih stavki da biste ih vidjeli.
 
 ### Sakrij naslov i ikonu Explorera
 
@@ -138,14 +108,12 @@ Skriva naslov i ikonu u naslovnim trakama prozora fascikli Explorera.
 
 ### Jezik programa
 
-Pilox nudi 36 jezičkih varijanti. Odaberite jezik u postavkama. Jezik se mijenja čim primijenite postavke, a
-izbor se čuva za naredna pokretanja. Prvi put koristi se jezik Windows interfejsa ili američki engleski.
-Ugrađena pomoć radi bez interneta.
+Odaberite jezik u postavkama. Jezik se mijenja čim primijenite postavke, a izbor se čuva za naredna
+pokretanja. Prvi put koristi se jezik Windows interfejsa ili američki engleski.
 
 ### Čuvaj postavke u XML formatu
 
-Kada je ova opcija uključena, postavke i položaji prozora čuvaju se u %AppData%\FortSoft\Pilox\settings.xml. U
-suprotnom se čuvaju u registru Windowsa.
+Kada je ova opcija uključena, postavke i položaji prozora čuvaju se u `%AppData%\FortSoft\Pilox\settings.xml`.
 
 ### Uvezi XML… / Izvezi XML…
 
@@ -159,12 +127,11 @@ uključite automatsko pokretanje.
 
 ### Upozori na nesačuvane promjene
 
-Pri zatvaranju postavki s nesačuvanim promjenama postavlja se pitanje o čuvanju. Ovo upozorenje je
-podrazumijevano uključeno i može se isključiti na kartici Općenito.
+Pri zatvaranju postavki s nesačuvanim promjenama postavlja se pitanje o čuvanju.
 
 ## Pomoć
 
-F1 — Pomoć.
+Pritisnite F1 u Postavkama da otvorite pomoć.
 
 U Pomoći i O programu Ctrl+F otvara pretragu, F3 i Shift+F3 pronalaze sljedeće i prethodno podudaranje, a
 Ctrl+P otvara štampanje. Zatvaranje ovih obrazaca ne zatvara Pilox.
@@ -173,17 +140,10 @@ Pretražuje tekst u trenutnom prozoru Pomoć ili O programu. Možete razlikovati
 cijele riječi, ograničiti podudaranje na početak ili kraj reda, koristiti regularne izraze i pretraživati
 unazad.
 
-Pretraga pamti do 30 izraza i njihove opcije tokom trenutne sesije.
-
 ## Kompatibilnost
 
 Pilox je namijenjen za Windows 8, Windows Server 2012 i novije. Neke funkcije zahtijevaju Windows 11 x64.
 Opcije koje nisu primjenjive na sistem su sive i nedostupne.
-
-Windows 8 / 8.1 / 10; Windows Server 2012 / 2012 R2 — nedostupne opcije: Oštri uglovi prozora; Traka zadataka;
-Meni Start; Alt+Tab u stilu Windowsa 10; Imerzivni kontekstni meniji Windowsa 10. Dostupne opcije: Sakrij
-datoteke i mape čiji naziv počinje tačkom; Sistemski; Naslovne trake bez teme; Zaglavlja Windows Basic;
-Zaglavlja Windows Standard; Zaglavlja Windows Classic; Sakrij naslov i ikonu Explorera.
 
 ## Izgradnja
 

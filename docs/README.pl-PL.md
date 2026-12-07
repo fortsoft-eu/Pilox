@@ -28,32 +28,20 @@ z nazwą zaczynającą się od kropki. Wygląd okien: Systemowy.
 
 ## Ustawienia
 
-- **Okna:** Alt+Tab w stylu Windows 10; Ostre narożniki okien; Wygląd okien.
-- **Pasek zadań:** Kompaktowy pasek zadań; Używaj regulatora głośności w stylu retro; Animuj strzałkę ukrytych
-  ikon.
-- **Menu Start:** Kompaktowe menu Start; Wyłącz płynne przewijanie; Zawsze pokazuj paski przewijania; Zawsze
-  oferuj otwarcie lokalizacji pliku; Ikona Ustawienia.
-- **Eksplorator:** Immersyjne menu kontekstowe Windows 10; Ukrywaj pliki i foldery z nazwą zaczynającą się od
-  kropki; Ukryj tytuł i ikonę Eksploratora.
-- **Ogólne:** Język aplikacji; Zapisuj ustawienia w formacie XML; Uruchamiaj z systemem Windows; Ostrzegaj o
-  niezapisanych zmianach; Importuj XML…; Eksportuj XML…
-
 **Zapisz:** Zapisuje i stosuje ustawienia oraz zamyka okno.
 
 **Anuluj:** Zamyka ustawienia. Jeśli pojawi się pytanie, można zapisać albo odrzucić oczekujące zmiany.
 
 **Zastosuj:** Zapisuje i stosuje ustawienia oraz pozostawia okno otwarte.
 
-Błędy aktywacji nie usuwają zapisanych ustawień.
-
-Wybrana karta i stan okien są zapisywane w wybranym miejscu przechowywania. Kółko myszy nad niemieszczącymi
-się nagłówkami kart przewija je bez zmiany wybranej karty.
+Kółko myszy nad niemieszczącymi się nagłówkami kart przewija je bez zmiany wybranej karty.
 
 ## Okna
 
 ### Alt+Tab w stylu Windows 10
 
-Niezależny przełącznik Alt+Tab z podglądem okien. Wyłączenie przywraca poprzedni przełącznik.
+Naciśnij Alt+Tab, aby przełączać okna z podglądem. Wyłączenie przywraca poprzedni przełącznik. Wymaga Windows
+11 x64.
 
 ### Ostre narożniki okien
 
@@ -61,32 +49,15 @@ Zmienia zaokrąglone narożniki okien na ostre.
 
 ### Wygląd okien
 
-1. Systemowy
-2. Paski tytułu bez motywu
-3. Paski tytułu Windows Basic
-4. Paski tytułu Windows Standard
-5. Paski tytułu Windows Classic
-
-„Systemowy” przywraca ramkę systemową. „Paski tytułu Windows Basic”, „Paski tytułu Windows Standard” i „Paski
-tytułu Windows Classic” zmieniają tylko paski tytułu i ramki, bez zmiany elementów wewnątrz okien.
-
-### Paski tytułu Windows Basic
-
-Windows Basic pomija konsole (PowerShell i Wiersz polecenia), Windows Terminal, okna UWP/WinUI i okna bez
-standardowego tytułu. Okna folderów Eksploratora pozostają wykluczone.
-
-### Paski tytułu bez motywu
-
-Zmienia tylko paski tytułu i ramki okien. Wewnętrzne elementy sterujące pozostają bez zmian.
+„Systemowy” przywraca ramkę systemową. Pozostałe opcje zmieniają paski tytułu i obramowania obsługiwanych
+okien. Okna folderów Eksploratora plików i okna konsoli zachowują swój zwykły wygląd.
 
 ## Pasek zadań
 
 Zmniejsza pasek zadań systemu Windows 11. Wyłączenie lub zamknięcie przywraca pierwotny układ. Wymaga Windows
 11 x64.
 
-Przy pierwszym użyciu może być konieczne pobranie plików z Internetu. Po ręcznym uruchomieniu wyświetlany jest
-postęp pobierania i szacowany pozostały czas. Przy automatycznym uruchamianiu z systemem Windows okno
-pozostaje ukryte.
+Przy pierwszym użyciu może być konieczne pobranie plików z Internetu.
 
 ### Używaj regulatora głośności w stylu retro
 
@@ -99,37 +70,37 @@ Wyłączenie pozostawia strzałkę ukrytych ikon nieruchomą.
 
 ## Menu Start
 
-Wyświetla oryginalne menu Start systemu Windows 10 niezależnie od paska zadań. Wyłączenie lub zakończenie
-przywraca poprzedni tryb. Wymaga Windows 11 x64.
+Wyświetla menu Start z kafelkami w stylu Windows 10. Działa z oboma układami paska zadań. Wyłączenie lub
+zakończenie przywraca poprzedni tryb. Wymaga Windows 11 x64.
 
-W kompaktowym menu Start opcja „Wyłącz płynne przewijanie” wyłącza płynne przewijanie kółkiem myszy; pozostaw
-ją niezaznaczoną, aby zachować oryginalne przewijanie.
+### Wyłącz płynne przewijanie
+
+Kółko myszy przewija menu skokowo, bez animacji.
 
 ### Zawsze pokazuj paski przewijania
 
-Domyślnie włączone. W kompaktowym menu Start potrzebne paski przewijania są widoczne bez najeżdżania
-wskaźnikiem. Wyłącz tę opcję, aby używać ustawienia Windows. Zastosowanie zmiany ponownie ładuje Start.
+W kompaktowym menu Start potrzebne paski przewijania są widoczne bez najeżdżania wskaźnikiem. Wyłącz tę opcję,
+aby używać ustawienia Windows.
 
 ### Zawsze oferuj otwarcie lokalizacji pliku
 
-Dodaje do menu aplikacji polecenie otwierające lokalizację jej pliku.
+Dodaje polecenie do menu kontekstowego aplikacji, jeśli Pilox może znaleźć jej plik lub folder.
 
 ### Ikona Ustawienia
 
-Domyślnie włączona. Pokazuje oryginalny przycisk Ustawienia w lewej kolumnie kompaktowego menu Start. Otwiera
-te same ustawienia Windows co Win+I.
+Pokazuje oryginalny przycisk Ustawienia w lewej kolumnie kompaktowego menu Start. Otwiera te same ustawienia
+Windows co Win+I.
 
 ## Eksplorator
 
 ### Immersyjne menu kontekstowe Windows 10
 
-Używa menu kontekstowych w stylu Windows 10 dla plików i folderów.
+Używa menu kontekstowych w stylu Windows 10 dla plików i folderów. Wymaga Windows 11 x64.
 
 ### Ukrywaj pliki i foldery z nazwą zaczynającą się od kropki
 
-Nazwy zaczynające się od kropki (np. .git) są zgłaszane na listach jako ukryte. Atrybuty na dysku nie
-zmieniają się. Wybór jest zapisywany i początkowo włączony. Po przełączeniu odśwież folder; włączenie
-pokazywania ukrytych plików nadal je ujawnia.
+Ukrywa w Eksploratorze plików elementy o nazwach zaczynających się od kropki, na przykład .git. Po zmianie
+ustawienia odśwież folder. Aby zobaczyć te elementy, włącz wyświetlanie elementów ukrytych.
 
 ### Ukryj tytuł i ikonę Eksploratora
 
@@ -139,14 +110,12 @@ Ukrywa tytuł i ikonę na paskach tytułu okien folderów Eksploratora.
 
 ### Język aplikacji
 
-Pilox oferuje 36 wariantów językowych. Wybierz język w ustawieniach. Zmiana obowiązuje od razu po zastosowaniu
-ustawień i zostaje zapisana na kolejne uruchomienia. Początkowo używany jest język interfejsu Windows lub
-amerykański angielski. Wbudowana pomoc działa bez Internetu.
+Wybierz język w ustawieniach. Zmiana obowiązuje od razu po zastosowaniu ustawień i zostaje zapisana na kolejne
+uruchomienia. Początkowo używany jest język interfejsu Windows lub amerykański angielski.
 
 ### Zapisuj ustawienia w formacie XML
 
-Po włączeniu tej opcji ustawienia i położenie okien są zapisywane w %AppData%\FortSoft\Pilox\settings.xml. W
-przeciwnym razie są zapisywane w rejestrze systemu Windows.
+Po włączeniu tej opcji ustawienia i położenie okien są zapisywane w `%AppData%\FortSoft\Pilox\settings.xml`.
 
 ### Importuj XML… / Eksportuj XML…
 
@@ -160,12 +129,11 @@ ponownie włącz automatyczne uruchamianie.
 
 ### Ostrzegaj o niezapisanych zmianach
 
-Zamknięcie ustawień z niezapisanymi zmianami wyświetla pytanie o ich zapisanie. Ostrzeżenie jest domyślnie
-włączone i można je wyłączyć na karcie Ogólne.
+Zamknięcie ustawień z niezapisanymi zmianami wyświetla pytanie o ich zapisanie.
 
 ## Pomoc
 
-F1 — Pomoc.
+Naciśnij F1 w Ustawieniach, aby otworzyć pomoc.
 
 W Pomocy i oknie O programie Ctrl+F otwiera wyszukiwanie, F3 i Shift+F3 szukają następnego i poprzedniego
 dopasowania, a Ctrl+P otwiera drukowanie. Zamknięcie tych formularzy nie zamyka Piloxa.
@@ -173,17 +141,10 @@ dopasowania, a Ctrl+P otwiera drukowanie. Zamknięcie tych formularzy nie zamyka
 Przeszukuje tekst w bieżącym oknie Pomocy lub O programie. Można uwzględniać wielkość liter, szukać całych
 słów, ograniczać dopasowania do początku lub końca wiersza, używać wyrażeń regularnych i szukać wstecz.
 
-Wyszukiwanie zapamiętuje do 30 wyrażeń i ich opcji w bieżącej sesji.
-
 ## Zgodność
 
 Pilox jest przeznaczony dla systemów Windows 8, Windows Server 2012 i nowszych. Niektóre funkcje wymagają
 Windows 11 x64. Opcje nieodpowiednie dla danego systemu są wyszarzone i niedostępne.
-
-Windows 8 / 8.1 / 10; Windows Server 2012 / 2012 R2 — niedostępne opcje: Ostre narożniki okien; Pasek zadań;
-Menu Start; Alt+Tab w stylu Windows 10; Immersyjne menu kontekstowe Windows 10. Dostępne opcje: Ukrywaj pliki
-i foldery z nazwą zaczynającą się od kropki; Systemowy; Paski tytułu bez motywu; Paski tytułu Windows Basic;
-Paski tytułu Windows Standard; Paski tytułu Windows Classic; Ukryj tytuł i ikonę Eksploratora.
 
 ## Budowanie
 

@@ -28,31 +28,20 @@ fájlok és mappák elrejtése. Ablakok megjelenése: Rendszer szerinti.
 
 ## Beállítások
 
-- **Ablakok:** Alt+Tab a Windows 10 stílusában; Szögletes ablaksarkok; Ablakok megjelenése.
-- **Tálca:** Kompakt tálca; A retró hangerőszabályzó használata; Rejtett ikonok nyilának animálása.
-- **Start menü:** Kompakt Start menü; Finom görgetés kikapcsolása; Görgetősávok állandó megjelenítése; Mindig
-  legyen elérhető a fájl helyének megnyitása; Gépház ikon.
-- **Fájlkezelő:** A Windows 10 immerzív helyi menüi; Ponttal kezdődő fájlok és mappák elrejtése; Intéző
-  címének és ikonjának elrejtése.
-- **Általános:** Alkalmazás nyelve; Beállítások mentése XML-formátumban; Indítás a Windowszal; Figyelmeztetés
-  a nem mentett módosításokra; XML importálása…; XML exportálása…
-
 **Mentés:** Menti és alkalmazza a beállításokat, majd bezárja az ablakot.
 
 **Mégse:** Bezárja a beállításokat. Ha a program rákérdez, eldöntheti, hogy menti-e a módosításokat.
 
 **Alkalmaz:** Menti és alkalmazza a beállításokat, és nyitva hagyja az ablakot.
 
-Az alkalmazási hibák nem törlik a mentett beállításokat.
-
-A kiválasztott lap és az ablakok állapota a kiválasztott tárolóba kerül. Az egérgörgő a nem látható lapfüleket
-görgeti a kiválasztott lap megváltoztatása nélkül.
+Az egérgörgő a nem látható lapfüleket görgeti a kiválasztott lap megváltoztatása nélkül.
 
 ## Ablakok
 
 ### Alt+Tab a Windows 10 stílusában
 
-Önálló Alt+Tab ablakváltó ablakelőnézetekkel. Kikapcsoláskor visszaállítja az előző ablakváltót.
+Az Alt+Tab billentyűkkel előnézetek segítségével válthat az ablakok között. Kikapcsoláskor visszaállítja az
+előző ablakváltót. Windows 11 x64 szükséges.
 
 ### Szögletes ablaksarkok
 
@@ -60,31 +49,15 @@ A lekerekített ablaksarkokat szögletesre változtatja.
 
 ### Ablakok megjelenése
 
-1. Rendszer szerinti
-2. Téma nélküli címsorok
-3. Windows Basic-címsorok
-4. Windows Standard-címsorok
-5. Windows Classic-címsorok
-
-A „Rendszer szerinti” visszaállítja a rendszer ablakkeretét. A Windows Basic-, Windows Standard- és Windows
-Classic-címsorok csak a címsorokat és a kereteket módosítják, az ablakok belső vezérlőelemeit nem.
-
-### Windows Basic-címsorok
-
-A Windows Basic kihagyja a konzolablakokat (PowerShell és Parancssor), a Windows Terminalt, az UWP/WinUI
-ablakokat és a szabványos címsor nélküli ablakokat. A Fájlkezelő mappaablakai továbbra is kimaradnak.
-
-### Téma nélküli címsorok
-
-Csak a címsorokat és az ablakkereteket módosítja. Az ablakok belső vezérlőelemei változatlanok maradnak.
+A „Rendszer szerinti” visszaállítja a rendszer ablakkeretét. A többi beállítás a támogatott ablakok címsorát
+és keretét módosítja. A Fájlkezelő mappaablakai és a konzolablakok megőrzik megszokott megjelenésüket.
 
 ## Tálca
 
 Kompaktabbá teszi a Windows 11 tálcáját. Kikapcsoláskor vagy kilépéskor visszaáll az eredeti elrendezés.
 Windows 11 x64 szükséges.
 
-Első használatkor szükség lehet fájlok letöltésére az internetről. Kézi indítás után megjelenik a letöltés
-állapota és a becsült hátralévő idő. A Windowszal történő automatikus indításkor az ablak rejtve marad.
+Első használatkor szükség lehet fájlok letöltésére az internetről.
 
 ### A retró hangerőszabályzó használata
 
@@ -97,37 +70,37 @@ Kikapcsolva a rejtett ikonok nyila mozdulatlan marad.
 
 ## Start menü
 
-A Windows 10 eredeti Start menüjét jeleníti meg a tálcától függetlenül. Kikapcsoláskor vagy kilépéskor
-visszaáll az előző mód. Windows 11 x64 szükséges.
+A Windows 10 stílusú, csempés Start menüt jeleníti meg. A tálca mindkét elrendezésével működik. Kikapcsoláskor
+vagy kilépéskor visszaáll az előző mód. Windows 11 x64 szükséges.
 
-A kompakt Start menüben a „Finom görgetés kikapcsolása” letiltja az egérgörgő finom görgetését; az eredeti
-görgetéshez hagyja üresen a jelölőnégyzetet.
+### Finom görgetés kikapcsolása
+
+Az egérgörgő animáció nélkül, lépésenként görgeti a menüt.
 
 ### Görgetősávok állandó megjelenítése
 
-Alapértelmezés szerint bekapcsolva. A kompakt Start szükséges görgetősávjai rámutatás nélkül is láthatók.
-Kikapcsolva a Windows beállítása érvényes. A módosítás alkalmazása újratölti a Start menüt.
+A kompakt Start szükséges görgetősávjai rámutatás nélkül is láthatók. Kikapcsolva a Windows beállítása
+érvényes.
 
 ### Mindig legyen elérhető a fájl helyének megnyitása
 
-A fájl helyének megnyitására szolgáló parancsot ad az alkalmazás menüjéhez.
+Hozzáadja a parancsot az alkalmazás helyi menüjéhez, ha a Pilox megtalálja a fájlt vagy mappát.
 
 ### Gépház ikon
 
-Alapértelmezés szerint bekapcsolva. Megjeleníti az eredeti Gépház gombot a kompakt Start menü bal oldali
-oszlopában. Ugyanazt a Windows Gépházat nyitja meg, mint a Win+I.
+Megjeleníti az eredeti Gépház gombot a kompakt Start menü bal oldali oszlopában. Ugyanazt a Windows Gépházat
+nyitja meg, mint a Win+I.
 
 ## Fájlkezelő
 
 ### A Windows 10 immerzív helyi menüi
 
-A fájlokhoz és mappákhoz Windows 10 stílusú helyi menüket használ.
+A fájlokhoz és mappákhoz Windows 10 stílusú helyi menüket használ. Windows 11 x64 szükséges.
 
 ### Ponttal kezdődő fájlok és mappák elrejtése
 
-A ponttal kezdődő nevek (például .git) rejtettként jelennek meg a könyvtárlistákban. A lemezen tárolt
-attribútumok nem változnak. A választás mentésre kerül, és kezdetben be van kapcsolva. Váltás után frissítse a
-mappát; a rejtett fájlok megjelenítése ezeket az elemeket is láthatóvá teszi.
+A Fájlkezelőben elrejti a ponttal kezdődő nevű elemeket, például a .git mappát. A módosítás után frissítse a
+mappát. Az elemek megtekintéséhez kapcsolja be a rejtett elemek megjelenítését.
 
 ### Intéző címének és ikonjának elrejtése
 
@@ -137,14 +110,13 @@ Elrejti a címet és az ikont a Fájlkezelő mappaablakainak címsorában.
 
 ### Alkalmazás nyelve
 
-A Pilox 36 nyelvi változatot kínál. Válasszon nyelvet a beállításokban. A nyelv a beállítások alkalmazásakor
-azonnal megváltozik, és a választás megmarad a későbbi indításokra. Kezdetben a Windows felületének nyelve
-vagy az amerikai angol használatos. A beépített súgó internet nélkül is működik.
+Válasszon nyelvet a beállításokban. A nyelv a beállítások alkalmazásakor azonnal megváltozik, és a választás
+megmarad a későbbi indításokra. Kezdetben a Windows felületének nyelve vagy az amerikai angol használatos.
 
 ### Beállítások mentése XML-formátumban
 
 Ha ez a beállítás engedélyezett, a beállítások és az ablakpozíciók a következő fájlba kerülnek:
-%AppData%\FortSoft\Pilox\settings.xml. Ellenkező esetben a Windows beállításjegyzékébe kerülnek.
+`%AppData%\FortSoft\Pilox\settings.xml`.
 
 ### XML importálása… / XML exportálása…
 
@@ -158,12 +130,11 @@ kapcsolja be újra az automatikus indítást.
 
 ### Figyelmeztetés a nem mentett módosításokra
 
-A beállítások mentetlen módosításokkal történő bezárásakor a program rákérdez a mentésre. A figyelmeztetés
-alapértelmezés szerint be van kapcsolva, és az Általános lapon kikapcsolható.
+A beállítások mentetlen módosításokkal történő bezárásakor a program rákérdez a mentésre.
 
 ## Súgó
 
-F1 — Súgó.
+A Beállítások ablakban az F1 megnyitja a súgót.
 
 A Súgó és a Névjegy ablakban a Ctrl+F megnyitja a keresést, az F3 és a Shift+F3 a következő és előző találatra
 lép, a Ctrl+P pedig megnyitja a nyomtatást. Ezeknek az ablakoknak a bezárása nem állítja le a Piloxot.
@@ -172,17 +143,10 @@ Az aktuális Súgó vagy Névjegy ablak szövegében keres. Megkülönböztethet
 teljes szavak, a találatok a sor elejére vagy végére korlátozhatók, használhatók reguláris kifejezések, és
 visszafelé is lehet keresni.
 
-A keresés az aktuális munkamenetben legfeljebb 30 kifejezést és azok keresési beállításait jegyzi meg.
-
 ## Kompatibilitás
 
 A Pilox Windows 8, Windows Server 2012 és újabb rendszerekhez készült. Egyes funkciókhoz Windows 11 x64
 szükséges. Az adott rendszeren nem használható beállítások szürkék és nem érhetők el.
-
-Windows 8 / 8.1 / 10; Windows Server 2012 / 2012 R2 — nem elérhető beállítások: Szögletes ablaksarkok; Tálca;
-Start menü; Alt+Tab a Windows 10 stílusában; A Windows 10 immerzív helyi menüi. Elérhető beállítások: Ponttal
-kezdődő fájlok és mappák elrejtése; Rendszer szerinti; Téma nélküli címsorok; Windows Basic-címsorok; Windows
-Standard-címsorok; Windows Classic-címsorok; Intéző címének és ikonjának elrejtése.
 
 ## Fordítás
 

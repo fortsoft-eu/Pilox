@@ -28,16 +28,6 @@ ventana cuadradas; Barra de tareas compacta; Menú Inicio compacto; Menús conte
 
 ## Configuración
 
-- **Ventanas:** Alt+Tab al estilo de Windows 10; Esquinas de ventana cuadradas; Apariencia de las ventanas.
-- **Barra de tareas:** Barra de tareas compacta; Usar el control de volumen retro; Animar la flecha de iconos
-  ocultos.
-- **Menú Inicio:** Menú Inicio compacto; Desactivar el desplazamiento suave; Mostrar siempre las barras de
-  desplazamiento; Ofrecer siempre abrir la ubicación del archivo; Icono de Configuración.
-- **Explorador:** Menús contextuales inmersivos de Windows 10; Ocultar archivos y carpetas que empiezan por un
-  punto; Ocultar título e icono del Explorador.
-- **General:** Idioma de la aplicación; Guardar la configuración en XML; Iniciar con Windows; Advertir de
-  cambios sin guardar; Importar XML…; Exportar XML…
-
 **Guardar:** Guarda y aplica la configuración y cierra la ventana.
 
 **Cancelar:** Cierra Configuración. Si se solicita confirmación, elija si desea guardar los cambios
@@ -45,16 +35,14 @@ pendientes.
 
 **Aplicar:** Guarda y aplica la configuración y mantiene la ventana abierta.
 
-Los errores de activación no borran las opciones guardadas.
-
-La pestaña seleccionada y el estado de las ventanas se guardan en el almacenamiento elegido. La rueda sobre
-los encabezados de pestañas desbordados los desplaza sin cambiar la pestaña seleccionada.
+La rueda sobre los encabezados de pestañas desbordados los desplaza sin cambiar la pestaña seleccionada.
 
 ## Ventanas
 
 ### Alt+Tab al estilo de Windows 10
 
-Selector Alt+Tab independiente con vistas previas. Al desactivarlo se restaura el selector anterior.
+Pulsa Alt+Tab para cambiar de ventana con vistas previas. Al desactivarlo se restaura el selector anterior.
+Requiere Windows 11 x64.
 
 ### Esquinas de ventana cuadradas
 
@@ -62,31 +50,15 @@ Cambia las esquinas redondeadas de las ventanas por esquinas cuadradas.
 
 ### Apariencia de las ventanas
 
-1. Sistema
-2. Barras de título sin tema
-3. Títulos de Windows Basic
-4. Títulos de Windows Standard
-5. Títulos de Windows Classic
-
-«Sistema» restaura el marco del sistema. «Títulos de Windows Basic», «Títulos de Windows Standard» y «Títulos
-de Windows Classic» solo cambian las barras de título y los marcos, sin modificar los controles internos.
-
-### Títulos de Windows Basic
-
-Windows Basic excluye las consolas (PowerShell y Símbolo del sistema), Windows Terminal, las ventanas
-UWP/WinUI y las que no tienen título estándar. Las ventanas de carpetas del Explorador siguen excluidas.
-
-### Barras de título sin tema
-
-Cambia solo las barras de título y los marcos de las ventanas. Los controles internos no cambian.
+«Sistema» restaura el marco del sistema. Las demás opciones cambian las barras de título y los marcos de las
+ventanas compatibles. Las ventanas de carpetas del Explorador y las consolas conservan su aspecto habitual.
 
 ## Barra de tareas
 
 Hace más compacta la barra de tareas de Windows 11. Al desactivar o salir se restaura la distribución
 original. Requiere Windows 11 x64.
 
-En el primer uso puede ser necesario descargar archivos de Internet. Tras un inicio manual se muestran el
-progreso y el tiempo restante estimado. La ventana permanece oculta al iniciarse automáticamente con Windows.
+En el primer uso puede ser necesario descargar archivos de Internet.
 
 ### Usar el control de volumen retro
 
@@ -99,37 +71,37 @@ Al desactivarla, la flecha de iconos ocultos permanece inmóvil.
 
 ## Menú Inicio
 
-Muestra el menú Inicio original de Windows 10 independientemente de la barra de tareas. Al desactivarlo o
-salir se restaura el modo anterior. Requiere Windows 11 x64.
+Muestra un menú Inicio con mosaicos al estilo de Windows 10. Funciona con ambos diseños de la barra de tareas.
+Al desactivarlo o salir se restaura el modo anterior. Requiere Windows 11 x64.
 
-En el menú Inicio compacto, «Desactivar el desplazamiento suave» desactiva el desplazamiento suave con la
-rueda; deje la casilla sin marcar para conservar el desplazamiento original.
+### Desactivar el desplazamiento suave
+
+La rueda del ratón desplaza el menú por pasos, sin animación.
 
 ### Mostrar siempre las barras de desplazamiento
 
-Activado de forma predeterminada. En Inicio compacto, las barras necesarias permanecen visibles sin pasar el
-puntero. Desactívelo para seguir el ajuste de Windows. Aplicar este cambio vuelve a cargar Inicio.
+En Inicio compacto, las barras necesarias permanecen visibles sin pasar el puntero. Desactívelo para seguir el
+ajuste de Windows.
 
 ### Ofrecer siempre abrir la ubicación del archivo
 
-Añade al menú de una aplicación un comando para abrir la ubicación de su archivo.
+Añade el comando al menú contextual de una aplicación si Pilox puede localizar su archivo o carpeta.
 
 ### Icono de Configuración
 
-Activado de forma predeterminada. Muestra el botón original de Configuración en la columna izquierda de Inicio
-compacto. Abre la misma Configuración de Windows que Win+I.
+Muestra el botón original de Configuración en la columna izquierda de Inicio compacto. Abre la misma
+Configuración de Windows que Win+I.
 
 ## Explorador
 
 ### Menús contextuales inmersivos de Windows 10
 
-Usa menús contextuales al estilo de Windows 10 para archivos y carpetas.
+Usa menús contextuales al estilo de Windows 10 para archivos y carpetas. Requiere Windows 11 x64.
 
 ### Ocultar archivos y carpetas que empiezan por un punto
 
-Los nombres que empiezan por un punto (como .git) aparecen como ocultos en los listados. Los atributos del
-disco no cambian. La opción se guarda y está activada inicialmente. Actualice la carpeta tras cambiarla;
-mostrar archivos ocultos permite ver estos elementos.
+Oculta en el Explorador los elementos cuyo nombre empieza por un punto, como .git. Actualiza la carpeta
+después de cambiar este ajuste. Activa la opción de mostrar elementos ocultos para verlos.
 
 ### Ocultar título e icono del Explorador
 
@@ -139,14 +111,14 @@ Oculta el título y el icono en las barras de título de las ventanas de carpeta
 
 ### Idioma de la aplicación
 
-Pilox ofrece 36 variantes de idioma. Seleccione el idioma en Configuración. El cambio surte efecto al aplicar
-los ajustes y se guarda para los próximos inicios. Inicialmente se usa el idioma de la interfaz de Windows o,
-si no es compatible, el inglés de Estados Unidos. La ayuda integrada funciona sin conexión.
+Seleccione el idioma en Configuración. El cambio surte efecto al aplicar los ajustes y se guarda para los
+próximos inicios. Inicialmente se usa el idioma de la interfaz de Windows o, si no es compatible, el inglés de
+Estados Unidos.
 
 ### Guardar la configuración en XML
 
 Si se activa esta opción, la configuración y las posiciones de las ventanas se guardan en
-%AppData%\FortSoft\Pilox\settings.xml. De lo contrario, se guardan en el Registro de Windows.
+`%AppData%\FortSoft\Pilox\settings.xml`.
 
 ### Importar XML… / Exportar XML…
 
@@ -161,12 +133,11 @@ activar el inicio automático.
 
 ### Advertir de cambios sin guardar
 
-Al cerrar Configuración con cambios sin guardar se pregunta si desea guardarlos. El aviso está activado de
-forma predeterminada y se puede desactivar en la pestaña General.
+Al cerrar Configuración con cambios sin guardar se pregunta si desea guardarlos.
 
 ## Ayuda
 
-F1 — Ayuda.
+Pulsa F1 en Configuración para abrir la ayuda.
 
 En Ayuda y Acerca de, Ctrl+F abre la búsqueda, F3 y Mayús+F3 buscan la coincidencia siguiente y anterior, y
 Ctrl+P abre la impresión. Cerrar estos formularios no cierra Pilox.
@@ -175,18 +146,10 @@ Busca en el texto de la ventana actual de Ayuda o Acerca de. Puede distinguir ma
 palabras completas, limitar las coincidencias al principio o final de una línea, usar expresiones regulares y
 buscar hacia atrás.
 
-La búsqueda recuerda hasta 30 expresiones y sus opciones durante la sesión actual.
-
 ## Compatibilidad
 
 Pilox está diseñado para Windows 8, Windows Server 2012 y versiones posteriores. Algunas funciones requieren
 Windows 11 x64. Las opciones no aplicables al sistema aparecen atenuadas y no están disponibles.
-
-Windows 8 / 8.1 / 10; Windows Server 2012 / 2012 R2 — opciones no disponibles: Esquinas de ventana cuadradas;
-Barra de tareas; Menú Inicio; Alt+Tab al estilo de Windows 10; Menús contextuales inmersivos de Windows 10.
-Opciones disponibles: Ocultar archivos y carpetas que empiezan por un punto; Sistema; Barras de título sin
-tema; Títulos de Windows Basic; Títulos de Windows Standard; Títulos de Windows Classic; Ocultar título e
-icono del Explorador.
 
 ## Compilación
 

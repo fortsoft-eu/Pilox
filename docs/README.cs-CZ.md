@@ -28,31 +28,19 @@ Vzhled oken: Systémový.
 
 ## Nastavení
 
-- **Okna:** Alt+Tab ve stylu Windows 10; Ostré rohy oken; Vzhled oken.
-- **Hlavní panel:** Kompaktní hlavní panel; Použít retro ovladač hlasitosti; Animovat šipku skrytých ikon.
-- **Nabídka Start:** Kompaktní nabídka Start; Vypnout plynulé posouvání; Vždy zobrazovat posuvníky; Vždy
-  nabízet otevření umístění souboru; Ikona Nastavení.
-- **Průzkumník:** Pohlcující kontextové menu Windows 10; Skrýt soubory a složky začínající tečkou; Skrýt
-  titulek a ikonu Průzkumníka.
-- **Obecné:** Jazyk aplikace; Nastavení ukládat do XML; Spouštět s Windows; Upozornit na neuložené změny;
-  Importovat XML…; Exportovat XML…
-
 **Uložit:** Uloží a použije nastavení a zavře okno.
 
 **Zrušit:** Zavře Nastavení. Pokud se zobrazí dotaz, můžete změny uložit nebo zahodit.
 
 **Použít:** Uloží a použije nastavení a ponechá okno otevřené.
 
-Pokud se některou funkci nepodaří zapnout, její nastavení se přesto uloží.
-
-Vybraná karta a stav oken se ukládají do zvoleného úložiště. Když se všechna záhlaví karet nevejdou, můžete je
-posouvat kolečkem myši. Vybraná karta se přitom nezmění.
+Když se všechny karty nevejdou, posuňte jejich záhlaví kolečkem myši.
 
 ## Okna
 
 ### Alt+Tab ve stylu Windows 10
 
-Samostatný přepínač Alt+Tab ve stylu Windows 10. Vypnutí obnoví předchozí přepínač.
+Alt+Tab zobrazí náhledy oken při přepínání. Vypnutí obnoví předchozí přepínač. Vyžaduje Windows 11 x64.
 
 ### Ostré rohy oken
 
@@ -60,30 +48,14 @@ Změní zaoblené rohy oken na ostré.
 
 ### Vzhled oken
 
-1. Systémový
-2. Záhlaví bez motivu
-3. Záhlaví Windows Basic
-4. Záhlaví Windows Standard
-5. Záhlaví Windows Classic
-
-„Systémový“ obnoví systémový rám. „Záhlaví Windows Basic“, „Záhlaví Windows Standard“ a „Záhlaví Windows
-Classic“ mění pouze záhlaví a rám, nikoli vnitřní ovládací prvky.
-
-### Záhlaví Windows Basic
-
-Windows Basic vynechává konzolová okna (PowerShell a Příkazový řádek), Windows Terminal, okna UWP/WinUI a okna
-bez standardního záhlaví. Okna složek Průzkumníka zůstávají vynechaná.
-
-### Záhlaví bez motivu
-
-Mění pouze záhlaví a rám okna. Vnitřní ovládací prvky zůstávají beze změny.
+„Systémový“ obnoví systémový rám. Ostatní volby mění titulky a rámy podporovaných oken. Okna složek
+Průzkumníka a konzolová okna si zachovají svůj vzhled.
 
 ## Hlavní panel
 
 Zmenší hlavní panel Windows 11. Vypnutí nebo ukončení obnoví původní rozložení. Vyžaduje Windows 11 x64.
 
-Při prvním použití může být nutné stáhnout potřebné soubory z internetu. Po ručním spuštění se při stahování
-zobrazí průběh a odhad zbývajícího času. Při automatickém spuštění s Windows se okno nezobrazuje.
+Při prvním použití může Pilox potřebovat připojení k internetu.
 
 ### Použít retro ovladač hlasitosti
 
@@ -96,37 +68,36 @@ Vypnutí ponechá šipku skrytých ikon bez animace.
 
 ## Nabídka Start
 
-Zobrazí původní nabídku Windows 10 nezávisle na hlavním panelu. Vypnutí nebo Konec obnoví předchozí režim.
-Vyžaduje Windows 11 x64.
+Zobrazí nabídku Start s dlaždicemi ve stylu Windows 10. Funguje s oběma rozloženími hlavního panelu. Vypnutím
+volby nebo ukončením Piloxu obnovíte původní nabídku Start. Vyžaduje Windows 11 x64.
 
-V kompaktní nabídce Start volba „Vypnout plynulé posouvání“ vypíná plynulé rolování kolečkem; nezaškrtnutá
-zachová původní rolování.
+### Vypnout plynulé posouvání
+
+Kolečko myši posouvá nabídku po krocích, bez animace.
 
 ### Vždy zobrazovat posuvníky
 
-Výchozí stav je zapnuto. V kompaktní nabídce Start zůstávají potřebné posuvníky viditelné bez najíždění myší.
-Po vypnutí se řídí nastavením Windows. Použití této změny znovu načte nabídku Start.
+Zobrazí posuvníky i bez najetí myší. Po vypnutí se použije nastavení Windows.
 
 ### Vždy nabízet otevření umístění souboru
 
-Přidá do nabídky aplikace příkaz pro otevření umístění jejího souboru.
+Přidá příkaz do nabídky po kliknutí pravým tlačítkem na aplikaci, pokud Pilox dokáže najít její soubor nebo
+složku.
 
 ### Ikona Nastavení
 
-Ve výchozím stavu zapnuto. Zobrazuje původní tlačítko Nastavení v levém sloupci kompaktní nabídky Start.
-Otevře stejné systémové Nastavení jako Win+I.
+Zobrazí tlačítko Nastavení Windows v levém sloupci nabídky Start. Otevírá stejné nastavení jako Win+I.
 
 ## Průzkumník
 
 ### Pohlcující kontextové menu Windows 10
 
-Použije pro soubory a složky kontextové nabídky ve stylu Windows 10.
+Použije pro soubory a složky kontextové nabídky ve stylu Windows 10. Vyžaduje Windows 11 x64.
 
 ### Skrýt soubory a složky začínající tečkou
 
-Ve výpisech se soubory a složky s názvem začínajícím tečkou (např. .git) označí jako skryté. Atributy na disku
-se nemění. Volba je ve výchozím stavu zapnutá. Po změně obnovte zobrazení složky. Tyto položky uvidíte, když
-zapnete zobrazení skrytých souborů.
+Skryje v Průzkumníku položky s názvem začínajícím tečkou, například .git. Po změně volby obnovte zobrazení
+složky. Položky uvidíte, když zapnete zobrazení skrytých položek.
 
 ### Skrýt titulek a ikonu Průzkumníka
 
@@ -136,14 +107,12 @@ Skryje titulek a ikonu v záhlaví oken složek Průzkumníka.
 
 ### Jazyk aplikace
 
-Pilox nabízí 36 jazykových variant. Jazyk vyberete v Nastavení. Změna se projeví hned po použití nastavení a
-zachová se při dalším spuštění. Poprvé se použije jazyk rozhraní Windows, případně americká angličtina.
-Nápověda je součástí programu a funguje bez připojení k internetu.
+Jazyk vyberete v Nastavení. Změna se projeví hned po použití nastavení a zachová se při dalším spuštění.
+Poprvé se použije jazyk rozhraní Windows, případně americká angličtina.
 
 ### Nastavení ukládat do XML
 
-Při zapnuté volbě se nastavení a polohy oken ukládají do %AppData%\FortSoft\Pilox\settings.xml. Při vypnuté
-volbě se ukládají do registru Windows.
+Při zapnuté volbě se nastavení a polohy oken ukládají do `%AppData%\FortSoft\Pilox\settings.xml`.
 
 ### Importovat XML… / Exportovat XML…
 
@@ -157,30 +126,21 @@ spouštění znovu zapnout.
 
 ### Upozornit na neuložené změny
 
-Při zavírání nastavení s neuloženými změnami se zobrazí dotaz, zda změny uložit. Upozornění je ve výchozím
-stavu zapnuté a lze ho vypnout na kartě Obecné.
+Při zavírání nastavení s neuloženými změnami se zobrazí dotaz, zda změny uložit.
 
 ## Nápověda
 
-F1 — Nápověda.
+Stisknutím F1 v Nastavení otevřete Nápovědu.
 
-V nápovědě a O programu otevře Ctrl+F hledání, F3 a Shift+F3 hledají další a předchozí shodu a Ctrl+P otevře
-tisk. Zavření těchto formulářů neukončí Pilox.
+V oknech Nápověda a O programu otevře Ctrl+F hledání a Ctrl+P tisk. F3 najde další shodu, Shift+F3 předchozí.
 
-Text můžete vyhledávat v otevřeném okně Nápověda nebo O programu. Lze rozlišovat velikost písmen,
-hledat celá slova, omezit shodu na začátek či konec řádku, použít regulární výraz a hledat zpětně.
-
-Hledání si během aktuálního spuštění pamatuje až 30 výrazů včetně voleb hledání.
+Text můžete vyhledávat v otevřeném okně Nápověda nebo O programu. Lze rozlišovat velikost písmen, hledat celá
+slova, omezit shodu na začátek či konec řádku, použít regulární výraz a hledat zpětně.
 
 ## Kompatibilita
 
 Pilox je určen pro Windows 8, Windows Server 2012 a novější. Některé funkce vyžadují Windows 11 x64. Volby
 nepoužitelné v daném systému jsou zašedlé a neaktivní.
-
-Windows 8 / 8.1 / 10; Windows Server 2012 / 2012 R2 — nedostupné volby: Ostré rohy oken; Hlavní panel; Nabídka
-Start; Alt+Tab ve stylu Windows 10; Pohlcující kontextové menu Windows 10. Dostupné volby: Skrýt soubory a
-složky začínající tečkou; Systémový; Záhlaví bez motivu; Záhlaví Windows Basic; Záhlaví Windows Standard;
-Záhlaví Windows Classic; Skrýt titulek a ikonu Průzkumníka.
 
 ## Sestavení
 

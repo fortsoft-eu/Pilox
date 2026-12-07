@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.2.2.0
  */
 
 #pragma once
@@ -79,24 +79,28 @@ private:
 class StartMenuController {
 
 public:
-    HRESULT SetEnabled(bool value);
+    HRESULT SetEnabled(bool value, bool atLogon = false);
     HRESULT Stop();
     HRESULT Restart() const;
     HRESULT Recover();
-    HRESULT Refresh() const;
+    HRESULT Refresh(bool timer);
     bool IsEnabled() const;
 
 private:
     bool enabled = false;
+    ULONGLONG startupDeadline = 0;
     StartMenuPayload payload;
     StartMenuIntegration integration;
     std::wstring hostDirectory;
     std::wstring backupPath;
 
+    HRESULT Apply(bool value, bool waitForHook);
     HRESULT Prepare();
-    HRESULT Install();
+    HRESULT Install(bool waitForHook);
+    HRESULT RefreshAtLogon();
     HRESULT Restore();
     HRESULT ReleaseRuntime();
+    void RollBackInstallation();
 };
 
 /// Native immersive-shell command service.
@@ -207,5 +211,5 @@ private:
 
 /// Window-switcher profile and Start-menu host preparation.
 HRESULT PrepareWindowSwitcherProfile();
-HRESULT PrepareStartMenuHost();
+HRESULT PrepareStartMenuHost(bool waitForHook = true);
 HRESULT DismissStartMenuHost();

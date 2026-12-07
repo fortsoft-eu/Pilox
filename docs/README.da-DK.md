@@ -27,31 +27,20 @@ og mapper, der begynder med et punktum. Vinduers udseende: Systemstandard.
 
 ## Indstillinger
 
-- **Vinduer:** Alt+Tab i Windows 10-stil; Firkantede vindueshjørner; Vinduers udseende.
-- **Proceslinje:** Kompakt proceslinje; Brug lydstyrkekontrollen i retrostil; Animér pilen for skjulte ikoner.
-- **Menuen Start:** Kompakt startmenu; Deaktiver jævn rulning; Vis altid rullepaneler; Tilbyd altid at åbne
-  filplaceringen; Ikonet Indstillinger.
-- **Stifinder:** Fordybende genvejsmenuer fra Windows 10; Skjul filer og mapper, der begynder med et punktum;
-  Skjul Stifinders titel og ikon.
-- **Generelt:** Programsprog; Gem indstillinger i XML; Start med Windows; Advar om ændringer, der ikke er
-  gemt; Importer XML…; Eksporter XML…
-
 **Gem:** Gemmer og anvender indstillingerne og lukker vinduet.
 
 **Annuller:** Lukker indstillingerne. Hvis du bliver spurgt, kan du vælge, om ændringerne skal gemmes.
 
 **Anvend:** Gemmer og anvender indstillingerne og holder vinduet åbent.
 
-Aktiveringsfejl sletter ikke gemte valg.
-
-Den valgte fane og vinduernes tilstand gemmes i det valgte lager. Musehjulet over faneoverskrifter, der ikke
-kan være der, ruller overskrifterne uden at ændre den valgte fane.
+Musehjulet over faneoverskrifter, der ikke kan være der, ruller overskrifterne uden at ændre den valgte fane.
 
 ## Vinduer
 
 ### Alt+Tab i Windows 10-stil
 
-Uafhængig Alt+Tab-vinduesskifter med miniaturevisninger. Deaktivering gendanner den tidligere vinduesskifter.
+Tryk på Alt+Tab for at skifte mellem vinduer med forhåndsvisning. Deaktivering gendanner den tidligere
+vinduesskifter. Kræver Windows 11 x64.
 
 ### Firkantede vindueshjørner
 
@@ -59,31 +48,15 @@ Uafhængig Alt+Tab-vinduesskifter med miniaturevisninger. Deaktivering gendanner
 
 ### Vinduers udseende
 
-1. Systemstandard
-2. Titellinjer uden tema
-3. Windows Basic-titellinjer
-4. Windows Standard-titellinjer
-5. Windows Classic-titellinjer
-
-Systemstandard gendanner systemets ramme. Windows Basic-titellinjer, Windows Standard-titellinjer og Windows
-Classic-titellinjer ændrer kun titellinjer og rammer, ikke kontrolelementerne inde i vinduerne.
-
-### Windows Basic-titellinjer
-
-Windows Basic springer konsolvinduer (PowerShell og Kommandoprompt), Windows Terminal, UWP/WinUI-vinduer og
-vinduer uden standardtitellinje over. Stifinders mappevinduer er fortsat undtaget.
-
-### Titellinjer uden tema
-
-Ændrer kun titellinjer og vinduesrammer. Kontrolelementerne i vinduerne forbliver uændrede.
+Systemstandard gendanner systemets ramme. De øvrige indstillinger ændrer titellinjer og rammer i understøttede
+vinduer. Mappevinduer i Stifinder og konsolvinduer beholder deres sædvanlige udseende.
 
 ## Proceslinje
 
 Gør proceslinjen i Windows 11 mere kompakt. Deaktivering eller afslutning gendanner det oprindelige layout.
 Kræver Windows 11 x64.
 
-Ved første brug kan det være nødvendigt at hente filer fra internettet. Efter en manuel start vises
-hentningens forløb og den anslåede resterende tid. Vinduet er skjult ved automatisk start med Windows.
+Ved første brug kan det være nødvendigt at hente filer fra internettet.
 
 ### Brug lydstyrkekontrollen i retrostil
 
@@ -96,37 +69,37 @@ Deaktivering holder pilen til skjulte ikoner stille.
 
 ## Menuen Start
 
-Viser den oprindelige startmenu fra Windows 10 uafhængigt af proceslinjen. Deaktivering eller afslutning
-gendanner den tidligere tilstand. Kræver Windows 11 x64.
+Viser en Start-menu med felter i Windows 10-stil. Den fungerer med begge proceslinjens layout. Deaktivering
+eller afslutning gendanner den tidligere tilstand. Kræver Windows 11 x64.
 
-I den kompakte startmenu slår “Deaktiver jævn rulning” jævn rulning med musehjulet fra; lad feltet være
-umarkeret for at bevare den oprindelige rulning.
+### Deaktiver jævn rulning
+
+Musehjulet ruller menuen i trin uden animation.
 
 ### Vis altid rullepaneler
 
-Som standard slået til. I den kompakte Start-menu er nødvendige rullepaneler synlige uden at holde markøren
-over dem. Slå fra for at følge Windows-indstillingen. Anvendelse af ændringen genindlæser Start.
+I den kompakte Start-menu er nødvendige rullepaneler synlige uden at holde markøren over dem. Slå fra for at
+følge Windows-indstillingen.
 
 ### Tilbyd altid at åbne filplaceringen
 
-Føjer en kommando til en apps menu, som åbner placeringen af dens fil.
+Føjer kommandoen til appens genvejsmenu, når Pilox kan finde dens fil eller mappe.
 
 ### Ikonet Indstillinger
 
-Som standard slået til. Viser den oprindelige knap Indstillinger i venstre kolonne i den kompakte Start-menu.
-Den åbner de samme Windows-indstillinger som Win+I.
+Viser den oprindelige knap Indstillinger i venstre kolonne i den kompakte Start-menu. Den åbner de samme
+Windows-indstillinger som Win+I.
 
 ## Stifinder
 
 ### Fordybende genvejsmenuer fra Windows 10
 
-Bruger genvejsmenuer i Windows 10-stil til filer og mapper.
+Bruger genvejsmenuer i Windows 10-stil til filer og mapper. Kræver Windows 11 x64.
 
 ### Skjul filer og mapper, der begynder med et punktum
 
-Navne, der begynder med et punktum (f.eks. .git), angives som skjulte i mappelister. Attributter på disken
-ændres ikke. Valget gemmes og er aktiveret fra start. Opdater mappen efter ændringen; visning af skjulte filer
-viser stadig disse elementer.
+Skjuler elementer i Stifinder, hvis navn begynder med punktum, f.eks. .git. Opdater mappen efter ændringen.
+Slå visning af skjulte elementer til for at se dem.
 
 ### Skjul Stifinders titel og ikon
 
@@ -136,14 +109,13 @@ Skjuler titel og ikon i titellinjerne på Stifinders mappevinduer.
 
 ### Programsprog
 
-Pilox tilbyder 36 sprogvarianter. Vælg sproget i indstillingerne. Det skifter, når du anvender
-indstillingerne, og valget gemmes til senere brug. Første gang bruges Windows-grænsefladens sprog eller
-amerikansk engelsk. Den indbyggede hjælp fungerer uden internet.
+Vælg sproget i indstillingerne. Det skifter, når du anvender indstillingerne, og valget gemmes til senere
+brug. Første gang bruges Windows-grænsefladens sprog eller amerikansk engelsk.
 
 ### Gem indstillinger i XML
 
 Når indstillingen er slået til, gemmes indstillinger og vinduesplaceringer i
-%AppData%\FortSoft\Pilox\settings.xml. Ellers gemmes de i Windows-registreringsdatabasen.
+`%AppData%\FortSoft\Pilox\settings.xml`.
 
 ### Importer XML… / Eksporter XML…
 
@@ -157,12 +129,11 @@ til en anden mappe.
 
 ### Advar om ændringer, der ikke er gemt
 
-Når indstillinger lukkes med ugemte ændringer, spørges der, om de skal gemmes. Advarslen er som standard slået
-til og kan slås fra på fanen Generelt.
+Når indstillinger lukkes med ugemte ændringer, spørges der, om de skal gemmes.
 
 ## Hjælp
 
-F1 — Hjælp.
+Tryk på F1 i Indstillinger for at åbne hjælpen.
 
 I Hjælp og Om åbner Ctrl+F søgning, F3 og Skift+F3 finder næste og forrige forekomst, og Ctrl+P åbner
 udskrivning. Lukning af disse formularer afslutter ikke Pilox.
@@ -170,18 +141,10 @@ udskrivning. Lukning af disse formularer afslutter ikke Pilox.
 Søger i teksten i det aktuelle Hjælp- eller Om-vindue. Du kan skelne mellem store og små bogstaver, søge efter
 hele ord, begrænse fund til starten eller slutningen af en linje, bruge regulære udtryk og søge baglæns.
 
-Søgningen husker op til 30 udtryk og deres søgeindstillinger i den aktuelle session.
-
 ## Kompatibilitet
 
 Pilox er beregnet til Windows 8, Windows Server 2012 og nyere. Nogle funktioner kræver Windows 11 x64.
 Indstillinger, der ikke kan bruges på systemet, er nedtonede og utilgængelige.
-
-Windows 8 / 8.1 / 10; Windows Server 2012 / 2012 R2 — utilgængelige indstillinger: Firkantede vindueshjørner;
-Proceslinje; Menuen Start; Alt+Tab i Windows 10-stil; Fordybende genvejsmenuer fra Windows 10. Tilgængelige
-indstillinger: Skjul filer og mapper, der begynder med et punktum; Systemstandard; Titellinjer uden tema;
-Windows Basic-titellinjer; Windows Standard-titellinjer; Windows Classic-titellinjer; Skjul Stifinders titel
-og ikon.
 
 ## Bygning
 

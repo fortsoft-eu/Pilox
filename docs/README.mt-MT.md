@@ -28,15 +28,6 @@ fajls u folders li jibdew b’punt. Dehra tat-twieqi: Tas-sistema.
 
 ## Issettjar
 
-- **Twieqi:** Alt+Tab fl-istil ta’ Windows 10; Kantunieri kwadri tat-twieqi; Dehra tat-twieqi.
-- **Strixxa tal-kompiti:** Taskbar kompatta; Uża l-kontroll tal-volum retro; Anima l-vleġġa tal-ikoni moħbija.
-- **Menu Start:** Menu Start kompatt; Iddiżattiva l-iskrolljar bla xkiel; Dejjem uri l-vireg tal-iskrolljar;
-  Dejjem offri li tiftaħ il-post tal-fajl; Ikona tal-Issettjar.
-- **Esploratur:** Menus tal-kuntest immersivi ta’ Windows 10; Aħbi fajls u folders li jibdew b’punt; Aħbi
-  t-titlu u l-ikona ta’ Explorer.
-- **Ġenerali:** Lingwa tal-applikazzjoni; Issejvja s-settings f’XML; Ibda mal-Windows; Avża dwar bidliet mhux
-  issejvjati; Importa XML…; Esporta XML…
-
 **Issejvja:** Isalva u japplika s-settings u jagħlaq it-tieqa.
 
 **Ikkanċella:** Jagħlaq is-settings. Jekk tidher mistoqsija, tista’ tagħżel jekk tridx issalva l-bidliet
@@ -44,17 +35,14 @@ pendenti.
 
 **Applika:** Isalva u japplika s-settings u jżomm it-tieqa miftuħa.
 
-Żbalji fl-attivazzjoni ma jħassrux l-għażliet salvati.
-
-It-tab magħżula u l-istat tat-twieqi jiġu ssejvjati fil-ħażna magħżula. Ir-rota tal-maws fuq l-intestaturi
-tat-tabs li ma jidħlux tiskrolljahom mingħajr ma tbiddel it-tab magħżula.
+Ir-rota tal-maws fuq l-intestaturi tat-tabs li ma jidħlux tiskrolljahom mingħajr ma tbiddel it-tab magħżula.
 
 ## Twieqi
 
 ### Alt+Tab fl-istil ta’ Windows 10
 
-Swiċċer tat-twieqi Alt+Tab indipendenti bi previżjonijiet. Id-diżattivazzjoni tirrestawra s-swiċċer
-preċedenti.
+Agħfas Alt+Tab biex taqleb bejn it-twieqi u tara l-previżjonijiet tagħhom. Id-diżattivazzjoni tirrestawra
+s-swiċċer preċedenti. Jeħtieġ Windows 11 x64.
 
 ### Kantunieri kwadri tat-twieqi
 
@@ -62,31 +50,15 @@ Jibdel il-kantunieri ttondjati tat-twieqi f’kantunieri kwadri.
 
 ### Dehra tat-twieqi
 
-1. Tas-sistema
-2. Vireg tat-titlu mingħajr tema
-3. Titli Windows Basic
-4. Titli Windows Standard
-5. Titli Windows Classic
-
-Tas-sistema jirrestawra l-qafas tas-sistema. Titli Windows Basic, Titli Windows Standard u Titli Windows
-Classic jibdlu biss l-istrixxi tat-titlu u l-oqfsa, mhux il-kontrolli ġewwa t-twieqi.
-
-### Titli Windows Basic
-
-Windows Basic jaqbeż twieqi tal-konsol (PowerShell u Command Prompt), Windows Terminal, twieqi UWP/WinUI u
-twieqi mingħajr titlu standard. It-twieqi tal-folders ta’ File Explorer jibqgħu esklużi.
-
-### Vireg tat-titlu mingħajr tema
-
-Jibdel biss l-istrixxi tat-titlu u l-gwarniċi tat-twieqi. Il-kontrolli interni jibqgħu l-istess.
+Tas-sistema jirrestawra l-qafas tas-sistema. L-għażliet l-oħra jbiddlu l-istrixxi tat-titlu u l-gwarniċi
+tat-twieqi appoġġati. It-twieqi tal-folders fl-Esploratur u t-twieqi tal-konsola jżommu d-dehra tas-soltu.
 
 ## Strixxa tal-kompiti
 
 Jagħmel it-taskbar ta’ Windows 11 aktar kompatta. Id-diżattivazzjoni jew il-ħruġ jirrestawra t-tqassim
 oriġinali. Jeħtieġ Windows 11 x64.
 
-Mal-ewwel użu jista’ jkun meħtieġ li jitniżżlu fajls mill-internet. Wara bidu manwali jintwerew il-progress
-tat-tniżżil u l-ħin stmat li fadal. It-tieqa tibqa’ moħbija meta Pilox jibda awtomatikament mal-Windows.
+Mal-ewwel użu jista’ jkun meħtieġ li jitniżżlu fajls mill-internet.
 
 ### Uża l-kontroll tal-volum retro
 
@@ -99,37 +71,37 @@ Meta tkun mitfija, il-vleġġa tal-ikoni moħbija tibqa’ wieqfa.
 
 ## Menu Start
 
-Juri l-menu Start oriġinali ta’ Windows 10 indipendentement mit-taskbar. Meta jiġi diżattivat jew jingħalaq
-il-programm, jerġa’ lura l-mod preċedenti. Jeħtieġ Windows 11 x64.
+Juri menu Start bil-madum fl-istil ta’ Windows 10. Jaħdem biż-żewġ arranġamenti tal-istrixxa tal-kompiti. Meta
+jiġi diżattivat jew jingħalaq il-programm, jerġa’ lura l-mod preċedenti. Jeħtieġ Windows 11 x64.
 
-Fil-menu Start kompatt, “Iddiżattiva l-iskrolljar bla xkiel” jitfi l-iskrolljar bla xkiel bir-rota tal-maws;
-ħalli l-kaxxa mhux immarkata biex iżżomm l-iskrolljar oriġinali.
+### Iddiżattiva l-iskrolljar bla xkiel
+
+Ir-rota tal-maws tmexxi l-menu pass pass, mingħajr animazzjoni.
 
 ### Dejjem uri l-vireg tal-iskrolljar
 
-Attivat b’mod awtomatiku. Il-vireg meħtieġa jibqgħu jidhru fi Start kompatt mingħajr ma tpoġġi l-pointer
-fuqhom. Itfih biex issegwi l-issettjar tal-Windows. L-applikazzjoni tal-bidla terġa’ ttella’ Start.
+Il-vireg meħtieġa jibqgħu jidhru fi Start kompatt mingħajr ma tpoġġi l-pointer fuqhom. Itfih biex issegwi
+l-issettjar tal-Windows.
 
 ### Dejjem offri li tiftaħ il-post tal-fajl
 
-Iżid kmand fil-menu ta’ applikazzjoni biex tiftaħ il-post tal-fajl tagħha.
+Iżid il-kmand mal-menu li jinfetaħ bi klikk tal-lemin fuq app meta Pilox isib il-fajl jew il-folder tagħha.
 
 ### Ikona tal-Issettjar
 
-Attivata b’mod awtomatiku. Turi l-buttuna oriġinali tal-issettjar fil-kolonna tax-xellug ta’ Start kompatt.
-Tiftaħ l-istess issettjar tal-Windows bħal Win+I.
+Turi l-buttuna oriġinali tal-issettjar fil-kolonna tax-xellug ta’ Start kompatt. Tiftaħ l-istess issettjar
+tal-Windows bħal Win+I.
 
 ## Esploratur
 
 ### Menus tal-kuntest immersivi ta’ Windows 10
 
-Juża menus tal-kuntest fl-istil ta’ Windows 10 għall-fajls u l-folders.
+Juża menus tal-kuntest fl-istil ta’ Windows 10 għall-fajls u l-folders. Jeħtieġ Windows 11 x64.
 
 ### Aħbi fajls u folders li jibdew b’punt
 
-Ismijiet li jibdew b’punt (bħal .git) jiġu rrappurtati bħala moħbija fil-listi. L-attributi fuq id-diska ma
-jinbidlux. L-għażla tiġi ssejvjata u fil-bidu tkun mixgħula. Aġġorna l-folder wara l-bidla; il-wiri ta’ fajls
-moħbija xorta juri dawn l-oġġetti.
+Jaħbi fl-Esploratur l-oġġetti li isimhom jibda b’punt, bħal .git. Aġġorna l-folder wara li tibdel dan
+l-issettjar. Biex tarahom, ixgħel l-għażla li turi l-oġġetti moħbija.
 
 ### Aħbi t-titlu u l-ikona ta’ Explorer
 
@@ -139,14 +111,13 @@ Jaħbi t-titlu u l-ikona fl-istrixxi tat-titlu tat-twieqi tal-folders tal-Explor
 
 ### Lingwa tal-applikazzjoni
 
-Pilox joffri 36 varjant lingwistiku. Agħżel il-lingwa mis-settings. Il-lingwa tinbidel meta tapplika
-s-settings u l-għażla tinżamm għad-darba li jmiss. Għall-ewwel tintuża l-lingwa tal-interface tal-Windows, jew
-l-Ingliż Amerikan. L-għajnuna integrata taħdem mingħajr internet.
+Agħżel il-lingwa mis-settings. Il-lingwa tinbidel meta tapplika s-settings u l-għażla tinżamm għad-darba li
+jmiss. Għall-ewwel tintuża l-lingwa tal-interface tal-Windows, jew l-Ingliż Amerikan.
 
 ### Issejvja s-settings f’XML
 
 Meta din l-għażla tkun attivata, is-settings u l-pożizzjonijiet tat-twieqi jiġu ssejvjati
-f’%AppData%\FortSoft\Pilox\settings.xml. Inkella jiġu ssejvjati fir-reġistru ta’ Windows.
+f’`%AppData%\FortSoft\Pilox\settings.xml`.
 
 ### Importa XML… / Esporta XML…
 
@@ -160,12 +131,11 @@ l-bidu awtomatiku.
 
 ### Avża dwar bidliet mhux issejvjati
 
-Meta tagħlaq l-Issettjar b’bidliet mhux issejvjati, tintalab tissejvjahom. Din it-twissija hija attivata b’mod
-awtomatiku u tista’ titfiha mit-tab Ġenerali.
+Meta tagħlaq is-settings b’bidliet mhux issejvjati, tintalab tissejvjahom.
 
 ## Għajnuna
 
-F1 — Għajnuna.
+Agħfas F1 fl-Issettjar biex tiftaħ l-Għajnuna.
 
 Fl-Għajnuna u Dwar, Ctrl+F jiftaħ it-tiftix, F3 u Shift+F3 isibu l-qbil li jmiss u ta’ qabel, u Ctrl+P jiftaħ
 l-istampar. Meta tagħlaq dawn il-formoli, Pilox jibqa’ jaħdem.
@@ -174,17 +144,10 @@ Ifittex fit-test tat-tieqa attwali Għajnuna jew Dwar. Tista’ tqis id-differen
 tfittex kliem sħiħ, tillimita l-qbil għall-bidu jew it-tmiem ta’ linja, tuża espressjonijiet regolari u
 tfittex lura.
 
-It-tfittxija tiftakar sa 30 espressjoni u l-għażliet tagħhom għas-sessjoni attwali.
-
 ## Kompatibbiltà
 
 Pilox huwa maħsub għal Windows 8, Windows Server 2012 u verżjonijiet aktar ġodda. Xi funzjonijiet jeħtieġu
 Windows 11 x64. Għażliet li ma japplikawx għas-sistema jidhru bil-griż u ma jkunux disponibbli.
-
-Windows 8 / 8.1 / 10; Windows Server 2012 / 2012 R2 — għażliet mhux disponibbli: Kantunieri kwadri tat-twieqi;
-Strixxa tal-kompiti; Menu Start; Alt+Tab fl-istil ta’ Windows 10; Menus tal-kuntest immersivi ta’ Windows 10.
-Għażliet disponibbli: Aħbi fajls u folders li jibdew b’punt; Tas-sistema; Vireg tat-titlu mingħajr tema; Titli
-Windows Basic; Titli Windows Standard; Titli Windows Classic; Aħbi t-titlu u l-ikona ta’ Explorer.
 
 ## Kompilazzjoni
 

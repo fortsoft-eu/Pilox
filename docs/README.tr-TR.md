@@ -27,31 +27,20 @@ başlayan dosya ve klasörleri gizle. Pencere görünümü: Sistem.
 
 ## Ayarlar
 
-- **Pencereler:** Windows 10 tarzında Alt+Tab; Kare pencere köşeleri; Pencere görünümü.
-- **Görev çubuğu:** Kompakt görev çubuğu; Retro ses düzeyi denetimini kullan; Gizli simgeler okunu canlandır.
-- **Başlat menüsü:** Kompakt Başlat menüsü; Yumuşak kaydırmayı devre dışı bırak; Kaydırma çubuklarını her
-  zaman göster; Dosya konumunu açmayı her zaman sun; Ayarlar simgesi.
-- **Dosya Gezgini:** Windows 10 sürükleyici bağlam menüleri; Noktayla başlayan dosya ve klasörleri gizle;
-  Dosya Gezgini başlığını ve simgesini gizle.
-- **Genel:** Uygulama dili; Ayarları XML biçiminde kaydet; Windows ile başlat; Kaydedilmemiş değişiklikler
-  için uyar; XML içe aktar…; XML dışa aktar…
-
 **Kaydet:** Ayarları kaydeder, uygular ve pencereyi kapatır.
 
 **İptal:** Ayarları kapatır. Sorulduğunda bekleyen değişiklikleri kaydetmeyi veya atmayı seçebilirsiniz.
 
 **Uygula:** Ayarları kaydeder, uygular ve pencereyi açık tutar.
 
-Etkinleştirme hataları kaydedilmiş seçimleri silmez.
-
-Seçilen sekme ve pencere durumu, seçilen depolama konumuna kaydedilir. Taşan sekme başlıkları üzerindeki fare
-tekerleği, seçili sekmeyi değiştirmeden başlıkları kaydırır.
+Taşan sekme başlıkları üzerindeki fare tekerleği, seçili sekmeyi değiştirmeden başlıkları kaydırır.
 
 ## Pencereler
 
 ### Windows 10 tarzında Alt+Tab
 
-Pencere önizlemeleri sunan bağımsız Alt+Tab değiştiricisi. Kapatıldığında önceki değiştirici geri yüklenir.
+Pencereler arasında önizlemelerle geçiş yapmak için Alt+Tab’a basın. Kapatıldığında önceki değiştirici geri
+yüklenir. Windows 11 x64 gerektirir.
 
 ### Kare pencere köşeleri
 
@@ -59,32 +48,15 @@ Yuvarlatılmış pencere köşelerini keskin köşelere dönüştürür.
 
 ### Pencere görünümü
 
-1. Sistem
-2. Temasız başlık çubukları
-3. Windows Basic başlıkları
-4. Windows Standard başlıkları
-5. Windows Classic başlıkları
-
-Sistem, sistem çerçevesini geri yükler. Windows Basic başlıkları, Windows Standard başlıkları ve Windows
-Classic başlıkları yalnızca başlık çubuklarını ve çerçeveleri değiştirir; pencerelerin içindeki denetimleri
-değiştirmez.
-
-### Windows Basic başlıkları
-
-Windows Basic konsol pencerelerini (PowerShell ve Komut İstemi), Windows Terminal’i, UWP/WinUI pencerelerini
-ve standart başlığı olmayan pencereleri atlar. Dosya Gezgini klasör pencereleri hariç tutulmaya devam eder.
-
-### Temasız başlık çubukları
-
-Yalnızca başlık çubuklarını ve pencere çerçevelerini değiştirir. İç denetimler değişmez.
+Sistem, sistem çerçevesini geri yükler. Diğer seçenekler desteklenen pencerelerin başlık çubuklarını ve
+çerçevelerini değiştirir. Dosya Gezgini klasör pencereleri ve konsol pencereleri normal görünümlerini korur.
 
 ## Görev çubuğu
 
 Windows 11 görev çubuğunu daha kompakt hâle getirir. Kapatma veya çıkış özgün düzeni geri yükler. Windows 11
 x64 gerektirir.
 
-İlk kullanımda gerekli dosyaların internetten indirilmesi gerekebilir. Elle başlatıldığında indirme ilerlemesi
-ve tahmini kalan süre gösterilir. Windows ile otomatik başlatıldığında pencere gizli kalır.
+İlk kullanımda gerekli dosyaların internetten indirilmesi gerekebilir.
 
 ### Retro ses düzeyi denetimini kullan
 
@@ -96,37 +68,36 @@ Kapatıldığında gizli simgeler oku sabit kalır.
 
 ## Başlat menüsü
 
-Görev çubuğundan bağımsız olarak özgün Windows 10 Başlat menüsünü gösterir. Devre dışı bırakmak veya çıkmak
-önceki modu geri yükler. Windows 11 x64 gerektirir.
+Kutucuklu, Windows 10 tarzı bir Başlat menüsü gösterir. Her iki görev çubuğu düzeniyle de çalışır. Devre dışı
+bırakmak veya çıkmak önceki modu geri yükler. Windows 11 x64 gerektirir.
 
-Kompakt Başlat menüsünde “Yumuşak kaydırmayı devre dışı bırak” fare tekerleğiyle yumuşak kaydırmayı kapatır;
-özgün kaydırmayı korumak için kutuyu işaretsiz bırakın.
+### Yumuşak kaydırmayı devre dışı bırak
+
+Fare tekerleği menüyü animasyonsuz olarak adım adım kaydırır.
 
 ### Kaydırma çubuklarını her zaman göster
 
-Varsayılan olarak açıktır. Kompakt Başlat’ta gerekli kaydırma çubukları, imleç üzerine getirilmeden görünür
-kalır. Windows ayarını izlemek için kapatın. Bu değişikliği uygulamak Başlat’ı yeniden yükler.
+Kompakt Başlat’ta gerekli kaydırma çubukları, imleç üzerine getirilmeden görünür kalır. Windows ayarını
+izlemek için kapatın.
 
 ### Dosya konumunu açmayı her zaman sun
 
-Uygulamanın menüsüne dosya konumunu açan bir komut ekler.
+Pilox uygulamanın dosyasını veya klasörünü bulabildiğinde komutu sağ tıklama menüsüne ekler.
 
 ### Ayarlar simgesi
 
-Varsayılan olarak açıktır. Kompakt Başlat’ın sol sütununda özgün Ayarlar düğmesini gösterir. Win+I ile aynı
-Windows Ayarlarını açar.
+Kompakt Başlat’ın sol sütununda özgün Ayarlar düğmesini gösterir. Win+I ile aynı Windows Ayarlarını açar.
 
 ## Dosya Gezgini
 
 ### Windows 10 sürükleyici bağlam menüleri
 
-Dosya ve klasörler için Windows 10 tarzı bağlam menülerini kullanır.
+Dosya ve klasörler için Windows 10 tarzı bağlam menülerini kullanır. Windows 11 x64 gerektirir.
 
 ### Noktayla başlayan dosya ve klasörleri gizle
 
-Noktayla başlayan adlar (.git gibi) dizin listelerinde gizli olarak bildirilir. Diskteki öznitelikler
-değişmez. Seçim kaydedilir ve başlangıçta açıktır. Değişiklikten sonra klasörü yenileyin; gizli dosyaları
-gösterme seçeneği bu öğeleri yine gösterir.
+Dosya Gezgini’nde adı noktayla başlayan öğeleri gizler, örneğin .git. Ayarı değiştirdikten sonra klasörü
+yenileyin. Bu öğeleri görmek için gizli öğeleri göstermeyi etkinleştirin.
 
 ### Dosya Gezgini başlığını ve simgesini gizle
 
@@ -136,14 +107,13 @@ Dosya Gezgini klasör pencerelerinin başlık çubuklarındaki başlığı ve si
 
 ### Uygulama dili
 
-Pilox 36 dil seçeneği sunar. Dili ayarlardan seçin. Değişiklik, ayarları uyguladığınızda hemen geçerli olur ve
-sonraki açılışlar için kaydedilir. Başlangıçta Windows arayüzünün dili, desteklenmiyorsa ABD İngilizcesi
-kullanılır. Yerleşik yardım çevrimdışı çalışır.
+Dili ayarlardan seçin. Değişiklik, ayarları uyguladığınızda hemen geçerli olur ve sonraki açılışlar için
+kaydedilir. Başlangıçta Windows arayüzünün dili, desteklenmiyorsa ABD İngilizcesi kullanılır.
 
 ### Ayarları XML biçiminde kaydet
 
-Bu seçenek etkinleştirildiğinde ayarlar ve pencere konumları %AppData%\FortSoft\Pilox\settings.xml dosyasına
-kaydedilir. Aksi halde Windows kayıt defterine kaydedilir.
+Bu seçenek etkinleştirildiğinde ayarlar ve pencere konumları `%AppData%\FortSoft\Pilox\settings.xml` dosyasına
+kaydedilir.
 
 ### XML içe aktar… / XML dışa aktar…
 
@@ -157,12 +127,11 @@ otomatik başlatmayı yeniden etkinleştirin.
 
 ### Kaydedilmemiş değişiklikler için uyar
 
-Kaydedilmemiş değişikliklerle ayarlar kapatılırken değişikliklerin kaydedilip kaydedilmeyeceği sorulur. Bu
-uyarı varsayılan olarak açıktır ve Genel sekmesinden kapatılabilir.
+Kaydedilmemiş değişikliklerle ayarlar kapatılırken değişikliklerin kaydedilip kaydedilmeyeceği sorulur.
 
 ## Yardım
 
-F1 — Yardım.
+Yardımı açmak için Ayarlar’da F1’e basın.
 
 Yardım ve Hakkında pencerelerinde Ctrl+F aramayı açar, F3 ve Shift+F3 sonraki ve önceki eşleşmeyi bulur,
 Ctrl+P yazdırmayı açar. Bu pencereleri kapatmak Pilox’u kapatmaz.
@@ -170,18 +139,10 @@ Ctrl+P yazdırmayı açar. Bu pencereleri kapatmak Pilox’u kapatmaz.
 Geçerli Yardım veya Hakkında penceresindeki metni arar. Büyük/küçük harfe duyarlı arama, tam sözcük arama,
 satır başı veya sonuyla sınırlama, düzenli ifade kullanımı ve geriye doğru arama seçenekleri vardır.
 
-Arama, geçerli oturum boyunca en fazla 30 ifadeyi ve bunların arama seçeneklerini hatırlar.
-
 ## Uyumluluk
 
 Pilox, Windows 8, Windows Server 2012 ve sonrası için tasarlanmıştır. Bazı özellikler Windows 11 x64
 gerektirir. Sisteme uygulanamayan seçenekler gri ve devre dışı gösterilir.
-
-Windows 8 / 8.1 / 10; Windows Server 2012 / 2012 R2 — kullanılamayan seçenekler: Kare pencere köşeleri; Görev
-çubuğu; Başlat menüsü; Windows 10 tarzında Alt+Tab; Windows 10 sürükleyici bağlam menüleri. Kullanılabilen
-seçenekler: Noktayla başlayan dosya ve klasörleri gizle; Sistem; Temasız başlık çubukları; Windows Basic
-başlıkları; Windows Standard başlıkları; Windows Classic başlıkları; Dosya Gezgini başlığını ve simgesini
-gizle.
 
 ## Derleme
 

@@ -28,31 +28,20 @@ failus un mapes, kuru nosaukums sākas ar punktu. Logu izskats: Sistēmas.
 
 ## Iestatījumi
 
-- **Logi:** Alt+Tab Windows 10 stilā; Taisni logu stūri; Logu izskats.
-- **Uzdevumjosla:** Kompakta uzdevumjosla; Lietot retro stila skaļuma vadību; Animēt slēpto ikonu bultiņu.
-- **Sākuma izvēlne:** Kompakta sākuma izvēlne; Atspējot vienmērīgu ritināšanu; Vienmēr rādīt ritjoslas;
-  Vienmēr piedāvāt atvērt faila atrašanās vietu; Iestatījumu ikona.
-- **Failu pārlūks:** Ieskaujošās Windows 10 kontekstizvēlnes; Slēpt failus un mapes, kuru nosaukums sākas ar
-  punktu; Paslēpt Explorer virsrakstu un ikonu.
-- **Vispārīgi:** Programmas valoda; Saglabāt iestatījumus XML formātā; Palaist kopā ar Windows; Brīdināt par
-  nesaglabātām izmaiņām; Importēt XML…; Eksportēt XML…
-
 **Saglabāt:** Saglabā un lieto iestatījumus un aizver logu.
 
 **Atcelt:** Aizver iestatījumus. Ja tiek parādīts jautājums, varat izvēlēties, vai saglabāt izmaiņas.
 
 **Lietot:** Saglabā un lieto iestatījumus un atstāj logu atvērtu.
 
-Lietošanas kļūdas neizdzēš saglabātās izvēles.
-
-Atlasītā cilne un logu stāvoklis tiek saglabāti izvēlētajā krātuvē. Peles ritenītis virs cilņu virsrakstiem,
-kas neietilpst, tos ritina, nemainot atlasīto cilni.
+Peles ritenītis virs cilņu virsrakstiem, kas neietilpst, tos ritina, nemainot atlasīto cilni.
 
 ## Logi
 
 ### Alt+Tab Windows 10 stilā
 
-Neatkarīgs Alt+Tab logu pārslēdzējs ar priekšskatījumiem. Izslēgšana atjauno iepriekšējo pārslēdzēju.
+Nospiediet Alt+Tab, lai pārslēgtos starp logiem ar priekšskatījumiem. Izslēgšana atjauno iepriekšējo
+pārslēdzēju. Nepieciešama Windows 11 x64.
 
 ### Taisni logu stūri
 
@@ -60,32 +49,15 @@ Maina noapaļotus logu stūrus uz taisniem.
 
 ### Logu izskats
 
-1. Sistēmas
-2. Virsrakstjoslas bez dizaina
-3. Windows Basic virsraksti
-4. Windows Standard virsraksti
-5. Windows Classic virsraksti
-
-„Sistēmas“ atjauno sistēmas rāmi. „Windows Basic virsraksti“, „Windows Standard virsraksti“ un „Windows
-Classic virsraksti“ maina tikai virsrakstjoslas un rāmjus, nevis logu iekšējās vadīklas.
-
-### Windows Basic virsraksti
-
-Windows Basic izlaiž konsoles logus (PowerShell un Komandu uzvedni), Windows Terminal, UWP/WinUI logus un
-logus bez standarta virsrakstjoslas. Failu pārlūka mapju logi paliek izslēgti.
-
-### Virsrakstjoslas bez dizaina
-
-Maina tikai virsrakstjoslas un logu rāmjus. Iekšējās vadīklas paliek nemainītas.
+„Sistēmas“ atjauno sistēmas rāmi. Pārējās opcijas maina atbalstīto logu virsrakstjoslas un rāmjus. Failu
+pārlūka mapju logi un konsoles logi saglabā ierasto izskatu.
 
 ## Uzdevumjosla
 
 Padara Windows 11 uzdevumjoslu kompaktāku. Izslēgšana vai aizvēršana atjauno sākotnējo izkārtojumu.
 Nepieciešama Windows 11 x64.
 
-Pirmajā lietošanas reizē var būt nepieciešams lejupielādēt failus no interneta. Pēc manuālas palaišanas tiek
-rādīts lejupielādes norises progress un paredzamais atlikušais laiks. Automātiski palaižot kopā ar Windows,
-logs netiek rādīts.
+Pirmajā lietošanas reizē var būt nepieciešams lejupielādēt failus no interneta.
 
 ### Lietot retro stila skaļuma vadību
 
@@ -98,38 +70,37 @@ Izslēdzot šo opciju, paslēpto ikonu bultiņa paliek nekustīga.
 
 ## Sākuma izvēlne
 
-Parāda sākotnējo Windows 10 sākuma izvēlni neatkarīgi no uzdevumjoslas. Izslēdzot vai aizverot tiek atjaunots
-iepriekšējais režīms. Nepieciešama Windows 11 x64.
+Rāda Windows 10 stila Sākuma izvēlni ar elementu mozaīku. Tā darbojas ar abiem uzdevumjoslas izkārtojumiem.
+Izslēdzot vai aizverot tiek atjaunots iepriekšējais režīms. Nepieciešama Windows 11 x64.
 
-Kompaktajā sākuma izvēlnē “Atspējot vienmērīgu ritināšanu” izslēdz vienmērīgu ritināšanu ar peles ritenīti;
-atstājiet izvēles rūtiņu neatzīmētu, lai saglabātu sākotnējo ritināšanu.
+### Atspējot vienmērīgu ritināšanu
+
+Peles ritenītis ritina izvēlni pa soļiem bez animācijas.
 
 ### Vienmēr rādīt ritjoslas
 
-Pēc noklusējuma ieslēgts. Kompaktajā Sākuma izvēlnē nepieciešamās ritjoslas paliek redzamas bez peles kursora
-novietošanas virs tām. Izslēdziet, lai izmantotu Windows iestatījumu. Izmaiņu lietošana atkārtoti ielādē
-Sākuma izvēlni.
+Kompaktajā Sākuma izvēlnē nepieciešamās ritjoslas paliek redzamas bez peles kursora novietošanas virs tām.
+Izslēdziet, lai izmantotu Windows iestatījumu.
 
 ### Vienmēr piedāvāt atvērt faila atrašanās vietu
 
-Pievieno lietotnes izvēlnei komandu tās faila atrašanās vietas atvēršanai.
+Pievieno komandu programmas kontekstizvēlnei, ja Pilox var atrast tās failu vai mapi.
 
 ### Iestatījumu ikona
 
-Pēc noklusējuma ieslēgta. Rāda sākotnējo iestatījumu pogu kompaktās Sākuma izvēlnes kreisajā kolonnā. Tā atver
-tos pašus Windows iestatījumus kā Win+I.
+Rāda sākotnējo iestatījumu pogu kompaktās Sākuma izvēlnes kreisajā kolonnā. Tā atver tos pašus Windows
+iestatījumus kā Win+I.
 
 ## Failu pārlūks
 
 ### Ieskaujošās Windows 10 kontekstizvēlnes
 
-Failiem un mapēm izmanto Windows 10 stila kontekstizvēlnes.
+Failiem un mapēm izmanto Windows 10 stila kontekstizvēlnes. Nepieciešama Windows 11 x64.
 
 ### Slēpt failus un mapes, kuru nosaukums sākas ar punktu
 
-Nosaukumi, kas sākas ar punktu (piemēram, .git), sarakstos tiek norādīti kā slēpti. Atribūti diskā nemainās.
-Izvēle tiek saglabāta un sākotnēji ir ieslēgta. Pēc maiņas atsvaidziniet mapi; slēpto failu rādīšana joprojām
-atklāj šos vienumus.
+Paslēpj Failu pārlūkā vienumus, kuru nosaukums sākas ar punktu, piemēram, .git. Pēc iestatījuma maiņas
+atsvaidziniet mapi. Lai šos vienumus redzētu, ieslēdziet paslēpto vienumu rādīšanu.
 
 ### Paslēpt Explorer virsrakstu un ikonu
 
@@ -139,14 +110,13 @@ Paslēpj virsrakstu un ikonu Failu pārlūka mapju logu virsrakstjoslās.
 
 ### Programmas valoda
 
-Pilox piedāvā 36 valodu variantus. Izvēlieties valodu iestatījumos. Valoda mainās, tiklīdz lietojat
-iestatījumus, un izvēle tiek saglabāta nākamajām palaišanas reizēm. Sākumā tiek izmantota Windows saskarnes
-valoda vai ASV angļu valoda. Iebūvētā palīdzība darbojas bez interneta.
+Izvēlieties valodu iestatījumos. Valoda mainās, tiklīdz lietojat iestatījumus, un izvēle tiek saglabāta
+nākamajām palaišanas reizēm. Sākumā tiek izmantota Windows saskarnes valoda vai ASV angļu valoda.
 
 ### Saglabāt iestatījumus XML formātā
 
 Ja šī opcija ir ieslēgta, iestatījumi un logu novietojumi tiek saglabāti failā
-%AppData%\FortSoft\Pilox\settings.xml. Pretējā gadījumā tie tiek saglabāti Windows reģistrā.
+`%AppData%\FortSoft\Pilox\settings.xml`.
 
 ### Importēt XML… / Eksportēt XML…
 
@@ -160,12 +130,11 @@ automātisko palaišanu.
 
 ### Brīdināt par nesaglabātām izmaiņām
 
-Aizverot iestatījumus ar nesaglabātām izmaiņām, tiek jautāts, vai tās saglabāt. Šis brīdinājums pēc
-noklusējuma ir ieslēgts, un to var izslēgt cilnē Vispārīgi.
+Aizverot iestatījumus ar nesaglabātām izmaiņām, tiek jautāts, vai tās saglabāt.
 
 ## Palīdzība
 
-F1 — Palīdzība.
+Iestatījumu logā nospiediet F1, lai atvērtu palīdzību.
 
 Palīdzības un programmas informācijas logos Ctrl+F atver meklēšanu, F3 un Shift+F3 atrod nākamo un iepriekšējo
 atbilstību, bet Ctrl+P atver drukāšanu. Šo logu aizvēršana neaizver Pilox.
@@ -173,17 +142,10 @@ atbilstību, bet Ctrl+P atver drukāšanu. Šo logu aizvēršana neaizver Pilox.
 Meklē tekstu pašreizējā Palīdzības vai programmas informācijas logā. Var ņemt vērā reģistru, meklēt veselus
 vārdus, ierobežot atbilstības ar rindas sākumu vai beigām, izmantot regulāras izteiksmes un meklēt atpakaļ.
 
-Meklēšana pašreizējās sesijas laikā atceras līdz 30 izteiksmēm un to meklēšanas opcijām.
-
 ## Saderība
 
 Pilox ir paredzēts Windows 8, Windows Server 2012 un jaunākām versijām. Dažām funkcijām nepieciešama Windows
 11 x64. Sistēmai nepiemērotās opcijas ir pelēkotas un nav pieejamas.
-
-Windows 8 / 8.1 / 10; Windows Server 2012 / 2012 R2 — nepieejamās opcijas: Taisni logu stūri; Uzdevumjosla;
-Sākuma izvēlne; Alt+Tab Windows 10 stilā; Ieskaujošās Windows 10 kontekstizvēlnes. Pieejamās opcijas: Slēpt
-failus un mapes, kuru nosaukums sākas ar punktu; Sistēmas; Virsrakstjoslas bez dizaina; Windows Basic
-virsraksti; Windows Standard virsraksti; Windows Classic virsraksti; Paslēpt Explorer virsrakstu un ikonu.
 
 ## Kompilēšana
 

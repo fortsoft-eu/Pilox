@@ -28,33 +28,20 @@ Ascunde fișierele și folderele care încep cu punct. Aspectul ferestrelor: Sis
 
 ## Setări
 
-- **Ferestre:** Alt+Tab în stilul Windows 10; Colțuri drepte ale ferestrelor; Aspectul ferestrelor.
-- **Bară de activități:** Bară de activități compactă; Folosește controlul retro al volumului; Animează
-  săgeata pictogramelor ascunse.
-- **Meniu Start:** Meniu Start compact; Dezactivează derularea lină; Afișează întotdeauna barele de defilare;
-  Oferă întotdeauna deschiderea locației fișierului; Pictograma Setări.
-- **Explorator:** Meniuri contextuale imersive din Windows 10; Ascunde fișierele și folderele care încep cu
-  punct; Ascunde titlul și pictograma Explorer.
-- **General:** Limba aplicației; Salvează setările în XML; Pornire odată cu Windows; Avertizează despre
-  modificările nesalvate; Import XML…; Export XML…
-
 **Salvare:** Salvează și aplică setările și închide fereastra.
 
 **Anulare:** Închide setările. Dacă apare o întrebare, puteți alege dacă salvați modificările în așteptare.
 
 **Se aplică:** Salvează și aplică setările și păstrează fereastra deschisă.
 
-Erorile de activare nu șterg opțiunile salvate.
-
-Fila selectată și starea ferestrelor sunt salvate în spațiul de stocare ales. Rotița deasupra antetelor de
-file care nu încap le derulează fără a schimba fila selectată.
+Rotița deasupra antetelor de file care nu încap le derulează fără a schimba fila selectată.
 
 ## Ferestre
 
 ### Alt+Tab în stilul Windows 10
 
-Comutator Alt+Tab independent cu previzualizări ale ferestrelor. Dezactivarea restabilește comutatorul
-anterior.
+Apăsați Alt+Tab pentru a comuta între ferestre cu previzualizări. Dezactivarea restabilește comutatorul
+anterior. Necesită Windows 11 x64.
 
 ### Colțuri drepte ale ferestrelor
 
@@ -62,32 +49,15 @@ anterior.
 
 ### Aspectul ferestrelor
 
-1. Sistem
-2. Bare de titlu fără temă
-3. Titluri Windows Basic
-4. Titluri Windows Standard
-5. Titluri Windows Classic
-
-Sistem restabilește cadrul sistemului. Titluri Windows Basic, Titluri Windows Standard și Titluri Windows
-Classic modifică numai barele de titlu și cadrele, fără a modifica elementele de control din interiorul
-ferestrelor.
-
-### Titluri Windows Basic
-
-Windows Basic omite ferestrele de consolă (PowerShell și Linie de comandă), Windows Terminal, ferestrele
-UWP/WinUI și ferestrele fără titlu standard. Ferestrele de foldere Explorer rămân excluse.
-
-### Bare de titlu fără temă
-
-Modifică doar barele de titlu și cadrele ferestrelor. Controalele interioare rămân neschimbate.
+Sistem restabilește cadrul sistemului. Celelalte opțiuni schimbă barele de titlu și cadrele ferestrelor
+compatibile. Ferestrele de foldere din Explorator și ferestrele consolei își păstrează aspectul obișnuit.
 
 ## Bară de activități
 
 Face bara de activități din Windows 11 mai compactă. Dezactivarea sau închiderea restabilește aspectul
 inițial. Necesită Windows 11 x64.
 
-La prima utilizare poate fi necesară descărcarea unor fișiere de pe internet. După o pornire manuală se
-afișează progresul și timpul rămas estimat. Fereastra rămâne ascunsă la pornirea automată odată cu Windows.
+La prima utilizare poate fi necesară descărcarea unor fișiere de pe internet.
 
 ### Folosește controlul retro al volumului
 
@@ -100,37 +70,37 @@ Dezactivarea lasă nemișcată săgeata pictogramelor ascunse.
 
 ## Meniu Start
 
-Afișează meniul Start original din Windows 10 independent de bara de activități. Dezactivarea sau închiderea
-restabilește modul anterior. Necesită Windows 11 x64.
+Afișează un meniu Start cu dale în stilul Windows 10. Funcționează cu ambele aspecte ale barei de activități.
+Dezactivarea sau închiderea restabilește modul anterior. Necesită Windows 11 x64.
 
-În meniul Start compact, „Dezactivează derularea lină” oprește derularea lină cu rotița mouse-ului; lăsați
-caseta debifată pentru a păstra derularea inițială.
+### Dezactivează derularea lină
+
+Rotița mouse-ului derulează meniul în pași, fără animație.
 
 ### Afișează întotdeauna barele de defilare
 
-Activat implicit. În Start compact, barele necesare rămân vizibile fără a trece indicatorul peste ele.
-Dezactivați pentru a urma setarea Windows. Aplicarea modificării reîncarcă Start.
+În Start compact, barele necesare rămân vizibile fără a trece indicatorul peste ele. Dezactivați pentru a urma
+setarea Windows.
 
 ### Oferă întotdeauna deschiderea locației fișierului
 
-Adaugă în meniul unei aplicații o comandă pentru a deschide locația fișierului său.
+Adaugă comanda în meniul contextual al aplicației dacă Pilox îi poate găsi fișierul sau folderul.
 
 ### Pictograma Setări
 
-Activată implicit. Afișează butonul Setări original în coloana din stânga a meniului Start compact. Deschide
-aceleași Setări Windows ca Win+I.
+Afișează butonul Setări original în coloana din stânga a meniului Start compact. Deschide aceleași Setări
+Windows ca Win+I.
 
 ## Explorator
 
 ### Meniuri contextuale imersive din Windows 10
 
-Folosește meniuri contextuale în stil Windows 10 pentru fișiere și foldere.
+Folosește meniuri contextuale în stil Windows 10 pentru fișiere și foldere. Necesită Windows 11 x64.
 
 ### Ascunde fișierele și folderele care încep cu punct
 
-Numele care încep cu punct (precum .git) sunt raportate ca ascunse în listele de directoare. Atributele de pe
-disc nu se schimbă. Alegerea se salvează și este inițial activată. Reîmprospătați folderul după schimbare;
-afișarea fișierelor ascunse dezvăluie în continuare aceste elemente.
+Ascunde în Explorator elementele ale căror nume încep cu punct, de exemplu .git. Reîmprospătați folderul după
+ce schimbați această setare. Activați afișarea elementelor ascunse pentru a le vedea.
 
 ### Ascunde titlul și pictograma Explorer
 
@@ -140,14 +110,13 @@ Ascunde titlul și pictograma din barele de titlu ale ferestrelor de foldere din
 
 ### Limba aplicației
 
-Pilox oferă 36 de variante lingvistice. Alegeți limba din setări. Limba se schimbă imediat ce aplicați
-setările, iar alegerea se păstrează pentru pornirile ulterioare. Inițial se folosește limba interfeței Windows
-sau engleza americană. Ajutorul integrat funcționează fără internet.
+Alegeți limba din setări. Limba se schimbă imediat ce aplicați setările, iar alegerea se păstrează pentru
+pornirile ulterioare. Inițial se folosește limba interfeței Windows sau engleza americană.
 
 ### Salvează setările în XML
 
 Când această opțiune este activată, setările și pozițiile ferestrelor sunt salvate în
-%AppData%\FortSoft\Pilox\settings.xml. În caz contrar, sunt salvate în registrul Windows.
+`%AppData%\FortSoft\Pilox\settings.xml`.
 
 ### Import XML… / Export XML…
 
@@ -161,12 +130,11 @@ pornirea automată.
 
 ### Avertizează despre modificările nesalvate
 
-La închiderea setărilor cu modificări nesalvate se solicită salvarea acestora. Avertismentul este activat
-implicit și poate fi dezactivat în fila General.
+La închiderea setărilor cu modificări nesalvate se solicită salvarea acestora.
 
 ## Ajutor
 
-F1 — Ajutor.
+Apăsați F1 în Setări pentru a deschide ajutorul.
 
 În Ajutor și Despre, Ctrl+F deschide căutarea, F3 și Shift+F3 găsesc potrivirea următoare și anterioară, iar
 Ctrl+P deschide imprimarea. Închiderea acestor formulare nu închide Pilox.
@@ -174,18 +142,10 @@ Ctrl+P deschide imprimarea. Închiderea acestor formulare nu închide Pilox.
 Caută în textul ferestrei curente Ajutor sau Despre. Puteți distinge majusculele de minuscule, căuta cuvinte
 întregi, limita potrivirile la începutul sau sfârșitul liniei, folosi expresii regulate și căuta înapoi.
 
-Căutarea reține până la 30 de expresii și opțiunile lor de căutare pentru sesiunea curentă.
-
 ## Compatibilitate
 
 Pilox este destinat sistemelor Windows 8, Windows Server 2012 și versiunilor ulterioare. Unele funcții
 necesită Windows 11 x64. Opțiunile neaplicabile sistemului sunt estompate și indisponibile.
-
-Windows 8 / 8.1 / 10; Windows Server 2012 / 2012 R2 — opțiuni indisponibile: Colțuri drepte ale ferestrelor;
-Bară de activități; Meniu Start; Alt+Tab în stilul Windows 10; Meniuri contextuale imersive din Windows 10.
-Opțiuni disponibile: Ascunde fișierele și folderele care încep cu punct; Sistem; Bare de titlu fără temă;
-Titluri Windows Basic; Titluri Windows Standard; Titluri Windows Classic; Ascunde titlul și pictograma
-Explorer.
 
 ## Compilare
 

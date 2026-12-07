@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.0.0
+ * Last modified for version 1.2.2.0
  */
 
 #include "WindowHeader.h"
@@ -686,7 +686,12 @@ void WindowHeader::Paint(HDC target) const {
             return;
         }
     }
-    HDC dc = target == nullptr ? GetWindowDC(window) : target;
+    HDC dc;
+    if (target == nullptr) {
+        dc = GetWindowDC(window);
+    } else {
+        dc = target;
+    }
     if (dc == nullptr) {
         return;
     }
@@ -771,8 +776,7 @@ void WindowHeader::Paint(HDC target) const {
                 static_cast<COLOR16>(GetGValue(left) << 8),
                 static_cast<COLOR16>(GetBValue(left) << 8),
                 0
-            },
-            {
+            }, {
                 captionBounds.right,
                 captionBounds.bottom,
                 static_cast<COLOR16>(GetRValue(right) << 8),
@@ -889,7 +893,11 @@ LRESULT WindowHeader::HitTest(POINT point) const {
                 return HTBOTTOM;
             }
         }
-        return left ? HTLEFT : HTRIGHT;
+        if (left) {
+            return HTLEFT;
+        } else {
+            return HTRIGHT;
+        }
     }
     for (int index = 0; index < 3; ++index) {
         if (PtInRect(&layout.buttons[index], local)) {

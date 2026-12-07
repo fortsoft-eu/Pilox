@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.0.0
+ * Last modified for version 1.2.2.0
  */
 
 #include "SettingsStorage.h"
@@ -778,7 +778,7 @@ static void InitializeAppearance(const AppearanceSettings& requested) {
         shellError = visualStylesController.SetExplorerMenus(controllerWindow, settings.classicExplorer);
     }
     if (settings.compactStart) {
-        startError = startMenuController.SetEnabled(true);
+        startError = startMenuController.SetEnabled(true, automaticStartup);
     } else {
         startError = startMenuController.Recover();
     }
@@ -858,7 +858,7 @@ static bool IsAppearanceCommandSupported(WPARAM command) {
 /// Refreshes feature controllers, reports a newly observed failure and updates the tray icon.
 static void RefreshAppearance(UINT message) {
     HRESULT previousError = GetOperationError();
-    startError = startMenuController.Refresh();
+    startError = startMenuController.Refresh(message == WM_TIMER);
     switcherError = windowSwitcherController.Refresh();
     if (message == WM_TIMER) {
         explorerError = explorerAppearanceController.GetLastError();

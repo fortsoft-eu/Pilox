@@ -28,32 +28,20 @@ kontekstiniai meniu; Slėpti tašku prasidedančius failus ir aplankus. Langų i
 
 ## Parametrai
 
-- **Langai:** Windows 10 stiliaus Alt+Tab; Statūs langų kampai; Langų išvaizda.
-- **Užduočių juosta:** Kompaktiška užduočių juosta; Naudoti retro stiliaus garsumo valdiklį; Animuoti paslėptų
-  piktogramų rodyklę.
-- **Pradžios meniu:** Kompaktiškas meniu Pradėti; Išjungti sklandų slinkimą; Visada rodyti slinkties juostas;
-  Visada siūlyti atverti failo vietą; Parametrų piktograma.
-- **Failų naršyklė:** Įtraukieji Windows 10 kontekstiniai meniu; Slėpti tašku prasidedančius failus ir
-  aplankus; Slėpti naršyklės pavadinimą ir piktogramą.
-- **Bendrosios:** Programos kalba; Įrašyti parametrus XML formatu; Paleisti kartu su Windows; Įspėti apie
-  neįrašytus pakeitimus; Importuoti XML…; Eksportuoti XML…
-
 **Įrašyti:** Išsaugo ir pritaiko nuostatas bei užveria langą.
 
 **Atšaukti:** Užveria nuostatas. Jei rodoma užklausa, galite išsaugoti arba atmesti pakeitimus.
 
 **Taikyti:** Išsaugo ir pritaiko nuostatas bei palieka langą atvertą.
 
-Pritaikymo klaidos neištrina išsaugotų pasirinkimų.
-
-Pasirinktas skirtukas ir langų būsena įrašomi pasirinktoje saugykloje. Pelės ratukas virš netelpančių skirtukų
-antraščių jas slenka nekeisdamas pasirinkto skirtuko.
+Pelės ratukas virš netelpančių skirtukų antraščių jas slenka nekeisdamas pasirinkto skirtuko.
 
 ## Langai
 
 ### Windows 10 stiliaus Alt+Tab
 
-Nepriklausomas Alt+Tab langų perjungiklis su peržiūromis. Išjungus atkuriamas ankstesnis perjungiklis.
+Paspauskite Alt+Tab, kad perjungtumėte langus su peržiūromis. Išjungus atkuriamas ankstesnis perjungiklis.
+Reikia Windows 11 x64.
 
 ### Statūs langų kampai
 
@@ -61,31 +49,15 @@ Pakeičia užapvalintus langų kampus stačiais.
 
 ### Langų išvaizda
 
-1. Sistemos
-2. Antraštės be temos
-3. Windows Basic antraštės
-4. Windows Standard antraštės
-5. Windows Classic antraštės
-
-„Sistemos“ atkuria sistemos rėmelį. „Windows Basic antraštės“, „Windows Standard antraštės“ ir „Windows
-Classic antraštės“ keičia tik pavadinimų juostas ir rėmelius, bet ne langų vidinius valdiklius.
-
-### Windows Basic antraštės
-
-Windows Basic praleidžia konsolės langus (PowerShell ir Komandų eilutę), Windows Terminal, UWP/WinUI langus ir
-langus be įprastos antraštės. Failų naršyklės aplankų langai lieka neįtraukti.
-
-### Antraštės be temos
-
-Keičia tik antraščių juostas ir langų rėmelius. Vidiniai valdikliai lieka nepakeisti.
+„Sistemos“ atkuria sistemos rėmelį. Kitos parinktys keičia palaikomų langų pavadinimo juostas ir rėmelius.
+Failų naršyklės aplankų langai ir konsolės langai išlaiko įprastą išvaizdą.
 
 ## Užduočių juosta
 
 Padaro „Windows 11“ užduočių juostą kompaktiškesnę. Išjungus ar užvėrus atkuriamas pradinis išdėstymas. Reikia
 Windows 11 x64.
 
-Pirmą kartą naudojant gali prireikti atsisiųsti failų iš interneto. Paleidus rankiniu būdu rodoma atsisiuntimo
-eiga ir numatomas likęs laikas. Automatiškai paleidžiant kartu su Windows langas nerodomas.
+Pirmą kartą naudojant gali prireikti atsisiųsti failų iš interneto.
 
 ### Naudoti retro stiliaus garsumo valdiklį
 
@@ -98,38 +70,37 @@ Išjungus paslėptų piktogramų rodyklė lieka nejudanti.
 
 ## Pradžios meniu
 
-Rodo originalų Windows 10 meniu Pradėti nepriklausomai nuo užduočių juostos. Išjungus arba uždarius atkuriamas
-ankstesnis režimas. Reikia Windows 11 x64.
+Rodo „Windows 10“ stiliaus Pradžios meniu su plytelėmis. Jis veikia su abiem užduočių juostos išdėstymais.
+Išjungus arba uždarius atkuriamas ankstesnis režimas. Reikia Windows 11 x64.
 
-Kompaktiškame meniu Pradėti parinktis „Išjungti sklandų slinkimą“ išjungia sklandų slinkimą pelės ratuku;
-palikite ją nepažymėtą, kad išsaugotumėte pradinį slinkimą.
+### Išjungti sklandų slinkimą
+
+Pelės ratukas slenka meniu žingsniais, be animacijos.
 
 ### Visada rodyti slinkties juostas
 
-Įjungta pagal numatytąją nuostatą. Kompaktiškame pradžios meniu reikalingos slinkties juostos matomos
-neužvedus žymiklio. Išjunkite, kad būtų taikoma Windows nuostata. Pritaikius pakeitimą pradžios meniu
-įkeliamas iš naujo.
+Kompaktiškame pradžios meniu reikalingos slinkties juostos matomos neužvedus žymiklio. Išjunkite, kad būtų
+taikoma Windows nuostata.
 
 ### Visada siūlyti atverti failo vietą
 
-Į programos meniu įtraukia komandą jos failo vietai atverti.
+Įtraukia komandą į programos kontekstinį meniu, jei „Pilox“ randa jos failą arba aplanką.
 
 ### Parametrų piktograma
 
-Įjungta pagal numatytąją nuostatą. Rodo originalų parametrų mygtuką kompaktiško pradžios meniu kairiajame
-stulpelyje. Jis atveria tuos pačius Windows parametrus kaip Win+I.
+Rodo originalų parametrų mygtuką kompaktiško pradžios meniu kairiajame stulpelyje. Jis atveria tuos pačius
+Windows parametrus kaip Win+I.
 
 ## Failų naršyklė
 
 ### Įtraukieji Windows 10 kontekstiniai meniu
 
-Failams ir aplankams naudoja Windows 10 stiliaus kontekstinius meniu.
+Failams ir aplankams naudoja Windows 10 stiliaus kontekstinius meniu. Reikia Windows 11 x64.
 
 ### Slėpti tašku prasidedančius failus ir aplankus
 
-Tašku prasidedantys vardai (pvz., .git) katalogų sąrašuose pateikiami kaip paslėpti. Atributai diske
-nekeičiami. Pasirinkimas išsaugomas ir iš pradžių yra įjungtas. Pakeitę atnaujinkite aplanką; įjungus paslėptų
-failų rodymą šie elementai vėl matomi.
+Failų naršyklėje paslepia elementus, kurių pavadinimas prasideda tašku, pavyzdžiui, .git. Pakeitę nuostatą
+atnaujinkite aplanko rodinį. Norėdami matyti šiuos elementus, įjunkite paslėptų elementų rodymą.
 
 ### Slėpti naršyklės pavadinimą ir piktogramą
 
@@ -139,14 +110,12 @@ Paslepia pavadinimą ir piktogramą Failų naršyklės aplankų langų pavadinim
 
 ### Programos kalba
 
-Pilox siūlo 36 kalbos variantus. Kalbą pasirinkite nuostatose. Pritaikius nuostatas kalba iškart pasikeičia, o
-pasirinkimas išsaugomas kitiems paleidimams. Iš pradžių naudojama Windows sąsajos kalba arba JAV anglų kalba.
-Įtaisytasis žinynas veikia be interneto.
+Kalbą pasirinkite nuostatose. Pritaikius nuostatas kalba iškart pasikeičia, o pasirinkimas išsaugomas kitiems
+paleidimams. Iš pradžių naudojama Windows sąsajos kalba arba JAV anglų kalba.
 
 ### Įrašyti parametrus XML formatu
 
-Įjungus šią parinktį, parametrai ir langų padėtys įrašomi į %AppData%\FortSoft\Pilox\settings.xml. Kitu atveju
-jie įrašomi į „Windows“ registrą.
+Įjungus šią parinktį, parametrai ir langų padėtys įrašomi į `%AppData%\FortSoft\Pilox\settings.xml`.
 
 ### Importuoti XML… / Eksportuoti XML…
 
@@ -160,12 +129,11 @@ automatinį paleidimą.
 
 ### Įspėti apie neįrašytus pakeitimus
 
-Uždarant nuostatas su neįrašytais pakeitimais klausiama, ar juos įrašyti. Šis įspėjimas įjungtas pagal
-numatytuosius nustatymus ir gali būti išjungtas skirtuke Bendrosios.
+Uždarant nuostatas su neįrašytais pakeitimais klausiama, ar juos įrašyti.
 
 ## Žinynas
 
-F1 — Žinynas.
+Parametrų lange paspauskite F1, kad atvertumėte žinyną.
 
 Žinyno ir informacijos apie programą languose Ctrl+F atveria paiešką, F3 ir Shift+F3 randa kitą ir ankstesnę
 atitiktį, o Ctrl+P atveria spausdinimą. Uždarius šiuos langus, Pilox veikia toliau.
@@ -174,17 +142,10 @@ Ieško teksto dabartiniame Žinyno arba informacijos apie programą lange. Galim
 raides, ieškoti ištisų žodžių, apriboti atitiktis eilutės pradžia ar pabaiga, naudoti reguliariąsias išraiškas
 ir ieškoti atgal.
 
-Paieška dabartinio seanso metu įsimena iki 30 išraiškų ir jų paieškos parinkčių.
-
 ## Suderinamumas
 
 „Pilox“ skirtas „Windows 8“, „Windows Server 2012“ ir naujesnėms versijoms. Kai kurioms funkcijoms reikia
 „Windows 11 x64“. Sistemai netinkamos parinktys yra papilkintos ir nepasiekiamos.
-
-Windows 8 / 8.1 / 10; Windows Server 2012 / 2012 R2 — neprieinamos parinktys: Statūs langų kampai; Užduočių
-juosta; Pradžios meniu; Windows 10 stiliaus Alt+Tab; Įtraukieji Windows 10 kontekstiniai meniu. Prieinamos
-parinktys: Slėpti tašku prasidedančius failus ir aplankus; Sistemos; Antraštės be temos; Windows Basic
-antraštės; Windows Standard antraštės; Windows Classic antraštės; Slėpti naršyklės pavadinimą ir piktogramą.
 
 ## Kompiliavimas
 

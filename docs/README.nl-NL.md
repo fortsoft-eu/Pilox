@@ -28,16 +28,6 @@ mappen die met een punt beginnen verbergen. Vensterweergave: Systeemstandaard.
 
 ## Instellingen
 
-- **Vensters:** Alt+Tab in Windows 10-stijl; Rechte vensterhoeken; Vensterweergave.
-- **Taakbalk:** Compacte taakbalk; De volumeregeling in retrostijl gebruiken; Pijl voor verborgen pictogrammen
-  animeren.
-- **Startmenu:** Compact startmenu; Vloeiend scrollen uitschakelen; Schuifbalken altijd weergeven; Altijd
-  aanbieden om de bestandslocatie te openen; Pictogram Instellingen.
-- **Verkenner:** Immersieve contextmenu’s van Windows 10; Bestanden en mappen die met een punt beginnen
-  verbergen; Titel en pictogram van Verkenner verbergen.
-- **Algemeen:** Taal van toepassing; Instellingen opslaan in XML; Starten met Windows; Waarschuwen voor
-  niet-opgeslagen wijzigingen; XML importeren…; XML exporteren…
-
 **Opslaan:** Slaat de instellingen op, past ze toe en sluit het venster.
 
 **Annuleren:** Sluit de instellingen. Als er een vraag verschijnt, kunt u de openstaande wijzigingen opslaan
@@ -45,16 +35,15 @@ of verwerpen.
 
 **Toepassen:** Slaat de instellingen op, past ze toe en houdt het venster open.
 
-Fouten bij het toepassen verwijderen geen opgeslagen keuzes.
-
-Het geselecteerde tabblad en de vensterstatus worden in de gekozen opslag bewaard. Het muiswiel boven
-tabbladkoppen die niet passen, verschuift de koppen zonder het geselecteerde tabblad te wijzigen.
+Het muiswiel boven tabbladkoppen die niet passen, verschuift de koppen zonder het geselecteerde tabblad te
+wijzigen.
 
 ## Vensters
 
 ### Alt+Tab in Windows 10-stijl
 
-Onafhankelijke Alt+Tab-vensterwisselaar met voorbeelden. Uitschakelen herstelt de vorige vensterwisselaar.
+Druk op Alt+Tab om tussen vensters te wisselen en hun miniaturen te zien. Uitschakelen herstelt de vorige
+vensterwisselaar. Vereist Windows 11 x64.
 
 ### Rechte vensterhoeken
 
@@ -62,32 +51,15 @@ Vervangt afgeronde vensterhoeken door rechte hoeken.
 
 ### Vensterweergave
 
-1. Systeemstandaard
-2. Titelbalken zonder thema
-3. Windows Basic-titelbalken
-4. Windows Standard-titelbalken
-5. Windows Classic-titelbalken
-
-Systeemstandaard herstelt het systeemkader. Windows Basic-titelbalken, Windows Standard-titelbalken en Windows
-Classic-titelbalken wijzigen alleen titelbalken en kaders, niet de besturingselementen in de vensters.
-
-### Windows Basic-titelbalken
-
-Windows Basic slaat consolevensters (PowerShell en Opdrachtprompt), Windows Terminal, UWP/WinUI-vensters en
-vensters zonder standaardtitelbalk over. Mapvensters van Verkenner blijven uitgesloten.
-
-### Titelbalken zonder thema
-
-Wijzigt alleen titelbalken en vensterranden. De besturingselementen in de vensters blijven ongewijzigd.
+Systeemstandaard herstelt het systeemkader. De overige opties wijzigen de titelbalken en randen van
+ondersteunde vensters. Mapvensters in Verkenner en consolevensters behouden hun gebruikelijke uiterlijk.
 
 ## Taakbalk
 
 Maakt de taakbalk van Windows 11 compacter. Uitschakelen of afsluiten herstelt de oorspronkelijke indeling.
 Vereist Windows 11 x64.
 
-Bij het eerste gebruik moeten mogelijk bestanden van internet worden gedownload. Na handmatig starten worden
-de voortgang en de geschatte resterende tijd getoond. Het venster blijft verborgen bij automatisch starten met
-Windows.
+Bij het eerste gebruik moeten mogelijk bestanden van internet worden gedownload.
 
 ### De volumeregeling in retrostijl gebruiken
 
@@ -100,37 +72,37 @@ Bij uitschakeling blijft het pijltje voor verborgen pictogrammen stilstaan.
 
 ## Startmenu
 
-Toont het oorspronkelijke startmenu van Windows 10 onafhankelijk van de taakbalk. Uitschakelen of afsluiten
-herstelt de vorige modus. Vereist Windows 11 x64.
+Toont een Startmenu met tegels in de stijl van Windows 10. Het werkt met beide taakbalkindelingen.
+Uitschakelen of afsluiten herstelt de vorige modus. Vereist Windows 11 x64.
 
-In het compacte startmenu schakelt “Vloeiend scrollen uitschakelen” vloeiend scrollen met het muiswiel uit;
-laat het vakje uitgevinkt voor het oorspronkelijke scrollgedrag.
+### Vloeiend scrollen uitschakelen
+
+Het muiswiel scrolt het menu in stappen zonder animatie.
 
 ### Schuifbalken altijd weergeven
 
-Standaard ingeschakeld. Benodigde schuifbalken blijven in Compact Start zichtbaar zonder de aanwijzer erboven
-te houden. Schakel uit om de Windows-instelling te volgen. Deze wijziging toepassen laadt Start opnieuw.
+Benodigde schuifbalken blijven in Compact Start zichtbaar zonder de aanwijzer erboven te houden. Schakel uit
+om de Windows-instelling te volgen.
 
 ### Altijd aanbieden om de bestandslocatie te openen
 
-Voegt een opdracht aan het menu van een app toe om de bestandslocatie te openen.
+Voegt de opdracht toe aan het snelmenu van een app als Pilox het bijbehorende bestand of de map kan vinden.
 
 ### Pictogram Instellingen
 
-Standaard ingeschakeld. Toont de oorspronkelijke knop Instellingen in de linkerkolom van Compact Start. De
-knop opent dezelfde Windows-instellingen als Win+I.
+Toont de oorspronkelijke knop Instellingen in de linkerkolom van Compact Start. De knop opent dezelfde
+Windows-instellingen als Win+I.
 
 ## Verkenner
 
 ### Immersieve contextmenu’s van Windows 10
 
-Gebruikt contextmenu’s in Windows 10-stijl voor bestanden en mappen.
+Gebruikt contextmenu’s in Windows 10-stijl voor bestanden en mappen. Vereist Windows 11 x64.
 
 ### Bestanden en mappen die met een punt beginnen verbergen
 
-Namen die met een punt beginnen (zoals .git) worden in mappenlijsten als verborgen gemeld. Kenmerken op schijf
-blijven ongewijzigd. De keuze wordt opgeslagen en is aanvankelijk ingeschakeld. Vernieuw de map na het
-wijzigen; verborgen bestanden weergeven maakt deze items nog steeds zichtbaar.
+Verbergt in Verkenner items waarvan de naam met een punt begint, zoals .git. Vernieuw de map nadat je deze
+instelling hebt gewijzigd. Schakel de weergave van verborgen items in om ze te zien.
 
 ### Titel en pictogram van Verkenner verbergen
 
@@ -140,14 +112,14 @@ Verbergt de titel en het pictogram in de titelbalken van mapvensters van Verkenn
 
 ### Taal van toepassing
 
-Pilox biedt 36 taalvarianten. Kies de taal in de instellingen. De taal verandert zodra u de instellingen
-toepast en de keuze blijft bewaard voor volgende starts. Aanvankelijk wordt de taal van de Windows-interface
-gebruikt, met Amerikaans Engels als alternatief. De ingebouwde help werkt offline.
+Kies de taal in de instellingen. De taal verandert zodra u de instellingen toepast en de keuze blijft bewaard
+voor volgende starts. Aanvankelijk wordt de taal van de Windows-interface gebruikt, met Amerikaans Engels als
+alternatief.
 
 ### Instellingen opslaan in XML
 
 Als deze optie is ingeschakeld, worden instellingen en vensterposities opgeslagen in
-%AppData%\FortSoft\Pilox\settings.xml. Anders worden ze opgeslagen in het Windows-register.
+`%AppData%\FortSoft\Pilox\settings.xml`.
 
 ### XML importeren… / XML exporteren…
 
@@ -161,12 +133,11 @@ het programma naar een andere map hebt verplaatst.
 
 ### Waarschuwen voor niet-opgeslagen wijzigingen
 
-Bij het sluiten van Instellingen met niet-opgeslagen wijzigingen wordt gevraagd of u deze wilt opslaan. Deze
-waarschuwing is standaard ingeschakeld en kan worden uitgezet op het tabblad Algemeen.
+Bij het sluiten van Instellingen met niet-opgeslagen wijzigingen wordt gevraagd of u deze wilt opslaan.
 
 ## Help
 
-F1 — Help.
+Druk in Instellingen op F1 om Help te openen.
 
 In Help en Over opent Ctrl+F de zoekfunctie, zoeken F3 en Shift+F3 de volgende en vorige overeenkomst en opent
 Ctrl+P het afdrukken. Na het sluiten van deze formulieren blijft Pilox actief.
@@ -175,18 +146,10 @@ Doorzoekt de tekst in het huidige Help- of Over-venster. U kunt hoofdletters ond
 zoeken, overeenkomsten tot het begin of einde van een regel beperken, reguliere expressies gebruiken en
 achteruit zoeken.
 
-Zoeken onthoudt maximaal 30 expressies en hun zoekopties voor de huidige sessie.
-
 ## Compatibiliteit
 
 Pilox is bedoeld voor Windows 8, Windows Server 2012 en nieuwer. Sommige functies vereisen Windows 11 x64.
 Opties die niet van toepassing zijn op het systeem, zijn grijs en niet beschikbaar.
-
-Windows 8 / 8.1 / 10; Windows Server 2012 / 2012 R2 — niet-beschikbare opties: Rechte vensterhoeken; Taakbalk;
-Startmenu; Alt+Tab in Windows 10-stijl; Immersieve contextmenu’s van Windows 10. Beschikbare opties: Bestanden
-en mappen die met een punt beginnen verbergen; Systeemstandaard; Titelbalken zonder thema; Windows
-Basic-titelbalken; Windows Standard-titelbalken; Windows Classic-titelbalken; Titel en pictogram van Verkenner
-verbergen.
 
 ## Bouwen
 
