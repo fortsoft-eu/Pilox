@@ -480,7 +480,7 @@ void SettingsForm::Initialize(HINSTANCE suppliedInstance, const wchar_t* registr
 void SettingsForm::LoadStoredWindow() {
     const wchar_t* registryPath = placement.GetRegistryPath();
     PersistWindowStateData saved;
-    HRESULT loaded = ReadWindowSettings(registryPath, L"Settings", saved);
+    HRESULT loaded = ReadWindowSettings(registryPath, L"SettingsForm", saved);
     if (loaded == S_OK) {
         placement.Load(saved);
     } else if (FAILED(loaded)) {
@@ -490,8 +490,8 @@ void SettingsForm::LoadStoredWindow() {
     if (registryPath && *registryPath) {
         DWORD selected = 0;
         DWORD size = sizeof(selected);
-        LSTATUS result = ReadSettingsValue(HKEY_CURRENT_USER, registryPath, L"SettingsTab", RRF_RT_REG_DWORD,
-            nullptr, &selected, &size);
+        LSTATUS result = ReadSettingsValue(HKEY_CURRENT_USER, registryPath, L"SettingsFormTab",
+            RRF_RT_REG_DWORD, nullptr, &selected, &size);
         if (result == ERROR_SUCCESS && size == sizeof(selected) && selected < ARRAYSIZE(SettingsPages)) {
             selectedPage = static_cast<int>(selected);
         } else if (result != ERROR_SUCCESS
@@ -541,7 +541,7 @@ HRESULT SettingsForm::Show() {
     if (!created) {
         return HRESULT_FROM_WIN32(error ? error : ERROR_INVALID_WINDOW_HANDLE);
     }
-    if (!placement.Attach(window, "Settings")) {
+    if (!placement.Attach(window, "SettingsForm")) {
         HRESULT result = HRESULT_FROM_WIN32(placement.GetErrorCode());
         Close();
         return result;
@@ -976,13 +976,14 @@ HRESULT SettingsForm::Apply() {
         OutputDebugStringW(L"Pilox could not save the language selected in Settings.\n");
         return result;
     }
-    result = WriteWindowSettings(placement.GetRegistryPath(), L"Settings", placement.Save(), false, false);
+    const wchar_t* registryPath = placement.GetRegistryPath();
+    result = WriteWindowSettings(registryPath, L"SettingsForm", placement.Save(), false, false);
     if (FAILED(result)) {
         return result;
     }
-    if (*placement.GetRegistryPath()) {
+    if (*registryPath) {
         DWORD selectedTab = static_cast<DWORD>(selectedPage);
-        result = HRESULT_FROM_WIN32(WriteSettingsValue(placement.GetRegistryPath(), L"SettingsTab", REG_DWORD,
+        result = HRESULT_FROM_WIN32(WriteSettingsValue(registryPath, L"SettingsFormTab", REG_DWORD,
             &selectedTab, sizeof(selectedTab)));
         if (FAILED(result)) {
             return result;
@@ -1272,12 +1273,12 @@ HWND SettingsForm::GetWindow() const {
 void SettingsForm::OnDestroy() {
     const wchar_t* registryPath = placement.GetRegistryPath();
     if (*registryPath) {
-        HRESULT position = WriteWindowSettings(registryPath, L"Settings", placement.Save(), false, false);
+        HRESULT position = WriteWindowSettings(registryPath, L"SettingsForm", placement.Save(), false, false);
         if (FAILED(position)) {
             OutputDebugStringW(L"Pilox: Could not save the Settings window position.\r\n");
         }
         DWORD selected = static_cast<DWORD>(selectedPage);
-        LSTATUS result = WriteSettingsValue(registryPath, L"SettingsTab", REG_DWORD, &selected,
+        LSTATUS result = WriteSettingsValue(registryPath, L"SettingsFormTab", REG_DWORD, &selected,
             sizeof(selected));
         if (result != ERROR_SUCCESS) {
             wchar_t diagnostic[128] = {};

@@ -2310,9 +2310,10 @@ void SaveInformationWindowPositions(const AppSettings& settings) {
     if (!savePlacement || separateInformationProcess) {
         return;
     }
-    HRESULT help = WriteWindowSettings(informationRegistryPath.c_str(), L"Help", settings.helpWindowState);
-    HRESULT about = WriteWindowSettings(informationRegistryPath.c_str(), L"About", settings.aboutWindowState,
-        false, false);
+    HRESULT help = WriteWindowSettings(informationRegistryPath.c_str(), L"HelpForm",
+        settings.helpWindowState);
+    HRESULT about = WriteWindowSettings(informationRegistryPath.c_str(), L"AboutForm",
+        settings.aboutWindowState, false, false);
     if (FAILED(help) || FAILED(about)) {
         OutputDebugStringW(L"Pilox: Could not save the information-window positions.\r\n");
     }
@@ -2323,7 +2324,7 @@ static void SaveFindWindowState(PersistWindowState* sender, const PersistWindowS
         void* context) {
     UNREFERENCED_PARAMETER(arguments);
     UNREFERENCED_PARAMETER(context);
-    HRESULT result = WriteWindowSettings(informationRegistryPath.c_str(), L"FindWindow",
+    HRESULT result = WriteWindowSettings(informationRegistryPath.c_str(), L"FindForm",
         sender->GetState(), true, false);
     if (FAILED(result)) {
         OutputDebugStringW(L"Pilox: Could not save the Find window position.\r\n");
@@ -2344,7 +2345,7 @@ void PrepareInformationFindState(HWND window) {
     placement->SetSavingOptions(PersistWindowStateSavingOptions::None);
     placement->SetSavedHandler(SaveFindWindowState);
     PersistWindowStateData saved = placement->GetState();
-    HRESULT result = ReadWindowSettings(informationRegistryPath.c_str(), L"FindWindow", saved);
+    HRESULT result = ReadWindowSettings(informationRegistryPath.c_str(), L"FindForm", saved);
     if (result == S_OK) {
         placement->Load(saved);
     } else if (FAILED(result)) {
@@ -2393,8 +2394,8 @@ void InitializeInformationWindows(HINSTANCE instance, const wchar_t* registryPat
     informationRegistryPath = registryPath ? registryPath : L"";
     helpWindowState.SetSavingOptions(PersistWindowStateSavingOptions::None);
     aboutWindowState.SetSavingOptions(PersistWindowStateSavingOptions::None);
-    HRESULT help = ReadWindowSettings(registryPath, L"Help", informationSettings.helpWindowState);
-    HRESULT about = ReadWindowSettings(registryPath, L"About", informationSettings.aboutWindowState);
+    HRESULT help = ReadWindowSettings(registryPath, L"HelpForm", informationSettings.helpWindowState);
+    HRESULT about = ReadWindowSettings(registryPath, L"AboutForm", informationSettings.aboutWindowState);
     if (FAILED(help) || FAILED(about)) {
         OutputDebugStringW(L"Pilox: Could not load the information-window positions.\r\n");
     }

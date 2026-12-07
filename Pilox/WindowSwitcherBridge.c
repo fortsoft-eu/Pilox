@@ -21,24 +21,29 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.2.2.0
  */
 
 #include "SettingsStorage.h"
 #include "WindowSwitcherBridge.h"
 #include "SimpleWindowSwitcher/WindowSwitcher.h"
 
-/// Registry profile used by the window-switcher implementation.
-static const wchar_t ProfilePath[] = L"Software\\FortSoft\\Pilox\\WindowSwitcher";
+/// Application settings registry key.
+static const wchar_t SettingsPath[] = L"Software\\FortSoft\\Pilox";
 
 /// Desktop-raised state exposed to the window-switcher runtime.
 BOOL g_bIsDesktopRaised = FALSE;
 
-/// Reads a switcher-profile DWORD while retaining the supplied value when no stored value is available.
-static DWORD ReadProfileValue(const wchar_t* name, DWORD previous) {
-    DWORD bytes = sizeof(previous);
-    ReadSettingsValue(HKEY_CURRENT_USER, ProfilePath, name, RRF_RT_REG_DWORD, NULL, &previous, &bytes);
-    return previous;
+/// Reads a switcher setting or returns its default value when no valid DWORD is stored.
+static DWORD ReadProfileValue(const wchar_t* name, DWORD defaultValue) {
+    DWORD value = 0;
+    DWORD size = sizeof(value);
+    LSTATUS result = ReadSettingsValue(HKEY_CURRENT_USER, SettingsPath, name, RRF_RT_REG_DWORD,
+        NULL, &value, &size);
+    if (result == ERROR_SUCCESS && size == sizeof(value)) {
+        return value;
+    }
+    return defaultValue;
 }
 
 /// Applies the stored Pilox switcher profile to the initialized switcher runtime.

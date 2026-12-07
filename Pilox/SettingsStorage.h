@@ -121,7 +121,6 @@ extern "C" {
     HRESULT SetSettingsXml(BOOL enabled);
     HRESULT ExportSettingsXml(const wchar_t* path);
     HRESULT ImportSettingsXml(const wchar_t* path, BOOL useXml, void (*beforeApply)(void));
-    LSTATUS ImportSettingsTree(const wchar_t* source, const wchar_t* destination);
 
 #ifdef __cplusplus
 }

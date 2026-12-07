@@ -199,23 +199,9 @@ static void SelectSystemLanguage() {
     }
 }
 
-/// Maps supported registry paths to the corresponding settings-storage names.
-static bool SettingsPath(const wchar_t* path, std::wstring& relative) {
-    if (!path) {
-        return false;
-    }
-    if (_wcsicmp(path, RegistryPath) == 0) {
-        relative.clear();
-        return true;
-    }
-    const wchar_t* child = L"Software\\FortSoft\\Pilox\\WindowSwitcher";
-    size_t length = wcslen(child);
-    if (_wcsnicmp(path, child, length) == 0 && (!path[length] || path[length] == L'\\')) {
-        relative = path + wcslen(RegistryPath) + 1;
-        relative += L'\\';
-        return true;
-    }
-    return false;
+/// Checks whether a path names Pilox's settings key.
+static bool IsApplicationSettingsPath(const wchar_t* path) {
+    return path && _wcsicmp(path, RegistryPath) == 0;
 }
 
 /// Returns the automatic XML path, creating its application directory when requested.
@@ -240,10 +226,9 @@ static std::wstring AutomaticXmlSettingsPath(bool createDirectory) {
     return directory + L"\\settings.xml";
 }
 
-/// Checks whether the supported settings path currently uses the automatic XML file.
+/// Checks whether Pilox uses the automatic XML file for its settings.
 BOOL SettingsUseXml(const wchar_t* path) {
-    std::wstring relative;
-    if (!SettingsPath(path, relative)) {
+    if (!IsApplicationSettingsPath(path)) {
         return FALSE;
     }
     std::wstring xml = AutomaticXmlSettingsPath(false);
@@ -343,7 +328,7 @@ static bool DecodeSetting(StoredSetting& entry, const std::wstring& value) {
     return true;
 }
 
-/// Loads the serialized settings tree from XML and validates its entries.
+/// Loads settings from XML and validates their entries.
 static LSTATUS ReadXmlSettings(const std::wstring& path, std::vector<StoredSetting>& values) {
     WIN32_FILE_ATTRIBUTE_DATA attributes = {};
     if (!GetFileAttributesExW(path.c_str(), GetFileExInfoStandard, &attributes)) {
@@ -402,6 +387,9 @@ static LSTATUS ReadXmlSettings(const std::wstring& path, std::vector<StoredSetti
                         || !DecodeSetting(entry, value)) {
                     result = E_INVALIDARG;
                     break;
+                }
+                if (entry.name.find(L'\\') != std::wstring::npos) {
+                    continue;
                 }
                 for (const StoredSetting& previous : values) {
                     if (_wcsicmp(previous.name.c_str(), entry.name.c_str()) == 0) {
@@ -490,7 +478,7 @@ static std::wstring EncodeSetting(const StoredSetting& entry) {
     return result;
 }
 
-/// Writes the typed settings tree to the selected XML file.
+/// Writes the typed settings to the selected XML file.
 static HRESULT WriteXmlSettings(const std::wstring& path, const std::vector<StoredSetting>& values) {
     std::wstring temporary = path + L".tmp";
     IStream* stream = nullptr;
@@ -567,11 +555,10 @@ static HRESULT WriteXmlSettings(const std::wstring& path, const std::vector<Stor
     return result;
 }
 
-/// Collects the supported settings values from the application's registry tree.
-static LSTATUS ReadRegistryTree(const std::wstring& path, const std::wstring& prefix,
-        std::vector<StoredSetting>& values) {
+/// Collects the values directly under the application's registry settings key.
+static LSTATUS ReadRegistrySettings(std::vector<StoredSetting>& values) {
     HKEY key = nullptr;
-    LSTATUS result = RegOpenKeyExW(HKEY_CURRENT_USER, path.c_str(), 0, KEY_READ, &key);
+    LSTATUS result = RegOpenKeyExW(HKEY_CURRENT_USER, RegistryPath, 0, KEY_QUERY_VALUE, &key);
     if (result == ERROR_FILE_NOT_FOUND || result == ERROR_PATH_NOT_FOUND) {
         return ERROR_SUCCESS;
     }
@@ -579,21 +566,14 @@ static LSTATUS ReadRegistryTree(const std::wstring& path, const std::wstring& pr
         return result;
     }
     DWORD valueCount = 0;
-    DWORD keyCount = 0;
     DWORD maximumName = 0;
     DWORD maximumData = 0;
-    result = RegQueryInfoKeyW(key, nullptr, nullptr, nullptr, &keyCount, nullptr, nullptr, &valueCount,
+    result = RegQueryInfoKeyW(key, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, &valueCount,
         &maximumName, &maximumData, nullptr, nullptr);
-    if (maximumData > MaximumSettingsBytes || valueCount > 65536 || keyCount > 1024) {
+    if (maximumData > MaximumSettingsBytes || valueCount > 65536) {
         result = ERROR_INVALID_DATA;
     }
     size_t totalSize = 0;
-    for (const StoredSetting& entry : values) {
-        totalSize += entry.data.size();
-    }
-    if (prefix.size() > 8192 || values.size() > 4096) {
-        result = ERROR_INVALID_DATA;
-    }
     std::vector<wchar_t> name(static_cast<size_t>(maximumName) + 1);
     for (DWORD index = 0; result == ERROR_SUCCESS && index < valueCount; ++index) {
         StoredSetting entry;
@@ -607,19 +587,9 @@ static LSTATUS ReadRegistryTree(const std::wstring& path, const std::wstring& pr
         }
         if (result == ERROR_SUCCESS) {
             totalSize += size;
-            entry.name = prefix + std::wstring(name.data(), length);
+            entry.name.assign(name.data(), length);
             entry.data.resize(size);
             values.push_back(entry);
-        }
-    }
-    for (DWORD index = 0; result == ERROR_SUCCESS && index < keyCount; ++index) {
-        wchar_t child[256] = {};
-        DWORD length = ARRAYSIZE(child);
-        result = RegEnumKeyExW(key, index, child, &length, nullptr, nullptr, nullptr, nullptr);
-        if (result == ERROR_SUCCESS) {
-            std::wstring childPath = path + L"\\" + child;
-            std::wstring childPrefix = prefix + child + L"\\";
-            result = ReadRegistryTree(childPath, childPrefix, values);
         }
     }
     RegCloseKey(key);
@@ -639,17 +609,10 @@ static LSTATUS WriteRegistryValue(const wchar_t* path, const wchar_t* name, DWOR
     return result;
 }
 
-/// Writes a collection of typed settings into the application's registry tree.
-static LSTATUS WriteRegistryTree(const std::vector<StoredSetting>& values) {
+/// Writes typed settings directly under the application's registry settings key.
+static LSTATUS WriteRegistrySettings(const std::vector<StoredSetting>& values) {
     for (const StoredSetting& entry : values) {
-        size_t separator = entry.name.find_last_of(L'\\');
-        std::wstring path = RegistryPath;
-        std::wstring name = entry.name;
-        if (separator != std::wstring::npos) {
-            path += L"\\" + entry.name.substr(0, separator);
-            name = entry.name.substr(separator + 1);
-        }
-        LSTATUS result = WriteRegistryValue(path.c_str(), name.c_str(), entry.type, entry.data.data(),
+        LSTATUS result = WriteRegistryValue(RegistryPath, entry.name.c_str(), entry.type, entry.data.data(),
             static_cast<DWORD>(entry.data.size()));
         if (result != ERROR_SUCCESS) {
             return result;
@@ -664,8 +627,7 @@ LSTATUS ReadSettingsValue(HKEY root, const wchar_t* path, const wchar_t* name, D
     if (!root) {
         return ERROR_INVALID_HANDLE;
     }
-    std::wstring relative;
-    if (root != HKEY_CURRENT_USER || !SettingsPath(path, relative)) {
+    if (root != HKEY_CURRENT_USER || !IsApplicationSettingsPath(path)) {
         return RegGetValueW(root, path, name, flags, type, data, size);
     }
     if (!name || !size) {
@@ -683,11 +645,10 @@ LSTATUS ReadSettingsValue(HKEY root, const wchar_t* path, const wchar_t* name, D
     }
     std::vector<StoredSetting> values;
     result = ReadXmlSettings(AutomaticXmlSettingsPath(false), values);
-    std::wstring wanted = relative + name;
     if (result == ERROR_SUCCESS) {
         result = ERROR_FILE_NOT_FOUND;
         for (const StoredSetting& entry : values) {
-            if (_wcsicmp(entry.name.c_str(), wanted.c_str()) != 0) {
+            if (_wcsicmp(entry.name.c_str(), name) != 0) {
                 continue;
             }
             DWORD allowed = flags & RRF_RT_ANY;
@@ -711,27 +672,23 @@ LSTATUS ReadSettingsValue(HKEY root, const wchar_t* path, const wchar_t* name, D
     return result;
 }
 
-/// Updates one typed value in the automatic XML settings tree.
-static LSTATUS UpdateXmlSetting(const wchar_t* path, const wchar_t* name, DWORD type, const void* data,
-        DWORD size) {
+/// Updates one typed value in the automatic XML settings file.
+static LSTATUS UpdateXmlSetting(const wchar_t* name, DWORD type, const void* data, DWORD size) {
     std::vector<StoredSetting> values;
     LSTATUS result = ReadXmlSettings(AutomaticXmlSettingsPath(false), values);
     if (result != ERROR_SUCCESS) {
         return result;
     }
-    std::wstring relative;
-    SettingsPath(path, relative);
-    std::wstring wanted = relative + name;
     StoredSetting* target = nullptr;
     for (StoredSetting& entry : values) {
-        if (_wcsicmp(entry.name.c_str(), wanted.c_str()) == 0) {
+        if (_wcsicmp(entry.name.c_str(), name) == 0) {
             target = &entry;
             break;
         }
     }
     if (!target) {
         StoredSetting entry;
-        entry.name = wanted;
+        entry.name = name;
         values.push_back(entry);
         target = &values.back();
     }
@@ -752,8 +709,7 @@ LSTATUS WriteSettingsValue(const wchar_t* path, const wchar_t* name, DWORD type,
     if (!path || !*path || !name || !data && size != 0 || size > MaximumSettingsBytes) {
         return ERROR_INVALID_PARAMETER;
     }
-    std::wstring relative;
-    if (!SettingsPath(path, relative)) {
+    if (!IsApplicationSettingsPath(path)) {
         return WriteRegistryValue(path, name, type, data, size);
     }
     HANDLE lock = INVALID_HANDLE_VALUE;
@@ -762,7 +718,7 @@ LSTATUS WriteSettingsValue(const wchar_t* path, const wchar_t* name, DWORD type,
         return result;
     }
     if (SettingsUseXml(path)) {
-        result = UpdateXmlSetting(path, name, type, data, size);
+        result = UpdateXmlSetting(name, type, data, size);
     } else {
         result = WriteRegistryValue(path, name, type, data, size);
     }
@@ -806,7 +762,7 @@ HRESULT SetSettingsXml(BOOL enabled) {
     if (currentXml != requestedXml) {
         std::vector<StoredSetting> values;
         if (enabled) {
-            result = ReadRegistryTree(RegistryPath, L"", values);
+            result = ReadRegistrySettings(values);
             std::wstring path = AutomaticXmlSettingsPath(true);
             if (result != ERROR_SUCCESS) {
                 saved = HRESULT_FROM_WIN32(result);
@@ -819,7 +775,7 @@ HRESULT SetSettingsXml(BOOL enabled) {
             std::wstring path = AutomaticXmlSettingsPath(false);
             result = ReadXmlSettings(path, values);
             if (result == ERROR_SUCCESS) {
-                result = WriteRegistryTree(values);
+                result = WriteRegistrySettings(values);
             }
             if (result == ERROR_SUCCESS && !DeleteFileW(path.c_str())) {
                 result = GetLastError();
@@ -837,86 +793,61 @@ HRESULT SetSettingsXml(BOOL enabled) {
     return saved;
 }
 
-/// Loads and validates the settings tree selected for import.
-LSTATUS ImportSettingsTree(const wchar_t* source, const wchar_t* destination) {
-    std::wstring relative;
-    if (!SettingsPath(destination, relative) || relative.empty()) {
-        return ERROR_INVALID_PARAMETER;
-    }
-    HANDLE lock = INVALID_HANDLE_VALUE;
-    LSTATUS result = LockSettings(lock);
-    if (result != ERROR_SUCCESS) {
-        return result;
-    }
-    std::vector<StoredSetting> values;
-    result = ReadXmlSettings(AutomaticXmlSettingsPath(false), values);
-    bool present = false;
-    for (const StoredSetting& value : values) {
-        present = present || value.name.compare(0, relative.size(), relative) == 0;
-    }
-    if (result == ERROR_SUCCESS && !present) {
-        result = ReadRegistryTree(source, relative, values);
-        if (result == ERROR_SUCCESS) {
-            StoredSetting marker;
-            marker.name = relative;
-            values.push_back(marker);
-        }
-        if (result == ERROR_SUCCESS) {
-            HRESULT saved = WriteXmlSettings(AutomaticXmlSettingsPath(false), values);
-            result = SUCCEEDED(saved) ? ERROR_SUCCESS : HRESULT_CODE(saved);
-        }
-    }
-    UnlockSettings(lock);
-    return result;
-}
-
 /// Checks whether a setting name belongs to the supported application preferences.
 static bool IsPreference(const std::wstring& name) {
     const wchar_t* names[] = {
         L"Options",
         L"Language",
         L"StartWithWindows",
-        L"SettingsTab",
-        L"SettingsX",
-        L"SettingsY",
-        L"HelpX",
-        L"HelpY",
-        L"Help.Size",
-        L"Help.State",
-        L"AboutX",
-        L"AboutY",
-        L"FindWindowX",
-        L"FindWindowY",
-        L"FindWindow.Size"
+        L"SettingsFormTab",
+        L"SettingsFormX",
+        L"SettingsFormY",
+        L"HelpFormX",
+        L"HelpFormY",
+        L"HelpFormSize",
+        L"HelpFormState",
+        L"AboutFormX",
+        L"AboutFormY",
+        L"FindFormX",
+        L"FindFormY",
+        L"FindFormSize",
+        L"AlwaysUseWindowTitleAndIcon",
+        L"ColorScheme",
+        L"CornerPreference",
+        L"IncludeWallpaper",
+        L"MasterPadding",
+        L"MaxAbsoluteHeight",
+        L"MaxAbsoluteWidth",
+        L"MaxHeight",
+        L"MaxWidth",
+        L"NoPerApplicationList",
+        L"PerMonitor",
+        L"PrimaryOnly",
+        L"RowHeight",
+        L"ScrollWheelBehavior",
+        L"ScrollWheelInvert",
+        L"ShowDelay",
+        L"SwitcherIsPerApplication",
+        L"Theme"
     };
     for (const wchar_t* candidate : names) {
         if (_wcsicmp(name.c_str(), candidate) == 0) {
             return true;
         }
     }
-    return _wcsnicmp(name.c_str(), L"WindowSwitcher\\", 15) == 0;
+    return false;
 }
 
 /// Validates the data type and value of a supported preference before import.
 static bool ValidPreference(const StoredSetting& value) {
-    const wchar_t* property = wcsrchr(value.name.c_str(), L'.');
-    bool size = property && _wcsicmp(property, L".Size") == 0;
-    if (size) {
+    const wchar_t* name = value.name.c_str();
+    if (_wcsicmp(name, L"HelpFormSize") == 0 || _wcsicmp(name, L"FindFormSize") == 0) {
         if (value.type != REG_BINARY || value.data.size() != sizeof(POINT)) {
             return false;
         }
         POINT point = {};
         CopyMemory(&point, value.data.data(), sizeof(point));
         return point.x >= 0 && point.x <= 100000 && point.y >= 0 && point.y <= 100000;
-    }
-    if (_wcsnicmp(value.name.c_str(), L"WindowSwitcher\\", 15) == 0) {
-        if (value.type == REG_DWORD) {
-            return value.data.size() == sizeof(DWORD);
-        }
-        if (value.type != REG_NONE || !value.data.empty()) {
-            return false;
-        }
-        return _wcsicmp(value.name.c_str(), L"WindowSwitcher\\") == 0;
     }
     if (value.type != REG_DWORD || value.data.size() != sizeof(DWORD)) {
         return false;
@@ -929,17 +860,15 @@ static bool ValidPreference(const StoredSetting& value) {
     if (_wcsicmp(value.name.c_str(), L"StartWithWindows") == 0) {
         return number <= 1;
     }
-    if (_wcsicmp(value.name.c_str(), L"SettingsTab") == 0) {
+    if (_wcsicmp(value.name.c_str(), L"SettingsFormTab") == 0) {
         return number < 5;
     }
-    if (property && _wcsicmp(property, L".State") == 0) {
+    if (_wcsicmp(name, L"HelpFormState") == 0) {
         return LOWORD(number) <= 2 && HIWORD(number) <= 3;
     }
-    if (!value.name.empty()
-        && (value.name.back() == L'X'
-            || value.name.back() == L'x'
-            || value.name.back() == L'Y'
-            || value.name.back() == L'y')) {
+    size_t length = value.name.size();
+    if (length >= 5
+            && (_wcsicmp(name + length - 5, L"FormX") == 0 || _wcsicmp(name + length - 5, L"FormY") == 0)) {
         int coordinate = static_cast<int>(number);
         return coordinate == CW_USEDEFAULT || coordinate >= -100000 && coordinate <= 100000;
     }
@@ -951,7 +880,7 @@ static LSTATUS ReadCurrentSettings(std::vector<StoredSetting>& values) {
     if (SettingsUseXml(RegistryPath)) {
         return ReadXmlSettings(AutomaticXmlSettingsPath(false), values);
     }
-    return ReadRegistryTree(RegistryPath, L"", values);
+    return ReadRegistrySettings(values);
 }
 
 /// Exports the current supported settings to a UTF-8 XML file with a byte-order mark.
@@ -1042,7 +971,7 @@ HRESULT ImportSettingsXml(const wchar_t* path, BOOL useXml, void (*beforeApply)(
             }
         }
     } else if (SUCCEEDED(result)) {
-        status = WriteRegistryTree(current);
+        status = WriteRegistrySettings(current);
         result = HRESULT_FROM_WIN32(status);
         if (SUCCEEDED(result)
                 && SettingsUseXml(RegistryPath)
@@ -1259,7 +1188,7 @@ HRESULT ReadWindowSettings(const wchar_t* path, const wchar_t* identity, Persist
     DWORD show = 0;
     DWORD bytes = 0;
     LSTATUS result = ERROR_SUCCESS;
-    name = std::wstring(identity) + L".Size";
+    name = std::wstring(identity) + L"Size";
     bytes = sizeof(size);
     result = ReadSettingsValue(HKEY_CURRENT_USER, path, name.c_str(), RRF_RT_REG_BINARY,
         nullptr, &size, &bytes);
@@ -1270,7 +1199,7 @@ HRESULT ReadWindowSettings(const wchar_t* path, const wchar_t* identity, Persist
     } else if (result != ERROR_FILE_NOT_FOUND && result != ERROR_PATH_NOT_FOUND) {
         return HRESULT_FROM_WIN32(result == ERROR_SUCCESS ? ERROR_INVALID_DATA : result);
     }
-    name = std::wstring(identity) + L".State";
+    name = std::wstring(identity) + L"State";
     bytes = sizeof(show);
     result = ReadSettingsValue(HKEY_CURRENT_USER, path, name.c_str(), RRF_RT_REG_DWORD,
         nullptr, &show, &bytes);
@@ -1316,11 +1245,11 @@ HRESULT WriteWindowSettings(const wchar_t* path, const wchar_t* identity, const 
         result = WriteSettingsValue(path, name.c_str(), REG_DWORD, &y, sizeof(y));
     }
     if (result == ERROR_SUCCESS && saveSize) {
-        name = std::wstring(identity) + L".Size";
+        name = std::wstring(identity) + L"Size";
         result = WriteSettingsValue(path, name.c_str(), REG_BINARY, &size, sizeof(size));
     }
     if (result == ERROR_SUCCESS && saveState) {
-        name = std::wstring(identity) + L".State";
+        name = std::wstring(identity) + L"State";
         result = WriteSettingsValue(path, name.c_str(), REG_DWORD, &show, sizeof(show));
     }
     return HRESULT_FROM_WIN32(result);

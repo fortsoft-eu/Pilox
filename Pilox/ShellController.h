@@ -209,7 +209,6 @@ private:
         DWORD threadId, DWORD time);
 };
 
-/// Window-switcher profile and Start-menu host preparation.
-HRESULT PrepareWindowSwitcherProfile();
+/// Start-menu host preparation.
 HRESULT PrepareStartMenuHost(bool waitForHook = true);
 HRESULT DismissStartMenuHost();

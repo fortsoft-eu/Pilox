@@ -42,7 +42,6 @@
 
 /// Window-switcher, Start-menu and Explorer registry and host names.
 constexpr wchar_t SwitcherClass[] = L"SimpleWindowSwitcher_{BEA057BB-66C7-4758-A610-FAE6013E9F98}";
-constexpr wchar_t ProfilePath[] = L"Software\\FortSoft\\Pilox\\WindowSwitcher";
 constexpr wchar_t StartSettingsPath[] = L"Software\\FortSoft\\Pilox";
 constexpr ULONGLONG StartLogonTimeout = 60000;
 constexpr wchar_t StartHostName[] = L"StartMenuExperienceHost.exe";
@@ -702,10 +701,7 @@ HRESULT WindowSwitcherController::SetEnabled(bool value) {
     if (FindWindowW(SwitcherClass, nullptr)) {
         return HRESULT_FROM_WIN32(ERROR_HOTKEY_ALREADY_REGISTERED);
     }
-    HRESULT result = PrepareWindowSwitcherProfile();
-    if (SUCCEEDED(result)) {
-        result = Start();
-    }
+    HRESULT result = Start();
     if (FAILED(result)) {
         HRESULT restored = Stop();
         if (FAILED(restored)) {
@@ -750,42 +746,6 @@ HRESULT WindowSwitcherController::Refresh() {
 /// Returns whether the switcher is currently requested.
 bool WindowSwitcherController::IsEnabled() const {
     return enabled;
-}
-
-/// Prepares the persisted profile used by the bundled switcher runtime.
-HRESULT PrepareWindowSwitcherProfile() {
-    if (SettingsUseXml(ProfilePath)) {
-        return HRESULT_FROM_WIN32(ImportSettingsTree(L"Software\\ExplorerPatcher\\sws", ProfilePath));
-    }
-    HKEY target = nullptr;
-    DWORD disposition = 0;
-    LSTATUS result = RegCreateKeyExW(HKEY_CURRENT_USER, ProfilePath, 0, nullptr, 0, KEY_ALL_ACCESS,
-        nullptr, &target, &disposition);
-    if (result != ERROR_SUCCESS) {
-        return HRESULT_FROM_WIN32(result);
-    }
-    if (disposition == REG_CREATED_NEW_KEY) {
-        HKEY source = nullptr;
-        result = RegOpenKeyExW(HKEY_CURRENT_USER, L"Software\\ExplorerPatcher\\sws",
-            0, KEY_READ | KEY_WOW64_64KEY, &source);
-        if (result == ERROR_SUCCESS) {
-            result = RegCopyTreeW(source, nullptr, target);
-            RegCloseKey(source);
-        } else if (result == ERROR_FILE_NOT_FOUND) {
-            result = ERROR_SUCCESS;
-        }
-    }
-    RegCloseKey(target);
-    if (result != ERROR_SUCCESS && disposition == REG_CREATED_NEW_KEY) {
-        LSTATUS removed = RegDeleteTreeW(HKEY_CURRENT_USER, ProfilePath);
-        if (removed != ERROR_SUCCESS) {
-            wchar_t message[128]{};
-            swprintf_s(message, L"Pilox switcher profile rollback failed: %ld (original failure %ld).\n",
-                removed, result);
-            OutputDebugStringW(message);
-        }
-    }
-    return HRESULT_FROM_WIN32(result);
 }
 
 /// Stores one typed value used by Start-menu integration.

@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.2.2.0
  */
 
 #define NOMINMAX
@@ -305,7 +305,7 @@ bool HelpForm::Initialize() {
     const PersistWindowStateData& saved = placement->GetState();
     bool defaultPosition = saved.x == CW_USEDEFAULT || saved.y == CW_USEDEFAULT;
     if (defaultPosition && !PositionInformationWindowByWindowsDefault(window)
-            || !placement->Attach(window, "Help")) {
+            || !placement->Attach(window, "HelpForm")) {
         return false;
     }
     Layout();
