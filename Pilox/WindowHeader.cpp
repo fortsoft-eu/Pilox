@@ -667,6 +667,31 @@ void WindowHeader::PaintMenu(HDC target) const {
     }
 }
 
+static HICON GetCaptionIcon(HWND window, UINT dpi) {
+    LONG_PTR extendedStyle = GetWindowLongPtrW(window, GWL_EXSTYLE);
+    if (!(GetWindowLongPtrW(window, GWL_STYLE) & WS_SYSMENU) || extendedStyle & WS_EX_TOOLWINDOW) {
+        return nullptr;
+    }
+    const WPARAM requests[]{ ICON_SMALL2, ICON_SMALL, ICON_BIG };
+    for (WPARAM request : requests) {
+        HICON icon = reinterpret_cast<HICON>(SendMessageW(window, WM_GETICON, request, dpi));
+        if (icon) {
+            return icon;
+        }
+    }
+    const int indexes[]{ GCLP_HICONSM, GCLP_HICON };
+    for (int index : indexes) {
+        HICON icon = reinterpret_cast<HICON>(GetClassLongPtrW(window, index));
+        if (icon) {
+            return icon;
+        }
+    }
+    if (extendedStyle & WS_EX_DLGMODALFRAME) {
+        return nullptr;
+    }
+    return LoadIconW(nullptr, IDI_APPLICATION);
+}
+
 /// Paints the selected nonclient frame, caption, icon and caption buttons.
 void WindowHeader::Paint(HDC target) const {
     if (IsIconic(window)) {
@@ -798,8 +823,8 @@ void WindowHeader::Paint(HDC target) const {
     }
     RECT title = captionBounds;
     title.right = std::max(title.left, textRight);
-    HICON icon = reinterpret_cast<HICON>(SendMessageW(window, WM_GETICON, ICON_SMALL2, 0));
-    if (icon != nullptr && GetWindowLongPtrW(window, GWL_STYLE) & WS_SYSMENU) {
+    HICON icon = GetCaptionIcon(window, dpi);
+    if (icon) {
         int iconHeight = Metric(SM_CYSMICON);
         int iconTop = captionBounds.top + (captionBounds.bottom - captionBounds.top - iconHeight) / 2;
         DrawIconEx(dc, layout.icon.left + Metric(SM_CXEDGE), iconTop, icon, Metric(SM_CXSMICON), iconHeight,
@@ -905,7 +930,7 @@ LRESULT WindowHeader::HitTest(POINT point) const {
         }
     }
     if (PtInRect(&layout.caption, local)) {
-        return style & WS_SYSMENU && PtInRect(&layout.icon, local) ? HTSYSMENU : HTCAPTION;
+        return PtInRect(&layout.icon, local) && GetCaptionIcon(window, dpi) ? HTSYSMENU : HTCAPTION;
     }
     constexpr LONG objects[] = { OBJID_VSCROLL, OBJID_HSCROLL };
     for (LONG object : objects) {

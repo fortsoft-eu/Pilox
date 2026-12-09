@@ -43,12 +43,15 @@
 /// Window-switcher, Start-menu and Explorer registry and host names.
 constexpr wchar_t SwitcherClass[] = L"SimpleWindowSwitcher_{BEA057BB-66C7-4758-A610-FAE6013E9F98}";
 constexpr wchar_t StartSettingsPath[] = L"Software\\FortSoft\\Pilox";
-constexpr ULONGLONG StartLogonTimeout = 60000;
 constexpr wchar_t StartHostName[] = L"StartMenuExperienceHost.exe";
 constexpr wchar_t StartHostDirectory[] =
     L"\\SystemApps\\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy";
 constexpr wchar_t IntegrationSettings[] = L"Software\\FortSoft\\Pilox";
 constexpr wchar_t AdvancedSettings[] = L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced";
+
+constexpr ULONGLONG StartLogonTimeout = 60000;
+constexpr ULONGLONG ShellStartupRetryInterval = 5000;
+constexpr unsigned ShellStartupAttempts = 12;
 
 /// Native immersive shell class and Start launcher service.
 constexpr CLSID StartImmersiveShell{
@@ -80,7 +83,7 @@ ShellController::~ShellController() {
 
 /// Applies the requested shell features and starts or stops the shell worker as needed.
 HRESULT ShellController::SetEnabled(HWND suppliedOwner, UINT suppliedNotification, bool value, bool explorer,
-        bool suppliedClassicVolume) {
+        bool suppliedClassicVolume, bool atLogon) {
     owner = suppliedOwner;
     notification = suppliedNotification;
     bool modeChanged = compactTaskbar != value || classicVolume != suppliedClassicVolume;
@@ -90,6 +93,7 @@ HRESULT ShellController::SetEnabled(HWND suppliedOwner, UINT suppliedNotificatio
     explorerMenus = explorer;
     enabled = value || explorer;
     if (!enabled) {
+        startupAttemptsRemaining = 0;
         restarting = false;
         if (stop && !SetEvent(stop)) {
             return HRESULT_FROM_WIN32(::GetLastError());
@@ -108,8 +112,23 @@ HRESULT ShellController::SetEnabled(HWND suppliedOwner, UINT suppliedNotificatio
         restarting = WaitForSingleObject(stop, 0) == WAIT_OBJECT_0;
         return S_FALSE;
     }
+    if (atLogon) {
+        startupAttemptsRemaining = ShellStartupAttempts;
+        nextStartupAttempt = 0;
+    }
+    return StartWhenReady();
+}
+
+HRESULT ShellController::StartWhenReady() {
+    if (startupAttemptsRemaining
+        && (GetTickCount64() < nextStartupAttempt
+            || !GetShellWindow()
+            || !FindWindowW(L"Shell_TrayWnd", nullptr))) {
+        return S_FALSE;
+    }
     HRESULT result = Start();
     if (FAILED(result)) {
+        startupAttemptsRemaining = 0;
         enabled = false;
     }
     return result;
@@ -264,7 +283,10 @@ HRESULT ShellController::HandleNotification(WPARAM suppliedGeneration, LPARAM ev
         return S_FALSE;
     }
     if (event == 1) {
-        active = enabled && InterlockedCompareExchange(&status->active, 0, 0) != 0;
+        active = enabled && !restarting && InterlockedCompareExchange(&status->active, 0, 0) != 0;
+        if (active) {
+            startupAttemptsRemaining = 0;
+        }
         return S_OK;
     }
     if (event != 2) {
@@ -275,21 +297,34 @@ HRESULT ShellController::HandleNotification(WPARAM suppliedGeneration, LPARAM ev
     if (!GetExitCodeProcess(process, &exitCode)) {
         result = HRESULT_FROM_WIN32(::GetLastError());
     } else if (exitCode && SUCCEEDED(result)) {
-        result = HRESULT_FROM_WIN32(ERROR_PROCESS_ABORTED);
+        result = HRESULT_FROM_WIN32(exitCode);
     }
     bool cancelled = !enabled || restarting;
     bool restart = enabled && restarting;
     restarting = false;
     Release();
     if (restart) {
-        return Start();
+        return StartWhenReady();
     }
     if (cancelled) {
         return S_OK;
     }
-    if (result == HRESULT_FROM_WIN32(ERROR_RESTART_APPLICATION)) {
+    if (startupAttemptsRemaining > 1
+        && (result == HRESULT_FROM_WIN32(ERROR_NOT_FOUND)
+            || result == HRESULT_FROM_WIN32(ERROR_MOD_NOT_FOUND)
+            || result == HRESULT_FROM_WIN32(ERROR_BAD_LENGTH)
+            || result == HRESULT_FROM_WIN32(ERROR_TIMEOUT)
+            || result == HRESULT_FROM_WIN32(ERROR_RESTART_APPLICATION))) {
+        --startupAttemptsRemaining;
+        nextStartupAttempt = GetTickCount64() + ShellStartupRetryInterval;
         return S_FALSE;
     }
+    if (!startupAttemptsRemaining && result == HRESULT_FROM_WIN32(ERROR_RESTART_APPLICATION)) {
+        startupAttemptsRemaining = ShellStartupAttempts;
+        nextStartupAttempt = 0;
+        return S_FALSE;
+    }
+    startupAttemptsRemaining = 0;
     if (FAILED(result)) {
         enabled = false;
     }
@@ -301,11 +336,15 @@ HRESULT ShellController::ExplorerRestarted() {
     if (!enabled) {
         return S_FALSE;
     }
+    if (!startupAttemptsRemaining) {
+        startupAttemptsRemaining = ShellStartupAttempts;
+        nextStartupAttempt = 0;
+    }
     if (process) {
         restarting = true;
         return SetEvent(stop) ? S_OK : HRESULT_FROM_WIN32(::GetLastError());
     }
-    return Start();
+    return StartWhenReady();
 }
 
 /// Requests a shell-worker font refresh and returns the published operation status.
@@ -356,6 +395,7 @@ void ShellController::Release() {
 
 /// Requests shell-worker shutdown and waits for restoration before releasing its connection.
 HRESULT ShellController::Stop() {
+    startupAttemptsRemaining = 0;
     enabled = false;
     compactTaskbar = false;
     explorerMenus = false;
@@ -404,8 +444,15 @@ bool ShellController::UsesCompactTaskbar() const {
     return enabled && compactTaskbar;
 }
 
-/// Returns the latest shell-worker operation result.
-HRESULT ShellController::GetLastError() const {
+/// Advances a pending logon activation and reads the running shell worker's status.
+HRESULT ShellController::Refresh() {
+    if (startupAttemptsRemaining) {
+        if (process) {
+            return S_FALSE;
+        } else {
+            return StartWhenReady();
+        }
+    }
     if (status) {
         return InterlockedCompareExchange(&status->error, S_OK, S_OK);
     }

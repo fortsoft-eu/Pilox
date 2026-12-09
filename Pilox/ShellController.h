@@ -129,7 +129,7 @@ public:
     ShellController& operator=(const ShellController& other) = delete;
 
     HRESULT SetEnabled(HWND owner, UINT notification, bool value, bool explorer = false,
-        bool classicVolume = true);
+        bool classicVolume = true, bool atLogon = false);
     void SetDownloadMessage(const wchar_t* message);
     HRESULT HandleNotification(WPARAM generation, LPARAM event);
     HRESULT ExplorerRestarted();
@@ -140,7 +140,7 @@ public:
     bool UsesCompactTaskbar() const;
     bool UsesClassicVolume() const;
     bool UsesClassicExplorer() const;
-    HRESULT GetLastError() const;
+    HRESULT Refresh();
 
 private:
     HWND owner = nullptr;
@@ -156,6 +156,8 @@ private:
     TaskbarStyleStatus* status = nullptr;
     UINT notification = 0;
     WPARAM generation = 0;
+    unsigned startupAttemptsRemaining = 0;
+    ULONGLONG nextStartupAttempt = 0;
     bool enabled = false;
     bool compactTaskbar = false;
     bool explorerMenus = false;
@@ -165,6 +167,7 @@ private:
     std::wstring downloadMessage;
     ShellPayload payload;
 
+    HRESULT StartWhenReady();
     HRESULT Start();
     HRESULT InitializeControl(DWORD childId);
     HRESULT InitializeDownloadMessage(DWORD childId, SECURITY_ATTRIBUTES* security);

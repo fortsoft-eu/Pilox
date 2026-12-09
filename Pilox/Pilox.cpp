@@ -97,36 +97,41 @@ constexpr WPARAM ApplyPreferencesCommand = 24;
 constexpr WPARAM AllOptionsCommand = 25;
 constexpr WPARAM ReloadStartupCommand = 26;
 
+/// Information-form commands.
+constexpr WPARAM AboutInformation = 1;
+constexpr WPARAM HelpInformation = 2;
+constexpr WPARAM RefreshInformation = 3;
+constexpr WPARAM CloseInformation = 4;
+
 /// Window classes, instance mutex and application settings.
 constexpr wchar_t WindowClassName[] = L"Pilox.Controller";
 constexpr wchar_t MutexName[] = L"Local\\Pilox.Instance";
 constexpr wchar_t SettingsPath[] = L"Software\\FortSoft\\Pilox";
 constexpr wchar_t InformationClass[] = L"Pilox.InformationProcess";
 
-/// Private messages, timers and information-form commands.
+/// Product name and website.
+const wchar_t PRODUCT_NAME[] = L"Pilox";
+const wchar_t WEBSITE_URL[] = L"https://fortsoft.eu/pilox/";
+
+/// Private messages.
 constexpr UINT TrayMessage = WM_APP + 1;
 constexpr UINT ControlMessage = WM_APP + 2;
 constexpr UINT ShellMessage = WM_APP + 3;
-constexpr UINT_PTR RefreshTimer = 1;
-const UINT_PTR INFORMATION_TEXT_SUBCLASS_ID = 1;
-static constexpr int COMBO_BOX_MAX_VISIBLE_ITEMS = 13;
-static constexpr UINT_PTR COMBO_BOX_DROPDOWN_SUBCLASS_ID = 0xF505;
 static constexpr UINT printCompleteMessage = WM_APP + 62;
 static constexpr UINT modernPrintCompleteMessage = WM_APP + 63;
+constexpr UINT InformationMessage = WM_APP + 124;
+
+/// Timer, subclass and menu identifiers.
+constexpr UINT_PTR RefreshTimer = 1;
+const UINT_PTR INFORMATION_TEXT_SUBCLASS_ID = 1;
+static constexpr UINT_PTR COMBO_BOX_DROPDOWN_SUBCLASS_ID = 0xF505;
 static constexpr UINT_PTR informationCommandsSubclassId = 10;
 static constexpr UINT_PTR ID_MENU_SETTINGS = IDM_SETTINGS;
 static constexpr UINT_PTR ID_MENU_HELP = IDM_HELP;
 static constexpr UINT_PTR ID_MENU_ABOUT = IDM_ABOUT;
 static constexpr UINT_PTR ID_MENU_EXIT = IDM_EXIT;
-constexpr UINT InformationMessage = WM_APP + 124;
-constexpr WPARAM AboutInformation = 1;
-constexpr WPARAM HelpInformation = 2;
-constexpr WPARAM RefreshInformation = 3;
-constexpr WPARAM CloseInformation = 4;
 
-/// Product name and website.
-const wchar_t PRODUCT_NAME[] = L"Pilox";
-const wchar_t WEBSITE_URL[] = L"https://fortsoft.eu/pilox/";
+static constexpr int COMBO_BOX_MAX_VISIBLE_ITEMS = 13;
 
 /// Embedded files required by the Start-menu implementation.
 constexpr StartPayloadEntry StartPayloadEntries[]{
@@ -169,6 +174,12 @@ bool startupPreferenceChanged = false;
 bool allOptions = false;
 bool automaticStartup = false;
 
+/// Information-form placement, process and printing flags.
+static bool savePlacement = false;
+static bool separateInformationProcess = false;
+static bool informationClosing = false;
+static bool printDialogOpen = false;
+
 /// Last results of appearance, settings and shell operations.
 HRESULT cornerError = S_OK;
 HRESULT basicThemeError = S_OK;
@@ -185,12 +196,6 @@ HRESULT explorerError = S_OK;
 /// Active print job and modern print dialog.
 static PrintJob* activePrintJob = nullptr;
 static ModernPrintDialog* modernPrint = nullptr;
-
-/// Information-form placement, process and printing flags.
-static bool savePlacement = false;
-static bool separateInformationProcess = false;
-static bool informationClosing = false;
-static bool printDialogOpen = false;
 
 /// Appearance preferences and controllers, in initialization order.
 AppearanceSettings appearancePreferences;
@@ -779,7 +784,7 @@ static void InitializeAppearance(const AppearanceSettings& requested) {
         cornerError = cornerController.Start(false);
     }
     shellError = shellController.SetEnabled(controllerWindow, ShellMessage, settings.compactTaskbar,
-        settings.classicExplorer, settings.classicVolume);
+        settings.classicExplorer, settings.classicVolume, automaticStartup);
     if (SUCCEEDED(shellError)) {
         shellError = visualStylesController.SetExplorerMenus(controllerWindow, settings.classicExplorer);
     }
@@ -874,7 +879,7 @@ static void RefreshAppearance(UINT message) {
     if (message != WM_TIMER) {
         shellError = shellController.RefreshFonts();
     } else if (shellController.IsEnabled()) {
-        shellError = shellController.GetLastError();
+        shellError = shellController.Refresh();
     }
     if (visualStylesController.AreDotFilesHidden()) {
         dotFilesError = visualStylesController.GetDotFilesError();
@@ -920,6 +925,9 @@ static LRESULT CALLBACK WindowProcedure(HWND window, UINT message, WPARAM wParam
         trayAdded = false;
         shellError = shellController.ExplorerRestarted();
         UpdateTray();
+        if (FAILED(shellError)) {
+            ShowError(T(TXT_OPERATION_FAILED), shellError);
+        }
         return 0;
     }
     switch (message) {
@@ -937,11 +945,7 @@ static LRESULT CALLBACK WindowProcedure(HWND window, UINT message, WPARAM wParam
             }
             return 0;
         case WM_SETTINGCHANGE:
-            if (message != WM_TIMER) {
-                shellError = shellController.RefreshFonts();
-            } else if (shellController.IsEnabled()) {
-                shellError = shellController.GetLastError();
-            }
+            shellError = shellController.RefreshFonts();
             return DefWindowProcW(window, message, wParam, lParam);
         case ControlMessage:
             if (!IsAppearanceCommandSupported(wParam)) {
