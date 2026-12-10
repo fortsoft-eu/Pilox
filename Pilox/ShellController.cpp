@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.3.0
+ * Last modified for version 1.3.0.0
  */
 
 #include "ShellController.h"
@@ -675,23 +675,10 @@ HRESULT WindowSwitcherController::Start() {
     if (FAILED(result)) {
         return result;
     }
-    std::wstring executable = payload.Directory() + L"\\PiloxWindowSwitcher.exe";
-    std::wstring command = L"\"" + executable + L"\"";
-    std::vector<wchar_t> arguments(command.begin(), command.end());
-    arguments.push_back(L'\0');
-    wchar_t desktop[256]{};
-    DWORD bytes = 0;
-    if (!GetUserObjectInformationW(GetThreadDesktop(GetCurrentThreadId()), UOI_NAME, desktop, sizeof(desktop),
-            &bytes)) {
-        return HRESULT_FROM_WIN32(GetLastError());
-    }
-    STARTUPINFOW startup{};
-    startup.cb = sizeof(startup);
-    startup.lpDesktop = desktop;
     PROCESS_INFORMATION child{};
-    if (!CreateProcessW(executable.c_str(), arguments.data(), nullptr, nullptr, FALSE,
-        CREATE_NO_WINDOW | CREATE_SUSPENDED, nullptr, payload.Directory().c_str(), &startup, &child)) {
-        return HRESULT_FROM_WIN32(GetLastError());
+    result = payload.StartWindowSwitcher(child);
+    if (FAILED(result)) {
+        return result;
     }
     process = child.hProcess;
     wchar_t name[96]{};

@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.3.0.0
  */
 
 #pragma once
@@ -37,25 +37,13 @@ struct WindowSwitcherStatus {
 
 extern "C" {
 #endif
-    /// Runtime lifetime and keyboard-hook adapter entry points.
+    /// Switcher runtime entry points.
     HRESULT CreateWindowSwitcherRuntime(void** runtime);
     void DestroyWindowSwitcherRuntime(void* runtime);
-    HRESULT StartWindowSwitcherKeyboardHook(void);
-    void StopWindowSwitcherKeyboardHook(void);
-    BOOL WINAPI RegisterWindowSwitcherHotkey(HWND window, int id, UINT modifiers, UINT key);
-    BOOL WINAPI UnregisterWindowSwitcherHotkey(HWND window, int id);
+    HRESULT RefreshWindowSwitcherRuntime(void* runtime);
+    BOOL RegisterWindowSwitcherTabHotkey(HWND window, int id, UINT modifiers);
+    void UnregisterWindowSwitcherTabHotkeys(HWND window);
+    HRESULT RefreshWindowSwitcherTabHotkeys(HWND window);
 #ifdef __cplusplus
 }
-#endif
-
-/// Routes the embedded switcher hotkey calls through the Pilox keyboard-hook adapter.
-#ifdef PILOX_SWITCHER_HOTKEY_ADAPTER
-#ifdef RegisterHotKey
-#undef RegisterHotKey
-#endif
-#ifdef UnregisterHotKey
-#undef UnregisterHotKey
-#endif
-#define RegisterHotKey RegisterWindowSwitcherHotkey
-#define UnregisterHotKey UnregisterWindowSwitcherHotkey
 #endif

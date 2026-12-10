@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.3.0.0
  */
 
 #include <windows.h>
@@ -48,7 +48,7 @@ static HRESULT WaitForSwitcher(HANDLE owner, HANDLE stop) {
         MSG message{};
         while (PeekMessageW(&message, nullptr, 0, 0, PM_REMOVE)) {
             if (message.message == WM_QUIT) {
-                return S_OK;
+                return static_cast<HRESULT>(message.wParam);
             }
             TranslateMessage(&message);
             DispatchMessageW(&message);

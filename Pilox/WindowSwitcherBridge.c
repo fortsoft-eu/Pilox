@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.2.0
+ * Last modified for version 1.3.0.0
  */
 
 #include "SettingsStorage.h"
@@ -70,42 +70,42 @@ static void ConfigureSwitcher(sws_WindowSwitcher* value) {
     value->bScrollWheelInvert = ReadProfileValue(L"ScrollWheelInvert", 0);
 }
 
-/// Creates a topmost switcher window without activating it.
+/// Creates the topmost popup used by the standalone switcher.
 static HWND WINAPI CreateSwitcherWindow(DWORD extended, LPCWSTR name, LPCWSTR title, DWORD style, int x,
         int y, int width, int height, HWND parent, HMENU menu, HINSTANCE instance, LPVOID parameter,
         DWORD band) {
     UNREFERENCED_PARAMETER(band);
-    return CreateWindowExW(extended | WS_EX_TOPMOST | WS_EX_NOACTIVATE, name, title, style, x, y,
+    return CreateWindowExW(extended | WS_EX_TOPMOST, name, title, style, x, y,
         width, height, parent, menu, instance, parameter);
 }
 
-/// Creates and configures the switcher runtime and starts its keyboard hook.
+/// Creates and configures the switcher runtime.
 HRESULT CreateWindowSwitcherRuntime(void** runtime) {
     sws_WindowSwitcher* value = calloc(1, sizeof(sws_WindowSwitcher));
-    HRESULT result = S_OK;
     *runtime = NULL;
     if (!value) {
         return E_OUTOFMEMORY;
     }
     ConfigureSwitcher(value);
     _sws_CreateWindowInBand = CreateSwitcherWindow;
-    result = sws_WindowSwitcher_Initialize(&value, FALSE);
-    if (result == S_OK) {
-        result = StartWindowSwitcherKeyboardHook();
-    }
+    HRESULT result = sws_WindowSwitcher_Initialize(&value, FALSE);
     if (result == S_OK) {
         *runtime = value;
     } else {
-        StopWindowSwitcherKeyboardHook();
         sws_WindowSwitcher_Clear(value);
         free(value);
     }
     return result;
 }
 
-/// Stops the switcher keyboard hook and releases the allocated switcher runtime.
+/// Reconnects the switcher when Explorer recreates its shortcut receiver.
+HRESULT RefreshWindowSwitcherRuntime(void* runtime) {
+    sws_WindowSwitcher* value = runtime;
+    return RefreshWindowSwitcherTabHotkeys(value->hWnd);
+}
+
+/// Releases the allocated switcher runtime.
 void DestroyWindowSwitcherRuntime(void* runtime) {
-    StopWindowSwitcherKeyboardHook();
     if (runtime) {
         sws_WindowSwitcher_Clear(runtime);
         free(runtime);

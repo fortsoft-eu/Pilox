@@ -15,7 +15,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. See license.txt.
  **
- * Last modified for version 1.2.1.0
+ * Last modified for version 1.3.0.0
  */
 
 #include "WindowSwitcherLayout.h"
@@ -93,10 +93,10 @@ static int _sws_WindowSwitcherLayout_ForwardStart(sws_WindowSwitcherLayout* _thi
     int top = 0;
     BOOL found = FALSE;
     for (; index >= 0; index--) {
-        if (!found && windows[index].hThumbnail) {
-            top = windows[index].rcThumbnail.top;
+        if (!found && !IsRectEmpty(&windows[index].rcWindow)) {
+            top = windows[index].rcWindow.top;
             found = TRUE;
-        } else if (found && top != windows[index].rcThumbnail.top) {
+        } else if (found && top != windows[index].rcWindow.top) {
             break;
         }
     }
@@ -254,6 +254,9 @@ static void _sws_WindowSwitcherLayout_FinishRow(sws_WindowSwitcherLayout* _this,
 static BOOL _sws_WindowSwitcherLayout_AdvanceRow(sws_WindowSwitcherLayout* _this,
         sws_LayoutComputeState* state, int iCurrentWindow) {
     sws_WindowSwitcherLayoutWindow* pWindowList = _this->pWindowList.pList;
+    if (state->left == state->initialLeft) {
+        return TRUE;
+    }
     if (!state->finished) {
         _sws_WindowSwitcherLayout_FinishRow(_this, state, iCurrentWindow);
     }
@@ -374,26 +377,20 @@ static BOOL _sws_WindowSwitcherLayout_PlaceWindow(sws_WindowSwitcherLayout* _thi
 static BOOL _sws_WindowSwitcherLayout_TargetPage(sws_WindowSwitcherLayout* _this,
         sws_LayoutComputeState* state, HWND hTarget) {
     sws_WindowSwitcherLayoutWindow* pWindowList = _this->pWindowList.pList;
-    BOOL bShouldBreak = FALSE;
-    int iObtained = 0;
-    for (int j = 0; j < _this->pWindowList.cbSize; ++j) {
-        if (pWindowList[j].hThumbnail) {
-            bShouldBreak = bShouldBreak || pWindowList[j].hWnd == hTarget;
-            iObtained = j;
+    for (int j = state->startIndex; j >= 0; j--) {
+        if (pWindowList[j].hWnd == hTarget && !IsRectEmpty(&pWindowList[j].rcWindow)) {
+            return FALSE;
         }
     }
-    if (bShouldBreak) {
+    int next = state->startIndex - 1;
+    while (next >= 0 && pWindowList[next].rcWindow.top == pWindowList[state->startIndex].rcWindow.top) {
+        next--;
+    }
+    if (next < 0) {
         return FALSE;
     }
-    int iTmpTop = pWindowList[iObtained].rcWindow.top;
-    for (int j = iObtained; j >= 0; j--) {
-        if (pWindowList[j].rcWindow.top != iTmpTop) {
-            iObtained = j;
-            break;
-        }
-    }
     sws_WindowSwitcherLayout_InvalidateLayout(_this);
-    state->startIndex = iObtained;
+    state->startIndex = next;
     state->finished = FALSE;
     return TRUE;
 }
@@ -477,6 +474,7 @@ sws_error_t sws_WindowSwitcherLayout_ComputeLayout(sws_WindowSwitcherLayout* _th
     } else {
         state->limit = _this->cbMaxWidth;
     }
+    state->startIndex = _this->iIndex;
     _sws_WindowSwitcherLayout_PrepareDirection(_this, state, direction);
     state->widthComputed = _this->iWidth != 0;
     while (true) {
@@ -485,8 +483,7 @@ sws_error_t sws_WindowSwitcherLayout_ComputeLayout(sws_WindowSwitcherLayout* _th
         state->initialTop = _sws_WindowSwitcherLayout_GetInitialTop(_this) + _this->cbMasterTopPadding;
         state->left = state->initialLeft;
         state->top = state->initialTop;
-        int start = state->startIndex ? state->startIndex : _this->iIndex;
-        for (int iCurrentWindow = start; iCurrentWindow >= 0; iCurrentWindow--) {
+        for (int iCurrentWindow = state->startIndex; iCurrentWindow >= 0; iCurrentWindow--) {
             if (!_sws_WindowSwitcherLayout_PlaceWindow(_this, state, iCurrentWindow)) {
                 break;
             }

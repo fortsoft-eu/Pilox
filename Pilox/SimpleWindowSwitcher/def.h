@@ -15,7 +15,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. See license.txt.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.3.0.0
  */
 
 #ifndef _H_SWS_DEF_H_
@@ -168,6 +168,8 @@ inline RGBQUAD sws_GetFlashRGB(BOOL bIsDarkMode) {
 #define SWS_WINDOWSWITCHER_TIMER_PAINT_GETICONASYNC_DELAY 500
 #define SWS_WINDOWSWITCHER_TIMER_CLOSEHWND 17
 #define SWS_WINDOWSWITCHER_TIMER_CLOSEHWND_DELAY 300
+#define SWS_WINDOWSWITCHER_TIMER_SHELL_HOTKEYS 18
+#define SWS_WINDOWSWITCHER_TIMER_SHELL_HOTKEYS_DELAY 1000
 
 #define SWS_WINDOWSWITCHER_ANIMATOR_FLASH_DELAY 25
 #define SWS_WINDOWSWITCHER_ANIMATOR_FLASH_STEP 0.05

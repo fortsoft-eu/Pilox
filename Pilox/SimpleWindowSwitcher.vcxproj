@@ -48,12 +48,8 @@
             <PrecompiledHeader>NotUsing</PrecompiledHeader>
         </ClCompile>
         <ClInclude Include="SettingsStorage.h" />
-    <ClCompile Include="WindowSwitcherBridge.c" />
-        <ClCompile Include="WindowSwitcherHotkeys.cpp">
-            <WarningLevel>Level4</WarningLevel>
-            <TreatWarningAsError>true</TreatWarningAsError>
-            <ExceptionHandling>Sync</ExceptionHandling>
-        </ClCompile>
+        <ClCompile Include="WindowSwitcherBridge.c" />
+        <ClCompile Include="WindowSwitcherHotkeys.cpp" />
         <ClCompile Include="SimpleWindowSwitcher\error.c" />
         <ClCompile Include="SimpleWindowSwitcher\IconPainter.c" />
         <ClCompile Include="SimpleWindowSwitcher\RegistryMonitor.c" />
@@ -61,10 +57,7 @@
         <ClCompile Include="SimpleWindowSwitcher\vector.c" />
         <ClCompile Include="SimpleWindowSwitcher\window.c" />
         <ClCompile Include="SimpleWindowSwitcher\WindowHelpers.c" />
-        <ClCompile Include="SimpleWindowSwitcher\WindowSwitcher.c">
-            <ForcedIncludeFiles>$(ProjectDir)WindowSwitcherBridge.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
-            <PreprocessorDefinitions>PILOX_SWITCHER_HOTKEY_ADAPTER;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-        </ClCompile>
+        <ClCompile Include="SimpleWindowSwitcher\WindowSwitcher.c" />
         <ClCompile Include="SimpleWindowSwitcher\WindowSwitcherLayout.c" />
         <ClCompile Include="SimpleWindowSwitcher\WindowSwitcherLayoutWindow.c" />
     </ItemGroup>

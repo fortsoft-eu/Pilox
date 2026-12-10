@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.3.0
+ * Last modified for version 1.3.0.0
  */
 
 #include "SettingsStorage.h"
@@ -2539,24 +2539,35 @@ HWND InformationProcess::Controller() const {
     return identifier == GetProcessId(process) ? window : nullptr;
 }
 
-/// Starts the information-form process with its shared startup state.
-HRESULT InformationProcess::Start() {
-    if (process) {
-        if (WaitForSingleObject(process, 0) == WAIT_TIMEOUT) {
-            return WaitForController();
-        }
-        CloseHandle(process);
-        process = nullptr;
-    }
-    std::wstring application(32768, L'\0');
-    DWORD length = GetModuleFileNameW(nullptr, application.data(), static_cast<DWORD>(application.size()));
-    if (!length) {
+/// Checks that the desktop user can open the switcher's owner-only IPC objects.
+static HRESULT CheckSwitcherDesktopUser(HANDLE token) {
+    alignas(TOKEN_USER) BYTE owner[sizeof(TOKEN_USER) + SECURITY_MAX_SID_SIZE]{};
+    alignas(TOKEN_USER) BYTE desktop[sizeof(TOKEN_USER) + SECURITY_MAX_SID_SIZE]{};
+    HANDLE ownerToken = nullptr;
+    if (!OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, &ownerToken)) {
         return HRESULT_FROM_WIN32(GetLastError());
     }
-    if (length >= application.size()) {
-        return HRESULT_FROM_WIN32(ERROR_INSUFFICIENT_BUFFER);
+    DWORD bytes = 0;
+    BOOL read = GetTokenInformation(ownerToken, TokenUser, owner, sizeof(owner), &bytes);
+    DWORD error = read ? ERROR_SUCCESS : GetLastError();
+    CloseHandle(ownerToken);
+    if (!read) {
+        return HRESULT_FROM_WIN32(error);
     }
-    application.resize(length);
+    if (!GetTokenInformation(token, TokenUser, desktop, sizeof(desktop), &bytes)) {
+        return HRESULT_FROM_WIN32(GetLastError());
+    }
+    PSID ownerSid = reinterpret_cast<TOKEN_USER*>(owner)->User.Sid;
+    PSID desktopSid = reinterpret_cast<TOKEN_USER*>(desktop)->User.Sid;
+    if (EqualSid(ownerSid, desktopSid)) {
+        return S_OK;
+    }
+    return E_ACCESSDENIED;
+}
+
+/// Starts a suspended Pilox companion on the calling thread's desktop with the shell user's token.
+static HRESULT StartDesktopCompanion(const std::wstring& application, const wchar_t* directory,
+        bool requireSameUser, _Out_ PROCESS_INFORMATION& child) {
     DWORD shellId = 0;
     GetWindowThreadProcessId(GetShellWindow(), &shellId);
     HANDLE shell = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, shellId);
@@ -2569,6 +2580,13 @@ HRESULT InformationProcess::Start() {
     CloseHandle(shell);
     if (!opened) {
         return HRESULT_FROM_WIN32(error);
+    }
+    if (requireSameUser) {
+        HRESULT result = CheckSwitcherDesktopUser(token);
+        if (FAILED(result)) {
+            CloseHandle(token);
+            return result;
+        }
     }
     DWORD bytes = 0;
     HANDLE primary = nullptr;
@@ -2601,9 +2619,9 @@ HRESULT InformationProcess::Start() {
     }
     std::wstring targetDesktop = std::wstring(station) + L"\\" + desktop;
     startup.lpDesktop = targetDesktop.data();
-    PROCESS_INFORMATION child = {};
     BOOL created = CreateProcessWithTokenW(primary, 0, application.c_str(), command.data(),
-        CREATE_UNICODE_ENVIRONMENT | CREATE_NO_WINDOW | CREATE_SUSPENDED, nullptr, nullptr, &startup, &child);
+        CREATE_UNICODE_ENVIRONMENT | CREATE_NO_WINDOW | CREATE_SUSPENDED, nullptr, directory, &startup,
+        &child);
     if (created) {
         error = ERROR_SUCCESS;
     } else {
@@ -2613,8 +2631,34 @@ HRESULT InformationProcess::Start() {
     if (!created) {
         return HRESULT_FROM_WIN32(error);
     }
+    return S_OK;
+}
+
+/// Starts the information-form process with its shared startup state.
+HRESULT InformationProcess::Start() {
+    if (process) {
+        if (WaitForSingleObject(process, 0) == WAIT_TIMEOUT) {
+            return WaitForController();
+        }
+        CloseHandle(process);
+        process = nullptr;
+    }
+    std::wstring application(32768, L'\0');
+    DWORD length = GetModuleFileNameW(nullptr, application.data(), static_cast<DWORD>(application.size()));
+    if (!length) {
+        return HRESULT_FROM_WIN32(GetLastError());
+    }
+    if (length >= application.size()) {
+        return HRESULT_FROM_WIN32(ERROR_INSUFFICIENT_BUFFER);
+    }
+    application.resize(length);
+    PROCESS_INFORMATION child{};
+    HRESULT result = StartDesktopCompanion(application, nullptr, false, child);
+    if (FAILED(result)) {
+        return result;
+    }
     HANDLE mapping = nullptr;
-    HRESULT result = CreateInformationStartup(child.dwProcessId, registryPath, mapping);
+    result = CreateInformationStartup(child.dwProcessId, registryPath, mapping);
     if (SUCCEEDED(result) && ResumeThread(child.hThread) == static_cast<DWORD>(-1)) {
         result = HRESULT_FROM_WIN32(GetLastError());
     }
@@ -2905,6 +2949,11 @@ HRESULT ShellPayload::Prepare() {
 HRESULT ShellPayload::Extract(int resourceId, const wchar_t* name) const {
     std::wstring path = directory + L"\\" + name;
     return ExtractPayloadResource(resourceId, path);
+}
+
+/// Starts the extracted window switcher in its payload directory.
+HRESULT ShellPayload::StartWindowSwitcher(_Out_ PROCESS_INFORMATION& child) const {
+    return StartDesktopCompanion(directory + L"\\PiloxWindowSwitcher.exe", directory.c_str(), true, child);
 }
 
 /// Returns the prepared shell-payload directory.

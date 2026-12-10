@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.2.0
+ * Last modified for version 1.3.0.0
  */
 
 #pragma once
@@ -83,6 +83,7 @@ class ShellPayload {
 
 public:
     HRESULT Prepare();
+    HRESULT StartWindowSwitcher(_Out_ PROCESS_INFORMATION& child) const;
     const std::wstring& Directory() const;
 
 private:

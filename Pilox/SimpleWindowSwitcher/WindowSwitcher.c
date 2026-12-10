@@ -15,10 +15,11 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. See license.txt.
  **
- * Last modified for version 1.2.1.0
+ * Last modified for version 1.3.0.0
  */
 
 #include "WindowSwitcher.h"
+#include "../WindowSwitcherBridge.h"
 
 /// Resources and frame values shared by the switcher paint stages.
 typedef struct sws_PaintState {
@@ -395,7 +396,7 @@ static int _sws_WindowSwitcher_GroupedSelection(sws_WindowSwitcher* _this, HWND 
 /// Restores exact, preceding and grouped selections in their original priority order.
 static int _sws_WindowSwitcher_RestoreSelection(sws_WindowSwitcher* _this, HWND* previous, DWORD count,
         DWORD index) {
-    if (!IsWindowVisible(_this->hWnd) || index > count - 1) {
+    if (!IsWindowVisible(_this->hWnd) || !previous || index >= count) {
         return -1;
     }
     int selected = _sws_WindowSwitcher_LayoutIndex(_this, previous[index]);
@@ -421,7 +422,7 @@ static void _sws_WindowSwitcher_DefaultSelection(sws_WindowSwitcher* _this, HWND
     } else {
         _this->layout.iIndex = _this->layout.iIndex - 1 - _this->layout.numTopMost;
     }
-    if (initial != _this->layout.hWndWallpaper) {
+    if (!initial || initial != _this->layout.hWndWallpaper) {
         return;
     }
     if (_this->layout.bWallpaperAlwaysLast) {
@@ -475,7 +476,8 @@ static void WINAPI _sws_WindowSwitcher_Calculate(sws_WindowSwitcher* _this, HWND
         _this->cwIndex = -1;
         _this->cwMask = 0;
         _this->bPartialRedraw = FALSE;
-        if (_this->layout.pWindowList.cbSize == 0 || pWindowList[_this->layout.iIndex].hThumbnail) {
+        if (_this->layout.pWindowList.cbSize == 0
+                || !IsRectEmpty(&pWindowList[_this->layout.iIndex].rcWindow)) {
             break;
         } else {
             hWndInitial = pWindowList[_this->layout.iIndex].hWnd;
@@ -648,6 +650,18 @@ static void _sws_WindowSwitcher_DrawContour(sws_WindowSwitcher* _this, HDC hdcPa
     }
 }
 
+/// Registers the optional per-application shortcut, allowing Alt+Tab to start if that shortcut is taken.
+static sws_error_t _sws_WindowSwitcher_RegisterTilde(sws_WindowSwitcher* _this, int id, UINT modifiers) {
+    if (_this->bNoPerApplicationList || RegisterHotKey(_this->hWnd, id, modifiers, _this->vkTilde)) {
+        return SWS_ERROR_SUCCESS;
+    }
+    DWORD error = GetLastError();
+    if (error == ERROR_HOTKEY_ALREADY_REGISTERED) {
+        return SWS_ERROR_SUCCESS;
+    }
+    return sws_error_GetFromWin32Error(error);
+}
+
 sws_error_t sws_WindowSwitcher_RegisterHotkeys(sws_WindowSwitcher* _this, HKL hkl) {
     sws_error_t rv = SWS_ERROR_SUCCESS;
     if (hkl) {
@@ -656,62 +670,43 @@ sws_error_t sws_WindowSwitcher_RegisterHotkeys(sws_WindowSwitcher* _this, HKL hk
         _this->vkTilde = MapVirtualKeyW(0x29, MAPVK_VSC_TO_VK_EX);
     }
     if (!rv) {
-        if (!RegisterHotKey(_this->hWnd, 1, MOD_ALT, VK_TAB)) {
+        if (!RegisterWindowSwitcherTabHotkey(_this->hWnd, 1, MOD_ALT)) {
             rv = sws_error_GetFromWin32Error(GetLastError());
-        }
-    }
-    if (!_this->bNoPerApplicationList) {
-        if (!rv) {
-            if (!RegisterHotKey(_this->hWnd, -1, MOD_ALT, _this->vkTilde)) {
-                rv = sws_error_GetFromWin32Error(GetLastError());
-            }
         }
     }
     if (!rv) {
-        if (!RegisterHotKey(_this->hWnd, 2, MOD_ALT | MOD_SHIFT, VK_TAB)) {
-            rv = sws_error_GetFromWin32Error(GetLastError());
-        }
+        rv = _sws_WindowSwitcher_RegisterTilde(_this, -1, MOD_ALT);
     }
-    if (!_this->bNoPerApplicationList) {
-        if (!rv) {
-            if (!RegisterHotKey(_this->hWnd, -2, MOD_ALT | MOD_SHIFT, _this->vkTilde)) {
-                rv = sws_error_GetFromWin32Error(GetLastError());
-            }
+    if (!rv) {
+        if (!RegisterWindowSwitcherTabHotkey(_this->hWnd, 2, MOD_ALT | MOD_SHIFT)) {
+            rv = sws_error_GetFromWin32Error(GetLastError());
         }
     }
     if (!rv) {
-        if (!RegisterHotKey(_this->hWnd, 3, MOD_ALT | MOD_CONTROL, VK_TAB)) {
-            rv = sws_error_GetFromWin32Error(GetLastError());
-        }
+        rv = _sws_WindowSwitcher_RegisterTilde(_this, -2, MOD_ALT | MOD_SHIFT);
     }
-    if (!_this->bNoPerApplicationList) {
-        if (!rv) {
-            if (!RegisterHotKey(_this->hWnd, -3, MOD_ALT | MOD_CONTROL, _this->vkTilde)) {
-                rv = sws_error_GetFromWin32Error(GetLastError());
-            }
+    if (!rv) {
+        if (!RegisterWindowSwitcherTabHotkey(_this->hWnd, 3, MOD_ALT | MOD_CONTROL)) {
+            rv = sws_error_GetFromWin32Error(GetLastError());
         }
     }
     if (!rv) {
-        if (!RegisterHotKey(_this->hWnd, 4, MOD_ALT | MOD_SHIFT | MOD_CONTROL, VK_TAB)) {
+        rv = _sws_WindowSwitcher_RegisterTilde(_this, -3, MOD_ALT | MOD_CONTROL);
+    }
+    if (!rv) {
+        if (!RegisterWindowSwitcherTabHotkey(_this->hWnd, 4, MOD_ALT | MOD_SHIFT | MOD_CONTROL)) {
             rv = sws_error_GetFromWin32Error(GetLastError());
         }
     }
-    if (!_this->bNoPerApplicationList) {
-        if (!rv) {
-            if (!RegisterHotKey(_this->hWnd, -4, MOD_ALT | MOD_SHIFT | MOD_CONTROL, _this->vkTilde)) {
-                rv = sws_error_GetFromWin32Error(GetLastError());
-            }
-        }
+    if (!rv) {
+        rv = _sws_WindowSwitcher_RegisterTilde(_this, -4, MOD_ALT | MOD_SHIFT | MOD_CONTROL);
     }
     _this->bNoPerApplicationListPrevious = _this->bNoPerApplicationList;
     return rv;
 }
 
 void sws_WindowSwitcher_UnregisterHotkeys(sws_WindowSwitcher* _this) {
-    UnregisterHotKey(_this->hWnd, 1);
-    UnregisterHotKey(_this->hWnd, 2);
-    UnregisterHotKey(_this->hWnd, 3);
-    UnregisterHotKey(_this->hWnd, 4);
+    UnregisterWindowSwitcherTabHotkeys(_this->hWnd);
     if (!_this->bNoPerApplicationListPrevious) {
         UnregisterHotKey(_this->hWnd, -1);
         UnregisterHotKey(_this->hWnd, -2);
@@ -1876,7 +1871,7 @@ static LRESULT _sws_WindowSwitcher_NavigateVisible(sws_WindowSwitcher* _this, HW
         direction = SWS_WINDOWSWITCHERLAYOUT_COMPUTE_DIRECTION_FORWARD;
         indexStart = _sws_WindowSwitcher_MoveForward(_this, uMsg, wParam, indexStart, rcPrev);
     }
-    if (!pWindowList[_this->layout.iIndex].hThumbnail) {
+    if (IsRectEmpty(&pWindowList[_this->layout.iIndex].rcWindow)) {
         sws_WindowSwitcherLayout_ComputeLayout(&_this->layout, direction, NULL);
         _this->cwIndex = -1;
         _this->cwMask = 0;
@@ -2198,6 +2193,20 @@ static LRESULT _sws_WindowSwitcher_OnAltReleaseTimer(sws_WindowSwitcher* _this, 
     return DefWindowProcW(hWnd, uMsg, wParam, lParam);
 }
 
+/// Reconnects the switcher to Explorer when its hotkey window becomes available.
+static HRESULT _sws_WindowSwitcher_RefreshShellHotkeys(sws_WindowSwitcher* _this) {
+    HRESULT result = RefreshWindowSwitcherRuntime(_this);
+    if (result == S_FALSE) {
+        if (!SetTimer(_this->hWnd, SWS_WINDOWSWITCHER_TIMER_SHELL_HOTKEYS,
+                SWS_WINDOWSWITCHER_TIMER_SHELL_HOTKEYS_DELAY, NULL)) {
+            return E_OUTOFMEMORY;
+        }
+        return S_OK;
+    }
+    KillTimer(_this->hWnd, SWS_WINDOWSWITCHER_TIMER_SHELL_HOTKEYS);
+    return result;
+}
+
 /// Dispatches native window messages to their existing dedicated handling stages.
 static LRESULT _sws_WindowsSwitcher_WndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam) {
     sws_WindowSwitcher* _this = NULL;
@@ -2212,6 +2221,15 @@ static LRESULT _sws_WindowsSwitcher_WndProc(HWND hWnd, UINT uMsg, WPARAM wParam,
     }
     if (!_this) {
         return DefWindowProcW(hWnd, uMsg, wParam, lParam);
+    }
+    if (_this->bIsInitialized
+            && (uMsg == _this->msgTaskbarCreated
+                || uMsg == WM_TIMER && wParam == SWS_WINDOWSWITCHER_TIMER_SHELL_HOTKEYS)) {
+        HRESULT result = _sws_WindowSwitcher_RefreshShellHotkeys(_this);
+        if (FAILED(result)) {
+            PostQuitMessage((int)result);
+        }
+        return 0;
     }
     if (uMsg == WM_TIMER && wParam == SWS_WINDOWSWITCHER_TIMER_ASYNCKEYCHECK) {
         return _sws_WindowSwitcher_OnAltReleaseTimer(_this, hWnd, uMsg, wParam, lParam);
@@ -2277,7 +2295,13 @@ static LRESULT _sws_WindowsSwitcher_WndProc(HWND hWnd, UINT uMsg, WPARAM wParam,
         return _sws_WindowSwitcher_OnNavigationMessage(_this, hWnd, uMsg, wParam, lParam);
     } else if (uMsg == WM_INPUTLANGCHANGE) {
         sws_WindowSwitcher_UnregisterHotkeys(_this);
-        sws_WindowSwitcher_RegisterHotkeys(_this, (HKL)lParam);
+        HRESULT result = sws_WindowSwitcher_RegisterHotkeys(_this, (HKL)lParam);
+        if (result == S_OK) {
+            result = _sws_WindowSwitcher_RefreshShellHotkeys(_this);
+        }
+        if (FAILED(result)) {
+            PostQuitMessage((int)result);
+        }
         return 0;
     }
     return DefWindowProcW(hWnd, uMsg, wParam, lParam);
@@ -2527,6 +2551,12 @@ __declspec(dllexport) sws_error_t sws_WindowSwitcher_Initialize(sws_WindowSwitch
         _this->dwOriginalMouseRouting = -1;
     }
     if (!rv) {
+        _this->msgTaskbarCreated = RegisterWindowMessageW(L"TaskbarCreated");
+        if (!_this->msgTaskbarCreated) {
+            rv = sws_error_Report(sws_error_GetFromWin32Error(GetLastError()), NULL);
+        }
+    }
+    if (!rv) {
         _this->msgShellHook = RegisterWindowMessageW(L"SHELLHOOK");
         if (!_this->msgShellHook) {
             rv = sws_error_Report(sws_error_GetFromWin32Error(GetLastError()), NULL);
@@ -2563,6 +2593,9 @@ __declspec(dllexport) sws_error_t sws_WindowSwitcher_Initialize(sws_WindowSwitch
     }
     if (!rv) {
         rv = sws_error_Report(sws_WindowSwitcher_RegisterHotkeys(_this, NULL), NULL);
+    }
+    if (!rv) {
+        rv = sws_error_Report(_sws_WindowSwitcher_RefreshShellHotkeys(_this), NULL);
     }
     if (!rv) {
         if (_this->hWnd && !RegisterShellHookWindow(_this->hWnd)) {

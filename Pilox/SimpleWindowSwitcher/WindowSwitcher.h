@@ -15,7 +15,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. See license.txt.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.3.0.0
  */
 
 #ifndef _H_SWS_WINDOWSWITCHER_H_
@@ -50,6 +50,7 @@ typedef struct _sws_WindowSwitcher {
     HMODULE hinstDLL;
     HWND hWnd;
     UINT msgShellHook;
+    UINT msgTaskbarCreated;
     sws_WindowSwitcherLayout layout;
 
     HBRUSH hContourBrush;
