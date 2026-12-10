@@ -3164,7 +3164,7 @@ static HRESULT ReadPayloadIdentity(int identifier, DWORD& size, DWORD& checksum)
 
 /// Installs a complete file or reuses the same payload published concurrently by another session.
 static HRESULT InstallCachedPayload(const wchar_t* temporary, const std::wstring& path, DWORD size,
-        DWORD checksum, bool waitForRelease) {
+        DWORD checksum) {
     constexpr DWORD flags = MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH;
     if (MoveFileExW(temporary, path.c_str(), flags)) {
         return S_OK;
@@ -3173,10 +3173,9 @@ static HRESULT InstallCachedPayload(const wchar_t* temporary, const std::wstring
     if (CachedPayloadMatches(path, size, checksum)) {
         return S_FALSE;
     }
-    if (waitForRelease
-            && (error == ERROR_SHARING_VIOLATION
-                || error == ERROR_USER_MAPPED_FILE
-                || error == ERROR_ACCESS_DENIED)) {
+    if (error == ERROR_SHARING_VIOLATION
+            || error == ERROR_USER_MAPPED_FILE
+            || error == ERROR_ACCESS_DENIED) {
         HRESULT released = WaitForModuleRelease(path);
         if (SUCCEEDED(released)) {
             if (MoveFileExW(temporary, path.c_str(), flags)) {
@@ -3192,8 +3191,7 @@ static HRESULT InstallCachedPayload(const wchar_t* temporary, const std::wstring
 }
 
 /// Publishes only complete files and accepts a matching image installed by another session.
-static HRESULT PublishCachedPayload(int identifier, const std::wstring& path, DWORD size, DWORD checksum,
-        bool waitForRelease) {
+static HRESULT PublishCachedPayload(int identifier, const std::wstring& path, DWORD size, DWORD checksum) {
     if (CachedPayloadMatches(path, size, checksum)) {
         return S_OK;
     }
@@ -3213,7 +3211,7 @@ static HRESULT PublishCachedPayload(int identifier, const std::wstring& path, DW
     }
     result = WritePayloadBytes(temporary, bytes);
     if (SUCCEEDED(result)) {
-        result = InstallCachedPayload(temporary, path, size, checksum, waitForRelease);
+        result = InstallCachedPayload(temporary, path, size, checksum);
         if (result == S_OK) {
             return S_OK;
         }
@@ -3231,83 +3229,34 @@ HRESULT ExtractPayloadResource(int identifier, const std::wstring& path) {
     DWORD size = 0;
     DWORD checksum = 0;
     HRESULT result = ReadPayloadIdentity(identifier, size, checksum);
-    return FAILED(result) ? result : PublishCachedPayload(identifier, path, size, checksum, true);
+    return FAILED(result) ? result : PublishCachedPayload(identifier, path, size, checksum);
 }
 
-/// Removes old hook images when Windows allows it, including files left by earlier releases.
-static void RemoveOldHookImage(const std::wstring& path) {
-    if (!DeleteFileW(path.c_str())) {
-        DWORD error = GetLastError();
-        if (error != ERROR_FILE_NOT_FOUND
-                && error != ERROR_SHARING_VIOLATION
-                && error != ERROR_ACCESS_DENIED
-                && error != ERROR_USER_MAPPED_FILE) {
-            wchar_t message[128]{};
-            swprintf_s(message, L"Pilox could not remove an obsolete hook image: 0x%08lX\n", error);
-            OutputDebugStringW(message);
-        }
-    }
-}
-
-/// Prunes only this architecture's obsolete cache files, skipping images still in use.
-static void CleanVisualStylesCache(const std::wstring& directory, const wchar_t* name,
-        const std::wstring& current) {
-    std::wstring base = directory + L"\\" + name;
-    RemoveOldHookImage(base + L".dll");
-    WIN32_FIND_DATAW entry{};
-    HANDLE search = FindFirstFileW((base + L"-????????-????????.dll").c_str(), &entry);
-    if (search == INVALID_HANDLE_VALUE) {
-        return;
-    }
-    const size_t prefix = wcslen(name);
-    do {
-        const wchar_t* file = entry.cFileName;
-        if (!(entry.dwFileAttributes & (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_REPARSE_POINT))
-                && wcslen(file) == prefix + 22
-                && wcsncmp(file, name, prefix) == 0
-                && file[prefix] == L'-'
-                && wcsspn(file + prefix + 1, L"0123456789ABCDEF") == 8
-                && file[prefix + 9] == L'-'
-                && wcsspn(file + prefix + 10, L"0123456789ABCDEF") == 8
-                && wcscmp(file + prefix + 18, L".dll") == 0) {
-            std::wstring path = directory + L"\\" + file;
-            if (path != current) {
-                RemoveOldHookImage(path);
-            }
-        }
-    } while (FindNextFileW(search, &entry));
-    FindClose(search);
-}
-
-/// Keeps the selected hook image available through host startup even during another session's cleanup.
+/// Keeps the fixed DLL available through host startup after verifying its embedded size and checksum.
 HRESULT ExtractVisualStylesHook(int identifier, const std::wstring& directory, const wchar_t* name,
         std::wstring& path, HANDLE& imageFile) {
+    path = directory + L"\\" + name + L".dll";
+    imageFile = INVALID_HANDLE_VALUE;
     DWORD size = 0;
     DWORD checksum = 0;
-    imageFile = INVALID_HANDLE_VALUE;
     HRESULT result = ReadPayloadIdentity(identifier, size, checksum);
+    if (SUCCEEDED(result)) {
+        result = PublishCachedPayload(identifier, path, size, checksum);
+    }
     if (FAILED(result)) {
         return result;
     }
-    wchar_t suffix[24]{};
-    swprintf_s(suffix, L"-%08lX-%08lX.dll", size, checksum);
-    path = directory + L"\\" + name + suffix;
-    while(true) {
-        result = PublishCachedPayload(identifier, path, size, checksum, false);
-        if (FAILED(result)) {
-            return result;
-        }
-        imageFile = CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING,
-            FILE_ATTRIBUTE_NORMAL, nullptr);
-        if (imageFile != INVALID_HANDLE_VALUE) {
-            CleanVisualStylesCache(directory, name, path);
-            return S_OK;
-        }
-        DWORD error = GetLastError();
-        if (error != ERROR_FILE_NOT_FOUND) {
-            return HRESULT_FROM_WIN32(error);
-        }
+    imageFile = CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING,
+        FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (imageFile == INVALID_HANDLE_VALUE) {
+        return HRESULT_FROM_WIN32(GetLastError());
     }
+    if (!CachedPayloadMatches(path, size, checksum)) {
+        CloseHandle(imageFile);
+        imageFile = INVALID_HANDLE_VALUE;
+        return HRESULT_FROM_WIN32(ERROR_INVALID_DATA);
+    }
+    return S_OK;
 }
 
 /// Captures the active report and attaches the printer selected through the classic print dialog.
