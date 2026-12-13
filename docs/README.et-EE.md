@@ -33,7 +33,8 @@ failid ja kaustad. Akende kujundus: Süsteemne.
 
 **Rakenda:** Salvestab ja rakendab sätted ning jätab akna avatuks.
 
-Hiireratas üleulatuvate vahekaardipäiste kohal kerib päiseid valitud vahekaarti muutmata.
+Hiireratas üleulatuvate vahekaardipäiste kohal kerib päiseid valitud vahekaarti muutmata. Ctrl+Tab viib
+järgmisele vahelehele; Ctrl+Shift+Tab viib eelmisele vahelehele.
 
 ## Aknad
 
@@ -120,13 +121,15 @@ Graafikamahukad veebirakendused võivad selle valikuga aeglasemalt töötada.
 ### Peida segavad funktsioonid ja kasuta tühja avalehte
 
 Kasutab tühje avalehti ja uusi vahelehti. Peidab Copiloti, Rewardsi, ostusoovitused ja vahelehtede eelvaated
-ning tõkestab reklaamteated ja automaatse importimise teistest brauseritest.
+ning tõkestab reklaamteated ja automaatse importimise teistest brauseritest. See keelab ka taustal töötamise.
+Pilox lubab tühjade uute vahelehtede jaoks laienduste arendajarežiimi. See režiim jääb lubatuks ka pärast
+Piloxi sulgemist.
 
 ### Hoia aken viimase vahelehe sulgemisel avatuna
 
 Viimase veebilehe vahelehe sulgemisel jääb tavaline aken uue vahelehega avatuks. Vajab Edge’i versiooni 159
-või uuemat. Ei kehti InPrivate’i, külalisakende ega juba avatud uue vahelehe sulgemise kohta. Isiklikud
-Microsofti kontod võivad selle sätte jõustamist takistada.
+või uuemat. Ei kehti InPrivate’i ega külalisakende kohta. Kui tühjad uued vahelehed on lubatud, jääb aken
+avatuks ka asendusvahelehe sulgemisel. Isiklikud Microsofti kontod võivad selle sätte jõustamist takistada.
 
 Pärast nende valikute muutmist sulgege kõik Edge’i aknad ja avage brauser uuesti. Valiku väljalülitamine või
 Piloxi sulgemine taastab salvestatud brauseriseaded.

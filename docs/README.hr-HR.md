@@ -33,7 +33,8 @@ sustava Windows 10; Sakrij datoteke i mape čiji naziv počinje točkom. Izgled 
 
 **Primijeni:** Sprema i primjenjuje postavke i ostavlja prozor otvorenim.
 
-Kotačić miša iznad zaglavlja kartica koja ne stanu pomiče zaglavlja bez promjene odabrane kartice.
+Kotačić miša iznad zaglavlja kartica koja ne stanu pomiče zaglavlja bez promjene odabrane kartice. Ctrl+Tab
+prelazi na sljedeću karticu; Ctrl+Shift+Tab prelazi na prethodnu karticu.
 
 ## Prozori
 
@@ -123,13 +124,16 @@ zahtjevne web-aplikacije mogu raditi sporije uz ovu mogućnost.
 ### Sakrij ometajuće značajke i koristi praznu početnu stranicu
 
 Upotrebljava prazne početne stranice i nove kartice. Skriva Copilot, Rewards, prijedloge za kupnju i
-pretpreglede kartica te suzbija promotivne poruke i automatski uvoz iz drugih preglednika.
+pretpreglede kartica te suzbija promotivne poruke i automatski uvoz iz drugih preglednika. Isključuje i rad u
+pozadini. Pilox uključuje način rada za razvojne programere proširenja za prazne nove kartice. Taj način
+ostaje uključen nakon zatvaranja Piloxa.
 
 ### Ne zatvaraj prozor zatvaranjem posljednje kartice
 
 Zatvaranjem posljednje kartice s web-stranicom običan prozor ostaje otvoren s novom karticom. Zahtijeva Edge
-159 ili noviji. Ne odnosi se na InPrivate, prozore gosta ili zatvaranje već otvorene nove kartice. Osobni
-Microsoftovi računi mogu spriječiti nametanje te postavke.
+159 ili noviji. Ne odnosi se na InPrivate ili prozore gosta. Kada su uključene prazne nove kartice, prozor
+ostaje otvoren i nakon zatvaranja zamjenske kartice. Osobni Microsoftovi računi mogu spriječiti nametanje te
+postavke.
 
 Nakon promjene ovih mogućnosti zatvorite sve prozore Edgea i ponovno otvorite preglednik. Isključivanje
 mogućnosti ili zatvaranje Piloxa vraća spremljene postavke preglednika.

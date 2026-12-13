@@ -34,7 +34,8 @@ fájlok és mappák elrejtése. Ablakok megjelenése: Rendszer szerinti.
 
 **Alkalmaz:** Menti és alkalmazza a beállításokat, és nyitva hagyja az ablakot.
 
-Az egérgörgő a nem látható lapfüleket görgeti a kiválasztott lap megváltoztatása nélkül.
+Az egérgörgő a nem látható lapfüleket görgeti a kiválasztott lap megváltoztatása nélkül. A Ctrl+Tab a
+következő lapra, a Ctrl+Shift+Tab az előző lapra vált.
 
 ## Ablakok
 
@@ -124,13 +125,16 @@ A nagy grafikai igényű webalkalmazások ezzel a beállítással lassabbak lehe
 ### Zavaró funkciók elrejtése és üres kezdőlap használata
 
 Üres kezdőoldalakat és új lapokat használ. Elrejti a Copilotot, a Rewardsot, a vásárlási javaslatokat és a
-lapok előnézetét, valamint letiltja a reklámüzeneteket és az automatikus importálást más böngészőkből.
+lapok előnézetét, valamint letiltja a reklámüzeneteket és az automatikus importálást más böngészőkből. A
+háttérben futást is kikapcsolja. A Pilox az üres új lapokhoz bekapcsolja a bővítmények fejlesztői módját. Ez a
+mód a Pilox bezárása után is bekapcsolva marad.
 
 ### Az ablak maradjon nyitva az utolsó lap bezárásakor
 
 Az utolsó weboldallap bezárásakor a normál ablak nyitva marad egy új lappal. Edge 159 vagy újabb verzió
-szükséges. Nem vonatkozik az InPrivate és vendégablakokra, illetve egy már megnyitott új lap bezárására. A
-személyes Microsoft-fiókok megakadályozhatják a beállítás kényszerítését.
+szükséges. Nem vonatkozik az InPrivate és vendégablakokra. Ha az üres új lapok engedélyezettek, az ablak a
+helyettesítő lap bezárásakor is nyitva marad. A személyes Microsoft-fiókok megakadályozhatják a beállítás
+kényszerítését.
 
 A beállítások módosítása után zárja be az Edge összes ablakát, majd nyissa meg újra a böngészőt. Egy beállítás
 kikapcsolása vagy a Pilox bezárása visszaállítja a mentett böngészőbeállításokat.

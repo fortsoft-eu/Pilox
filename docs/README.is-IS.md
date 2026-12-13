@@ -34,6 +34,7 @@ byrja á punkti. Útlit glugga: Kerfissjálfgefið.
 **Nota:** Vistar og virkjar stillingarnar og heldur glugganum opnum.
 
 Músarhjólið yfir flipahausum sem komast ekki fyrir flettir hausunum án þess að skipta um valinn flipa.
+Ctrl+Tab fer á næsta flipa; Ctrl+Shift+Tab fer á fyrri flipa.
 
 ## Gluggar
 
@@ -119,13 +120,16 @@ krefjandi grafík geta orðið hægari með þessum valkosti.
 ### Fela truflandi eiginleika og nota tóma upphafssíðu
 
 Notar auðar upphafssíður og nýja flipa. Felur Copilot, Rewards, verslunartillögur og forskoðun flipa og kemur
-í veg fyrir auglýsingaboð og sjálfvirkan innflutning úr öðrum vöfrum.
+í veg fyrir auglýsingaboð og sjálfvirkan innflutning úr öðrum vöfrum. Það slekkur einnig á keyrslu í
+bakgrunni. Pilox virkjar þróunarham viðbóta fyrir auða nýja flipa. Hamurinn er áfram virkur eftir að Pilox er
+lokað.
 
 ### Halda glugganum opnum þegar síðasta flipa er lokað
 
 Þegar síðasta vefsíðuflipa er lokað helst venjulegur gluggi opinn með nýjum flipa. Krefst Edge 159 eða nýrri
-útgáfu. Gildir ekki fyrir InPrivate, gestaglugga eða lokun á nýjum flipa sem er þegar opinn. Persónulegir
-Microsoft-reikningar geta komið í veg fyrir að stillingunni sé framfylgt.
+útgáfu. Gildir ekki fyrir InPrivate eða gestaglugga. Með auðum nýjum flipum helst glugginn einnig opinn þegar
+staðgengilsflipanum er lokað. Persónulegir Microsoft-reikningar geta komið í veg fyrir að stillingunni sé
+framfylgt.
 
 Lokaðu öllum Edge-gluggum og opnaðu vafrann aftur eftir breytingar. Ef slökkt er á valkosti eða Pilox er lokað
 eru vistaðar stillingar vafrans endurheimtar.

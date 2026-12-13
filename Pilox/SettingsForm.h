@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.1.0.0
+ * Last modified for version 1.4.0.0
  */
 
 #pragma once
@@ -65,7 +65,7 @@ public:
     void SetAllOptions(bool enabled);
     HRESULT Show();
     void Refresh();
-    bool TranslateMessage(MSG* message) const;
+    bool TranslateMessage(MSG* message);
     void Close() const;
     bool RequestClose();
     HWND GetWindow() const;

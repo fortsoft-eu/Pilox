@@ -34,7 +34,8 @@ Ascunde fișierele și folderele care încep cu punct. Aspectul ferestrelor: Sis
 
 **Se aplică:** Salvează și aplică setările și păstrează fereastra deschisă.
 
-Rotița deasupra antetelor de file care nu încap le derulează fără a schimba fila selectată.
+Rotița deasupra antetelor de file care nu încap le derulează fără a schimba fila selectată. Ctrl+Tab trece la
+fila următoare; Ctrl+Shift+Tab trece la fila anterioară.
 
 ## Ferestre
 
@@ -123,12 +124,15 @@ Aplicațiile web cu grafică solicitantă pot funcționa mai lent cu această op
 
 Folosește pagini de pornire și file noi goale. Ascunde Copilot, Rewards, sugestiile de cumpărături și
 previzualizările filelor și suprimă mesajele promoționale și importurile automate din alte browsere.
+Dezactivează și rularea în fundal. Pilox activează modul pentru dezvoltatori al extensiilor pentru filele noi
+goale. Acest mod rămâne activ după închiderea Pilox.
 
 ### Păstrează fereastra deschisă după ultima filă
 
 La închiderea ultimei file cu o pagină web, fereastra normală rămâne deschisă cu o filă nouă. Necesită Edge
-159 sau mai nou. Nu se aplică ferestrelor InPrivate, celor pentru invitați sau închiderii unei file noi deja
-deschise. Conturile Microsoft personale pot împiedica impunerea acestei setări.
+159 sau mai nou. Nu se aplică ferestrelor InPrivate sau celor pentru invitați. Cu filele noi goale activate,
+fereastra rămâne deschisă și la închiderea filei de înlocuire. Conturile Microsoft personale pot împiedica
+impunerea acestei setări.
 
 După modificarea acestor opțiuni, închideți toate ferestrele Edge și redeschideți browserul. Dezactivarea unei
 opțiuni sau închiderea Pilox restabilește setările salvate ale browserului.

@@ -1245,14 +1245,32 @@ void SettingsForm::Refresh() {
 }
 
 /// Routes native dialog keyboard messages to Settings and its child pages.
-bool SettingsForm::TranslateMessage(MSG* message) const {
-    if (window
-        && message->message == WM_MOUSEWHEEL
-        && ScrollDialogTabHeaders(window, GetSettingsControl(window, ID_SETTINGS_TABS), message->wParam,
-            message->lParam)) {
+bool SettingsForm::TranslateMessage(MSG* message) {
+    if (window == nullptr) {
+        return false;
+    }
+    HWND tabs = GetDlgItem(window, ID_SETTINGS_TABS);
+    if (message->message == WM_MOUSEWHEEL
+            && ScrollDialogTabHeaders(window, tabs, message->wParam, message->lParam)) {
         return true;
     }
-    return window && IsDialogMessageW(window, message);
+    bool belongs = message->hwnd == window || IsChild(window, message->hwnd);
+    if (!belongs) {
+        return false;
+    }
+    if (message->message == WM_KEYDOWN
+            && message->wParam == VK_TAB
+            && GetKeyState(VK_CONTROL) < 0) {
+        bool backwards = GetKeyState(VK_SHIFT) < 0;
+        constexpr int count = static_cast<int>(ARRAYSIZE(SettingsPages));
+        selectedPage = (TabCtrl_GetCurSel(tabs) + (backwards ? count - 1 : 1)) % count;
+        TabCtrl_SetCurSel(tabs, selectedPage);
+        SelectPage();
+        SendMessageW(window, WM_CHANGEUISTATE, MAKEWPARAM(UIS_CLEAR, UISF_HIDEFOCUS), 0);
+        SendMessageW(window, WM_NEXTDLGCTL, reinterpret_cast<WPARAM>(tabs), TRUE);
+        return true;
+    }
+    return IsDialogMessageW(window, message);
 }
 
 /// Handles the unsaved-changes preference before closing Settings.

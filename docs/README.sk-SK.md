@@ -34,7 +34,8 @@ Vzhľad okien: Systémový.
 
 **Použiť:** Uloží a použije nastavenia a ponechá okno otvorené.
 
-Ak sa všetky karty nezmestia, posuňte ich záhlavia kolieskom myši.
+Ak sa všetky karty nezmestia, posuňte ich záhlavia kolieskom myši. Ctrl+Tab prepne na ďalšiu kartu;
+Ctrl+Shift+Tab prepne na predchádzajúcu kartu.
 
 ## Okná
 
@@ -120,13 +121,14 @@ náročné webové aplikácie môžu byť pri tejto voľbe pomalšie.
 ### Skryť rušivé funkcie a vyprázdniť úvodnú stránku
 
 Nastaví prázdnu úvodnú stránku aj nové karty. Skrýva Copilot, Rewards, nákupné odporúčania a náhľady kariet a
-potláča propagačné ponuky a automatické importy z iných prehliadačov.
+potláča propagačné ponuky a automatické importy z iných prehliadačov. Vypína aj beh na pozadí. Pre prázdne
+nové karty Pilox zapína vývojársky režim rozšírení. Ten zostáva zapnutý aj po ukončení Piloxu.
 
 ### Nezatvárať okno po zatvorení poslednej karty
 
 Po zatvorení poslednej webovej karty ponechá bežné okno otvorené s novou kartou. Vyžaduje Edge 159 alebo
-novší. Nevzťahuje sa na InPrivate, hosťa ani zatvorenie už otvorenej novej karty. Osobné konto Microsoft môže
-brániť vynúteniu tohto nastavenia.
+novší. Nevzťahuje sa na InPrivate ani okná hosťa. Pri zapnutých prázdnych nových kartách zostane okno otvorené
+aj po zatvorení náhradnej karty. Osobné konto Microsoft môže brániť vynúteniu tohto nastavenia.
 
 Po zmene týchto volieb zatvorte všetky okná Edge a prehliadač znovu spustite. Vypnutie voľby alebo ukončenie
 Piloxu obnoví uložené nastavenia prehliadača.

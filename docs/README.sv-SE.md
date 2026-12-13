@@ -33,7 +33,8 @@ mappar som börjar med en punkt. Fönsterutseende: Systemstandard.
 
 **Verkställ:** Sparar och verkställer inställningarna och håller fönstret öppet.
 
-Mushjulet över flikrubriker som inte får plats rullar rubrikerna utan att ändra den valda fliken.
+Mushjulet över flikrubriker som inte får plats rullar rubrikerna utan att ändra den valda fliken. Ctrl+Tab
+växlar till nästa flik; Ctrl+Skift+Tab växlar till föregående flik.
 
 ## Fönster
 
@@ -122,13 +123,15 @@ webbappar kan köras långsammare med det här alternativet.
 ### Dölj distraktioner och använd en tom startsida
 
 Använder tomma startsidor och nya flikar. Döljer Copilot, Rewards, shoppingförslag och förhandsvisningar av
-flikar och förhindrar reklammeddelanden och automatisk import från andra webbläsare.
+flikar och förhindrar reklammeddelanden och automatisk import från andra webbläsare. Även körning i bakgrunden
+inaktiveras. Pilox aktiverar utvecklarläge för tillägg för tomma nya flikar. Läget förblir aktiverat när Pilox
+avslutas.
 
 ### Behåll fönstret öppet när den sista fliken stängs
 
 När den sista webbsidesfliken stängs förblir ett vanligt fönster öppet med en ny flik. Kräver Edge 159 eller
-senare. Gäller inte InPrivate, gästfönster eller stängning av en redan öppen ny flik. Personliga
-Microsoft-konton kan hindra att inställningen tillämpas.
+senare. Gäller inte InPrivate eller gästfönster. Med tomma nya flikar aktiverade förblir fönstret även öppet
+när ersättningsfliken stängs. Personliga Microsoft-konton kan hindra att inställningen tillämpas.
 
 Stäng alla Edge-fönster och öppna webbläsaren igen efter ändringar. Om du stänger av ett alternativ eller
 avslutar Pilox återställs de sparade webbläsarinställningarna.

@@ -36,6 +36,7 @@ pendentes.
 **Aplicar:** Guarda e aplica as definições e mantém a janela aberta.
 
 A roda sobre os cabeçalhos dos separadores que não cabem desloca-os sem mudar o separador selecionado.
+Ctrl+Tab muda para o separador seguinte; Ctrl+Shift+Tab muda para o separador anterior.
 
 ## Janelas
 
@@ -127,13 +128,15 @@ endereços. As aplicações Web com gráficos exigentes podem ficar mais lentas 
 
 Utiliza páginas iniciais e novos separadores vazios. Oculta o Copilot, o Rewards, as sugestões de compras e as
 pré-visualizações dos separadores, e suprime avisos promocionais e importações automáticas de outros
-navegadores.
+navegadores. Também desativa a execução em segundo plano. O Pilox ativa o modo de programador de extensões
+para os novos separadores vazios. Este modo mantém-se ativo após sair do Pilox.
 
 ### Manter a janela aberta ao fechar o último separador
 
 Ao fechar o último separador Web, a janela normal mantém-se aberta com um novo separador. Requer o Edge 159 ou
-posterior. Não se aplica ao InPrivate, a janelas de convidado nem ao fecho de um novo separador já aberto. As
-contas Microsoft pessoais podem impedir a imposição desta definição.
+posterior. Não se aplica ao InPrivate nem a janelas de convidado. Com novos separadores vazios ativos, fechar
+o separador de substituição também mantém a janela aberta. As contas Microsoft pessoais podem impedir a
+imposição desta definição.
 
 Após alterar estas opções, feche todas as janelas do Edge e volte a abrir o navegador. Desativar uma opção ou
 sair do Pilox restaura as definições guardadas do navegador.

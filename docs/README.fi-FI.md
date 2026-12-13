@@ -34,7 +34,8 @@ Piilota pisteellä alkavat tiedostot ja kansiot. Ikkunoiden ulkoasu: Järjestelm
 
 **Käytä:** Tallentaa ja ottaa asetukset käyttöön sekä jättää ikkunan auki.
 
-Hiiren rulla vierittää tilan ylittäviä välilehtien otsakkeita muuttamatta valittua välilehteä.
+Hiiren rulla vierittää tilan ylittäviä välilehtien otsakkeita muuttamatta valittua välilehteä. Ctrl+Tab
+siirtyy seuraavaan välilehteen; Ctrl+Vaihto+Tab siirtyy edelliseen välilehteen.
 
 ## Ikkunat
 
@@ -122,13 +123,16 @@ Grafiikaltaan vaativat verkkosovellukset voivat toimia hitaammin tämän valinna
 ### Piilota häiriötekijät ja käytä tyhjää aloitussivua
 
 Käyttää tyhjiä aloitussivuja ja uusia välilehtiä. Piilottaa Copilotin, Rewardsin, ostosehdotukset ja
-välilehtien esikatselut sekä estää mainoskehotteita ja automaattisen tuonnin muista selaimista.
+välilehtien esikatselut sekä estää mainoskehotteita ja automaattisen tuonnin muista selaimista. Se poistaa
+käytöstä myös taustalla suorittamisen. Pilox ottaa laajennusten kehittäjätilan käyttöön tyhjiä uusia
+välilehtiä varten. Tila pysyy käytössä Piloxin sulkemisen jälkeen.
 
 ### Pidä ikkuna auki viimeisen välilehden sulkeutuessa
 
 Viimeisen verkkosivuvälilehden sulkeminen jättää tavallisen ikkunan auki ja avaa uuden välilehden. Vaatii
-Edgen version 159 tai uudemman. Ei koske InPrivatea, vierasikkunoita eikä jo avoimen uuden välilehden
-sulkemista. Henkilökohtaiset Microsoft-tilit voivat estää asetuksen pakottamisen.
+Edgen version 159 tai uudemman. Ei koske InPrivatea eikä vierasikkunoita. Kun tyhjät uudet välilehdet ovat
+käytössä, ikkuna pysyy auki myös korvaavan välilehden sulkemisen jälkeen. Henkilökohtaiset Microsoft-tilit
+voivat estää asetuksen pakottamisen.
 
 Sulje muutosten jälkeen kaikki Edge-ikkunat ja avaa selain uudelleen. Valinnan poistaminen käytöstä tai
 Piloxin sulkeminen palauttaa tallennetut selainasetukset.

@@ -35,6 +35,7 @@ les modifications.
 **Appliquer :** Enregistre et applique les paramètres sans fermer la fenêtre.
 
 La molette sur les en-têtes d’onglets qui débordent les fait défiler sans changer l’onglet sélectionné.
+Ctrl+Tab passe à l’onglet suivant ; Ctrl+Maj+Tab passe à l’onglet précédent.
 
 ## Fenêtres
 
@@ -125,13 +126,15 @@ Les applications web graphiques exigeantes peuvent être plus lentes avec cette 
 
 Utilise des pages de démarrage et de nouveaux onglets vides. Masque Copilot, Rewards, les conseils d’achat et
 les aperçus d’onglets, et bloque les offres promotionnelles et les imports automatiques depuis d’autres
-navigateurs.
+navigateurs. Il désactive aussi l’exécution en arrière-plan. Pilox active le mode développeur des extensions
+pour les nouveaux onglets vides. Ce mode reste activé après la fermeture de Pilox.
 
 ### Garder la fenêtre ouverte après le dernier onglet
 
 Fermer le dernier onglet web laisse une fenêtre normale ouverte avec un nouvel onglet. Nécessite Edge 159 ou
-ultérieur. Ne concerne pas InPrivate, les fenêtres invitées ni la fermeture d’un nouvel onglet déjà ouvert. Un
-compte Microsoft personnel peut empêcher l’application de ce réglage.
+ultérieur. Ne concerne pas InPrivate ni les fenêtres invitées. Si les nouveaux onglets vides sont activés,
+fermer l’onglet de remplacement laisse aussi la fenêtre ouverte. Un compte Microsoft personnel peut empêcher
+l’application de ce réglage.
 
 Après une modification, fermez toutes les fenêtres Edge et relancez le navigateur. Désactiver une option ou
 quitter Pilox rétablit les réglages enregistrés du navigateur.

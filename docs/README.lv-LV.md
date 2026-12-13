@@ -34,7 +34,8 @@ failus un mapes, kuru nosaukums sākas ar punktu. Logu izskats: Sistēmas.
 
 **Lietot:** Saglabā un lieto iestatījumus un atstāj logu atvērtu.
 
-Peles ritenītis virs cilņu virsrakstiem, kas neietilpst, tos ritina, nemainot atlasīto cilni.
+Peles ritenītis virs cilņu virsrakstiem, kas neietilpst, tos ritina, nemainot atlasīto cilni. Ctrl+Tab
+pārslēdz uz nākamo cilni; Ctrl+Shift+Tab pārslēdz uz iepriekšējo cilni.
 
 ## Logi
 
@@ -122,13 +123,16 @@ tīmekļa lietotnes ar šo opciju var darboties lēnāk.
 ### Paslēpt traucējošās iespējas un izmantot tukšu sākumlapu
 
 Izmanto tukšas sākumlapas un jaunas cilnes. Paslēpj Copilot, Rewards, iepirkšanās ieteikumus un ciļņu
-priekšskatījumus, kā arī novērš reklāmas paziņojumus un automātisku importēšanu no citiem pārlūkiem.
+priekšskatījumus, kā arī novērš reklāmas paziņojumus un automātisku importēšanu no citiem pārlūkiem. Tiek
+izslēgta arī darbība fonā. Pilox ieslēdz paplašinājumu izstrādātāja režīmu tukšām jaunajām cilnēm. Šis režīms
+paliek ieslēgts pēc Pilox aizvēršanas.
 
 ### Neaizvērt logu, aizverot pēdējo cilni
 
 Aizverot pēdējo tīmekļa lapas cilni, parastais logs paliek atvērts ar jaunu cilni. Nepieciešams Edge 159 vai
-jaunāks. Neattiecas uz InPrivate, viesa logiem vai jau atvērtas jaunas cilnes aizvēršanu. Personiskie
-Microsoft konti var liegt šī iestatījuma piespiedu piemērošanu.
+jaunāks. Neattiecas uz InPrivate vai viesa logiem. Ja ir ieslēgtas tukšas jaunās cilnes, logs paliek atvērts
+arī pēc aizstājošās cilnes aizvēršanas. Personiskie Microsoft konti var liegt šī iestatījuma piespiedu
+piemērošanu.
 
 Pēc šo opciju maiņas aizveriet visus Edge logus un atveriet pārlūku vēlreiz. Izslēdzot opciju vai aizverot
 Pilox, tiek atjaunoti saglabātie pārlūka iestatījumi.

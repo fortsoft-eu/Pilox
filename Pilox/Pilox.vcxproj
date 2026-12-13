@@ -47,7 +47,7 @@
       <ExceptionHandling>Sync</ExceptionHandling>
       <SDLCheck>true</SDLCheck>
       <ConformanceMode>true</ConformanceMode>
-      <PreprocessorDefinitions>UNICODE;_UNICODE;WIN32_LEAN_AND_MEAN;NOMINMAX;APPLICATION_HEADER=&quot;Pilox.h&quot;;_WIN32_WINNT=0x0600;WINVER=0x0600;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>UNICODE;_UNICODE;WIN32_LEAN_AND_MEAN;NOMINMAX;APPLICATION_HEADER=&quot;Pilox.h&quot;;_WIN32_WINNT=0x0602;WINVER=0x0602;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
       <RuntimeLibrary Condition="'$(Configuration)' == 'Release'">MultiThreaded</RuntimeLibrary>
       <RuntimeLibrary Condition="'$(Configuration)' == 'Debug'">MultiThreadedDebug</RuntimeLibrary>
@@ -58,10 +58,10 @@
     <Link>
       <UACExecutionLevel>AsInvoker</UACExecutionLevel>
       <SubSystem>Windows</SubSystem>
-      <AdditionalDependencies>user32.lib;dwmapi.lib;shell32.lib;comctl32.lib;gdi32.lib;uxtheme.lib;usp10.lib;advapi32.lib;version.lib;crypt32.lib;ole32.lib;comdlg32.lib;oleaut32.lib;windowscodecs.lib;taskschd.lib;comsuppw.lib;uuid.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>runtimeobject.lib;user32.lib;dwmapi.lib;shell32.lib;comctl32.lib;gdi32.lib;uxtheme.lib;usp10.lib;advapi32.lib;version.lib;crypt32.lib;ole32.lib;comdlg32.lib;oleaut32.lib;windowscodecs.lib;taskschd.lib;comsuppw.lib;uuid.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <ProgramDatabaseFile>$(IntDir)$(TargetName).pdb</ProgramDatabaseFile>
-      <MinimumRequiredVersion>6.00</MinimumRequiredVersion>
+      <MinimumRequiredVersion>6.02</MinimumRequiredVersion>
     </Link>
     <Manifest>
       <AdditionalManifestFiles>$(ProjectDir)Pilox.manifest;%(AdditionalManifestFiles)</AdditionalManifestFiles>
@@ -94,6 +94,7 @@
     <ClCompile Include="ShellController.cpp" />
     <ClCompile Include="SettingsForm.cpp" />
     <ClCompile Include="EdgeSettingsController.cpp" />
+    <ClCompile Include="EdgeExtensionBootstrap.cpp" />
     <ClCompile Include="EdgeSettingsState.cpp" />
     <ClCompile Include="PackedResource.cpp" />
     
@@ -132,6 +133,7 @@
     <ClInclude Include="DownloadProgress.h" />
     <ClInclude Include="SettingsForm.h" />
     <ClInclude Include="EdgeSettingsController.h" />
+    <ClInclude Include="EdgeExtensionBootstrap.h" />
     <ClInclude Include="EdgeSettingsState.h" />
     
     <ClInclude Include="PackedResource.h" />

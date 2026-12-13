@@ -36,7 +36,7 @@ leataobh.
 oscailt.
 
 Scrollálann roth na luiche thar cheanntásca cluaisíní nach bhfuil spás dóibh gan an cluaisín roghnaithe a
-athrú.
+athrú. Téann Ctrl+Tab go dtí an chéad chluaisín eile; téann Ctrl+Shift+Tab go dtí an cluaisín roimhe.
 
 ## Fuinneoga
 
@@ -128,13 +128,15 @@ agus an barra seoltaí. D’fhéadfadh aipeanna gréasáin le grafaicí troma a 
 
 Úsáideann sé leathanaigh tosaigh agus cluaisíní nua bána. Folaíonn sé Copilot, Rewards, moltaí siopadóireachta
 agus réamhamhairc cluaisíní, agus cuireann sé cosc ar theachtaireachtaí fógraíochta agus ar iompórtáil
-uathoibríoch ó bhrabhsálaithe eile.
+uathoibríoch ó bhrabhsálaithe eile. Díchumasaíonn sé rith sa chúlra freisin. Cumasaíonn Pilox mód forbróra na
+síntí le haghaidh cluaisíní nua folmha. Fanann an mód seo cumasaithe tar éis Pilox a dhúnadh.
 
 ### Coinnigh an fhuinneog ar oscailt tar éis an chluaisín deiridh
 
 Má dhúntar an cluaisín deiridh le leathanach gréasáin, fanann gnáthfhuinneog ar oscailt le cluaisín nua.
-Teastaíonn Edge 159 nó níos nuaí. Ní bhaineann sé le InPrivate, fuinneoga aoi ná cluaisín nua atá oscailte
-cheana a dhúnadh. D’fhéadfadh cuntais phearsanta Microsoft cosc a chur ar fhorfheidhmiú an tsocraithe.
+Teastaíonn Edge 159 nó níos nuaí. Ní bhaineann sé le InPrivate ná le fuinneoga aoi. Má tá cluaisíní nua folmha
+cumasaithe, fanann an fhuinneog ar oscailt freisin nuair a dhúntar an cluaisín ionaid. D’fhéadfadh cuntais
+phearsanta Microsoft cosc a chur ar fhorfheidhmiú an tsocraithe.
 
 Tar éis na roghanna seo a athrú, dún gach fuinneog Edge agus oscail an brabhsálaí arís. Má mhúchann tú rogha
 nó má scoireann tú de Pilox, athchóirítear na socruithe brabhsálaí sábháilte.

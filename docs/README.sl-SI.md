@@ -34,6 +34,7 @@ Skrij datoteke in mape, katerih ime se začne s piko. Videz oken: Sistemski.
 **Uporabi:** Shrani in uveljavi nastavitve ter pusti okno odprto.
 
 Miškino kolesce nad glavami zavihkov, ki ne gredo v prostor, premika glave brez spremembe izbranega zavihka.
+Ctrl+Tab preklopi na naslednji zavihek; Ctrl+Shift+Tab preklopi na prejšnji zavihek.
 
 ## Okna
 
@@ -121,13 +122,15 @@ Grafično zahtevne spletne aplikacije lahko s to možnostjo delujejo počasneje.
 ### Skrij moteče funkcije in uporabi prazno domačo stran
 
 Uporablja prazne začetne strani in nove zavihke. Skrije Copilot, Rewards, nakupovalne predloge in predoglede
-zavihkov ter preprečuje promocijska sporočila in samodejni uvoz iz drugih brskalnikov.
+zavihkov ter preprečuje promocijska sporočila in samodejni uvoz iz drugih brskalnikov. Izklopi tudi delovanje
+v ozadju. Pilox za prazne nove zavihke vklopi razvijalski način za razširitve. Ta način ostane vklopljen tudi
+po zaprtju Piloxa.
 
 ### Ob zaprtju zadnjega zavihka ohrani odprto okno
 
 Po zaprtju zadnjega zavihka s spletno stranjo ostane običajno okno odprto z novim zavihkom. Zahteva Edge 159
-ali novejši. Ne velja za InPrivate, gostujoča okna ali zaprtje že odprtega novega zavihka. Osebni Microsoftovi
-računi lahko preprečijo uveljavljanje te nastavitve.
+ali novejši. Ne velja za InPrivate ali gostujoča okna. Ko so vključeni prazni novi zavihki, ostane okno odprto
+tudi ob zaprtju nadomestnega zavihka. Osebni Microsoftovi računi lahko preprečijo uveljavljanje te nastavitve.
 
 Po spremembi teh možnosti zaprite vsa okna Edge in ponovno odprite brskalnik. Izklop možnosti ali zaprtje
 Piloxa obnovi shranjene nastavitve brskalnika.

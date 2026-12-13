@@ -33,7 +33,8 @@ başlayan dosya ve klasörleri gizle. Pencere görünümü: Sistem.
 
 **Uygula:** Ayarları kaydeder, uygular ve pencereyi açık tutar.
 
-Taşan sekme başlıkları üzerindeki fare tekerleği, seçili sekmeyi değiştirmeden başlıkları kaydırır.
+Taşan sekme başlıkları üzerindeki fare tekerleği, seçili sekmeyi değiştirmeden başlıkları kaydırır. Ctrl+Tab
+sonraki sekmeye; Ctrl+Shift+Tab önceki sekmeye geçer.
 
 ## Pencereler
 
@@ -119,13 +120,15 @@ Yoğun grafik kullanan web uygulamaları bu seçenekle daha yavaş çalışabili
 ### Dikkat dağıtan özellikleri gizle ve boş giriş sayfası kullan
 
 Boş başlangıç sayfaları ve yeni sekmeler kullanır. Copilot, Rewards, alışveriş önerileri ve sekme
-önizlemelerini gizler; tanıtım istemlerini ve diğer tarayıcılardan otomatik içe aktarmayı engeller.
+önizlemelerini gizler; tanıtım istemlerini ve diğer tarayıcılardan otomatik içe aktarmayı engeller. Arka
+planda çalışmayı da devre dışı bırakır. Pilox, boş yeni sekmeler için uzantı geliştirici modunu etkinleştirir.
+Pilox kapatıldıktan sonra bu mod etkin kalır.
 
 ### Son sekme kapatıldığında pencereyi açık tut
 
 Son web sayfası sekmesi kapatıldığında normal pencere yeni bir sekmeyle açık kalır. Edge 159 veya sonrası
-gerekir. InPrivate, konuk pencereleri veya zaten açık olan yeni bir sekmenin kapatılması için geçerli
-değildir. Kişisel Microsoft hesapları bu ayarın zorlanmasını engelleyebilir.
+gerekir. InPrivate veya konuk pencereleri için geçerli değildir. Boş yeni sekmeler etkinse yerine açılan sekme
+kapatıldığında da pencere açık kalır. Kişisel Microsoft hesapları bu ayarın zorlanmasını engelleyebilir.
 
 Bu seçenekleri değiştirdikten sonra tüm Edge pencerelerini kapatıp tarayıcıyı yeniden açın. Bir seçeneği
 kapatmak veya Pilox'tan çıkmak, kaydedilen tarayıcı ayarlarını geri yükler.

@@ -36,6 +36,7 @@ pendientes.
 **Aplicar:** Guarda y aplica la configuración y mantiene la ventana abierta.
 
 La rueda sobre los encabezados de pestañas desbordados los desplaza sin cambiar la pestaña seleccionada.
+Ctrl+Tab cambia a la pestaña siguiente; Ctrl+Mayús+Tab cambia a la pestaña anterior.
 
 ## Ventanas
 
@@ -126,13 +127,15 @@ direcciones. Las aplicaciones web con gráficos exigentes pueden funcionar más 
 
 Usa páginas de inicio y pestañas nuevas vacías. Oculta Copilot, Rewards, las sugerencias de compra y las
 vistas previas de pestañas, y suprime los avisos promocionales y las importaciones automáticas desde otros
-navegadores.
+navegadores. También desactiva la ejecución en segundo plano. Pilox activa el modo de desarrollador de
+extensiones para las pestañas nuevas en blanco. Este modo sigue activo al salir de Pilox.
 
 ### Mantener la ventana abierta al cerrar la última pestaña
 
 Al cerrar la última pestaña web, la ventana normal permanece abierta con una pestaña nueva. Requiere Edge 159
-o posterior. No se aplica a InPrivate, ventanas de invitado ni al cierre de una pestaña nueva ya abierta. Las
-cuentas personales de Microsoft pueden impedir que se imponga este ajuste.
+o posterior. No se aplica a InPrivate ni a ventanas de invitado. Si se activan las pestañas nuevas en blanco,
+cerrar la pestaña de reemplazo también mantiene la ventana abierta. Las cuentas personales de Microsoft pueden
+impedir que se imponga este ajuste.
 
 Tras cambiar estas opciones, cierre todas las ventanas de Edge y vuelva a abrir el navegador. Desactivar una
 opción o salir de Pilox restaura los ajustes guardados del navegador.

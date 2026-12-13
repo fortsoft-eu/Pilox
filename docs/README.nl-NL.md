@@ -36,7 +36,7 @@ of verwerpen.
 **Toepassen:** Slaat de instellingen op, past ze toe en houdt het venster open.
 
 Het muiswiel boven tabbladkoppen die niet passen, verschuift de koppen zonder het geselecteerde tabblad te
-wijzigen.
+wijzigen. Ctrl+Tab gaat naar het volgende tabblad; Ctrl+Shift+Tab gaat naar het vorige tabblad.
 
 ## Vensters
 
@@ -125,13 +125,16 @@ veeleisende webapps kunnen met deze optie trager werken.
 ### Afleidingen verbergen en een lege startpagina gebruiken
 
 Gebruikt lege startpagina’s en nieuwe tabbladen. Verbergt Copilot, Rewards, winkeltips en tabbladvoorbeelden
-en onderdrukt reclameberichten en automatische imports uit andere browsers.
+en onderdrukt reclameberichten en automatische imports uit andere browsers. Ook wordt uitvoering op de
+achtergrond uitgeschakeld. Pilox schakelt de ontwikkelaarsmodus voor extensies in voor lege nieuwe tabbladen.
+Deze modus blijft ingeschakeld nadat Pilox is afgesloten.
 
 ### Venster openhouden als het laatste tabblad sluit
 
 Na het sluiten van het laatste webpaginatabblad blijft een normaal venster open met een nieuw tabblad. Vereist
-Edge 159 of nieuwer. Geldt niet voor InPrivate, gastvensters of het sluiten van een al geopend nieuw tabblad.
-Persoonlijke Microsoft-accounts kunnen het afdwingen van deze instelling verhinderen.
+Edge 159 of nieuwer. Geldt niet voor InPrivate of gastvensters. Met lege nieuwe tabbladen ingeschakeld blijft
+het venster ook open als het vervangende tabblad wordt gesloten. Persoonlijke Microsoft-accounts kunnen het
+afdwingen van deze instelling verhinderen.
 
 Sluit na wijzigingen alle Edge-vensters en open de browser opnieuw. Als u een optie uitschakelt of Pilox
 afsluit, worden de opgeslagen browserinstellingen hersteld.

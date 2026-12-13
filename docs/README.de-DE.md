@@ -34,7 +34,8 @@ verwerfen.
 
 **Übernehmen:** Speichert und übernimmt die Einstellungen und lässt das Fenster geöffnet.
 
-Wenn nicht alle Registerkarten Platz haben, blättern Sie mit dem Mausrad durch die Reiter.
+Wenn nicht alle Registerkarten Platz haben, blättern Sie mit dem Mausrad durch die Reiter. Strg+Tab wechselt
+zum nächsten Tab; Strg+Umschalt+Tab wechselt zum vorherigen Tab.
 
 ## Fenster
 
@@ -123,13 +124,16 @@ Grafikintensive Webanwendungen können mit dieser Option langsamer laufen.
 ### Ablenkungen ausblenden und leere Startseite verwenden
 
 Verwendet leere Startseiten und neue Tabs. Blendet Copilot, Rewards, Einkaufsempfehlungen und Tabvorschauen
-aus und unterdrückt Werbehinweise und automatische Importe aus anderen Browsern.
+aus und unterdrückt Werbehinweise und automatische Importe aus anderen Browsern. Auch die Ausführung im
+Hintergrund wird deaktiviert. Für leere neue Tabs aktiviert Pilox den Entwicklermodus für Erweiterungen.
+Dieser bleibt nach dem Beenden von Pilox aktiviert.
 
 ### Fenster beim Schließen des letzten Tabs offen lassen
 
 Nach dem Schließen des letzten Webseiten-Tabs bleibt ein normales Fenster mit einem neuen Tab offen. Erfordert
-Edge 159 oder neuer. Gilt nicht für InPrivate, Gastfenster oder das Schließen eines bereits geöffneten neuen
-Tabs. Persönliche Microsoft-Konten können die Durchsetzung dieser Einstellung verhindern.
+Edge 159 oder neuer. Gilt nicht für InPrivate oder Gastfenster. Bei aktivierten leeren neuen Tabs bleibt das
+Fenster auch beim Schließen des Ersatztabs offen. Persönliche Microsoft-Konten können die Durchsetzung dieser
+Einstellung verhindern.
 
 Schließen Sie nach Änderungen alle Edge-Fenster und starten Sie den Browser erneut. Das Deaktivieren einer
 Option oder Beenden von Pilox stellt die gespeicherten Browsereinstellungen wieder her.

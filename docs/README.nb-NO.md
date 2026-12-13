@@ -34,6 +34,7 @@ og mapper som begynner med punktum. Vindusutseende: Systemstandard.
 **Bruk:** Lagrer og tar i bruk innstillingene og holder vinduet åpent.
 
 Musehjulet over faneoverskrifter som ikke får plass, ruller overskriftene uten å endre den valgte fanen.
+Ctrl+Tab bytter til neste fane; Ctrl+Skift+Tab bytter til forrige fane.
 
 ## Vinduer
 
@@ -122,13 +123,15 @@ nettapper kan kjøre langsommere med dette valget.
 ### Skjul distraksjoner og bruk en tom startside
 
 Bruker tomme startsider og nye faner. Skjuler Copilot, Rewards, handleforslag og forhåndsvisning av faner og
-undertrykker reklamevarsler og automatisk import fra andre nettlesere.
+undertrykker reklamevarsler og automatisk import fra andre nettlesere. Kjøring i bakgrunnen deaktiveres også.
+Pilox aktiverer utviklermodus for utvidelser for tomme nye faner. Modusen forblir aktivert etter at Pilox
+avsluttes.
 
 ### Behold vinduet åpent når den siste fanen lukkes
 
 Når den siste nettsidefanen lukkes, forblir et vanlig vindu åpent med en ny fane. Krever Edge 159 eller nyere.
-Gjelder ikke InPrivate, gjestevinduer eller lukking av en allerede åpen ny fane. Personlige Microsoft-kontoer
-kan hindre at innstillingen håndheves.
+Gjelder ikke InPrivate eller gjestevinduer. Når tomme nye faner er aktivert, forblir vinduet også åpent når
+erstatningsfanen lukkes. Personlige Microsoft-kontoer kan hindre at innstillingen håndheves.
 
 Lukk alle Edge-vinduer og åpne nettleseren på nytt etter endringer. Hvis du slår av et valg eller avslutter
 Pilox, gjenopprettes de lagrede nettleserinnstillingene.

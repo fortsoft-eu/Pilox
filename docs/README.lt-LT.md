@@ -34,7 +34,8 @@ kontekstiniai meniu; Slėpti tašku prasidedančius failus ir aplankus. Langų i
 
 **Taikyti:** Išsaugo ir pritaiko nuostatas bei palieka langą atvertą.
 
-Pelės ratukas virš netelpančių skirtukų antraščių jas slenka nekeisdamas pasirinkto skirtuko.
+Pelės ratukas virš netelpančių skirtukų antraščių jas slenka nekeisdamas pasirinkto skirtuko. Ctrl+Tab
+perjungia į kitą kortelę; Ctrl+Shift+Tab perjungia į ankstesnę kortelę.
 
 ## Langai
 
@@ -124,13 +125,16 @@ grafikos naudojančios žiniatinklio programos su šia parinktimi gali veikti l�
 ### Slėpti dėmesį blaškančias funkcijas ir naudoti tuščią pradžios puslapį
 
 Naudoja tuščius pradžios puslapius ir naujas korteles. Paslepia Copilot, Rewards, apsipirkimo pasiūlymus ir
-kortelių peržiūras, slopina reklaminius pranešimus ir automatinį importavimą iš kitų naršyklių.
+kortelių peržiūras, slopina reklaminius pranešimus ir automatinį importavimą iš kitų naršyklių. Taip pat
+išjungiamas veikimas fone. Pilox įjungia plėtinių kūrėjo režimą tuščioms naujoms kortelėms. Šis režimas lieka
+įjungtas uždarius Pilox.
 
 ### Uždarius paskutinę kortelę palikti langą atvertą
 
 Uždarius paskutinę tinklalapio kortelę įprastas langas lieka atvertas su nauja kortele. Reikia Edge 159 ar
-naujesnės versijos. Netaikoma InPrivate, svečio langams ar jau atvertos naujos kortelės uždarymui. Asmeninės
-Microsoft paskyros gali neleisti priverstinai taikyti šio nustatymo.
+naujesnės versijos. Netaikoma InPrivate ar svečio langams. Įjungus tuščias naujas korteles, langas lieka
+atvertas ir uždarius pakaitinę kortelę. Asmeninės Microsoft paskyros gali neleisti priverstinai taikyti šio
+nustatymo.
 
 Pakeitę šias parinktis, uždarykite visus Edge langus ir vėl atidarykite naršyklę. Išjungus parinktį arba
 uždarius Pilox, atkuriami išsaugoti naršyklės nustatymai.

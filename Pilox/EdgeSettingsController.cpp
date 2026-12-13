@@ -44,6 +44,9 @@ struct EdgePolicy {
 static constexpr wchar_t PolicyPath[] = L"Software\\Policies\\Microsoft\\Edge";
 static constexpr EdgePolicy CleanPolicies[] = {
     EdgePolicy{ L"AutoImportAtFirstRun", 4 },
+    EdgePolicy{ L"ExtensionDeveloperModeSettings", 0 },
+    EdgePolicy{ L"StartupBoostEnabled", 0 },
+    EdgePolicy{ L"BackgroundModeEnabled", 0 },
     EdgePolicy{ L"ImportOnEachLaunch", 0 },
     EdgePolicy{ L"HideFirstRunExperience", 1 },
     EdgePolicy{ L"DefaultBrowserSettingsCampaignEnabled", 0 },
@@ -95,7 +98,8 @@ static constexpr const KNOWNFOLDERID* ShortcutFolders[] = {
 static constexpr char BlankManifest[] = "{\"manifest_version\":3,\"name\":\"Pilox Blank Page\","
     "\"version\":\"1.0\",\"chrome_url_overrides\":{\"newtab\":\"EdgeBlankPage.html\"}}\r\n";
 static constexpr char BlankPage[] = "<!DOCTYPE html><html><head><title></title>"
-    "<meta name=\"color-scheme\" content=\"light dark\"></head><body></body></html>\r\n";
+    "<meta name=\"color-scheme\" content=\"light dark\">"
+    "<meta http-equiv=\"refresh\" content=\"0;url=about:blank\"></head><body></body></html>\r\n";
 
 /// Validates that recovery entries belong to Edge before any original values are restored.
 static bool IsExpectedState(const std::vector<EdgeRegistryValue>& values,
@@ -168,8 +172,8 @@ static HRESULT ReadValue(HKEY root, const wchar_t* path, const wchar_t* name, bo
 }
 
 /// Writes a value through the native 64-bit registry view.
-static HRESULT SetValue(HKEY root, const wchar_t* path, const wchar_t* name, DWORD type,
-        const void* data, DWORD size) {
+static HRESULT SetValue(HKEY root, const wchar_t* path, const wchar_t* name, DWORD type, const void* data,
+        DWORD size) {
     HKEY key = nullptr;
     LSTATUS result = RegCreateKeyExW(root, path, 0, nullptr, 0, KEY_SET_VALUE | KEY_WOW64_64KEY,
         nullptr, &key, nullptr);
@@ -300,8 +304,8 @@ EdgeSettingsController::~EdgeSettingsController() {
 }
 
 /// Persists the original value before applying or updating an owned registry override.
-HRESULT EdgeSettingsController::WriteValue(HKEY root, const wchar_t* path, const wchar_t* name,
-        DWORD type, const void* data, DWORD size) {
+HRESULT EdgeSettingsController::WriteValue(HKEY root, const wchar_t* path, const wchar_t* name, DWORD type,
+        const void* data, DWORD size) {
     EdgeRegistryValue current;
     current.root = root;
     current.path = path;
@@ -452,7 +456,9 @@ std::wstring EdgeSettingsController::ConfigureArguments(const std::wstring& argu
         if (!hasBrowserCheck) {
             configured.insert(configured.begin() + 1, std::wstring(L"--no-default-browser-check"));
         }
-        if (!hasPage) {
+        bool background =
+            std::find(configured.begin(), configured.end(), L"--no-startup-window") != configured.end();
+        if (!hasPage && !background) {
             configured.push_back(std::wstring(L"about:blank"));
         }
     }
@@ -677,6 +683,22 @@ HRESULT EdgeSettingsController::Refresh(bool force) {
             lastError = prepared;
             return lastError;
         }
+        bool present = false;
+        DWORD type = REG_NONE;
+        std::vector<BYTE> executable;
+        HRESULT found = ReadValue(HKEY_LOCAL_MACHINE,
+            L"Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\msedge.exe", L"", present, type,
+            executable);
+        if (SUCCEEDED(found) && present && type == REG_SZ && executable.size() >= sizeof(wchar_t)) {
+            executable.resize(executable.size() + sizeof(wchar_t));
+            const wchar_t* path = reinterpret_cast<const wchar_t*>(executable.data());
+            std::wstring arguments = L"\"" + std::wstring(path);
+            arguments += L"\" --no-startup-window";
+            arguments = ConfigureArguments(arguments, true);
+            RecordFailure(result, extensionBootstrap.Refresh(arguments, extensionPath));
+        } else {
+            RecordFailure(result, found);
+        }
     }
     RecordFailure(result, ApplyRegistryCommands());
     RecordFailure(result, ApplyShortcuts());
@@ -686,6 +708,7 @@ HRESULT EdgeSettingsController::Refresh(bool force) {
 
 /// Restores values still owned by Pilox and retains failed recovery entries for a later retry.
 HRESULT EdgeSettingsController::Stop() {
+    extensionBootstrap.Stop();
     if (values.empty() && shortcuts.empty()) {
         squareContent = false;
         simplify = false;

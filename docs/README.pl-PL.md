@@ -34,7 +34,8 @@ z nazwą zaczynającą się od kropki. Wygląd okien: Systemowy.
 
 **Zastosuj:** Zapisuje i stosuje ustawienia oraz pozostawia okno otwarte.
 
-Kółko myszy nad niemieszczącymi się nagłówkami kart przewija je bez zmiany wybranej karty.
+Kółko myszy nad niemieszczącymi się nagłówkami kart przewija je bez zmiany wybranej karty. Ctrl+Tab przełącza
+na następną kartę; Ctrl+Shift+Tab przełącza na poprzednią kartę.
 
 ## Okna
 
@@ -122,13 +123,14 @@ graficznie aplikacje internetowe mogą działać wolniej przy tej opcji.
 ### Ukryj rozpraszające funkcje i ustaw pustą stronę główną
 
 Ustawia puste strony startowe i nowe karty. Ukrywa Copilot, Rewards, sugestie zakupowe i podglądy kart oraz
-wyłącza komunikaty promocyjne i automatyczny import z innych przeglądarek.
+wyłącza komunikaty promocyjne i automatyczny import z innych przeglądarek. Wyłącza też działanie w tle. Pilox
+włącza tryb dewelopera rozszerzeń dla pustych nowych kart. Tryb ten pozostaje włączony po zamknięciu Pilox.
 
 ### Nie zamykaj okna po zamknięciu ostatniej karty
 
 Po zamknięciu ostatniej karty ze stroną zwykłe okno pozostaje otwarte z nową kartą. Wymaga Edge 159 lub
-nowszego. Nie dotyczy InPrivate, okien gościa ani zamykania już otwartej nowej karty. Osobiste konta Microsoft
-mogą uniemożliwiać wymuszanie tego ustawienia.
+nowszego. Nie dotyczy InPrivate ani okien gościa. Po włączeniu pustych nowych kart okno pozostaje otwarte
+także po zamknięciu karty zastępczej. Osobiste konta Microsoft mogą uniemożliwiać wymuszanie tego ustawienia.
 
 Po zmianie tych opcji zamknij wszystkie okna Edge i uruchom przeglądarkę ponownie. Wyłączenie opcji lub
 zamknięcie Pilox przywraca zapisane ustawienia przeglądarki.

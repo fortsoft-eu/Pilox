@@ -36,6 +36,7 @@ sospeso.
 **Applica:** Salva e applica le impostazioni e lascia aperta la finestra.
 
 La rotellina sulle intestazioni delle schede che non rientrano le scorre senza cambiare la scheda selezionata.
+Ctrl+Tab passa alla scheda successiva; Ctrl+Maiusc+Tab passa alla scheda precedente.
 
 ## Finestre
 
@@ -127,12 +128,15 @@ indirizzi. Le applicazioni web con grafica impegnativa possono risultare più le
 
 Usa pagine iniziali e nuove schede vuote. Nasconde Copilot, Rewards, i suggerimenti per gli acquisti e le
 anteprime delle schede, e limita gli avvisi promozionali e le importazioni automatiche da altri browser.
+Disattiva anche l’esecuzione in background. Pilox attiva la modalità sviluppatore delle estensioni per le
+nuove schede vuote. Questa modalità resta attiva dopo la chiusura di Pilox.
 
 ### Mantieni la finestra aperta dopo l’ultima scheda
 
 Chiudendo l’ultima scheda web, la finestra normale resta aperta con una nuova scheda. Richiede Edge 159 o
-successivo. Non si applica a InPrivate, finestre ospite o alla chiusura di una nuova scheda già aperta. Gli
-account Microsoft personali possono impedire l’applicazione di questa impostazione.
+successivo. Non si applica a InPrivate o alle finestre ospite. Con le nuove schede vuote attive, la finestra
+resta aperta anche chiudendo la scheda sostitutiva. Gli account Microsoft personali possono impedire
+l’applicazione di questa impostazione.
 
 Dopo aver modificato queste opzioni, chiudere tutte le finestre di Edge e riaprire il browser. Disattivare
 un’opzione o uscire da Pilox ripristina le impostazioni salvate del browser.

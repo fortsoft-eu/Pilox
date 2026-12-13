@@ -36,6 +36,7 @@ pendenti.
 **Applika:** Isalva u japplika s-settings u jżomm it-tieqa miftuħa.
 
 Ir-rota tal-maws fuq l-intestaturi tat-tabs li ma jidħlux tiskrolljahom mingħajr ma tbiddel it-tab magħżula.
+Ctrl+Tab jaqleb għat-tab li jmiss; Ctrl+Shift+Tab jaqleb għat-tab ta’ qabel.
 
 ## Twieqi
 
@@ -125,13 +126,16 @@ Apps tal-web bi grafika intensiva jistgħu jaħdmu aktar bil-mod b’din l-għa�
 ### Aħbi d-distrazzjonijiet u uża paġna ewlenija vojta
 
 Juża paġni tal-bidu u tabs ġodda vojta. Jaħbi Copilot, Rewards, suġġerimenti tax-xiri u previżjonijiet
-tat-tabs, u jwaqqaf messaġġi promozzjonali u importazzjonijiet awtomatiċi minn browsers oħra.
+tat-tabs, u jwaqqaf messaġġi promozzjonali u importazzjonijiet awtomatiċi minn browsers oħra. Jiddiżattiva
+wkoll it-tħaddim fl-isfond. Pilox jattiva l-modalità tal-iżviluppatur tal-estensjonijiet għal tabs ġodda
+vojta. Din il-modalità tibqa’ attiva wara li jingħalaq Pilox.
 
 ### Żomm it-tieqa miftuħa meta tingħalaq l-aħħar tab
 
 Meta tingħalaq l-aħħar tab b’paġna web, tieqa normali tibqa’ miftuħa b’tab ġdida. Jeħtieġ Edge 159 jew aktar
-ġdid. Ma japplikax għal InPrivate, twieqi tal-mistiedna jew għall-għeluq ta’ tab ġdida diġà miftuħa. Kontijiet
-personali ta’ Microsoft jistgħu jipprevjenu l-infurzar ta’ dan is-setting.
+ġdid. Ma japplikax għal InPrivate jew twieqi tal-mistiedna. Meta tabs ġodda vojta jkunu attivati, it-tieqa
+tibqa’ miftuħa wkoll meta tingħalaq it-tab ta’ sostituzzjoni. Kontijiet personali ta’ Microsoft jistgħu
+jipprevjenu l-infurzar ta’ dan is-setting.
 
 Wara li tibdel dawn l-għażliet, agħlaq it-twieqi kollha ta’ Edge u erġa’ iftaħ il-browser. It-tifi ta’ għażla
 jew l-għeluq ta’ Pilox jirrestawra s-settings salvati tal-browser.

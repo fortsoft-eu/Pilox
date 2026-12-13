@@ -34,7 +34,8 @@ Window appearance: System default.
 
 **Apply:** Saves and applies the settings and keeps the window open.
 
-If the tabs do not fit, scroll the tab strip with the mouse wheel.
+If the tabs do not fit, scroll the tab strip with the mouse wheel. Ctrl+Tab switches to the next tab;
+Ctrl+Shift+Tab switches to the previous tab.
 
 ## Windows
 
@@ -122,13 +123,14 @@ web apps may run more slowly with this option.
 ### Hide distractions and use a blank home page
 
 Uses blank startup pages and new tabs. Hides Copilot, Rewards, shopping suggestions and tab previews, and
-suppresses promotional prompts and automatic imports from other browsers.
+suppresses promotional prompts and automatic imports from other browsers. It also disables background running.
+Pilox enables extension developer mode for blank new tabs. This mode remains enabled after Pilox exits.
 
 ### Keep the window open when the last tab closes
 
 Closing the last webpage tab leaves a regular window open with a new tab. Requires Edge 159 or later. This
-excludes InPrivate, guest windows, and closing an existing new tab. Personal Microsoft accounts may prevent
-Edge from enforcing this setting.
+excludes InPrivate and guest windows. With blank new tabs enabled, closing the replacement tab also keeps the
+window open. Personal Microsoft accounts may prevent Edge from enforcing this setting.
 
 After changing these options, close all Edge windows and reopen the browser. Disabling an option or exiting
 Pilox restores the saved browser settings.
