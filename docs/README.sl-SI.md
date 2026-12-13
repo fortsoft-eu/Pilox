@@ -129,7 +129,7 @@ v ozadju.
 
 Po zaprtju zadnjega zavihka s spletno stranjo ostane običajno okno odprto z novim zavihkom. Zahteva Edge 159
 ali novejši. Ne velja za InPrivate ali gostujoča okna. Ko so vključeni prazni novi zavihki, ostane okno odprto
-tudi ob zaprtju nadomestnega zavihka. Osebni Microsoftovi računi lahko preprečijo uveljavljanje te nastavitve.
+tudi ob zaprtju nadomestnega zavihka.
 
 Po spremembi teh možnosti zaprite vsa okna Edge in ponovno odprite brskalnik. Izklop možnosti ali zaprtje
 Piloxa obnovi shranjene nastavitve brskalnika.

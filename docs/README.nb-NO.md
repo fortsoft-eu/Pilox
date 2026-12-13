@@ -129,7 +129,7 @@ undertrykker reklamevarsler og automatisk import fra andre nettlesere. Kjøring 
 
 Når den siste nettsidefanen lukkes, forblir et vanlig vindu åpent med en ny fane. Krever Edge 159 eller nyere.
 Gjelder ikke InPrivate eller gjestevinduer. Når tomme nye faner er aktivert, forblir vinduet også åpent når
-erstatningsfanen lukkes. Personlige Microsoft-kontoer kan hindre at innstillingen håndheves.
+erstatningsfanen lukkes.
 
 Lukk alle Edge-vinduer og åpne nettleseren på nytt etter endringer. Hvis du slår av et valg eller avslutter
 Pilox, gjenopprettes de lagrede nettleserinnstillingene.

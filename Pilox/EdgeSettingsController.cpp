@@ -44,7 +44,6 @@ struct EdgePolicy {
 static constexpr wchar_t PolicyPath[] = L"Software\\Policies\\Microsoft\\Edge";
 static constexpr EdgePolicy CleanPolicies[] = {
     EdgePolicy{ L"AutoImportAtFirstRun", 4 },
-    EdgePolicy{ L"ExtensionDeveloperModeSettings", 0 },
     EdgePolicy{ L"StartupBoostEnabled", 0 },
     EdgePolicy{ L"BackgroundModeEnabled", 0 },
     EdgePolicy{ L"ImportOnEachLaunch", 0 },
@@ -93,13 +92,6 @@ static constexpr const KNOWNFOLDERID* ShortcutFolders[] = {
     &FOLDERID_CommonStartMenu,
     &FOLDERID_UserPinned
 };
-
-/// Permission-free blank-tab resources stored in the flat runtime directory.
-static constexpr char BlankManifest[] = "{\"manifest_version\":3,\"name\":\"Pilox Blank Page\","
-    "\"version\":\"1.1\",\"chrome_url_overrides\":{\"newtab\":\"BlankPage.html\"}}\r\n";
-static constexpr char BlankPage[] = "<!DOCTYPE html><html><head><title></title>"
-    "<meta name=\"color-scheme\" content=\"light dark\">"
-    "<meta http-equiv=\"refresh\" content=\"0;url=about:blank\"></head><body></body></html>\r\n";
 
 /// Validates that recovery entries belong to Edge before any original values are restored.
 static bool IsExpectedState(const std::vector<EdgeRegistryValue>& values,
@@ -242,45 +234,6 @@ static void AddListArgument(std::vector<std::wstring>& arguments, const wchar_t*
     }
 }
 
-/// Updates a blank-tab resource only when its existing bytes differ.
-static HRESULT WritePageFile(const std::wstring& path, const char* text, DWORD size) {
-    HANDLE file = CreateFileW(path.c_str(), GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ, nullptr,
-        OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
-    if (file == INVALID_HANDLE_VALUE) {
-        return HRESULT_FROM_WIN32(GetLastError());
-    }
-    LARGE_INTEGER length = {};
-    HRESULT result = S_OK;
-    if (!GetFileSizeEx(file, &length)) {
-        result = HRESULT_FROM_WIN32(GetLastError());
-    } else if (length.QuadPart == size) {
-        std::vector<char> existing(size);
-        DWORD read = 0;
-        if (!ReadFile(file, existing.data(), size, &read, nullptr)) {
-            result = HRESULT_FROM_WIN32(GetLastError());
-        } else if (read == size && memcmp(existing.data(), text, size) == 0) {
-            CloseHandle(file);
-            return S_OK;
-        }
-    }
-    LARGE_INTEGER beginning = {};
-    DWORD written = 0;
-    if (SUCCEEDED(result) && !SetFilePointerEx(file, beginning, nullptr, FILE_BEGIN)) {
-        result = HRESULT_FROM_WIN32(GetLastError());
-    }
-    if (SUCCEEDED(result)) {
-        if (!WriteFile(file, text, size, &written, nullptr)) {
-            result = HRESULT_FROM_WIN32(GetLastError());
-        } else if (written != size) {
-            result = HRESULT_FROM_WIN32(ERROR_WRITE_FAULT);
-        } else if (!SetEndOfFile(file)) {
-            result = HRESULT_FROM_WIN32(GetLastError());
-        }
-    }
-    CloseHandle(file);
-    return result;
-}
-
 /// Loads an existing native shortcut for inspecting its target and arguments.
 static HRESULT OpenShortcut(const std::wstring& path, IShellLinkW** link, IPersistFile** file) {
     HRESULT result = CoCreateInstance(CLSID_ShellLink, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(link));
@@ -378,10 +331,9 @@ HRESULT EdgeSettingsController::InitializeStorage() {
         return result;
     }
     std::wstring directory = std::wstring(local) + L"\\FortSoft\\Pilox";
-    extensionPath = directory;
     statePath = directory + L"\\SettingsBackup.xml";
     CoTaskMemFree(local);
-    int created = SHCreateDirectoryExW(nullptr, extensionPath.c_str(), nullptr);
+    int created = SHCreateDirectoryExW(nullptr, directory.c_str(), nullptr);
     if (created != ERROR_SUCCESS && created != ERROR_ALREADY_EXISTS && created != ERROR_FILE_EXISTS) {
         return HRESULT_FROM_WIN32(created);
     }
@@ -394,16 +346,6 @@ HRESULT EdgeSettingsController::SaveState() const {
         return S_OK;
     }
     return WriteEdgeSettingsState(statePath, values, shortcuts);
-}
-
-/// Maintains the two local files required for a permission-free blank new tab.
-HRESULT EdgeSettingsController::PrepareBlankPage() const {
-    HRESULT result = WritePageFile(extensionPath + L"\\manifest.json", BlankManifest,
-        sizeof(BlankManifest) - 1);
-    if (SUCCEEDED(result)) {
-        result = WritePageFile(extensionPath + L"\\BlankPage.html", BlankPage, sizeof(BlankPage) - 1);
-    }
-    return result;
 }
 
 /// Builds Edge switches while preserving profiles, existing features, and navigation targets.
@@ -446,9 +388,7 @@ std::wstring EdgeSettingsController::ConfigureArguments(const std::wstring& argu
         if (!disabled.empty()) {
             disabled += L',';
         }
-        disabled += L"msHubAppsFramework,msCopilotOmniboxEntryPoint,msCopilotBasedNTP,msShowSignInIndicator,"
-            L"msTieUnpackedExtensionsToDevMode";
-        AddListArgument(configured, L"--load-extension=", extensionPath);
+        disabled += L"msHubAppsFramework,msCopilotOmniboxEntryPoint,msCopilotBasedNTP,msShowSignInIndicator";
         if (std::find(configured.begin(), configured.end(), L"--no-first-run") == configured.end()) {
             configured.insert(configured.begin() + 1, std::wstring(L"--no-first-run"));
         }
@@ -678,13 +618,6 @@ HRESULT EdgeSettingsController::Refresh(bool force) {
     }
     refreshed = now;
     HRESULT result = ApplyPolicies();
-    if (simplify) {
-        HRESULT prepared = PrepareBlankPage();
-        if (FAILED(prepared)) {
-            lastError = prepared;
-            return lastError;
-        }
-    }
     RecordFailure(result, ApplyRegistryCommands());
     RecordFailure(result, ApplyShortcuts());
     lastError = result;

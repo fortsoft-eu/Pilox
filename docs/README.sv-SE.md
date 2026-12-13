@@ -130,7 +130,7 @@ inaktiveras.
 
 När den sista webbsidesfliken stängs förblir ett vanligt fönster öppet med en ny flik. Kräver Edge 159 eller
 senare. Gäller inte InPrivate eller gästfönster. Med tomma nya flikar aktiverade förblir fönstret även öppet
-när ersättningsfliken stängs. Personliga Microsoft-konton kan hindra att inställningen tillämpas.
+när ersättningsfliken stängs.
 
 Stäng alla Edge-fönster och öppna webbläsaren igen efter ändringar. Om du stänger av ett alternativ eller
 avslutar Pilox återställs de sparade webbläsarinställningarna.

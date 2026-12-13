@@ -129,7 +129,7 @@ suppresses promotional prompts and automatic imports from other browsers. It als
 
 Closing the last webpage tab leaves a regular window open with a new tab. Requires Edge 159 or later. This
 excludes InPrivate and guest windows. With blank new tabs enabled, closing the replacement tab also keeps the
-window open. Personal Microsoft accounts may prevent Edge from enforcing this setting.
+window open.
 
 After changing these options, close all Edge windows and reopen the browser. Disabling an option or exiting
 Pilox restores the saved browser settings.

@@ -134,8 +134,7 @@ navegadores. Também desativa a execução em segundo plano.
 
 Ao fechar o último separador Web, a janela normal mantém-se aberta com um novo separador. Requer o Edge 159 ou
 posterior. Não se aplica ao InPrivate nem a janelas de convidado. Com novos separadores vazios ativos, fechar
-o separador de substituição também mantém a janela aberta. As contas Microsoft pessoais podem impedir a
-imposição desta definição.
+o separador de substituição também mantém a janela aberta.
 
 Após alterar estas opções, feche todas as janelas do Edge e volte a abrir o navegador. Desativar uma opção ou
 sair do Pilox restaura as definições guardadas do navegador.

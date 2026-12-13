@@ -133,8 +133,7 @@ wkoll it-tħaddim fl-isfond.
 
 Meta tingħalaq l-aħħar tab b’paġna web, tieqa normali tibqa’ miftuħa b’tab ġdida. Jeħtieġ Edge 159 jew aktar
 ġdid. Ma japplikax għal InPrivate jew twieqi tal-mistiedna. Meta tabs ġodda vojta jkunu attivati, it-tieqa
-tibqa’ miftuħa wkoll meta tingħalaq it-tab ta’ sostituzzjoni. Kontijiet personali ta’ Microsoft jistgħu
-jipprevjenu l-infurzar ta’ dan is-setting.
+tibqa’ miftuħa wkoll meta tingħalaq it-tab ta’ sostituzzjoni.
 
 Wara li tibdel dawn l-għażliet, agħlaq it-twieqi kollha ta’ Edge u erġa’ iftaħ il-browser. It-tifi ta’ għażla
 jew l-għeluq ta’ Pilox jirrestawra s-settings salvati tal-browser.

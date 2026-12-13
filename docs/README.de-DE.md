@@ -131,8 +131,7 @@ Hintergrund wird deaktiviert.
 
 Nach dem Schließen des letzten Webseiten-Tabs bleibt ein normales Fenster mit einem neuen Tab offen. Erfordert
 Edge 159 oder neuer. Gilt nicht für InPrivate oder Gastfenster. Bei aktivierten leeren neuen Tabs bleibt das
-Fenster auch beim Schließen des Ersatztabs offen. Persönliche Microsoft-Konten können die Durchsetzung dieser
-Einstellung verhindern.
+Fenster auch beim Schließen des Ersatztabs offen.
 
 Schließen Sie nach Änderungen alle Edge-Fenster und starten Sie den Browser erneut. Das Deaktivieren einer
 Option oder Beenden von Pilox stellt die gespeicherten Browsereinstellungen wieder her.

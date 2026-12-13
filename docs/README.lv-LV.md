@@ -130,8 +130,7 @@ izslēgta arī darbība fonā.
 
 Aizverot pēdējo tīmekļa lapas cilni, parastais logs paliek atvērts ar jaunu cilni. Nepieciešams Edge 159 vai
 jaunāks. Neattiecas uz InPrivate vai viesa logiem. Ja ir ieslēgtas tukšas jaunās cilnes, logs paliek atvērts
-arī pēc aizstājošās cilnes aizvēršanas. Personiskie Microsoft konti var liegt šī iestatījuma piespiedu
-piemērošanu.
+arī pēc aizstājošās cilnes aizvēršanas.
 
 Pēc šo opciju maiņas aizveriet visus Edge logus un atveriet pārlūku vēlreiz. Izslēdzot opciju vai aizverot
 Pilox, tiek atjaunoti saglabātie pārlūka iestatījumi.

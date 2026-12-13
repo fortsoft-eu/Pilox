@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.0.0
+ * Last modified for version 1.4.0.0
  */
 
 #include "WindowAppearance.h"
@@ -31,6 +31,7 @@
 #include "Pilox.h"
 #include "resource.h"
 #include "VisualStylesHook.h"
+#include "EdgeHook.h"
 #include "ExplorerMenu.h"
 #include <cstring>
 #include <vector>
@@ -720,7 +721,10 @@ HRESULT VisualStylesController::Stop() {
         RemovePropW(controllerWindow, VisualStylesEnabledProperty);
         lastError = S_OK;
     }
-    if (!dotFilesHidden && !explorerMenusEnabled && headerStyle == WindowHeaderStyle::System) {
+    if (!dotFilesHidden
+            && !explorerMenusEnabled
+            && !edgeHooksEnabled
+            && headerStyle == WindowHeaderStyle::System) {
         StopHosts();
         windowCount = 0;
         headerWindowCount = 0;
@@ -749,7 +753,7 @@ HRESULT VisualStylesController::Stop() {
     return lastError;
 }
 
-/// Removes controller properties and stops the visual-style hook host processes.
+/// Removes controller properties and stops the shared appearance and browser hook hosts.
 void VisualStylesController::StopHosts() {
     if (controllerWindow) {
         RemovePropW(controllerWindow, VisualStylesHostProperty);
@@ -797,15 +801,17 @@ void VisualStylesController::StopHosts() {
     }
 }
 
-/// Restores system headers and stops visual-style, Explorer-menu and dot-file features.
+/// Restores system headers and stops appearance, Explorer, dot-file and browser hook features.
 HRESULT VisualStylesController::StopAll() {
     headerStyle = WindowHeaderStyle::System;
     explorerMenusEnabled = false;
     dotFilesHidden = false;
+    edgeHooksEnabled = false;
     if (controllerWindow) {
         RemovePropW(controllerWindow, WindowHeaderStyleProperty);
         RemovePropW(controllerWindow, ExplorerMenusEnabledProperty);
         RemovePropW(controllerWindow, DotFilesEnabledProperty);
+        RemovePropW(controllerWindow, EdgeHookOptionsProperty);
     }
     return Stop();
 }
@@ -860,7 +866,10 @@ HRESULT VisualStylesController::SetHeaderStyle(HWND owner, WindowHeaderStyle sty
         if (FAILED(restored)) {
             OutputDebugStringW(L"Pilox: Could not restore the previous caption appearance.\r\n");
         }
-        if (previous == WindowHeaderStyle::System && !running && !dotFilesHidden && !explorerMenusEnabled) {
+        if (previous == WindowHeaderStyle::System
+                && !running && !dotFilesHidden
+                && !explorerMenusEnabled
+                && !edgeHooksEnabled) {
             StopHosts();
         }
         return result;
@@ -872,7 +881,10 @@ HRESULT VisualStylesController::SetHeaderStyle(HWND owner, WindowHeaderStyle sty
             Refresh();
         }
     }
-    if (headerStyle == WindowHeaderStyle::System && !running && !dotFilesHidden && !explorerMenusEnabled) {
+    if (headerStyle == WindowHeaderStyle::System
+            && !running && !dotFilesHidden
+            && !explorerMenusEnabled
+            && !edgeHooksEnabled) {
         StopHosts();
     }
     return GetHeaderError();
@@ -910,7 +922,10 @@ HRESULT VisualStylesController::SetDotFilesHidden(HWND owner, bool enabled, bool
         RemovePropW(owner, DotFilesErrorProperty);
         if (!SetPropW(owner, DotFilesEnabledProperty, reinterpret_cast<HANDLE>(1))) {
             result = HRESULT_FROM_WIN32(::GetLastError());
-            if (!running && !explorerMenusEnabled && headerStyle == WindowHeaderStyle::System) {
+            if (!running
+                    && !explorerMenusEnabled
+                    && !edgeHooksEnabled
+                    && headerStyle == WindowHeaderStyle::System) {
                 StopHosts();
             }
             return result;
@@ -919,12 +934,60 @@ HRESULT VisualStylesController::SetDotFilesHidden(HWND owner, bool enabled, bool
         RemovePropW(controllerWindow, DotFilesEnabledProperty);
     }
     dotFilesHidden = enabled;
-    if (!dotFilesHidden && !running && !explorerMenusEnabled && headerStyle == WindowHeaderStyle::System) {
+    if (!dotFilesHidden
+            && !running
+            && !explorerMenusEnabled
+            && !edgeHooksEnabled
+            && headerStyle == WindowHeaderStyle::System) {
         StopHosts();
     } else if (applyExisting && controllerWindow) {
         EnumWindows(NotifyDotFilesWindow, reinterpret_cast<LPARAM>(this));
     }
-    return enabled ? GetDotFilesError() : S_OK;
+    if (enabled) {
+        return GetDotFilesError();
+    }
+    return S_OK;
+}
+
+/// Publishes browser behavior to the existing native hook hosts and refreshes running windows.
+HRESULT VisualStylesController::SetEdgeOptions(HWND owner, bool blankPage, bool keepWindowOpen) {
+    ULONG_PTR options = 0;
+    if (blankPage) {
+        options |= EdgeBlankPageFlag;
+    }
+    if (keepWindowOpen) {
+        options |= EdgeKeepWindowFlag;
+    }
+    if (options) {
+        HRESULT result = EnsureHosts(owner);
+        if (FAILED(result)) {
+            return result;
+        }
+        if (!SetPropW(owner, EdgeHookOptionsProperty, reinterpret_cast<HANDLE>(options))) {
+            return HRESULT_FROM_WIN32(::GetLastError());
+        }
+    } else if (controllerWindow) {
+        RemovePropW(controllerWindow, EdgeHookOptionsProperty);
+    }
+    edgeHooksEnabled = options != 0;
+    if (controllerWindow) {
+        RemovePropW(controllerWindow, EdgeHookErrorProperty);
+        EnumWindows(RefreshWindow, reinterpret_cast<LPARAM>(this));
+    }
+    if (!edgeHooksEnabled
+            && !running
+            && !dotFilesHidden
+            && !explorerMenusEnabled
+            && headerStyle == WindowHeaderStyle::System) {
+        StopHosts();
+    }
+    return GetEdgeError();
+}
+
+/// Returns browser hook failures reported by the running browser process.
+HRESULT VisualStylesController::GetEdgeError() const {
+    HANDLE error = GetPropW(controllerWindow, EdgeHookErrorProperty);
+    return static_cast<HRESULT>(reinterpret_cast<ULONG_PTR>(error));
 }
 
 /// Updates Explorer-menu integration and refreshes the relevant windows.
@@ -940,7 +1003,10 @@ HRESULT VisualStylesController::SetExplorerMenus(HWND owner, bool enabled, bool 
         RemovePropW(owner, ExplorerMenusErrorProperty);
         if (!SetPropW(owner, ExplorerMenusEnabledProperty, reinterpret_cast<HANDLE>(1))) {
             result = HRESULT_FROM_WIN32(::GetLastError());
-            if (!running && !dotFilesHidden && headerStyle == WindowHeaderStyle::System) {
+            if (!running
+                    && !dotFilesHidden
+                    && !edgeHooksEnabled
+                    && headerStyle == WindowHeaderStyle::System) {
                 StopHosts();
             }
             return result;
@@ -950,7 +1016,11 @@ HRESULT VisualStylesController::SetExplorerMenus(HWND owner, bool enabled, bool 
         RemovePropW(controllerWindow, ExplorerMenusErrorProperty);
     }
     explorerMenusEnabled = enabled;
-    if (!explorerMenusEnabled && !running && !dotFilesHidden && headerStyle == WindowHeaderStyle::System) {
+    if (!explorerMenusEnabled
+            && !running
+            && !dotFilesHidden
+            && !edgeHooksEnabled
+            && headerStyle == WindowHeaderStyle::System) {
         StopHosts();
     } else if (applyExisting && controllerWindow) {
         EnumWindows(NotifyExplorerMenusWindow, reinterpret_cast<LPARAM>(this));

@@ -127,7 +127,7 @@ ning tõkestab reklaamteated ja automaatse importimise teistest brauseritest. Se
 
 Viimase veebilehe vahelehe sulgemisel jääb tavaline aken uue vahelehega avatuks. Vajab Edge’i versiooni 159
 või uuemat. Ei kehti InPrivate’i ega külalisakende kohta. Kui tühjad uued vahelehed on lubatud, jääb aken
-avatuks ka asendusvahelehe sulgemisel. Isiklikud Microsofti kontod võivad selle sätte jõustamist takistada.
+avatuks ka asendusvahelehe sulgemisel.
 
 Pärast nende valikute muutmist sulgege kõik Edge’i aknad ja avage brauser uuesti. Valiku väljalülitamine või
 Piloxi sulgemine taastab salvestatud brauseriseaded.

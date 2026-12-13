@@ -131,8 +131,7 @@ pozadini.
 
 Zatvaranjem posljednje kartice s web-stranicom običan prozor ostaje otvoren s novom karticom. Zahtijeva Edge
 159 ili noviji. Ne odnosi se na InPrivate ili prozore gosta. Kada su uključene prazne nove kartice, prozor
-ostaje otvoren i nakon zatvaranja zamjenske kartice. Osobni Microsoftovi računi mogu spriječiti nametanje te
-postavke.
+ostaje otvoren i nakon zatvaranja zamjenske kartice.
 
 Nakon promjene ovih mogućnosti zatvorite sve prozore Edgea i ponovno otvorite preglednik. Isključivanje
 mogućnosti ili zatvaranje Piloxa vraća spremljene postavke preglednika.

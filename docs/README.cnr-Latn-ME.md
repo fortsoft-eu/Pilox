@@ -128,8 +128,7 @@ kartica te potiskuje promotivne poruke i automatski uvoz iz drugih pregledača. 
 
 Zatvaranje posljednje kartice s veb-stranicom ostavlja običan prozor otvoren s novom karticom. Zahtijeva Edge
 159 ili noviji. Ne odnosi se na InPrivate ili prozore gosta. Kada su uključene prazne nove kartice, prozor
-ostaje otvoren i nakon zatvaranja zamjenske kartice. Lični Microsoft nalozi mogu spriječiti nametanje ovog
-podešavanja.
+ostaje otvoren i nakon zatvaranja zamjenske kartice.
 
 Nakon promjene ovih opcija zatvorite sve prozore Edgea i ponovo otvorite pregledač. Isključivanje opcije ili
 zatvaranje Piloxa vraća sačuvana podešavanja pregledača.

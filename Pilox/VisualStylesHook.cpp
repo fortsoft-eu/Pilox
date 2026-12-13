@@ -21,10 +21,11 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.1.0
+ * Last modified for version 1.4.0.0
  */
 
 #include "VisualStylesHook.h"
+#include "EdgeHook.h"
 #include "NativePlatform.h"
 #include "ControlColors.h"
 #include "WindowHeader.h"
@@ -214,6 +215,7 @@ HRESULT RetainVisualStylesHook(HWND owner) {
                 if (worker) {
                     visualStylesLifetimeOwner.store(owner);
                     visualStylesWatcherRunning = true;
+                    BeginEdgeHooks(owner);
                     CloseHandle(worker);
                 } else {
                     result = HRESULT_FROM_WIN32(GetLastError());
@@ -306,6 +308,7 @@ static DWORD WINAPI WatchVisualStylesOwner(void* parameter) {
     ReleaseSRWLockExclusive(&visualStylesLifetimeLock);
     HRESULT directories = ApplyDotFilesHooks(nullptr, true);
     HRESULT menus = StopExplorerMenuHooks();
+    HRESULT edge = StopEdgeHooks();
     visualStylesRestoreResult.store(S_OK);
     while (true) {
         if (visualStylesWindowChanges.exchange(false)
@@ -316,11 +319,22 @@ static DWORD WINAPI WatchVisualStylesOwner(void* parameter) {
         }
         if (SUCCEEDED(directories)
                 && SUCCEEDED(menus)
+                && SUCCEEDED(edge)
                 && SUCCEEDED(visualStylesRestoreResult.load())
                 && !VisualStylesWindowStates.load(std::memory_order_acquire)
                 && !visualStylesCallbacks.load(std::memory_order_acquire)
                 && !visualStylesWindowChanges.load(std::memory_order_acquire)) {
-            break;
+            if (RetainsEdgeHooks()) {
+                break;
+            }
+            MH_STATUS released = MH_Uninitialize();
+            if (released == MH_OK || released == MH_ERROR_NOT_INITIALIZED) {
+                break;
+            }
+            OutputDebugStringW(L"Pilox could not release its native hook allocator.\r\n");
+        }
+        if (FAILED(edge)) {
+            edge = StopEdgeHooks();
         }
         if (FAILED(directories)) {
             directories = ApplyDotFilesHooks(nullptr, true);
@@ -842,6 +856,7 @@ static LRESULT CALLBACK HandleWindowMessage(int code, WPARAM wParam, LPARAM lPar
     DWORD previousError = GetLastError();
     if (code == HC_ACTION && TrackVisualStylesCallback()) {
         const CWPSTRUCT* message = reinterpret_cast<const CWPSTRUCT*>(lParam);
+        UpdateEdgeHooks(controllerWindow.load(std::memory_order_relaxed));
         HandleHookMessage(message->hwnd, message->message, message->wParam);
     }
     SetLastError(previousError);
@@ -855,6 +870,7 @@ static LRESULT CALLBACK HandlePaintMessage(int code, WPARAM wParam, LPARAM lPara
     if (code == HC_ACTION && TrackVisualStylesCallback()) {
         if (wParam == PM_REMOVE) {
             const MSG* message = reinterpret_cast<const MSG*>(lParam);
+            UpdateEdgeHooks(controllerWindow.load(std::memory_order_relaxed));
             HandleHookMessage(message->hwnd, message->message, message->wParam);
         }
     }
@@ -1037,6 +1053,30 @@ void DotFilesWindowDestroyed(HWND window) {
     }
 }
 
+/// Removes only the directory-query hooks while preserving other process-local hooks.
+static MH_STATUS RemoveDirectoryHooks() {
+    void* targets[] = {
+        reinterpret_cast<void*>(queryDirectoryTarget),
+        reinterpret_cast<void*>(queryDirectoryExTarget)
+    };
+    MH_STATUS result = MH_OK;
+    for (void* target : targets) {
+        if (!target) {
+            continue;
+        }
+        MH_STATUS status = MH_DisableHook(target);
+        if (status == MH_OK || status == MH_ERROR_DISABLED) {
+            status = MH_RemoveHook(target);
+        }
+        if (status != MH_OK
+                && status != MH_ERROR_NOT_CREATED
+                && status != MH_ERROR_NOT_INITIALIZED) {
+            result = status;
+        }
+    }
+    return result;
+}
+
 /// Applies directory-hook changes after obtaining exclusive access to outstanding native queries.
 static HRESULT ApplyDotFilesHooks(HWND owner, bool wait) {
     if (wait) {
@@ -1095,6 +1135,9 @@ static HRESULT ApplyDotFilesHooks(HWND owner, bool wait) {
         queryDirectoryExTarget = reinterpret_cast<QueryDirectoryEx>(GetProcAddress(ntdll,
             "NtQueryDirectoryFileEx"));
         result = MH_Initialize();
+        if (result == MH_ERROR_ALREADY_INITIALIZED) {
+            result = MH_OK;
+        }
         if (result == MH_OK) {
             result = MH_CreateHook(reinterpret_cast<LPVOID>(queryDirectoryTarget),
                 reinterpret_cast<LPVOID>(QueryDirectoryHook),
@@ -1106,17 +1149,22 @@ static HRESULT ApplyDotFilesHooks(HWND owner, bool wait) {
                 reinterpret_cast<LPVOID*>(&queryDirectoryExOriginal));
         }
         if (result == MH_OK) {
-            dotFilesInstalled = true;
-            result = MH_EnableHook(MH_ALL_HOOKS);
+            result = MH_EnableHook(reinterpret_cast<void*>(queryDirectoryTarget));
         }
-        if (result != MH_OK && MH_Uninitialize() == MH_OK) {
-            dotFilesInstalled = false;
+        if (result == MH_OK && queryDirectoryExTarget) {
+            result = MH_EnableHook(reinterpret_cast<void*>(queryDirectoryExTarget));
+        }
+        dotFilesInstalled = true;
+        if (result != MH_OK) {
+            MH_STATUS removed = RemoveDirectoryHooks();
+            if (removed == MH_OK) {
+                dotFilesInstalled = false;
+            }
         }
     } else if (!enabled && dotFilesInstalled) {
-        result = MH_DisableHook(MH_ALL_HOOKS);
+        result = RemoveDirectoryHooks();
         if (result == MH_OK) {
             dotFilesInstalled = false;
-            result = MH_Uninitialize();
         }
     }
     ReleaseSRWLockExclusive(&dotFilesLock);

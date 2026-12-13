@@ -132,8 +132,7 @@ navigateurs. Il désactive aussi l’exécution en arrière-plan.
 
 Fermer le dernier onglet web laisse une fenêtre normale ouverte avec un nouvel onglet. Nécessite Edge 159 ou
 ultérieur. Ne concerne pas InPrivate ni les fenêtres invitées. Si les nouveaux onglets vides sont activés,
-fermer l’onglet de remplacement laisse aussi la fenêtre ouverte. Un compte Microsoft personnel peut empêcher
-l’application de ce réglage.
+fermer l’onglet de remplacement laisse aussi la fenêtre ouverte.
 
 Après une modification, fermez toutes les fenêtres Edge et relancez le navigateur. Désactiver une option ou
 quitter Pilox rétablit les réglages enregistrés du navigateur.

@@ -133,8 +133,7 @@ navegadores. También desactiva la ejecución en segundo plano.
 
 Al cerrar la última pestaña web, la ventana normal permanece abierta con una pestaña nueva. Requiere Edge 159
 o posterior. No se aplica a InPrivate ni a ventanas de invitado. Si se activan las pestañas nuevas en blanco,
-cerrar la pestaña de reemplazo también mantiene la ventana abierta. Las cuentas personales de Microsoft pueden
-impedir que se imponga este ajuste.
+cerrar la pestaña de reemplazo también mantiene la ventana abierta.
 
 Tras cambiar estas opciones, cierre todas las ventanas de Edge y vuelva a abrir el navegador. Desactivar una
 opción o salir de Pilox restaura los ajustes guardados del navegador.

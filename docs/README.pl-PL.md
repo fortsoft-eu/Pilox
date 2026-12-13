@@ -129,7 +129,7 @@ wyłącza komunikaty promocyjne i automatyczny import z innych przeglądarek. Wy
 
 Po zamknięciu ostatniej karty ze stroną zwykłe okno pozostaje otwarte z nową kartą. Wymaga Edge 159 lub
 nowszego. Nie dotyczy InPrivate ani okien gościa. Po włączeniu pustych nowych kart okno pozostaje otwarte
-także po zamknięciu karty zastępczej. Osobiste konta Microsoft mogą uniemożliwiać wymuszanie tego ustawienia.
+także po zamknięciu karty zastępczej.
 
 Po zmianie tych opcji zamknij wszystkie okna Edge i uruchom przeglądarkę ponownie. Wyłączenie opcji lub
 zamknięcie Pilox przywraca zapisane ustawienia przeglądarki.

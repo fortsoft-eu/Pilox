@@ -68,6 +68,8 @@
         <ClCompile Include="NativePlatform.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
         <ClInclude Include="NativePlatform.h" />
         <ClCompile Include="VisualStylesHook.cpp" />
+        <ClCompile Include="EdgeHook.cpp" />
+        <ClInclude Include="EdgeHook.h" />
         <ClCompile Include="WindowHeader.cpp" />
         <ClCompile Include="SystemDialogTemplate.cpp">
             <DisableSpecificWarnings>4005;%(DisableSpecificWarnings)</DisableSpecificWarnings>

@@ -132,8 +132,7 @@ achtergrond uitgeschakeld.
 
 Na het sluiten van het laatste webpaginatabblad blijft een normaal venster open met een nieuw tabblad. Vereist
 Edge 159 of nieuwer. Geldt niet voor InPrivate of gastvensters. Met lege nieuwe tabbladen ingeschakeld blijft
-het venster ook open als het vervangende tabblad wordt gesloten. Persoonlijke Microsoft-accounts kunnen het
-afdwingen van deze instelling verhinderen.
+het venster ook open als het vervangende tabblad wordt gesloten.
 
 Sluit na wijzigingen alle Edge-vensters en open de browser opnieuw. Als u een optie uitschakelt of Pilox
 afsluit, worden de opgeslagen browserinstellingen hersteld.

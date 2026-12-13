@@ -132,8 +132,7 @@ išjungiamas veikimas fone.
 
 Uždarius paskutinę tinklalapio kortelę įprastas langas lieka atvertas su nauja kortele. Reikia Edge 159 ar
 naujesnės versijos. Netaikoma InPrivate ar svečio langams. Įjungus tuščias naujas korteles, langas lieka
-atvertas ir uždarius pakaitinę kortelę. Asmeninės Microsoft paskyros gali neleisti priverstinai taikyti šio
-nustatymo.
+atvertas ir uždarius pakaitinę kortelę.
 
 Pakeitę šias parinktis, uždarykite visus Edge langus ir vėl atidarykite naršyklę. Išjungus parinktį arba
 uždarius Pilox, atkuriami išsaugoti naršyklės nustatymai.

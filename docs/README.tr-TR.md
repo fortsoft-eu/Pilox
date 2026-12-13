@@ -127,7 +127,7 @@ planda çalışmayı da devre dışı bırakır.
 
 Son web sayfası sekmesi kapatıldığında normal pencere yeni bir sekmeyle açık kalır. Edge 159 veya sonrası
 gerekir. InPrivate veya konuk pencereleri için geçerli değildir. Boş yeni sekmeler etkinse yerine açılan sekme
-kapatıldığında da pencere açık kalır. Kişisel Microsoft hesapları bu ayarın zorlanmasını engelleyebilir.
+kapatıldığında da pencere açık kalır.
 
 Bu seçenekleri değiştirdikten sonra tüm Edge pencerelerini kapatıp tarayıcıyı yeniden açın. Bir seçeneği
 kapatmak veya Pilox'tan çıkmak, kaydedilen tarayıcı ayarlarını geri yükler.

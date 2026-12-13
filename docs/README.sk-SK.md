@@ -127,7 +127,7 @@ potláča propagačné ponuky a automatické importy z iných prehliadačov. Vyp
 
 Po zatvorení poslednej webovej karty ponechá bežné okno otvorené s novou kartou. Vyžaduje Edge 159 alebo
 novší. Nevzťahuje sa na InPrivate ani okná hosťa. Pri zapnutých prázdnych nových kartách zostane okno otvorené
-aj po zatvorení náhradnej karty. Osobné konto Microsoft môže brániť vynúteniu tohto nastavenia.
+aj po zatvorení náhradnej karty.
 
 Po zmene týchto volieb zatvorte všetky okná Edge a prehliadač znovu spustite. Vypnutie voľby alebo ukončenie
 Piloxu obnoví uložené nastavenia prehliadača.

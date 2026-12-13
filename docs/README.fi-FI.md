@@ -130,8 +130,7 @@ käytöstä myös taustalla suorittamisen.
 
 Viimeisen verkkosivuvälilehden sulkeminen jättää tavallisen ikkunan auki ja avaa uuden välilehden. Vaatii
 Edgen version 159 tai uudemman. Ei koske InPrivatea eikä vierasikkunoita. Kun tyhjät uudet välilehdet ovat
-käytössä, ikkuna pysyy auki myös korvaavan välilehden sulkemisen jälkeen. Henkilökohtaiset Microsoft-tilit
-voivat estää asetuksen pakottamisen.
+käytössä, ikkuna pysyy auki myös korvaavan välilehden sulkemisen jälkeen.
 
 Sulje muutosten jälkeen kaikki Edge-ikkunat ja avaa selain uudelleen. Valinnan poistaminen käytöstä tai
 Piloxin sulkeminen palauttaa tallennetut selainasetukset.

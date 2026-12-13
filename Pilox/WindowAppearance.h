@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.0.0
+ * Last modified for version 1.4.0.0
  */
 
 #pragma once
@@ -198,7 +198,7 @@ private:
     std::array<LOGFONTW, 2> appliedFonts{};
 };
 
-/// Coordinates appearance hooks, runtime hosts and restoration of managed windows.
+/// Coordinates appearance and browser hooks, their runtime hosts and managed-window restoration.
 class VisualStylesController {
 
 public:
@@ -215,6 +215,8 @@ public:
     WindowHeaderStyle GetHeaderStyle() const;
     HRESULT GetHeaderError() const;
     size_t GetHeaderWindowCount() const;
+    HRESULT SetEdgeOptions(HWND owner, bool blankPage, bool keepWindowOpen);
+    HRESULT GetEdgeError() const;
     HRESULT SetExplorerMenus(HWND owner, bool enabled, bool applyExisting = true);
     HRESULT GetExplorerMenusError() const;
     bool AreDotFilesHidden() const;
@@ -236,6 +238,7 @@ private:
     bool refreshExcludedFrames = false;
     bool dotFilesHidden = false;
     bool explorerMenusEnabled = false;
+    bool edgeHooksEnabled = false;
     ClassicMode activeMode = ClassicMode::Standard;
     WindowHeaderStyle headerStyle = WindowHeaderStyle::System;
     size_t headerWindowCount = 0;

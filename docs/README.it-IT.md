@@ -134,8 +134,7 @@ Disattiva anche l’esecuzione in background.
 
 Chiudendo l’ultima scheda web, la finestra normale resta aperta con una nuova scheda. Richiede Edge 159 o
 successivo. Non si applica a InPrivate o alle finestre ospite. Con le nuove schede vuote attive, la finestra
-resta aperta anche chiudendo la scheda sostitutiva. Gli account Microsoft personali possono impedire
-l’applicazione di questa impostazione.
+resta aperta anche chiudendo la scheda sostitutiva.
 
 Dopo aver modificato queste opzioni, chiudere tutte le finestre di Edge e riaprire il browser. Disattivare
 un’opzione o uscire da Pilox ripristina le impostazioni salvate del browser.

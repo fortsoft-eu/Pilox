@@ -134,8 +134,7 @@ uathoibríoch ó bhrabhsálaithe eile. Díchumasaíonn sé rith sa chúlra freis
 
 Má dhúntar an cluaisín deiridh le leathanach gréasáin, fanann gnáthfhuinneog ar oscailt le cluaisín nua.
 Teastaíonn Edge 159 nó níos nuaí. Ní bhaineann sé le InPrivate ná le fuinneoga aoi. Má tá cluaisíní nua folmha
-cumasaithe, fanann an fhuinneog ar oscailt freisin nuair a dhúntar an cluaisín ionaid. D’fhéadfadh cuntais
-phearsanta Microsoft cosc a chur ar fhorfheidhmiú an tsocraithe.
+cumasaithe, fanann an fhuinneog ar oscailt freisin nuair a dhúntar an cluaisín ionaid.
 
 Tar éis na roghanna seo a athrú, dún gach fuinneog Edge agus oscail an brabhsálaí arís. Má mhúchann tú rogha
 nó má scoireann tú de Pilox, athchóirítear na socruithe brabhsálaí sábháilte.

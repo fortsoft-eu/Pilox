@@ -130,8 +130,7 @@ Dezactivează și rularea în fundal.
 
 La închiderea ultimei file cu o pagină web, fereastra normală rămâne deschisă cu o filă nouă. Necesită Edge
 159 sau mai nou. Nu se aplică ferestrelor InPrivate sau celor pentru invitați. Cu filele noi goale activate,
-fereastra rămâne deschisă și la închiderea filei de înlocuire. Conturile Microsoft personale pot împiedica
-impunerea acestei setări.
+fereastra rămâne deschisă și la închiderea filei de înlocuire.
 
 După modificarea acestor opțiuni, închideți toate ferestrele Edge și redeschideți browserul. Dezactivarea unei
 opțiuni sau închiderea Pilox restabilește setările salvate ale browserului.

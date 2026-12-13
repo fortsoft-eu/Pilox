@@ -714,6 +714,10 @@ static void ApplyAppearancePreferences() {
     disableSmoothScroll = settings.disableSmoothScroll;
     edgeError = edgeSettingsController.SetEnabled(settings.squareEdgeContent, settings.simplifyEdge,
         settings.keepEdgeWindowOpen);
+    if (SUCCEEDED(edgeError)) {
+        edgeError = visualStylesController.SetEdgeOptions(controllerWindow, settings.simplifyEdge,
+            settings.keepEdgeWindowOpen);
+    }
     UpdateTray();
     if (current.animateTrayChevron != settings.animateTrayChevron
             || current.classicMicrophone != settings.classicMicrophone) {
@@ -776,6 +780,10 @@ static void InitializeAppearance(const AppearanceSettings& requested) {
     disableSmoothScroll = settings.disableSmoothScroll;
     edgeError = edgeSettingsController.SetEnabled(settings.squareEdgeContent, settings.simplifyEdge,
         settings.keepEdgeWindowOpen);
+    if (SUCCEEDED(edgeError)) {
+        edgeError = visualStylesController.SetEdgeOptions(controllerWindow, settings.simplifyEdge,
+            settings.keepEdgeWindowOpen);
+    }
     if (settings.classic) {
         ClassicMode mode = ClassicMode::Standard;
         if (settings.windows2000Controls) {
@@ -885,6 +893,9 @@ static void RefreshAppearance(UINT message) {
     startError = startMenuController.Refresh(message == WM_TIMER);
     switcherError = windowSwitcherController.Refresh();
     edgeError = edgeSettingsController.Refresh();
+    if (SUCCEEDED(edgeError)) {
+        edgeError = visualStylesController.GetEdgeError();
+    }
     if (message == WM_TIMER) {
         explorerError = explorerAppearanceController.GetLastError();
     } else {

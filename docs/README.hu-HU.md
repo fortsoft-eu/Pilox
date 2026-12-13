@@ -132,8 +132,7 @@ háttérben futást is kikapcsolja.
 
 Az utolsó weboldallap bezárásakor a normál ablak nyitva marad egy új lappal. Edge 159 vagy újabb verzió
 szükséges. Nem vonatkozik az InPrivate és vendégablakokra. Ha az üres új lapok engedélyezettek, az ablak a
-helyettesítő lap bezárásakor is nyitva marad. A személyes Microsoft-fiókok megakadályozhatják a beállítás
-kényszerítését.
+helyettesítő lap bezárásakor is nyitva marad.
 
 A beállítások módosítása után zárja be az Edge összes ablakát, majd nyissa meg újra a böngészőt. Egy beállítás
 kikapcsolása vagy a Pilox bezárása visszaállítja a mentett böngészőbeállításokat.

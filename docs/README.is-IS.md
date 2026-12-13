@@ -127,8 +127,7 @@ bakgrunni.
 
 Þegar síðasta vefsíðuflipa er lokað helst venjulegur gluggi opinn með nýjum flipa. Krefst Edge 159 eða nýrri
 útgáfu. Gildir ekki fyrir InPrivate eða gestaglugga. Með auðum nýjum flipum helst glugginn einnig opinn þegar
-staðgengilsflipanum er lokað. Persónulegir Microsoft-reikningar geta komið í veg fyrir að stillingunni sé
-framfylgt.
+staðgengilsflipanum er lokað.
 
 Lokaðu öllum Edge-gluggum og opnaðu vafrann aftur eftir breytingar. Ef slökkt er á valkosti eða Pilox er lokað
 eru vistaðar stillingar vafrans endurheimtar.

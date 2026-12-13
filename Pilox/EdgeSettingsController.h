@@ -52,7 +52,6 @@ private:
     bool recovered = false;
     ULONGLONG refreshed = 0;
     HRESULT lastError = S_OK;
-    std::wstring extensionPath;
     std::wstring statePath;
     std::vector<EdgeRegistryValue> values;
     std::vector<EdgeShortcutState> shortcuts;
@@ -60,7 +59,6 @@ private:
     HRESULT InitializeStorage();
     HRESULT SaveState() const;
     HRESULT ApplyPolicies();
-    HRESULT PrepareBlankPage() const;
     HRESULT ApplyRegistryCommands();
     HRESULT ApplyShortcuts();
     HRESULT ApplyShortcut(const std::wstring& path);
