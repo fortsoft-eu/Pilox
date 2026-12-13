@@ -114,8 +114,7 @@ static DWORD WINAPI ApplyDeferredDotFilesHooks(void* parameter);
 static HRESULT QueueDotFilesUpdate();
 static LRESULT CALLBACK RestoreWindowMessage(int code, WPARAM wParam, LPARAM lParam);
 
-/// Process theme and Explorer menu state, in initialization order.
-ProcessThemeState processThemeState;
+/// Secondary Explorer menu state.
 static ExplorerMenu secondaryExplorerMenus;
 
 /// Records entry into a native callback before it can access hook-owned resources.
@@ -239,15 +238,6 @@ HRESULT RetainVisualStylesHook(HWND owner) {
     return result;
 }
 
-/// Checks the properties that record this owner's window changes, including parent-only color subclasses.
-static bool OwnsWindowStyles(HWND window, HWND owner) {
-    return GetPropW(window, VisualStylesAppliedProperty) == owner
-        || GetPropW(window, VisualStylesWindowOverrideProperty) == owner
-        || GetPropW(window, VisualStylesFrameOverrideProperty) == owner
-        || GetPropW(window, WindowHeaderAppliedProperty) == owner
-        || GetPropW(window, ControlColorsAttachedProperty) == owner;
-}
-
 /// Requests restoration on the owning UI thread only for windows changed by this process.
 static BOOL CALLBACK RestoreProcessWindow(HWND window, LPARAM parameter) {
     HWND owner = visualStylesLifetimeOwner.load(std::memory_order_relaxed);
@@ -258,7 +248,7 @@ static BOOL CALLBACK RestoreProcessWindow(HWND window, LPARAM parameter) {
             && GetPropW(window, VisualStylesRefreshPendingProperty) == owner) {
         RemovePropW(window, VisualStylesRefreshPendingProperty);
     }
-    if (owner && processId == GetCurrentProcessId() && OwnsWindowStyles(window, owner)) {
+    if (owner && processId == GetCurrentProcessId() && HasWindowAppearance(window, owner)) {
         HHOOK hook = SetWindowsHookExW(WH_CALLWNDPROC, RestoreWindowMessage, nullptr, threadId);
         if (hook) {
             DWORD_PTR result = 0;
@@ -266,7 +256,7 @@ static BOOL CALLBACK RestoreProcessWindow(HWND window, LPARAM parameter) {
             if (!SendMessageTimeoutW(window, VisualStylesDetachMessage(), 0, 0,
                     SMTO_ABORTIFHUNG | SMTO_BLOCK, 200, &result)) {
                 DWORD error = GetLastError();
-                if (OwnsWindowStyles(window, owner)) {
+                if (HasWindowAppearance(window, owner)) {
                     visualStylesRestoreResult.store(HRESULT_FROM_WIN32(error ? error : ERROR_TIMEOUT));
                 }
             }
@@ -275,7 +265,7 @@ static BOOL CALLBACK RestoreProcessWindow(HWND window, LPARAM parameter) {
             }
         } else {
             DWORD error = GetLastError();
-            if (OwnsWindowStyles(window, owner)) {
+            if (HasWindowAppearance(window, owner)) {
                 visualStylesRestoreResult.store(HRESULT_FROM_WIN32(error));
             }
         }
@@ -344,7 +334,6 @@ static DWORD WINAPI WatchVisualStylesOwner(void* parameter) {
         }
         Sleep(10);
     }
-    processThemeState.Apply(false);
     AcquireSRWLockExclusive(&visualStylesLifetimeLock);
     CloseHandle(lifetime->ownership);
     visualStylesWatcherRunning = false;
@@ -453,49 +442,8 @@ static HRESULT StopExplorerMenuHooks() {
     return result;
 }
 
-/// Checks whether the hook is running inside Total Commander.
-static bool IsTotalCommanderProcess() {
-    const wchar_t* name = GetExecutableName();
-    return lstrcmpiW(name, L"TOTALCMD64.EXE") == 0 || lstrcmpiW(name, L"TOTALCMD.EXE") == 0;
-}
-
-/// Filters native windows eligible for the experimental visual-style change.
-static bool IsNativeThemeTarget(HWND window) {
-    if (GetAncestor(window, GA_ROOT) == window) {
-        return true;
-    }
-    constexpr const wchar_t* classes[]{
-        L"Button",
-        L"Edit",
-        L"Static",
-        L"ListBox",
-        L"ComboBox",
-        L"ComboLBox",
-        L"ScrollBar",
-        L"SysListView32",
-        L"SysTreeView32",
-        L"SysHeader32",
-        L"msctls_trackbar32",
-        L"msctls_updown32",
-        L"msctls_progress32",
-        L"SysDateTimePick32",
-        L"SysMonthCal32",
-        L"SysLink"
-    };
-    wchar_t className[64]{};
-    if (!GetClassNameW(window, className, ARRAYSIZE(className))) {
-        return false;
-    }
-    for (const wchar_t* nativeClass : classes) {
-        if (lstrcmpiW(className, nativeClass) == 0) {
-            return true;
-        }
-    }
-    return false;
-}
-
 /// Applies or restores the selected window theme while reporting whether its state changed.
-static bool ApplyWindowTheme(HWND window, HWND owner, bool enabled, bool& changed, bool force = false) {
+static bool ApplyWindowTheme(HWND window, HWND owner, bool enabled, bool& changed) {
     bool overridden = GetPropW(window, VisualStylesWindowOverrideProperty) == owner;
     bool themed = GetWindowTheme(window) != nullptr;
     if (enabled && !overridden && !themed) {
@@ -505,7 +453,7 @@ static bool ApplyWindowTheme(HWND window, HWND owner, bool enabled, bool& change
             CloseThemeData(theme);
         }
     }
-    if (enabled && (themed || force && !overridden)) {
+    if (enabled && themed) {
         if (!SetPropW(window, VisualStylesWindowOverrideProperty, owner)) {
             return false;
         }
@@ -615,17 +563,17 @@ static LRESULT CALLBACK RestoreWindowMessage(int code, WPARAM wParam, LPARAM lPa
 /// Applies the selected hook state to one eligible native window.
 static void ApplyWindowStyles(HWND window, UINT message) {
     HWND owner = controllerWindow.load(std::memory_order_relaxed);
-    bool processScope = IsTotalCommanderProcess();
-    if (owner
-            && !applyingStyles
-            && IsThemeProcessAllowed(window, IsExplorerProcess())
-            && IsClassicWindowAllowed(window)
-            && (processScope || IsNativeThemeTarget(window))) {
+    if (owner && !applyingStyles) {
         DWORD processId = 0;
         DWORD threadId = GetWindowThreadProcessId(window, &processId);
         if (processId == GetCurrentProcessId() && threadId == GetCurrentThreadId()) {
+            bool allowed = IsClassicWindowAllowed(window, owner) && IsNativeThemeTarget(window);
+            if (!allowed && !HasWindowAppearance(window, owner)) {
+                return;
+            }
             applyingStyles = true;
-            bool enabled = IsWindow(owner)
+            bool enabled = allowed
+                && IsWindow(owner)
                 && GetPropW(owner, VisualStylesEnabledProperty) != nullptr;
             if (enabled && FAILED(RetainVisualStylesHook(owner))) {
                 applyingStyles = false;
@@ -646,7 +594,8 @@ static void ApplyWindowStyles(HWND window, UINT message) {
             }
             WindowHeaderStyle header = static_cast<WindowHeaderStyle>(
                 reinterpret_cast<ULONG_PTR>(GetPropW(owner, WindowHeaderStyleProperty)));
-            bool headerEnabled = topLevel
+            bool headerEnabled = allowed
+                && topLevel
                 && header != WindowHeaderStyle::System
                 && IsWindowVisible(window)
                 && (GetWindowLongPtrW(window, GWL_STYLE) & WS_CAPTION) == WS_CAPTION;
@@ -654,30 +603,15 @@ static void ApplyWindowStyles(HWND window, UINT message) {
                 applyingStyles = false;
                 return;
             }
-            bool changed = processThemeState.Apply(processScope && enabled);
-            if (changed) {
-                SendMessageW(GetAncestor(window, GA_ROOT), WM_THEMECHANGED, 0, 0);
-            }
+            bool changed = false;
             bool applied = true;
             HRESULT frameResult = S_OK;
-            if (processScope) {
-                if (topLevel) {
-                    if (!headerEnabled && !headerMarked && (enabled || frameOverridden)) {
-                        frameResult = ApplyProcessFrame(window, owner, enabled, changed);
-                        applied = SUCCEEDED(frameResult);
-                    }
-                    if (applied) {
-                        applied = ApplyWindowTheme(window, owner, enabled, changed, enabled);
-                    }
-                }
-            } else {
-                if (topLevel && !headerEnabled && !headerMarked && frameOverridden) {
-                    frameResult = ApplyProcessFrame(window, owner, false, changed);
-                    applied = SUCCEEDED(frameResult);
-                }
-                if (applied) {
-                    applied = ApplyWindowTheme(window, owner, enabled, changed);
-                }
+            if (topLevel && !headerEnabled && !headerMarked && frameOverridden) {
+                frameResult = ApplyProcessFrame(window, owner, false, changed);
+                applied = SUCCEEDED(frameResult);
+            }
+            if (applied) {
+                applied = ApplyWindowTheme(window, owner, enabled, changed);
             }
             if (applied && topLevel && (headerEnabled || headerMarked)) {
                 WindowHeaderStyle selected = headerEnabled ? header : WindowHeaderStyle::System;
@@ -797,8 +731,8 @@ static void HandleHookMessage(HWND window, UINT message, WPARAM parameter) {
         }
         UpdateExplorerMenuHooks(owner);
         ApplyDirectoryHooks();
-        bool controls = GetPropW(owner, VisualStylesEnabledProperty)
-            || GetPropW(window, VisualStylesAppliedProperty) == owner;
+        bool controls = GetPropW(owner, VisualStylesEnabledProperty) && IsClassicWindowAllowed(window, owner)
+            || HasWindowAppearance(window, owner);
         ApplyWindowStyles(window, message);
         if (controls && GetAncestor(window, GA_ROOT) == window) {
             EnumChildWindows(window, ApplyChildStyles, message);
@@ -813,6 +747,7 @@ static void HandleHookMessage(HWND window, UINT message, WPARAM parameter) {
                 return;
             }
             if (IsWindow(owner)
+                    && (IsClassicWindowAllowed(window, owner) || HasWindowAppearance(window, owner))
                     && (GetPropW(owner, VisualStylesEnabledProperty)
                         || GetPropW(owner, WindowHeaderStyleProperty)
                             && GetAncestor(window, GA_ROOT) == window)

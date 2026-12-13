@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.3.0
+ * Last modified for version 1.4.0.0
  */
 
 #include "WindowHeader.h"
@@ -141,6 +141,9 @@ void WindowHeader::Release(WindowHeader* header) {
 
 /// Installs, refreshes or removes caption-only appearance on the selected window.
 HRESULT WindowHeader::Apply(HWND window, HWND owner, WindowHeaderStyle style) {
+    if (style != WindowHeaderStyle::System && !IsClassicWindowAllowed(window, owner)) {
+        style = WindowHeaderStyle::System;
+    }
     DWORD_PTR reference = 0;
     WindowHeader* header = nullptr;
     if (GetWindowSubclass(window, Procedure, HeaderSubclassId, &reference)) {
@@ -148,7 +151,7 @@ HRESULT WindowHeader::Apply(HWND window, HWND owner, WindowHeaderStyle style) {
     }
     if (style == WindowHeaderStyle::System) {
         bool restoreFrame = GetPropW(window, VisualStylesFrameOverrideProperty) == owner
-            && !GetPropW(owner, VisualStylesEnabledProperty);
+            && (!GetPropW(owner, VisualStylesEnabledProperty) || !IsClassicWindowAllowed(window, owner));
         if (!header && !restoreFrame) {
             return S_FALSE;
         }
@@ -430,7 +433,12 @@ HRESULT WindowHeader::Refresh() {
     displayDpi = GetSystemDialogDpi(nullptr);
     dpi = GetSystemDialogDpi(window);
     bool smallCaption = GetWindowLongPtrW(window, GWL_EXSTYLE) & WS_EX_TOOLWINDOW;
-    LOGFONTW description = smallCaption && !classicCaption ? metrics.lfSmCaptionFont : metrics.lfCaptionFont;
+    LOGFONTW description;
+    if (smallCaption && !classicCaption) {
+        description = metrics.lfSmCaptionFont;
+    } else {
+        description = metrics.lfCaptionFont;
+    }
     if (classicCaption) {
         description = ClassicCaptionFont(description, headerStyle == WindowHeaderStyle::WindowsClassic);
         description.lfQuality = ANTIALIASED_QUALITY;

@@ -21,26 +21,13 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.0.0
  */
 
 #pragma once
 
 #include <windows.h>
 #include <cstddef>
-
-/// Preserves and restores the process theme flags overridden by Pilox.
-class ProcessThemeState {
-
-public:
-    bool Apply(bool enabled);
-
-private:
-    SRWLOCK lock = SRWLOCK_INIT;
-    DWORD previousFlags = 0;
-    DWORD appliedFlags = 0;
-    bool overridden = false;
-};
 
 /// Native system, shell-window, nonclient-metric and directory-entry functions.
 bool IsWindows11();
@@ -49,7 +36,9 @@ bool IsRunDialog(HWND window);
 bool IsThemeProcessAllowed(HWND window, bool explorerProcess);
 bool IsExplorerFolderWindow(HWND window);
 bool IsExplorerWindow(HWND window);
-bool IsBasicWindowAllowed(HWND window);
-bool IsClassicWindowAllowed(HWND window);
+bool HasWindowAppearance(HWND window, HWND owner);
+bool IsBasicWindowAllowed(HWND window, bool verified = false);
+bool IsClassicWindowAllowed(HWND window, HWND owner = nullptr);
+bool IsNativeThemeTarget(HWND window);
 HRESULT ReadSystemWindowMetrics(NONCLIENTMETRICSW& metrics);
 void HideDotFileEntries(void* buffer, size_t length, unsigned long informationClass);

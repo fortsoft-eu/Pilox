@@ -402,7 +402,7 @@ void BasicThemeController::Refresh() {
     for (std::map<HWND, WindowThemeState>::iterator entry = windows.begin(); entry != windows.end();) {
         if (!MatchesWindow(entry->first, entry->second)) {
             entry = windows.erase(entry);
-        } else if (!IsBasicWindowAllowed(entry->first)) {
+        } else if (!IsBasicWindowAllowed(entry->first, true)) {
             HRESULT result = RestoreFrame(entry->first);
             if (FAILED(result) && MatchesWindow(entry->first, entry->second)) {
                 RecordWindowFailure(result);
@@ -487,7 +487,7 @@ HRESULT BasicThemeController::RestoreFrame(HWND window) {
 
 /// Applies the Basic frame only to eligible windows and preserves the previous state.
 void BasicThemeController::Apply(HWND window) {
-    if (!running || !IsWindowVisible(window) || !IsBasicWindowAllowed(window)) {
+    if (!running || !IsWindowVisible(window)) {
         return;
     }
     DWORD processId = 0;
@@ -496,6 +496,22 @@ void BasicThemeController::Apply(HWND window) {
         return;
     }
     WindowThemeState state{ processId, threadId };
+    std::map<HWND, WindowThemeState>::iterator entry = windows.find(window);
+    if (entry != windows.end() && !MatchesWindow(window, entry->second)) {
+        windows.erase(entry);
+        entry = windows.end();
+    }
+    if (!IsBasicWindowAllowed(window, entry != windows.end())) {
+        if (entry != windows.end()) {
+            HRESULT result = RestoreFrame(window);
+            if (FAILED(result)) {
+                RecordWindowFailure(result);
+            } else {
+                windows.erase(entry);
+            }
+        }
+        return;
+    }
     BOOL rendering = FALSE;
     HRESULT result = DwmGetWindowAttribute(window, DWMWA_NCRENDERING_ENABLED, &rendering, sizeof(rendering));
     if (FAILED(result)) {
@@ -503,11 +519,6 @@ void BasicThemeController::Apply(HWND window) {
             RecordWindowFailure(result);
         }
         return;
-    }
-    std::map<HWND, WindowThemeState>::iterator entry = windows.find(window);
-    if (entry != windows.end() && !MatchesWindow(window, entry->second)) {
-        windows.erase(entry);
-        entry = windows.end();
     }
     if (!rendering) {
         return;
@@ -867,7 +878,8 @@ HRESULT VisualStylesController::SetHeaderStyle(HWND owner, WindowHeaderStyle sty
             OutputDebugStringW(L"Pilox: Could not restore the previous caption appearance.\r\n");
         }
         if (previous == WindowHeaderStyle::System
-                && !running && !dotFilesHidden
+                && !running
+                && !dotFilesHidden
                 && !explorerMenusEnabled
                 && !edgeHooksEnabled) {
             StopHosts();
@@ -1135,10 +1147,10 @@ BOOL CALLBACK VisualStylesController::RefreshWindowTree(HWND window, LPARAM para
     if (!IsWindowVisible(window) || window == GetDesktopWindow() || window == GetShellWindow()) {
         return TRUE;
     }
-    if (!IsClassicWindowAllowed(window)) {
+    VisualStylesController* controller = reinterpret_cast<VisualStylesController*>(parameter);
+    if (!IsClassicWindowAllowed(window, controller->controllerWindow)) {
         return TRUE;
     }
-    VisualStylesController* controller = reinterpret_cast<VisualStylesController*>(parameter);
     if (GetPropW(window, WindowHeaderAppliedProperty) == controller->controllerWindow) {
         ++controller->headerWindowCount;
     }
@@ -1162,7 +1174,9 @@ void VisualStylesController::Apply(HWND window) {
     }
     DWORD processId = 0;
     GetWindowThreadProcessId(window, &processId);
-    if (dotFilesHidden || IsClassicWindowAllowed(window)) {
+    if (dotFilesHidden
+            || IsClassicWindowAllowed(window, controllerWindow)
+            || HasWindowAppearance(window, controllerWindow)) {
         LPARAM parameter = reinterpret_cast<LPARAM>(this);
         bool controls = running || GetPropW(window, VisualStylesAppliedProperty) == controllerWindow;
         RefreshWindow(window, parameter);

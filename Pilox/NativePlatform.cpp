@@ -21,16 +21,17 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.0.0
  */
 
 #include "NativePlatform.h"
+#include "VisualStylesHook.h"
 #include <cwchar>
 #include <cerrno>
 #include <climits>
 #include <windows.h>
 #include <cstring>
-#include <uxtheme.h>
+#include <dwmapi.h>
 
 /// Optional native Windows version entry point.
 using WindowsVersionFunction = LONG(WINAPI*)(OSVERSIONINFOW* version);
@@ -40,6 +41,18 @@ struct RunDialogHistorySearch {
     HWND history = nullptr;
     bool found = false;
 };
+
+/// Custom-frame classification and bounded native caption queries.
+constexpr wchar_t ChromiumWindowClassPrefix[] = L"Chrome_WidgetWin_";
+constexpr UINT FrameQueryTimeout = 50;
+constexpr int CaptionButtonElements[] = { 2, 3, 4, 5 };
+constexpr int CaptionButtonHits[] = { HTMINBUTTON, HTMAXBUTTON, HTHELP, HTCLOSE };
+constexpr DWORD HiddenCaptionElement = STATE_SYSTEM_INVISIBLE | STATE_SYSTEM_OFFSCREEN;
+constexpr DWORD NoRedirectionBitmapStyle = 0x00200000;
+constexpr DWORD UnsupportedFrameStyles = WS_EX_LAYERED
+    | WS_EX_TRANSPARENT
+    | NoRedirectionBitmapStyle
+    | WS_EX_LAYOUTRTL;
 
 /// Run-dialog controls and shell window-class filters.
 constexpr int RunDialogCommandId = 12298;
@@ -211,36 +224,24 @@ bool IsExplorerWindow(HWND window) {
     return lstrcmpiW(name ? name + 1 : executable, L"explorer.exe") == 0;
 }
 
-/// Filters candidate top-level windows for the Windows Basic frame feature.
-bool IsBasicWindowAllowed(HWND window) {
-    HWND root = GetAncestor(window, GA_ROOT);
-    if (!root || root != window || (GetWindowLongPtrW(root, GWL_STYLE) & WS_CAPTION) != WS_CAPTION) {
-        return false;
-    }
-    wchar_t className[64]{};
-    if (!GetClassNameW(root, className, ARRAYSIZE(className))) {
-        return false;
-    }
-    for (const wchar_t* excluded : BasicExcludedClasses) {
-        if (lstrcmpiW(className, excluded) == 0) {
-            return false;
-        }
-    }
-    return IsThemeProcessAllowed(root, IsExplorerWindow(root)) && !IsShellDialog(root);
-}
-
-/// Filters candidate windows for legacy caption and visual-style changes.
-bool IsClassicWindowAllowed(HWND window) {
-    HWND root = GetAncestor(window, GA_ROOT);
+/// Excludes known custom-frame families and windows that cannot expose a standard caption.
+static bool IsNativeFrameCandidate(HWND root) {
+    LONG_PTR style = GetWindowLongPtrW(root, GWL_STYLE);
     if (!root
             || root == GetDesktopWindow()
             || root == GetShellWindow()
-            || IsExplorerFolderWindow(root)
-            || !IsThemeProcessAllowed(root, IsExplorerWindow(root))) {
+            || style & WS_CHILD
+            || (style & WS_CAPTION) != WS_CAPTION
+            || GetWindowLongPtrW(root, GWL_EXSTYLE) & UnsupportedFrameStyles) {
         return false;
     }
-    wchar_t className[64]{};
-    if (!GetClassNameW(root, className, ARRAYSIZE(className))) {
+    wchar_t className[256] = {};
+    int length = GetClassNameW(root, className, ARRAYSIZE(className));
+    int prefix = _wcsnicmp(className, ChromiumWindowClassPrefix,
+        ARRAYSIZE(ChromiumWindowClassPrefix) - 1);
+    if (!length
+            || length == ARRAYSIZE(className) - 1
+            || prefix == 0) {
         return false;
     }
     for (const wchar_t* excluded : BasicExcludedClasses) {
@@ -253,7 +254,148 @@ bool IsClassicWindowAllowed(HWND window) {
             return false;
         }
     }
-    return !IsShellDialog(root);
+    return IsThemeProcessAllowed(root, IsExplorerWindow(root)) && !IsShellDialog(root);
+}
+
+/// Checks a native caption rectangle without moving the pointer or sending any input.
+/// DWM may retain HTCAPTION for native minimize and maximize buttons while rendering is enabled.
+static bool HasNativeCaptionHit(HWND window, const RECT& bounds, int expected, bool composited) {
+    if (IsRectEmpty(&bounds)) {
+        return false;
+    }
+    LONG x = bounds.left + (bounds.right - bounds.left) / 2;
+    LONG y = bounds.top + (bounds.bottom - bounds.top) / 2;
+    if (x < SHRT_MIN || x > SHRT_MAX || y < SHRT_MIN || y > SHRT_MAX) {
+        return false;
+    }
+    LPARAM point = MAKELPARAM(static_cast<short>(x), static_cast<short>(y));
+    DWORD_PTR result = 0;
+    LRESULT sent = SendMessageTimeoutW(window, WM_NCHITTEST, 0, point,
+        SMTO_ABORTIFHUNG | SMTO_BLOCK, FrameQueryTimeout, &result);
+    bool dwmButton = composited && (expected == HTMINBUTTON || expected == HTMAXBUTTON);
+    LRESULT hit = static_cast<LRESULT>(result);
+    return sent && (hit == expected || dwmButton && hit == HTCAPTION);
+}
+
+/// Requires a native caption outside client content and matching caption-button hit-test rectangles.
+static bool HasNativeWindowFrame(HWND window) {
+    WINDOWINFO information = {};
+    information.cbSize = sizeof(information);
+    if (!IsWindowVisible(window) || IsIconic(window) || !GetWindowInfo(window, &information)) {
+        return false;
+    }
+    DWORD processId = 0;
+    DWORD threadId = GetWindowThreadProcessId(window, &processId);
+    if (!threadId || processId == GetCurrentProcessId() && threadId != GetCurrentThreadId()) {
+        return false;
+    }
+    TITLEBARINFOEX title = {};
+    title.cbSize = sizeof(title);
+    DWORD_PTR result = 0;
+    if (!SendMessageTimeoutW(window, WM_GETTITLEBARINFOEX, 0, reinterpret_cast<LPARAM>(&title),
+            SMTO_ABORTIFHUNG | SMTO_BLOCK, FrameQueryTimeout, &result)) {
+        return false;
+    }
+    const RECT& bounds = information.rcWindow;
+    const RECT& client = information.rcClient;
+    RECT caption = title.rcTitleBar;
+    if (title.rgstate[0] & (HiddenCaptionElement | STATE_SYSTEM_UNAVAILABLE)
+            || IsRectEmpty(&caption)
+            || IsRectEmpty(&client)
+            || caption.left < bounds.left
+            || caption.top < bounds.top
+            || caption.right > bounds.right
+            || caption.bottom > client.top) {
+        return false;
+    }
+    BOOL composited = FALSE;
+    HRESULT rendering = DwmGetWindowAttribute(window, DWMWA_NCRENDERING_ENABLED,
+        &composited, sizeof(composited));
+    if (FAILED(rendering)) {
+        return false;
+    }
+    bool buttonFound = false;
+    for (size_t index = 0; index < ARRAYSIZE(CaptionButtonElements); ++index) {
+        int element = CaptionButtonElements[index];
+        if (title.rgstate[element] & HiddenCaptionElement) {
+            continue;
+        }
+        const RECT& button = title.rgrect[element];
+        if (IsRectEmpty(&button)
+                || button.left < bounds.left
+                || button.top < bounds.top
+                || button.right > bounds.right
+                || button.bottom > client.top) {
+            return false;
+        }
+        if (!(title.rgstate[element] & STATE_SYSTEM_UNAVAILABLE)) {
+            if (!HasNativeCaptionHit(window, button, CaptionButtonHits[index], composited != FALSE)) {
+                return false;
+            }
+            buttonFound = true;
+        }
+        if (button.left < caption.right) {
+            caption.right = button.left;
+        }
+    }
+    return buttonFound && HasNativeCaptionHit(window, caption, HTCAPTION, false);
+}
+
+/// Checks the properties that record this owner's window changes, including parent-only color subclasses.
+bool HasWindowAppearance(HWND window, HWND owner) {
+    return owner && (GetPropW(window, VisualStylesAppliedProperty) == owner
+        || GetPropW(window, VisualStylesWindowOverrideProperty) == owner
+        || GetPropW(window, VisualStylesFrameOverrideProperty) == owner
+        || GetPropW(window, WindowHeaderAppliedProperty) == owner
+        || GetPropW(window, ControlColorsAttachedProperty) == owner);
+}
+
+/// Allows Basic only after native-frame verification or recognition of its existing tracked state.
+bool IsBasicWindowAllowed(HWND window, bool verified) {
+    HWND root = GetAncestor(window, GA_ROOT);
+    return root == window && IsNativeFrameCandidate(root) && (verified || HasNativeWindowFrame(root));
+}
+
+/// Applies the same frame policy to a root and every control in its client hierarchy.
+bool IsClassicWindowAllowed(HWND window, HWND owner) {
+    HWND root = GetAncestor(window, GA_ROOT);
+    return IsNativeFrameCandidate(root)
+        && (HasWindowAppearance(root, owner) || HasNativeWindowFrame(root));
+}
+
+/// Filters native windows eligible for the experimental visual-style change.
+bool IsNativeThemeTarget(HWND window) {
+    if (GetAncestor(window, GA_ROOT) == window) {
+        return true;
+    }
+    constexpr const wchar_t* classes[]{
+        L"Button",
+        L"Edit",
+        L"Static",
+        L"ListBox",
+        L"ComboBox",
+        L"ComboLBox",
+        L"ScrollBar",
+        L"SysListView32",
+        L"SysTreeView32",
+        L"SysHeader32",
+        L"msctls_trackbar32",
+        L"msctls_updown32",
+        L"msctls_progress32",
+        L"SysDateTimePick32",
+        L"SysMonthCal32",
+        L"SysLink"
+    };
+    wchar_t className[64]{};
+    if (!GetClassNameW(window, className, ARRAYSIZE(className))) {
+        return false;
+    }
+    for (const wchar_t* nativeClass : classes) {
+        if (lstrcmpiW(className, nativeClass) == 0) {
+            return true;
+        }
+    }
+    return false;
 }
 
 /// Reads native nonclient metrics and applies the requested caption-width handling.
@@ -281,7 +423,12 @@ HRESULT ReadSystemWindowMetrics(NONCLIENTMETRICSW& metrics) {
     }
     int dpi = GetDeviceCaps(context, LOGPIXELSX);
     ReleaseDC(nullptr, context);
-    int width = value < 0 ? MulDiv(-value, dpi, 1440) : MulDiv(value, dpi, 96);
+    int width;
+    if (value < 0) {
+        width = MulDiv(-value, dpi, 1440);
+    } else {
+        width = MulDiv(value, dpi, 96);
+    }
     if (width <= 0) {
         return HRESULT_FROM_WIN32(ERROR_INVALID_DATA);
     }
@@ -353,29 +500,4 @@ void HideDotFileEntries(void* buffer, size_t length, unsigned long informationCl
         entry += nextOffset;
         length -= nextOffset;
     }
-}
-
-/// Updates the process theme flags under the state lock and reports whether they changed.
-bool ProcessThemeState::Apply(bool enabled) {
-    AcquireSRWLockExclusive(&lock);
-    DWORD current = GetThemeAppProperties();
-    DWORD desired = current;
-    if (enabled) {
-        if (!overridden) {
-            previousFlags = current;
-            overridden = true;
-        }
-        desired = 0;
-        appliedFlags = desired;
-    } else if (overridden) {
-        if (current == appliedFlags) {
-            desired = previousFlags;
-        }
-        overridden = false;
-    }
-    if (current != desired) {
-        SetThemeAppProperties(desired);
-    }
-    ReleaseSRWLockExclusive(&lock);
-    return current != desired;
 }
