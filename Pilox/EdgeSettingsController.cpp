@@ -96,7 +96,7 @@ static constexpr const KNOWNFOLDERID* ShortcutFolders[] = {
 
 /// Permission-free blank-tab resources stored in the flat runtime directory.
 static constexpr char BlankManifest[] = "{\"manifest_version\":3,\"name\":\"Pilox Blank Page\","
-    "\"version\":\"1.0\",\"chrome_url_overrides\":{\"newtab\":\"EdgeBlankPage.html\"}}\r\n";
+    "\"version\":\"1.1\",\"chrome_url_overrides\":{\"newtab\":\"BlankPage.html\"}}\r\n";
 static constexpr char BlankPage[] = "<!DOCTYPE html><html><head><title></title>"
     "<meta name=\"color-scheme\" content=\"light dark\">"
     "<meta http-equiv=\"refresh\" content=\"0;url=about:blank\"></head><body></body></html>\r\n";
@@ -379,7 +379,7 @@ HRESULT EdgeSettingsController::InitializeStorage() {
     }
     std::wstring directory = std::wstring(local) + L"\\FortSoft\\Pilox";
     extensionPath = directory;
-    statePath = directory + L"\\EdgeSettingsBackup.bin";
+    statePath = directory + L"\\SettingsBackup.xml";
     CoTaskMemFree(local);
     int created = SHCreateDirectoryExW(nullptr, extensionPath.c_str(), nullptr);
     if (created != ERROR_SUCCESS && created != ERROR_ALREADY_EXISTS && created != ERROR_FILE_EXISTS) {
@@ -388,7 +388,7 @@ HRESULT EdgeSettingsController::InitializeStorage() {
     return S_OK;
 }
 
-/// Saves the outstanding overrides or removes an empty recovery record.
+/// Writes the recovery XML for the remaining owned overrides.
 HRESULT EdgeSettingsController::SaveState() const {
     if (statePath.empty()) {
         return S_OK;
@@ -401,7 +401,7 @@ HRESULT EdgeSettingsController::PrepareBlankPage() const {
     HRESULT result = WritePageFile(extensionPath + L"\\manifest.json", BlankManifest,
         sizeof(BlankManifest) - 1);
     if (SUCCEEDED(result)) {
-        result = WritePageFile(extensionPath + L"\\EdgeBlankPage.html", BlankPage, sizeof(BlankPage) - 1);
+        result = WritePageFile(extensionPath + L"\\BlankPage.html", BlankPage, sizeof(BlankPage) - 1);
     }
     return result;
 }
@@ -446,7 +446,8 @@ std::wstring EdgeSettingsController::ConfigureArguments(const std::wstring& argu
         if (!disabled.empty()) {
             disabled += L',';
         }
-        disabled += L"msHubAppsFramework,msCopilotOmniboxEntryPoint,msCopilotBasedNTP,msShowSignInIndicator";
+        disabled += L"msHubAppsFramework,msCopilotOmniboxEntryPoint,msCopilotBasedNTP,msShowSignInIndicator,"
+            L"msTieUnpackedExtensionsToDevMode";
         AddListArgument(configured, L"--load-extension=", extensionPath);
         if (std::find(configured.begin(), configured.end(), L"--no-first-run") == configured.end()) {
             configured.insert(configured.begin() + 1, std::wstring(L"--no-first-run"));
@@ -683,22 +684,6 @@ HRESULT EdgeSettingsController::Refresh(bool force) {
             lastError = prepared;
             return lastError;
         }
-        bool present = false;
-        DWORD type = REG_NONE;
-        std::vector<BYTE> executable;
-        HRESULT found = ReadValue(HKEY_LOCAL_MACHINE,
-            L"Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\msedge.exe", L"", present, type,
-            executable);
-        if (SUCCEEDED(found) && present && type == REG_SZ && executable.size() >= sizeof(wchar_t)) {
-            executable.resize(executable.size() + sizeof(wchar_t));
-            const wchar_t* path = reinterpret_cast<const wchar_t*>(executable.data());
-            std::wstring arguments = L"\"" + std::wstring(path);
-            arguments += L"\" --no-startup-window";
-            arguments = ConfigureArguments(arguments, true);
-            RecordFailure(result, extensionBootstrap.Refresh(arguments, extensionPath));
-        } else {
-            RecordFailure(result, found);
-        }
     }
     RecordFailure(result, ApplyRegistryCommands());
     RecordFailure(result, ApplyShortcuts());
@@ -708,7 +693,6 @@ HRESULT EdgeSettingsController::Refresh(bool force) {
 
 /// Restores values still owned by Pilox and retains failed recovery entries for a later retry.
 HRESULT EdgeSettingsController::Stop() {
-    extensionBootstrap.Stop();
     if (values.empty() && shortcuts.empty()) {
         squareContent = false;
         simplify = false;

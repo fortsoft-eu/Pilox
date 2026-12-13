@@ -124,8 +124,7 @@ tīmekļa lietotnes ar šo opciju var darboties lēnāk.
 
 Izmanto tukšas sākumlapas un jaunas cilnes. Paslēpj Copilot, Rewards, iepirkšanās ieteikumus un ciļņu
 priekšskatījumus, kā arī novērš reklāmas paziņojumus un automātisku importēšanu no citiem pārlūkiem. Tiek
-izslēgta arī darbība fonā. Pilox ieslēdz paplašinājumu izstrādātāja režīmu tukšām jaunajām cilnēm. Šis režīms
-paliek ieslēgts pēc Pilox aizvēršanas.
+izslēgta arī darbība fonā.
 
 ### Neaizvērt logu, aizverot pēdējo cilni
 

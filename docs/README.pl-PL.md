@@ -123,8 +123,7 @@ graficznie aplikacje internetowe mogą działać wolniej przy tej opcji.
 ### Ukryj rozpraszające funkcje i ustaw pustą stronę główną
 
 Ustawia puste strony startowe i nowe karty. Ukrywa Copilot, Rewards, sugestie zakupowe i podglądy kart oraz
-wyłącza komunikaty promocyjne i automatyczny import z innych przeglądarek. Wyłącza też działanie w tle. Pilox
-włącza tryb dewelopera rozszerzeń dla pustych nowych kart. Tryb ten pozostaje włączony po zamknięciu Pilox.
+wyłącza komunikaty promocyjne i automatyczny import z innych przeglądarek. Wyłącza też działanie w tle.
 
 ### Nie zamykaj okna po zamknięciu ostatniej karty
 

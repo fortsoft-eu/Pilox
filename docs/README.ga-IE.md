@@ -128,8 +128,7 @@ agus an barra seoltaí. D’fhéadfadh aipeanna gréasáin le grafaicí troma a 
 
 Úsáideann sé leathanaigh tosaigh agus cluaisíní nua bána. Folaíonn sé Copilot, Rewards, moltaí siopadóireachta
 agus réamhamhairc cluaisíní, agus cuireann sé cosc ar theachtaireachtaí fógraíochta agus ar iompórtáil
-uathoibríoch ó bhrabhsálaithe eile. Díchumasaíonn sé rith sa chúlra freisin. Cumasaíonn Pilox mód forbróra na
-síntí le haghaidh cluaisíní nua folmha. Fanann an mód seo cumasaithe tar éis Pilox a dhúnadh.
+uathoibríoch ó bhrabhsálaithe eile. Díchumasaíonn sé rith sa chúlra freisin.
 
 ### Coinnigh an fhuinneog ar oscailt tar éis an chluaisín deiridh
 

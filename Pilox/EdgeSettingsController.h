@@ -27,7 +27,6 @@
 #pragma once
 
 #include "EdgeSettingsState.h"
-#include "EdgeExtensionBootstrap.h"
 #include <vector>
 
 /// Owns browser overrides, periodic enforcement, and conditional restoration of original settings.
@@ -47,7 +46,6 @@ public:
     bool KeepsWindowOpen() const;
 
 private:
-    EdgeExtensionBootstrap extensionBootstrap;
     bool squareContent = false;
     bool simplify = false;
     bool keepWindowOpen = false;

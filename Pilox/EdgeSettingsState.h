@@ -49,10 +49,10 @@ struct EdgeShortcutState {
     std::wstring appliedArguments;
 };
 
-/// Reads the complete, validated recovery record without applying its contents.
+/// Reads the complete, validated recovery XML without applying its contents.
 HRESULT ReadEdgeSettingsState(const std::wstring& path, std::vector<EdgeRegistryValue>& values,
     std::vector<EdgeShortcutState>& shortcuts);
 
-/// Atomically saves original and applied values for recovery after an interrupted session.
+/// Atomically saves original and applied values in XML for an interrupted session.
 HRESULT WriteEdgeSettingsState(const std::wstring& path, const std::vector<EdgeRegistryValue>& values,
     const std::vector<EdgeShortcutState>& shortcuts);

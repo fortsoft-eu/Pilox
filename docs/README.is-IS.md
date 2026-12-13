@@ -121,8 +121,7 @@ krefjandi grafík geta orðið hægari með þessum valkosti.
 
 Notar auðar upphafssíður og nýja flipa. Felur Copilot, Rewards, verslunartillögur og forskoðun flipa og kemur
 í veg fyrir auglýsingaboð og sjálfvirkan innflutning úr öðrum vöfrum. Það slekkur einnig á keyrslu í
-bakgrunni. Pilox virkjar þróunarham viðbóta fyrir auða nýja flipa. Hamurinn er áfram virkur eftir að Pilox er
-lokað.
+bakgrunni.
 
 ### Halda glugganum opnum þegar síðasta flipa er lokað
 

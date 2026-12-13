@@ -126,8 +126,7 @@ veeleisende webapps kunnen met deze optie trager werken.
 
 Gebruikt lege startpagina’s en nieuwe tabbladen. Verbergt Copilot, Rewards, winkeltips en tabbladvoorbeelden
 en onderdrukt reclameberichten en automatische imports uit andere browsers. Ook wordt uitvoering op de
-achtergrond uitgeschakeld. Pilox schakelt de ontwikkelaarsmodus voor extensies in voor lege nieuwe tabbladen.
-Deze modus blijft ingeschakeld nadat Pilox is afgesloten.
+achtergrond uitgeschakeld.
 
 ### Venster openhouden als het laatste tabblad sluit
 

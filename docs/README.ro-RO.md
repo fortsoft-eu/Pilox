@@ -124,8 +124,7 @@ Aplicațiile web cu grafică solicitantă pot funcționa mai lent cu această op
 
 Folosește pagini de pornire și file noi goale. Ascunde Copilot, Rewards, sugestiile de cumpărături și
 previzualizările filelor și suprimă mesajele promoționale și importurile automate din alte browsere.
-Dezactivează și rularea în fundal. Pilox activează modul pentru dezvoltatori al extensiilor pentru filele noi
-goale. Acest mod rămâne activ după închiderea Pilox.
+Dezactivează și rularea în fundal.
 
 ### Păstrează fereastra deschisă după ultima filă
 

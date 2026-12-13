@@ -126,8 +126,7 @@ A nagy grafikai igényű webalkalmazások ezzel a beállítással lassabbak lehe
 
 Üres kezdőoldalakat és új lapokat használ. Elrejti a Copilotot, a Rewardsot, a vásárlási javaslatokat és a
 lapok előnézetét, valamint letiltja a reklámüzeneteket és az automatikus importálást más böngészőkből. A
-háttérben futást is kikapcsolja. A Pilox az üres új lapokhoz bekapcsolja a bővítmények fejlesztői módját. Ez a
-mód a Pilox bezárása után is bekapcsolva marad.
+háttérben futást is kikapcsolja.
 
 ### Az ablak maradjon nyitva az utolsó lap bezárásakor
 

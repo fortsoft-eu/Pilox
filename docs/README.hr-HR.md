@@ -125,8 +125,7 @@ zahtjevne web-aplikacije mogu raditi sporije uz ovu mogućnost.
 
 Upotrebljava prazne početne stranice i nove kartice. Skriva Copilot, Rewards, prijedloge za kupnju i
 pretpreglede kartica te suzbija promotivne poruke i automatski uvoz iz drugih preglednika. Isključuje i rad u
-pozadini. Pilox uključuje način rada za razvojne programere proširenja za prazne nove kartice. Taj način
-ostaje uključen nakon zatvaranja Piloxa.
+pozadini.
 
 ### Ne zatvaraj prozor zatvaranjem posljednje kartice
 

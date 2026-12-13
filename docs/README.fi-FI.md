@@ -124,8 +124,7 @@ Grafiikaltaan vaativat verkkosovellukset voivat toimia hitaammin tämän valinna
 
 Käyttää tyhjiä aloitussivuja ja uusia välilehtiä. Piilottaa Copilotin, Rewardsin, ostosehdotukset ja
 välilehtien esikatselut sekä estää mainoskehotteita ja automaattisen tuonnin muista selaimista. Se poistaa
-käytöstä myös taustalla suorittamisen. Pilox ottaa laajennusten kehittäjätilan käyttöön tyhjiä uusia
-välilehtiä varten. Tila pysyy käytössä Piloxin sulkemisen jälkeen.
+käytöstä myös taustalla suorittamisen.
 
 ### Pidä ikkuna auki viimeisen välilehden sulkeutuessa
 

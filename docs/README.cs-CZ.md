@@ -120,8 +120,7 @@ webové aplikace mohou být při této volbě pomalejší.
 ### Skrýt rušivé funkce a vyprázdnit úvodní stránku
 
 Nastaví prázdnou úvodní stránku i nové karty. Skrývá Copilot, Rewards, nákupní doporučení a náhledy karet a
-potlačuje propagační nabídky a automatické importy z jiných prohlížečů. Vypíná také běh na pozadí. Pro prázdné
-nové karty Pilox zapíná vývojářský režim rozšíření. Ten zůstává zapnutý i po ukončení Piloxu.
+potlačuje propagační nabídky a automatické importy z jiných prohlížečů. Vypíná také běh na pozadí.
 
 ### Nezavírat okno po zavření poslední karty
 

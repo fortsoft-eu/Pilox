@@ -126,8 +126,7 @@ Les applications web graphiques exigeantes peuvent être plus lentes avec cette 
 
 Utilise des pages de démarrage et de nouveaux onglets vides. Masque Copilot, Rewards, les conseils d’achat et
 les aperçus d’onglets, et bloque les offres promotionnelles et les imports automatiques depuis d’autres
-navigateurs. Il désactive aussi l’exécution en arrière-plan. Pilox active le mode développeur des extensions
-pour les nouveaux onglets vides. Ce mode reste activé après la fermeture de Pilox.
+navigateurs. Il désactive aussi l’exécution en arrière-plan.
 
 ### Garder la fenêtre ouverte après le dernier onglet
 

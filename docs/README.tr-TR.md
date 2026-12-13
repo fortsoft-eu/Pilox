@@ -121,8 +121,7 @@ Yoğun grafik kullanan web uygulamaları bu seçenekle daha yavaş çalışabili
 
 Boş başlangıç sayfaları ve yeni sekmeler kullanır. Copilot, Rewards, alışveriş önerileri ve sekme
 önizlemelerini gizler; tanıtım istemlerini ve diğer tarayıcılardan otomatik içe aktarmayı engeller. Arka
-planda çalışmayı da devre dışı bırakır. Pilox, boş yeni sekmeler için uzantı geliştirici modunu etkinleştirir.
-Pilox kapatıldıktan sonra bu mod etkin kalır.
+planda çalışmayı da devre dışı bırakır.
 
 ### Son sekme kapatıldığında pencereyi açık tut
 

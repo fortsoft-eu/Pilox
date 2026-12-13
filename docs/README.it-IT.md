@@ -128,8 +128,7 @@ indirizzi. Le applicazioni web con grafica impegnativa possono risultare più le
 
 Usa pagine iniziali e nuove schede vuote. Nasconde Copilot, Rewards, i suggerimenti per gli acquisti e le
 anteprime delle schede, e limita gli avvisi promozionali e le importazioni automatiche da altri browser.
-Disattiva anche l’esecuzione in background. Pilox attiva la modalità sviluppatore delle estensioni per le
-nuove schede vuote. Questa modalità resta attiva dopo la chiusura di Pilox.
+Disattiva anche l’esecuzione in background.
 
 ### Mantieni la finestra aperta dopo l’ultima scheda
 

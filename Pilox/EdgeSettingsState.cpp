@@ -25,207 +25,405 @@
  */
 
 #include "EdgeSettingsState.h"
-#include <cstring>
+#include <shlwapi.h>
+#include <xmllite.h>
+#include <wincrypt.h>
+#include <cerrno>
+#include <cwchar>
 
-/// Recovery format identity and strict allocation limits for untrusted cached data.
-static constexpr DWORD StateSignature = 0x584F4C50;
-static constexpr DWORD StateVersion = 1;
+#pragma comment(lib, "Shlwapi.lib")
+#pragma comment(lib, "XmlLite.lib")
+
+struct EdgeXmlAttribute {
+    const wchar_t* name;
+    std::wstring value;
+};
+
+static constexpr wchar_t StateElement[] = L"PiloxEdgeSettingsBackup";
 static constexpr DWORD MaximumStateBytes = 32 * 1024 * 1024;
 static constexpr DWORD MaximumStateEntries = 4096;
 
-/// Appends one native DWORD to the versioned recovery record.
-static void AppendNumber(std::vector<BYTE>& target, DWORD number) {
-    const BYTE* bytes = reinterpret_cast<const BYTE*>(&number);
-    target.insert(target.end(), bytes, bytes + sizeof(number));
-}
-
-/// Appends a length-prefixed byte sequence, including an empty value.
-static void AppendData(std::vector<BYTE>& target, const void* data, size_t size) {
-    AppendNumber(target, static_cast<DWORD>(size));
-    if (size != 0) {
-        const BYTE* bytes = static_cast<const BYTE*>(data);
-        target.insert(target.end(), bytes, bytes + size);
-    }
-}
-
-/// Stores a UTF-16 string without a terminating null character.
-static void AppendText(std::vector<BYTE>& target, const std::wstring& text) {
-    AppendData(target, text.data(), text.size() * sizeof(wchar_t));
-}
-
-/// Reads one DWORD only when the complete value remains inside the record.
-static bool ReadNumber(const std::vector<BYTE>& source, size_t& offset, DWORD& number) {
-    if (sizeof(number) > source.size() - offset) {
+/// Reads a named XML attribute and restores the reader to the containing element.
+static bool XmlAttribute(IXmlReader* reader, const wchar_t* name, std::wstring& text) {
+    if (reader->MoveToAttributeByName(name, nullptr) != S_OK) {
         return false;
     }
-    memcpy(&number, source.data() + offset, sizeof(number));
-    offset += sizeof(number);
+    const wchar_t* value = nullptr;
+    UINT length = 0;
+    HRESULT result = reader->GetValue(&value, &length);
+    bool valid = SUCCEEDED(result) && value != nullptr;
+    if (valid) {
+        text.assign(value, length);
+    }
+    reader->MoveToElement();
+    return valid;
+}
+
+/// Parses a nonnegative DWORD value and rejects malformed or overflowing text.
+static bool ParseNumber(const std::wstring& text, DWORD& value) {
+    if (text.empty() || text[0] < L'0' || text[0] > L'9') {
+        return false;
+    }
+    wchar_t* end = nullptr;
+    errno = 0;
+    unsigned long parsed = wcstoul(text.c_str(), &end, 10);
+    if (errno == ERANGE || !end || *end) {
+        return false;
+    }
+    value = parsed;
     return true;
 }
 
-/// Reads a length-prefixed byte sequence after validating its bounds.
-static bool ReadData(const std::vector<BYTE>& source, size_t& offset, std::vector<BYTE>& data) {
-    DWORD size = 0;
-    if (!ReadNumber(source, offset, size) || size > source.size() - offset) {
+/// Reads one numeric attribute using the settings XML number parser.
+static bool ReadNumberAttribute(IXmlReader* reader, const wchar_t* name, DWORD& value) {
+    std::wstring text;
+    return XmlAttribute(reader, name, text) && ParseNumber(text, value);
+}
+
+/// Encodes every original byte, including string terminators and embedded zero bytes.
+static HRESULT EncodeData(const std::vector<BYTE>& data, std::wstring& text) {
+    if (data.empty()) {
+        text.clear();
+        return S_OK;
+    }
+    if (data.size() > MaximumStateBytes) {
+        return HRESULT_FROM_WIN32(ERROR_FILE_TOO_LARGE);
+    }
+    DWORD length = 0;
+    DWORD flags = CRYPT_STRING_BASE64 | CRYPT_STRING_NOCRLF;
+    if (!CryptBinaryToStringW(data.data(), static_cast<DWORD>(data.size()), flags, nullptr, &length)) {
+        return HRESULT_FROM_WIN32(GetLastError());
+    }
+    text.resize(length);
+    if (!CryptBinaryToStringW(data.data(), static_cast<DWORD>(data.size()), flags, text.data(), &length)) {
+        return HRESULT_FROM_WIN32(GetLastError());
+    }
+    text.resize(length);
+    if (!text.empty() && text.back() == L'\0') {
+        text.pop_back();
+    }
+    return S_OK;
+}
+
+/// Decodes a Base64 attribute without converting the registry value's type or representation.
+static bool ReadDataAttribute(IXmlReader* reader, const wchar_t* name, std::vector<BYTE>& data) {
+    std::wstring text;
+    if (!XmlAttribute(reader, name, text)) {
         return false;
     }
-    data.assign(source.begin() + offset, source.begin() + offset + size);
-    offset += size;
+    data.clear();
+    if (text.empty()) {
+        return true;
+    }
+    DWORD length = 0;
+    DWORD flags = CRYPT_STRING_BASE64 | CRYPT_STRING_STRICT;
+    if (!CryptStringToBinaryW(text.c_str(), static_cast<DWORD>(text.size()), flags, nullptr, &length,
+            nullptr, nullptr)) {
+        return false;
+    }
+    data.resize(length);
+    if (!CryptStringToBinaryW(text.c_str(), static_cast<DWORD>(text.size()), flags, data.data(), &length,
+            nullptr, nullptr)) {
+        return false;
+    }
+    data.resize(length);
     return true;
 }
 
-/// Reads bounded UTF-16 text and rejects embedded null characters.
-static bool ReadText(const std::vector<BYTE>& source, size_t& offset, std::wstring& text) {
-    DWORD size = 0;
-    if (!ReadNumber(source, offset, size)
-            || size > source.size() - offset
-            || size % sizeof(wchar_t) != 0) {
+/// Loads one complete registry recovery entry before exposing any of its fields.
+static bool ReadRegistryValue(IXmlReader* reader, EdgeRegistryValue& value) {
+    std::wstring root;
+    DWORD present = 0;
+    if (!XmlAttribute(reader, L"root", root)
+            || !ReadNumberAttribute(reader, L"present", present)
+            || present > 1
+            || !ReadNumberAttribute(reader, L"type", value.type)
+            || !ReadNumberAttribute(reader, L"appliedType", value.appliedType)
+            || !XmlAttribute(reader, L"path", value.path)
+            || !XmlAttribute(reader, L"name", value.name)
+            || !ReadDataAttribute(reader, L"data", value.data)
+            || !ReadDataAttribute(reader, L"appliedData", value.appliedData)) {
         return false;
     }
-    text.resize(size / sizeof(wchar_t));
-    if (size != 0) {
-        memcpy(text.data(), source.data() + offset, size);
-    }
-    offset += size;
-    return text.find(L'\0') == std::wstring::npos;
-}
-
-/// Loads a bounded recovery file and treats an absent record as an unused session.
-static HRESULT LoadStateFile(const std::wstring& path, std::vector<BYTE>& data) {
-    HANDLE file = CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING,
-        FILE_ATTRIBUTE_NORMAL, nullptr);
-    if (file == INVALID_HANDLE_VALUE) {
-        DWORD error = GetLastError();
-        if (error == ERROR_FILE_NOT_FOUND || error == ERROR_PATH_NOT_FOUND) {
-            return S_FALSE;
-        }
-        return HRESULT_FROM_WIN32(error);
-    }
-    LARGE_INTEGER size = {};
-    HRESULT result = S_OK;
-    if (!GetFileSizeEx(file, &size)) {
-        result = HRESULT_FROM_WIN32(GetLastError());
-    } else if (size.QuadPart < 4 * sizeof(DWORD) || size.QuadPart > MaximumStateBytes) {
-        result = HRESULT_FROM_WIN32(ERROR_INVALID_DATA);
+    if (root == L"HKEY_CURRENT_USER") {
+        value.root = HKEY_CURRENT_USER;
+    } else if (root == L"HKEY_LOCAL_MACHINE") {
+        value.root = HKEY_LOCAL_MACHINE;
     } else {
-        data.resize(static_cast<size_t>(size.QuadPart));
-        DWORD read = 0;
-        if (!ReadFile(file, data.data(), static_cast<DWORD>(data.size()), &read, nullptr)) {
-            result = HRESULT_FROM_WIN32(GetLastError());
-        } else if (read != data.size()) {
-            result = HRESULT_FROM_WIN32(ERROR_READ_FAULT);
-        }
+        return false;
     }
-    CloseHandle(file);
-    return result;
+    value.present = present != 0;
+    return true;
 }
 
-/// Validates and decodes the complete recovery record before exposing its entries.
-HRESULT ReadEdgeSettingsState(const std::wstring& path, std::vector<EdgeRegistryValue>& values,
+/// Validates the recovery XML completely before replacing the caller's collections.
+static HRESULT ReadStateXml(IXmlReader* reader, std::vector<EdgeRegistryValue>& values,
         std::vector<EdgeShortcutState>& shortcuts) {
-    std::vector<BYTE> source;
-    HRESULT result = LoadStateFile(path, source);
-    if (result != S_OK) {
-        return result;
-    }
-    size_t offset = 0;
-    DWORD signature = 0;
-    DWORD version = 0;
-    DWORD valueCount = 0;
-    DWORD shortcutCount = 0;
-    if (!ReadNumber(source, offset, signature) || signature != StateSignature
-            || !ReadNumber(source, offset, version) || version != StateVersion
-            || !ReadNumber(source, offset, valueCount) || valueCount > MaximumStateEntries
-            || !ReadNumber(source, offset, shortcutCount) || shortcutCount > MaximumStateEntries) {
-        return HRESULT_FROM_WIN32(ERROR_INVALID_DATA);
-    }
     std::vector<EdgeRegistryValue> loadedValues;
     std::vector<EdgeShortcutState> loadedShortcuts;
-    for (DWORD index = 0; index < valueCount; ++index) {
-        EdgeRegistryValue value;
-        DWORD root = 0;
-        DWORD present = 0;
-        if (!ReadNumber(source, offset, root) || root < 1 || root > 2
-                || !ReadNumber(source, offset, present) || present > 1
-                || !ReadNumber(source, offset, value.type)
-                || !ReadNumber(source, offset, value.appliedType)
-                || !ReadText(source, offset, value.path)
-                || !ReadText(source, offset, value.name)
-                || !ReadData(source, offset, value.data)
-                || !ReadData(source, offset, value.appliedData)) {
-            return HRESULT_FROM_WIN32(ERROR_INVALID_DATA);
+    bool root = false;
+    bool complete = false;
+    XmlNodeType node = XmlNodeType_None;
+    HRESULT result = S_OK;
+    while ((result = reader->Read(&node)) == S_OK) {
+        if (node == XmlNodeType_Element || node == XmlNodeType_EndElement) {
+            const wchar_t* name = nullptr;
+            const wchar_t* space = nullptr;
+            UINT depth = 0;
+            result = reader->GetLocalName(&name, nullptr);
+            if (SUCCEEDED(result)) {
+                result = reader->GetNamespaceUri(&space, nullptr);
+            }
+            if (SUCCEEDED(result)) {
+                result = reader->GetDepth(&depth);
+            }
+            if (FAILED(result)) {
+                return result;
+            }
+            if (!name || space && *space) {
+                return E_INVALIDARG;
+            }
+            if (node == XmlNodeType_EndElement) {
+                if (depth != 1 || !root || complete || wcscmp(name, StateElement) != 0) {
+                    return E_INVALIDARG;
+                }
+                complete = true;
+            } else if (depth == 0 && !root) {
+                std::wstring version;
+                if (wcscmp(name, StateElement) != 0
+                        || !XmlAttribute(reader, L"version", version)
+                        || version != L"1") {
+                    return E_INVALIDARG;
+                }
+                root = true;
+                complete = reader->IsEmptyElement() != FALSE;
+            } else if (depth == 1 && root && !complete && reader->IsEmptyElement()) {
+                if (wcscmp(name, L"RegistryValue") == 0) {
+                    EdgeRegistryValue value;
+                    if (loadedValues.size() >= MaximumStateEntries || !ReadRegistryValue(reader, value)) {
+                        return E_INVALIDARG;
+                    }
+                    loadedValues.push_back(value);
+                } else if (wcscmp(name, L"Shortcut") == 0) {
+                    EdgeShortcutState state;
+                    if (loadedShortcuts.size() >= MaximumStateEntries
+                            || !XmlAttribute(reader, L"path", state.path)
+                            || !XmlAttribute(reader, L"arguments", state.arguments)
+                            || !XmlAttribute(reader, L"appliedArguments", state.appliedArguments)) {
+                        return E_INVALIDARG;
+                    }
+                    loadedShortcuts.push_back(state);
+                } else {
+                    return E_INVALIDARG;
+                }
+            } else {
+                return E_INVALIDARG;
+            }
+        } else if (node == XmlNodeType_Text || node == XmlNodeType_CDATA) {
+            return E_INVALIDARG;
         }
-        value.root = root == 1 ? HKEY_CURRENT_USER : HKEY_LOCAL_MACHINE;
-        value.present = present != 0;
-        loadedValues.push_back(value);
     }
-    for (DWORD index = 0; index < shortcutCount; ++index) {
-        EdgeShortcutState state;
-        if (!ReadText(source, offset, state.path)
-                || !ReadText(source, offset, state.arguments)
-                || !ReadText(source, offset, state.appliedArguments)) {
-            return HRESULT_FROM_WIN32(ERROR_INVALID_DATA);
-        }
-        loadedShortcuts.push_back(state);
+    if (FAILED(result)) {
+        return result;
     }
-    if (offset != source.size()) {
-        return HRESULT_FROM_WIN32(ERROR_INVALID_DATA);
+    if (!root || !complete) {
+        return E_INVALIDARG;
     }
     values = loadedValues;
     shortcuts = loadedShortcuts;
     return S_OK;
 }
 
-/// Atomically publishes a flushed recovery record or removes it when no overrides remain.
-HRESULT WriteEdgeSettingsState(const std::wstring& path, const std::vector<EdgeRegistryValue>& values,
+/// Reads the bounded XML recovery record without applying its contents.
+HRESULT ReadEdgeSettingsState(const std::wstring& path, std::vector<EdgeRegistryValue>& values,
+        std::vector<EdgeShortcutState>& shortcuts) {
+    WIN32_FILE_ATTRIBUTE_DATA attributes = {};
+    if (!GetFileAttributesExW(path.c_str(), GetFileExInfoStandard, &attributes)) {
+        DWORD error = GetLastError();
+        if (error == ERROR_FILE_NOT_FOUND || error == ERROR_PATH_NOT_FOUND) {
+            return S_FALSE;
+        }
+        return HRESULT_FROM_WIN32(error);
+    }
+    if (attributes.nFileSizeHigh || attributes.nFileSizeLow > MaximumStateBytes) {
+        return HRESULT_FROM_WIN32(ERROR_INVALID_DATA);
+    }
+    IStream* stream = nullptr;
+    HRESULT result = SHCreateStreamOnFileEx(path.c_str(), STGM_READ | STGM_SHARE_DENY_WRITE,
+        FILE_ATTRIBUTE_NORMAL, FALSE, nullptr, &stream);
+    IXmlReader* reader = nullptr;
+    if (SUCCEEDED(result)) {
+        result = CreateXmlReader(__uuidof(IXmlReader), reinterpret_cast<void**>(&reader), nullptr);
+    }
+    if (SUCCEEDED(result)) {
+        result = reader->SetProperty(XmlReaderProperty_DtdProcessing, DtdProcessing_Prohibit);
+    }
+    if (SUCCEEDED(result)) {
+        result = reader->SetInput(stream);
+    }
+    if (SUCCEEDED(result)) {
+        result = ReadStateXml(reader, values, shortcuts);
+    }
+    if (reader) {
+        reader->Release();
+    }
+    if (stream) {
+        stream->Release();
+    }
+    return result;
+}
+
+/// Starts a UTF-8 XML stream with its BOM and configures the native writer without emitting another mark.
+static HRESULT CreateUtf8XmlWriter(IStream* stream, IXmlWriter** writer) {
+    const BYTE bom[] = { 0xEF, 0xBB, 0xBF };
+    ULONG written = 0;
+    HRESULT result = stream->Write(bom, sizeof(bom), &written);
+    if (FAILED(result)) {
+        return result;
+    }
+    if (written != sizeof(bom)) {
+        return STG_E_WRITEFAULT;
+    }
+    result = CreateXmlWriter(__uuidof(IXmlWriter), reinterpret_cast<void**>(writer), nullptr);
+    if (SUCCEEDED(result)) {
+        result = (*writer)->SetOutput(stream);
+    }
+    if (SUCCEEDED(result)) {
+        result = (*writer)->SetProperty(XmlWriterProperty_ByteOrderMark, FALSE);
+    }
+    if (SUCCEEDED(result)) {
+        result = (*writer)->SetProperty(XmlWriterProperty_Indent, TRUE);
+    }
+    return result;
+}
+
+/// Writes one empty XML element with its escaped attribute values.
+static HRESULT WriteElement(IXmlWriter* writer, const wchar_t* name, const EdgeXmlAttribute* attributes,
+        size_t count) {
+    HRESULT result = writer->WriteStartElement(nullptr, name, nullptr);
+    for (size_t index = 0; index < count && SUCCEEDED(result); ++index) {
+        result = writer->WriteAttributeString(nullptr, attributes[index].name, nullptr,
+            attributes[index].value.c_str());
+    }
+    if (SUCCEEDED(result)) {
+        result = writer->WriteEndElement();
+    }
+    return result;
+}
+
+/// Stores registry metadata and both byte-exact values as Base64.
+static HRESULT WriteRegistryValue(IXmlWriter* writer, const EdgeRegistryValue& value) {
+    const wchar_t* root = nullptr;
+    if (value.root == HKEY_CURRENT_USER) {
+        root = L"HKEY_CURRENT_USER";
+    } else if (value.root == HKEY_LOCAL_MACHINE) {
+        root = L"HKEY_LOCAL_MACHINE";
+    } else {
+        return E_INVALIDARG;
+    }
+    std::wstring data;
+    std::wstring appliedData;
+    HRESULT result = EncodeData(value.data, data);
+    if (SUCCEEDED(result)) {
+        result = EncodeData(value.appliedData, appliedData);
+    }
+    if (FAILED(result)) {
+        return result;
+    }
+    const EdgeXmlAttribute attributes[] = {
+        EdgeXmlAttribute{ L"root", root },
+        EdgeXmlAttribute{ L"path", value.path },
+        EdgeXmlAttribute{ L"name", value.name },
+        EdgeXmlAttribute{ L"present", value.present ? L"1" : L"0" },
+        EdgeXmlAttribute{ L"type", std::to_wstring(value.type) },
+        EdgeXmlAttribute{ L"appliedType", std::to_wstring(value.appliedType) },
+        EdgeXmlAttribute{ L"data", data },
+        EdgeXmlAttribute{ L"appliedData", appliedData }
+    };
+    return WriteElement(writer, L"RegistryValue", attributes, ARRAYSIZE(attributes));
+}
+
+/// Writes the complete registry and shortcut journal before committing its stream.
+static HRESULT WriteStateXml(IStream* stream, const std::vector<EdgeRegistryValue>& values,
         const std::vector<EdgeShortcutState>& shortcuts) {
-    std::vector<BYTE> data;
-    AppendNumber(data, StateSignature);
-    AppendNumber(data, StateVersion);
-    AppendNumber(data, static_cast<DWORD>(values.size()));
-    AppendNumber(data, static_cast<DWORD>(shortcuts.size()));
+    IXmlWriter* writer = nullptr;
+    HRESULT result = CreateUtf8XmlWriter(stream, &writer);
+    if (SUCCEEDED(result)) {
+        result = writer->WriteStartDocument(XmlStandalone_Omit);
+    }
+    if (SUCCEEDED(result)) {
+        result = writer->WriteStartElement(nullptr, StateElement, nullptr);
+    }
+    if (SUCCEEDED(result)) {
+        result = writer->WriteAttributeString(nullptr, L"version", nullptr, L"1");
+    }
     for (const EdgeRegistryValue& value : values) {
-        AppendNumber(data, value.root == HKEY_CURRENT_USER ? 1 : 2);
-        AppendNumber(data, value.present ? 1 : 0);
-        AppendNumber(data, value.type);
-        AppendNumber(data, value.appliedType);
-        AppendText(data, value.path);
-        AppendText(data, value.name);
-        AppendData(data, value.data.data(), value.data.size());
-        AppendData(data, value.appliedData.data(), value.appliedData.size());
+        if (FAILED(result)) {
+            break;
+        }
+        result = WriteRegistryValue(writer, value);
     }
     for (const EdgeShortcutState& state : shortcuts) {
-        AppendText(data, state.path);
-        AppendText(data, state.arguments);
-        AppendText(data, state.appliedArguments);
+        if (FAILED(result)) {
+            break;
+        }
+        const EdgeXmlAttribute attributes[] = {
+            EdgeXmlAttribute{ L"path", state.path },
+            EdgeXmlAttribute{ L"arguments", state.arguments },
+            EdgeXmlAttribute{ L"appliedArguments", state.appliedArguments }
+        };
+        result = WriteElement(writer, L"Shortcut", attributes, ARRAYSIZE(attributes));
     }
-    if (data.size() > MaximumStateBytes
-            || values.size() > MaximumStateEntries
-            || shortcuts.size() > MaximumStateEntries) {
+    if (SUCCEEDED(result)) {
+        result = writer->WriteEndElement();
+    }
+    if (SUCCEEDED(result)) {
+        result = writer->WriteEndDocument();
+    }
+    if (SUCCEEDED(result)) {
+        result = writer->Flush();
+    }
+    if (writer) {
+        writer->Release();
+    }
+    return result;
+}
+
+/// Atomically publishes a committed UTF-8 XML recovery record.
+HRESULT WriteEdgeSettingsState(const std::wstring& path, const std::vector<EdgeRegistryValue>& values,
+        const std::vector<EdgeShortcutState>& shortcuts) {
+    if (values.size() > MaximumStateEntries || shortcuts.size() > MaximumStateEntries) {
         return HRESULT_FROM_WIN32(ERROR_FILE_TOO_LARGE);
     }
     std::wstring temporary = path + L".tmp";
-    HANDLE file = CreateFileW(temporary.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS,
-        FILE_ATTRIBUTE_NORMAL, nullptr);
-    if (file == INVALID_HANDLE_VALUE) {
-        return HRESULT_FROM_WIN32(GetLastError());
+    IStream* stream = nullptr;
+    HRESULT result = SHCreateStreamOnFileEx(temporary.c_str(),
+        STGM_CREATE | STGM_WRITE | STGM_SHARE_EXCLUSIVE, FILE_ATTRIBUTE_NORMAL, TRUE, nullptr, &stream);
+    if (SUCCEEDED(result)) {
+        result = WriteStateXml(stream, values, shortcuts);
     }
-    DWORD written = 0;
-    HRESULT result = S_OK;
-    if (!WriteFile(file, data.data(), static_cast<DWORD>(data.size()), &written, nullptr)) {
-        result = HRESULT_FROM_WIN32(GetLastError());
-    } else if (written != data.size()) {
-        result = HRESULT_FROM_WIN32(ERROR_WRITE_FAULT);
-    } else if (!FlushFileBuffers(file)) {
-        result = HRESULT_FROM_WIN32(GetLastError());
+    if (SUCCEEDED(result)) {
+        result = stream->Commit(STGC_DEFAULT);
     }
-    CloseHandle(file);
+    if (SUCCEEDED(result)) {
+        STATSTG information = {};
+        result = stream->Stat(&information, STATFLAG_NONAME);
+        if (SUCCEEDED(result) && information.cbSize.QuadPart > MaximumStateBytes) {
+            result = HRESULT_FROM_WIN32(ERROR_FILE_TOO_LARGE);
+        }
+    }
+    if (stream) {
+        stream->Release();
+    }
     if (SUCCEEDED(result)) {
         BOOL moved = MoveFileExW(temporary.c_str(), path.c_str(),
             MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH);
         if (!moved) {
             result = HRESULT_FROM_WIN32(GetLastError());
         }
+    }
+    if (FAILED(result) && !DeleteFileW(temporary.c_str()) && GetLastError() != ERROR_FILE_NOT_FOUND) {
+        OutputDebugStringW(L"Pilox: Could not remove the incomplete Edge recovery XML.\r\n");
     }
     return result;
 }

@@ -126,8 +126,7 @@ grafikos naudojančios žiniatinklio programos su šia parinktimi gali veikti l�
 
 Naudoja tuščius pradžios puslapius ir naujas korteles. Paslepia Copilot, Rewards, apsipirkimo pasiūlymus ir
 kortelių peržiūras, slopina reklaminius pranešimus ir automatinį importavimą iš kitų naršyklių. Taip pat
-išjungiamas veikimas fone. Pilox įjungia plėtinių kūrėjo režimą tuščioms naujoms kortelėms. Šis režimas lieka
-įjungtas uždarius Pilox.
+išjungiamas veikimas fone.
 
 ### Uždarius paskutinę kortelę palikti langą atvertą
 

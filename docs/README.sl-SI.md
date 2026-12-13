@@ -123,8 +123,7 @@ Grafično zahtevne spletne aplikacije lahko s to možnostjo delujejo počasneje.
 
 Uporablja prazne začetne strani in nove zavihke. Skrije Copilot, Rewards, nakupovalne predloge in predoglede
 zavihkov ter preprečuje promocijska sporočila in samodejni uvoz iz drugih brskalnikov. Izklopi tudi delovanje
-v ozadju. Pilox za prazne nove zavihke vklopi razvijalski način za razširitve. Ta način ostane vklopljen tudi
-po zaprtju Piloxa.
+v ozadju.
 
 ### Ob zaprtju zadnjega zavihka ohrani odprto okno
 

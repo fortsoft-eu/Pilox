@@ -124,8 +124,6 @@ webapps kan køre langsommere med denne indstilling.
 
 Bruger tomme startsider og nye faner. Skjuler Copilot, Rewards, indkøbsforslag og forhåndsvisning af faner og
 undertrykker reklamebeskeder og automatisk import fra andre browsere. Kørsel i baggrunden deaktiveres også.
-Pilox aktiverer udviklertilstand for udvidelser til tomme nye faner. Tilstanden forbliver aktiveret, når Pilox
-afsluttes.
 
 ### Behold vinduet åbent, når den sidste fane lukkes
 

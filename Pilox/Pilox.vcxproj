@@ -58,7 +58,7 @@
     <Link>
       <UACExecutionLevel>AsInvoker</UACExecutionLevel>
       <SubSystem>Windows</SubSystem>
-      <AdditionalDependencies>runtimeobject.lib;user32.lib;dwmapi.lib;shell32.lib;comctl32.lib;gdi32.lib;uxtheme.lib;usp10.lib;advapi32.lib;version.lib;crypt32.lib;ole32.lib;comdlg32.lib;oleaut32.lib;windowscodecs.lib;taskschd.lib;comsuppw.lib;uuid.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>user32.lib;dwmapi.lib;shell32.lib;comctl32.lib;gdi32.lib;uxtheme.lib;usp10.lib;advapi32.lib;version.lib;crypt32.lib;ole32.lib;comdlg32.lib;oleaut32.lib;windowscodecs.lib;taskschd.lib;comsuppw.lib;uuid.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <ProgramDatabaseFile>$(IntDir)$(TargetName).pdb</ProgramDatabaseFile>
       <MinimumRequiredVersion>6.02</MinimumRequiredVersion>
@@ -94,7 +94,6 @@
     <ClCompile Include="ShellController.cpp" />
     <ClCompile Include="SettingsForm.cpp" />
     <ClCompile Include="EdgeSettingsController.cpp" />
-    <ClCompile Include="EdgeExtensionBootstrap.cpp" />
     <ClCompile Include="EdgeSettingsState.cpp" />
     <ClCompile Include="PackedResource.cpp" />
     
@@ -133,7 +132,6 @@
     <ClInclude Include="DownloadProgress.h" />
     <ClInclude Include="SettingsForm.h" />
     <ClInclude Include="EdgeSettingsController.h" />
-    <ClInclude Include="EdgeExtensionBootstrap.h" />
     <ClInclude Include="EdgeSettingsState.h" />
     
     <ClInclude Include="PackedResource.h" />

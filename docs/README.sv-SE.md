@@ -124,8 +124,7 @@ webbappar kan köras långsammare med det här alternativet.
 
 Använder tomma startsidor och nya flikar. Döljer Copilot, Rewards, shoppingförslag och förhandsvisningar av
 flikar och förhindrar reklammeddelanden och automatisk import från andra webbläsare. Även körning i bakgrunden
-inaktiveras. Pilox aktiverar utvecklarläge för tillägg för tomma nya flikar. Läget förblir aktiverat när Pilox
-avslutas.
+inaktiveras.
 
 ### Behåll fönstret öppet när den sista fliken stängs
 

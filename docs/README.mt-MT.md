@@ -127,8 +127,7 @@ Apps tal-web bi grafika intensiva jistgħu jaħdmu aktar bil-mod b’din l-għa�
 
 Juża paġni tal-bidu u tabs ġodda vojta. Jaħbi Copilot, Rewards, suġġerimenti tax-xiri u previżjonijiet
 tat-tabs, u jwaqqaf messaġġi promozzjonali u importazzjonijiet awtomatiċi minn browsers oħra. Jiddiżattiva
-wkoll it-tħaddim fl-isfond. Pilox jattiva l-modalità tal-iżviluppatur tal-estensjonijiet għal tabs ġodda
-vojta. Din il-modalità tibqa’ attiva wara li jingħalaq Pilox.
+wkoll it-tħaddim fl-isfond.
 
 ### Żomm it-tieqa miftuħa meta tingħalaq l-aħħar tab
 

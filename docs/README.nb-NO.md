@@ -124,8 +124,6 @@ nettapper kan kjøre langsommere med dette valget.
 
 Bruker tomme startsider og nye faner. Skjuler Copilot, Rewards, handleforslag og forhåndsvisning av faner og
 undertrykker reklamevarsler og automatisk import fra andre nettlesere. Kjøring i bakgrunnen deaktiveres også.
-Pilox aktiverer utviklermodus for utvidelser for tomme nye faner. Modusen forblir aktivert etter at Pilox
-avsluttes.
 
 ### Behold vinduet åpent når den siste fanen lukkes
 

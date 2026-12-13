@@ -125,7 +125,6 @@ web apps may run more slowly with this option.
 
 Uses blank startup pages and new tabs. Hides Copilot, Rewards, shopping suggestions and tab previews, and
 suppresses promotional prompts and automatic imports from other browsers. It also disables background running.
-Pilox enables extension developer mode for blank new tabs. This mode remains enabled after Pilox exits.
 
 ### Keep the window open when the last tab closes
 

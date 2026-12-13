@@ -125,8 +125,7 @@ Grafikintensive Webanwendungen können mit dieser Option langsamer laufen.
 
 Verwendet leere Startseiten und neue Tabs. Blendet Copilot, Rewards, Einkaufsempfehlungen und Tabvorschauen
 aus und unterdrückt Werbehinweise und automatische Importe aus anderen Browsern. Auch die Ausführung im
-Hintergrund wird deaktiviert. Für leere neue Tabs aktiviert Pilox den Entwicklermodus für Erweiterungen.
-Dieser bleibt nach dem Beenden von Pilox aktiviert.
+Hintergrund wird deaktiviert.
 
 ### Fenster beim Schließen des letzten Tabs offen lassen
 

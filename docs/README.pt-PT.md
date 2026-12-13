@@ -128,8 +128,7 @@ endereços. As aplicações Web com gráficos exigentes podem ficar mais lentas 
 
 Utiliza páginas iniciais e novos separadores vazios. Oculta o Copilot, o Rewards, as sugestões de compras e as
 pré-visualizações dos separadores, e suprime avisos promocionais e importações automáticas de outros
-navegadores. Também desativa a execução em segundo plano. O Pilox ativa o modo de programador de extensões
-para os novos separadores vazios. Este modo mantém-se ativo após sair do Pilox.
+navegadores. Também desativa a execução em segundo plano.
 
 ### Manter a janela aberta ao fechar o último separador
 

@@ -122,8 +122,6 @@ Graafikamahukad veebirakendused võivad selle valikuga aeglasemalt töötada.
 
 Kasutab tühje avalehti ja uusi vahelehti. Peidab Copiloti, Rewardsi, ostusoovitused ja vahelehtede eelvaated
 ning tõkestab reklaamteated ja automaatse importimise teistest brauseritest. See keelab ka taustal töötamise.
-Pilox lubab tühjade uute vahelehtede jaoks laienduste arendajarežiimi. See režiim jääb lubatuks ka pärast
-Piloxi sulgemist.
 
 ### Hoia aken viimase vahelehe sulgemisel avatuna
 

@@ -60,9 +60,6 @@
     <ClCompile Include="EdgeSettingsController.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="EdgeExtensionBootstrap.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="SettingsForm.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -132,9 +129,6 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="EdgeSettingsController.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="EdgeExtensionBootstrap.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="SettingsForm.h">
