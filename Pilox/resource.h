@@ -11,6 +11,7 @@
 #define IDD_SETTINGS_GENERAL                    118
 #define IDD_SETTINGS_START                      119
 #define IDD_SETTINGS_EXPLORER                   120
+#define IDD_SETTINGS_EDGE                       121
 #define IDR_LICENSE                             106
 #define IDR_VISUAL_STYLES_HOOK32                107
 #define IDR_VISUAL_STYLES_HOOK64                108
@@ -69,6 +70,8 @@
 #define ID_SETTINGS_IMPORT                      4131
 #define ID_SETTINGS_EXPORT                      4132
 #define ID_SETTINGS_MICROPHONE                  4133
+#define ID_SETTINGS_EDGE_SQUARE                 4134
+#define ID_SETTINGS_EDGE_SIMPLIFY               4135
 #define IDR_SWITCHER_HOST64                     111
 #define IDM_TOGGLE_COMPACT_START                1012
 #define DIALOG_BUTTON_WIDTH_DLU                 43
@@ -111,9 +114,9 @@
 //
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
-#define _APS_NEXT_RESOURCE_VALUE                121
+#define _APS_NEXT_RESOURCE_VALUE                122
 #define _APS_NEXT_COMMAND_VALUE                 40028
-#define _APS_NEXT_CONTROL_VALUE                 4134
+#define _APS_NEXT_CONTROL_VALUE                 4136
 #define _APS_NEXT_SYMED_VALUE                   116
 #endif
 #endif

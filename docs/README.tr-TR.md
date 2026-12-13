@@ -107,6 +107,23 @@ yenileyin. Bu öğeleri görmek için gizli öğeleri göstermeyi etkinleştirin
 
 Dosya Gezgini klasör pencerelerinin başlık çubuklarındaki başlığı ve simgeyi gizler.
 
+## Microsoft Edge
+
+Her iki seçenek de varsayılan olarak açıktır. Pilox çalışırken seçilen tarayıcı ayarlarını korur.
+
+### Web içeriğinde yuvarlatılmış köşeleri ve kenar boşluklarını kaldır
+
+Web sayfalarının yuvarlatılmış köşelerini ve iç çerçevesini kaldırır, sekmeleri ve adres çubuğunu düzenler.
+Yoğun grafik kullanan web uygulamaları bu seçenekle daha yavaş çalışabilir.
+
+### Dikkat dağıtan özellikleri gizle ve boş giriş sayfası kullan
+
+Boş başlangıç sayfaları ve yeni sekmeler kullanır. Copilot, Rewards, alışveriş önerileri ve sekme
+önizlemelerini gizler; tanıtım istemlerini ve diğer tarayıcılardan otomatik içe aktarmayı engeller.
+
+Bu seçenekleri değiştirdikten sonra tüm Edge pencerelerini kapatıp tarayıcıyı yeniden açın. Bir seçeneği
+kapatmak veya Pilox'tan çıkmak, kaydedilen tarayıcı ayarlarını geri yükler.
+
 ## Genel
 
 ### Uygulama dili

@@ -113,6 +113,25 @@ alterar esta opção. Para os ver, ative a apresentação de itens ocultos.
 
 Oculta o título e o ícone nas barras de título das janelas de pastas do Explorador.
 
+## Microsoft Edge
+
+Ambas as opções estão ativadas por predefinição. O Pilox mantém as definições escolhidas do navegador enquanto
+estiver em execução.
+
+### Conteúdo Web sem cantos arredondados nem margens
+
+Remove os cantos arredondados e a moldura interior das páginas Web e ajusta os separadores e a barra de
+endereços. As aplicações Web com gráficos exigentes podem ficar mais lentas com esta opção.
+
+### Ocultar distrações e usar uma página inicial vazia
+
+Utiliza páginas iniciais e novos separadores vazios. Oculta o Copilot, o Rewards, as sugestões de compras e as
+pré-visualizações dos separadores, e suprime avisos promocionais e importações automáticas de outros
+navegadores.
+
+Após alterar estas opções, feche todas as janelas do Edge e volte a abrir o navegador. Desativar uma opção ou
+sair do Pilox restaura as definições guardadas do navegador.
+
 ## Geral
 
 ### Idioma da aplicação

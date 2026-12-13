@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.2.0
+ * Last modified for version 1.4.0.0
  */
 
 #include "Localization.h"
@@ -97,6 +97,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_TASKBAR_TAB, L"Hlavní panel" },
         LocalizedText{ TXT_START_TAB, L"Nabídka Start" },
         LocalizedText{ TXT_EXPLORER_TAB, L"Průzkumník" },
+        LocalizedText{ TXT_EDGE_TAB, L"Microsoft Edge" },
+        LocalizedText{ TXT_EDGE_SQUARE, L"Obsah webových stránek bez zaoblení a okrajů" },
+        LocalizedText{ TXT_EDGE_SIMPLIFY, L"Skrýt rušivé funkce a vyprázdnit úvodní stránku" },
         LocalizedText{ TXT_GENERAL_TAB, L"Obecné" },
         LocalizedText{ TXT_IMPORT_SETTINGS_LABEL, L"Importovat &XML…" },
         LocalizedText{ TXT_EXPORT_SETTINGS_LABEL, L"Exportovat X&ML…" },
@@ -208,7 +211,15 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L" soubory a složky začínající tečkou\r\nSkryje v Průzkumníku položky s názvem začínajícím "
             L"tečkou, například .git. Po změně volby obnovte zobrazení složky. Položky uvidíte, když zapnete "
             L"zobrazení skrytých položek.\r\n\r\nSkrýt titulek a ikonu Průzkumníka\r\nSkryje titulek a ikonu "
-            L"v záhlaví oken složek Průzkumníka.\r\n\r\nOBECNÉ\r\nJazyk aplikace\r\nJazyk vyberete v "
+            L"v záhlaví oken složek Průzkumníka.\r\n\r\nMICROSOFT EDGE\r\nObě volby jsou ve výchozím stavu "
+            L"zapnuté. Pilox za běhu udržuje vybrané nastavení prohlížeče.\r\n\r\nObsah webových stránek bez "
+            L"zaoblení a okrajů\r\nOdstraní zaoblení webových stránek a vnitřní rámeček a upraví vzhled "
+            L"karet a adresního řádku. Graficky náročné webové aplikace mohou být při této volbě "
+            L"pomalejší.\r\n\r\nSkrýt rušivé funkce a vyprázdnit úvodní stránku\r\nNastaví prázdnou úvodní "
+            L"stránku i nové karty. Skrývá Copilot, Rewards, nákupní doporučení a náhledy karet a potlačuje "
+            L"propagační nabídky a automatické importy z jiných prohlížečů.\r\n\r\nPo změně těchto voleb "
+            L"zavřete všechna okna Edge a prohlížeč znovu spusťte. Vypnutí volby nebo ukončení Piloxu obnoví "
+            L"uložené nastavení prohlížeče.\r\n\r\nOBECNÉ\r\nJazyk aplikace\r\nJazyk vyberete v "
             L"Nastavení. Změna se projeví hned po použití nastavení a zachová se při dalším spuštění. Poprvé "
             L"se použije jazyk rozhraní Windows, případně americká angličtina.\r\n\r\nNastavení ukládat do "
             L"XML\r\nUkládá nastavení Piloxu a polohy jeho oken do souboru XML.\r\n\r\nSpouštět s Windows\r\n"
@@ -242,6 +253,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_TASKBAR_TAB, L"Taskbar" },
         LocalizedText{ TXT_START_TAB, L"Start menu" },
         LocalizedText{ TXT_EXPLORER_TAB, L"Explorer" },
+        LocalizedText{ TXT_EDGE_TAB, L"Microsoft Edge" },
+        LocalizedText{ TXT_EDGE_SQUARE, L"Remove rounded corners and margins from web content" },
+        LocalizedText{ TXT_EDGE_SIMPLIFY, L"Hide distractions and use a blank home page" },
         LocalizedText{ TXT_GENERAL_TAB, L"General" },
         LocalizedText{ TXT_IMPORT_SETTINGS_LABEL, L"Import &XML…" },
         LocalizedText{ TXT_EXPORT_SETTINGS_LABEL, L"Export X&ML…" },
@@ -356,6 +370,15 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Hides items whose names start with a dot, such as .git, in File Explorer. Refresh the folder "
             L"after changing this setting. Turn on Show hidden items to see them.\r\n\r\nHide Explorer title "
             L"and icon\r\nHides the title and icon in the title bars of Explorer folder windows.\r\n\r\n"
+            L"MICROSOFT EDGE\r\nBoth options are on by default. Pilox keeps the selected browser settings "
+            L"applied while it runs.\r\n\r\nRemove rounded corners and margins from web content\r\nRemoves "
+            L"rounded webpage corners and the inner frame, and adjusts tabs and the address bar. "
+            L"Graphics-intensive web apps may run more slowly with this option.\r\n\r\nHide distractions and "
+            L"use a blank home page\r\nUses blank startup pages and new tabs. Hides Copilot, Rewards, "
+            L"shopping suggestions and tab previews, and suppresses promotional prompts and automatic "
+            L"imports from other browsers.\r\n\r\nAfter changing these options, close all Edge windows and "
+            L"reopen the browser. Disabling an option or exiting Pilox restores the saved browser "
+            L"settings.\r\n\r\n"
             L"GENERAL\r\nApplication language\r\nChoose a language in Settings. It takes effect when you "
             L"apply your settings and is saved for future launches. The initial language follows the Windows "
             L"interface, falling back to US English.\r\n\r\nSave settings to XML\r\nSaves Pilox settings and "
@@ -389,6 +412,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_TASKBAR_TAB, L"Taskbar" },
         LocalizedText{ TXT_START_TAB, L"Start menu" },
         LocalizedText{ TXT_EXPLORER_TAB, L"Explorer" },
+        LocalizedText{ TXT_EDGE_TAB, L"Microsoft Edge" },
+        LocalizedText{ TXT_EDGE_SQUARE, L"Remove rounded corners and margins from web content" },
+        LocalizedText{ TXT_EDGE_SIMPLIFY, L"Hide distractions and use a blank home page" },
         LocalizedText{ TXT_GENERAL_TAB, L"General" },
         LocalizedText{ TXT_IMPORT_SETTINGS_LABEL, L"Import &XML…" },
         LocalizedText{ TXT_EXPORT_SETTINGS_LABEL, L"Export X&ML…" },
@@ -503,6 +529,15 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Hides items whose names start with a dot, such as .git, in File Explorer. Refresh the folder "
             L"after changing this setting. Turn on Show hidden items to see them.\r\n\r\nHide Explorer title "
             L"and icon\r\nHides the title and icon in the title bars of Explorer folder windows.\r\n\r\n"
+            L"MICROSOFT EDGE\r\nBoth options are on by default. Pilox keeps the selected browser settings "
+            L"applied while it runs.\r\n\r\nRemove rounded corners and margins from web content\r\nRemoves "
+            L"rounded webpage corners and the inner frame, and adjusts tabs and the address bar. "
+            L"Graphics-intensive web apps may run more slowly with this option.\r\n\r\nHide distractions and "
+            L"use a blank home page\r\nUses blank startup pages and new tabs. Hides Copilot, Rewards, "
+            L"shopping suggestions and tab previews, and suppresses promotional prompts and automatic "
+            L"imports from other browsers.\r\n\r\nAfter changing these options, close all Edge windows and "
+            L"reopen the browser. Disabling an option or exiting Pilox restores the saved browser "
+            L"settings.\r\n\r\n"
             L"GENERAL\r\nApplication language\r\nChoose a language in Settings. It takes effect when you "
             L"apply your settings and is saved for future launches. The initial language follows the Windows "
             L"interface, falling back to US English.\r\n\r\nSave settings to XML\r\nSaves Pilox settings and "
@@ -536,6 +571,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_TASKBAR_TAB, L"Taskbar" },
         LocalizedText{ TXT_START_TAB, L"Start menu" },
         LocalizedText{ TXT_EXPLORER_TAB, L"Explorer" },
+        LocalizedText{ TXT_EDGE_TAB, L"Microsoft Edge" },
+        LocalizedText{ TXT_EDGE_SQUARE, L"Remove rounded corners and margins from web content" },
+        LocalizedText{ TXT_EDGE_SIMPLIFY, L"Hide distractions and use a blank home page" },
         LocalizedText{ TXT_GENERAL_TAB, L"General" },
         LocalizedText{ TXT_IMPORT_SETTINGS_LABEL, L"Import &XML…" },
         LocalizedText{ TXT_EXPORT_SETTINGS_LABEL, L"Export X&ML…" },
@@ -650,6 +688,15 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Hides items whose names start with a dot, such as .git, in File Explorer. Refresh the folder "
             L"after changing this setting. Turn on Show hidden items to see them.\r\n\r\nHide Explorer title "
             L"and icon\r\nHides the title and icon in the title bars of Explorer folder windows.\r\n\r\n"
+            L"MICROSOFT EDGE\r\nBoth options are on by default. Pilox keeps the selected browser settings "
+            L"applied while it runs.\r\n\r\nRemove rounded corners and margins from web content\r\nRemoves "
+            L"rounded webpage corners and the inner frame, and adjusts tabs and the address bar. "
+            L"Graphics-intensive web apps may run more slowly with this option.\r\n\r\nHide distractions and "
+            L"use a blank home page\r\nUses blank startup pages and new tabs. Hides Copilot, Rewards, "
+            L"shopping suggestions and tab previews, and suppresses promotional prompts and automatic "
+            L"imports from other browsers.\r\n\r\nAfter changing these options, close all Edge windows and "
+            L"reopen the browser. Disabling an option or exiting Pilox restores the saved browser "
+            L"settings.\r\n\r\n"
             L"GENERAL\r\nApplication language\r\nChoose a language in Settings. It takes effect when you "
             L"apply your settings and is saved for future launches. The initial language follows the Windows "
             L"interface, falling back to US English.\r\n\r\nSave settings to XML\r\nSaves Pilox settings and "
@@ -683,6 +730,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_TASKBAR_TAB, L"Taskleiste" },
         LocalizedText{ TXT_START_TAB, L"Startmenü" },
         LocalizedText{ TXT_EXPLORER_TAB, L"Explorer" },
+        LocalizedText{ TXT_EDGE_TAB, L"Microsoft Edge" },
+        LocalizedText{ TXT_EDGE_SQUARE, L"Webinhalte ohne abgerundete Ecken und Ränder" },
+        LocalizedText{ TXT_EDGE_SIMPLIFY, L"Ablenkungen ausblenden und leere Startseite verwenden" },
         LocalizedText{ TXT_GENERAL_TAB, L"Allgemein" },
         LocalizedText{ TXT_IMPORT_SETTINGS_LABEL, L"&XML importieren…" },
         LocalizedText{ TXT_EXPORT_SETTINGS_LABEL, L"XML &exportieren…" },
@@ -805,7 +855,17 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"führendem Punkt ausblenden\r\nBlendet im Explorer Einträge aus, deren Namen mit einem Punkt "
             L"beginnen, etwa .git. Aktualisieren Sie den Ordner nach einer Änderung. Blenden Sie "
             L"ausgeblendete Elemente ein, um sie zu sehen.\r\n\r\nExplorer-Titel und -Symbol ausblenden\r\n"
-            L"Blendet Titel und Symbol in den Titelleisten der Explorer-Ordnerfenster aus.\r\n\r\nALLGEMEIN"
+            L"Blendet Titel und Symbol in den Titelleisten der Explorer-Ordnerfenster aus.\r\n\r\nMICROSOFT "
+            L"EDGE\r\nBeide Optionen sind standardmäßig aktiviert. Pilox hält die gewählten "
+            L"Browsereinstellungen während seiner Ausführung aufrecht.\r\n\r\nWebinhalte ohne abgerundete "
+            L"Ecken und Ränder\r\nEntfernt abgerundete Ecken und den inneren Rahmen von Webseiten und passt "
+            L"Tabs und Adressleiste an. Grafikintensive Webanwendungen können mit dieser Option langsamer "
+            L"laufen.\r\n\r\nAblenkungen ausblenden und leere Startseite verwenden\r\nVerwendet leere "
+            L"Startseiten und neue Tabs. Blendet Copilot, Rewards, Einkaufsempfehlungen und Tabvorschauen "
+            L"aus und unterdrückt Werbehinweise und automatische Importe aus anderen Browsern.\r\n\r\n"
+            L"Schließen Sie nach Änderungen alle Edge-Fenster und starten Sie den Browser erneut. Das "
+            L"Deaktivieren einer Option oder Beenden von Pilox stellt die gespeicherten Browsereinstellungen "
+            L"wieder her.\r\n\r\nALLGEMEIN"
             L"\r\nAnwendungssprache\r\nWählen Sie die Sprache in den Einstellungen. Sie wird beim Anwenden "
             L"sofort übernommen und für spätere Starts gespeichert. Anfangs gilt die Sprache der "
             L"Windows-Oberfläche, ersatzweise US-Englisch.\r\n\r\nEinstellungen in XML speichern\r\nSpeichert"
@@ -845,6 +905,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_TASKBAR_TAB, L"Barre des tâches" },
         LocalizedText{ TXT_START_TAB, L"Menu Démarrer" },
         LocalizedText{ TXT_EXPLORER_TAB, L"Explorateur" },
+        LocalizedText{ TXT_EDGE_TAB, L"Microsoft Edge" },
+        LocalizedText{ TXT_EDGE_SQUARE, L"Contenu web sans coins arrondis ni marges" },
+        LocalizedText{ TXT_EDGE_SIMPLIFY, L"Masquer les distractions et utiliser une page d’accueil vide" },
         LocalizedText{ TXT_GENERAL_TAB, L"Général" },
         LocalizedText{ TXT_IMPORT_SETTINGS_LABEL, L"Importer &XML…" },
         LocalizedText{ TXT_EXPORT_SETTINGS_LABEL, L"Exporter X&ML…" },
@@ -972,6 +1035,16 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"point, comme .git. Actualisez le dossier après avoir changé ce réglage. Affichez les éléments "
             L"masqués pour les retrouver.\r\n\r\nMasquer le titre et l’icône de l’Explorateur\r\nMasque le "
             L"titre et l’icône dans les barres de titre des fenêtres de dossiers de l’Explorateur.\r\n\r\n"
+            L"MICROSOFT EDGE\r\nLes deux options sont activées par défaut. Pilox maintient les réglages "
+            L"choisis du navigateur pendant son fonctionnement.\r\n\r\nContenu web sans coins arrondis ni "
+            L"marges\r\nSupprime les coins arrondis et le cadre intérieur des pages web et ajuste les "
+            L"onglets et la barre d’adresse. Les applications web graphiques exigeantes peuvent être plus "
+            L"lentes avec cette option.\r\n\r\nMasquer les distractions et utiliser une page d’accueil "
+            L"vide\r\nUtilise des pages de démarrage et de nouveaux onglets vides. Masque Copilot, Rewards, "
+            L"les conseils d’achat et les aperçus d’onglets, et bloque les offres promotionnelles et les "
+            L"imports automatiques depuis d’autres navigateurs.\r\n\r\nAprès une modification, fermez toutes "
+            L"les fenêtres Edge et relancez le navigateur. Désactiver une option ou quitter Pilox rétablit "
+            L"les réglages enregistrés du navigateur.\r\n\r\n"
             L"GÉNÉRAL\r\nLangue de l’application\r\nChoisissez la langue dans les paramètres. Elle change dès"
             L" que vous appliquez les paramètres et le choix est conservé. La langue initiale suit "
             L"l’interface Windows, avec l’anglais américain en secours.\r\n\r\nEnregistrer les paramètres au "
@@ -1009,6 +1082,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_TASKBAR_TAB, L"Barra de tareas" },
         LocalizedText{ TXT_START_TAB, L"Menú Inicio" },
         LocalizedText{ TXT_EXPLORER_TAB, L"Explorador" },
+        LocalizedText{ TXT_EDGE_TAB, L"Microsoft Edge" },
+        LocalizedText{ TXT_EDGE_SQUARE, L"Contenido web sin esquinas redondeadas ni márgenes" },
+        LocalizedText{ TXT_EDGE_SIMPLIFY, L"Ocultar distracciones y usar una página de inicio vacía" },
         LocalizedText{ TXT_GENERAL_TAB, L"General" },
         LocalizedText{ TXT_IMPORT_SETTINGS_LABEL, L"Importar &XML…" },
         LocalizedText{ TXT_EXPORT_SETTINGS_LABEL, L"Exportar X&ML…" },
@@ -1132,7 +1208,17 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"elementos cuyo nombre empieza por un punto, como .git. Actualiza la carpeta después de cambiar "
             L"este ajuste. Activa la opción de mostrar elementos ocultos para verlos.\r\n\r\nOcultar título e"
             L" icono del Explorador\r\nOculta el título y el icono en las barras de título de las ventanas de"
-            L" carpetas del Explorador.\r\n\r\nGENERAL\r\nIdioma de la aplicación\r\nSeleccione el idioma en "
+            L" carpetas del Explorador.\r\n\r\nMICROSOFT EDGE\r\nAmbas opciones están activadas de forma "
+            L"predeterminada. Pilox mantiene los ajustes elegidos del navegador mientras está en "
+            L"ejecución.\r\n\r\nContenido web sin esquinas redondeadas ni márgenes\r\nElimina las esquinas "
+            L"redondeadas y el marco interior de las páginas web y ajusta las pestañas y la barra de "
+            L"direcciones. Las aplicaciones web con gráficos exigentes pueden funcionar más despacio.\r\n\r\n"
+            L"Ocultar distracciones y usar una página de inicio vacía\r\nUsa páginas de inicio y pestañas "
+            L"nuevas vacías. Oculta Copilot, Rewards, las sugerencias de compra y las vistas previas de "
+            L"pestañas, y suprime los avisos promocionales y las importaciones automáticas desde otros "
+            L"navegadores.\r\n\r\nTras cambiar estas opciones, cierre todas las ventanas de Edge y vuelva a "
+            L"abrir el navegador. Desactivar una opción o salir de Pilox restaura los ajustes guardados del "
+            L"navegador.\r\n\r\nGENERAL\r\nIdioma de la aplicación\r\nSeleccione el idioma en "
             L"Configuración. El cambio surte efecto al aplicar los ajustes y se guarda para los próximos "
             L"inicios. Inicialmente se usa el idioma de la interfaz de Windows o, si no es compatible, el "
             L"inglés de Estados Unidos.\r\n\r\nGuardar la configuración en XML\r\nGuarda la configuración de "
@@ -1169,6 +1255,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_TASKBAR_TAB, L"Barra delle applicazioni" },
         LocalizedText{ TXT_START_TAB, L"Menu Start" },
         LocalizedText{ TXT_EXPLORER_TAB, L"Esplora file" },
+        LocalizedText{ TXT_EDGE_TAB, L"Microsoft Edge" },
+        LocalizedText{ TXT_EDGE_SQUARE, L"Contenuto web senza angoli arrotondati e margini" },
+        LocalizedText{ TXT_EDGE_SIMPLIFY, L"Nascondi le distrazioni e usa una pagina iniziale vuota" },
         LocalizedText{ TXT_GENERAL_TAB, L"Generale" },
         LocalizedText{ TXT_IMPORT_SETTINGS_LABEL, L"Importa &XML…" },
         LocalizedText{ TXT_EXPORT_SETTINGS_LABEL, L"Esporta X&ML…" },
@@ -1289,7 +1378,17 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L" elementi il cui nome inizia con un punto, come .git. Aggiorna la cartella dopo aver cambiato "
             L"questa impostazione. Per vederli, attiva la visualizzazione degli elementi nascosti.\r\n\r\n"
             L"Nascondi titolo e icona di Esplora file\r\nNasconde il titolo e l’icona nelle barre del titolo "
-            L"delle finestre delle cartelle di Esplora file.\r\n\r\nGENERALE\r\nLingua applicazione\r\n"
+            L"delle finestre delle cartelle di Esplora file.\r\n\r\nMICROSOFT EDGE\r\nEntrambe le opzioni "
+            L"sono attive per impostazione predefinita. Pilox mantiene le impostazioni scelte del browser "
+            L"mentre è in esecuzione.\r\n\r\nContenuto web senza angoli arrotondati e margini\r\nRimuove gli "
+            L"angoli arrotondati e la cornice interna delle pagine web e modifica le schede e la barra degli "
+            L"indirizzi. Le applicazioni web con grafica impegnativa possono risultare più lente.\r\n\r\n"
+            L"Nascondi le distrazioni e usa una pagina iniziale vuota\r\nUsa pagine iniziali e nuove schede "
+            L"vuote. Nasconde Copilot, Rewards, i suggerimenti per gli acquisti e le anteprime delle schede, "
+            L"e limita gli avvisi promozionali e le importazioni automatiche da altri browser.\r\n\r\nDopo "
+            L"aver modificato queste opzioni, chiudere tutte le finestre di Edge e riaprire il browser. "
+            L"Disattivare un’opzione o uscire da Pilox ripristina le impostazioni salvate del "
+            L"browser.\r\n\r\nGENERALE\r\nLingua applicazione\r\n"
             L"Scegliere la lingua nelle impostazioni. La modifica ha effetto quando si applicano le "
             L"impostazioni e viene salvata per gli avvii successivi. La lingua iniziale segue l’interfaccia "
             L"di Windows, altrimenti viene usato l’inglese americano.\r\n\r\nSalva le impostazioni in XML\r\n"
@@ -1326,6 +1425,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_TASKBAR_TAB, L"Barra de tarefas" },
         LocalizedText{ TXT_START_TAB, L"Menu Iniciar" },
         LocalizedText{ TXT_EXPLORER_TAB, L"Explorador" },
+        LocalizedText{ TXT_EDGE_TAB, L"Microsoft Edge" },
+        LocalizedText{ TXT_EDGE_SQUARE, L"Conteúdo Web sem cantos arredondados nem margens" },
+        LocalizedText{ TXT_EDGE_SIMPLIFY, L"Ocultar distrações e usar uma página inicial vazia" },
         LocalizedText{ TXT_GENERAL_TAB, L"Geral" },
         LocalizedText{ TXT_IMPORT_SETTINGS_LABEL, L"Importar &XML…" },
         LocalizedText{ TXT_EXPORT_SETTINGS_LABEL, L"Exportar X&ML…" },
@@ -1446,7 +1548,17 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L" Ficheiros os itens cujo nome começa por um ponto, como .git. Atualize a pasta após alterar "
             L"esta opção. Para os ver, ative a apresentação de itens ocultos.\r\n\r\nOcultar título e ícone "
             L"do Explorador\r\nOculta o título e o ícone nas barras de título das janelas de pastas do "
-            L"Explorador.\r\n\r\nGERAL\r\nIdioma da aplicação\r\nEscolha o idioma nas definições. A alteração"
+            L"Explorador.\r\n\r\nMICROSOFT EDGE\r\nAmbas as opções estão ativadas por predefinição. O Pilox "
+            L"mantém as definições escolhidas do navegador enquanto estiver em execução.\r\n\r\nConteúdo Web "
+            L"sem cantos arredondados nem margens\r\nRemove os cantos arredondados e a moldura interior das "
+            L"páginas Web e ajusta os separadores e a barra de endereços. As aplicações Web com gráficos "
+            L"exigentes podem ficar mais lentas com esta opção.\r\n\r\nOcultar distrações e usar uma página "
+            L"inicial vazia\r\nUtiliza páginas iniciais e novos separadores vazios. Oculta o Copilot, o "
+            L"Rewards, as sugestões de compras e as pré-visualizações dos separadores, e suprime avisos "
+            L"promocionais e importações automáticas de outros navegadores.\r\n\r\nApós alterar estas "
+            L"opções, feche todas as janelas do Edge e volte a abrir o navegador. Desativar uma opção ou "
+            L"sair do Pilox restaura as definições guardadas do navegador.\r\n\r\nGERAL\r\nIdioma da "
+            L"aplicação\r\nEscolha o idioma nas definições. A alteração"
             L" tem efeito ao aplicar as definições e fica guardada para os próximos arranques. Inicialmente é"
             L" usado o idioma da interface do Windows ou, se não for suportado, o inglês dos Estados Unidos."
             L"\r\n\r\nGuardar as definições em XML\r\nGuarda as definições do Pilox e a posição das suas "
@@ -1483,6 +1595,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_TASKBAR_TAB, L"Pasek zadań" },
         LocalizedText{ TXT_START_TAB, L"Menu Start" },
         LocalizedText{ TXT_EXPLORER_TAB, L"Eksplorator" },
+        LocalizedText{ TXT_EDGE_TAB, L"Microsoft Edge" },
+        LocalizedText{ TXT_EDGE_SQUARE, L"Treść stron bez zaokrąglonych rogów i marginesów" },
+        LocalizedText{ TXT_EDGE_SIMPLIFY, L"Ukryj rozpraszające funkcje i ustaw pustą stronę główną" },
         LocalizedText{ TXT_GENERAL_TAB, L"Ogólne" },
         LocalizedText{ TXT_IMPORT_SETTINGS_LABEL, L"Importuj &XML…" },
         LocalizedText{ TXT_EXPORT_SETTINGS_LABEL, L"Eksportuj X&ML…" },
@@ -1597,7 +1712,16 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L" zaczynającą się od kropki\r\nUkrywa w Eksploratorze plików elementy o nazwach zaczynających "
             L"się od kropki, na przykład .git. Po zmianie ustawienia odśwież folder. Aby zobaczyć te "
             L"elementy, włącz wyświetlanie elementów ukrytych.\r\n\r\nUkryj tytuł i ikonę Eksploratora\r\n"
-            L"Ukrywa tytuł i ikonę na paskach tytułu okien folderów Eksploratora.\r\n\r\nOGÓLNE\r\nJęzyk "
+            L"Ukrywa tytuł i ikonę na paskach tytułu okien folderów Eksploratora.\r\n\r\nMICROSOFT EDGE\r\n"
+            L"Obie opcje są domyślnie włączone. Pilox utrzymuje wybrane ustawienia przeglądarki podczas "
+            L"działania.\r\n\r\nTreść stron bez zaokrąglonych rogów i marginesów\r\nUsuwa zaokrąglone "
+            L"narożniki i wewnętrzną ramkę stron oraz zmienia wygląd kart i paska adresu. Wymagające "
+            L"graficznie aplikacje internetowe mogą działać wolniej przy tej opcji.\r\n\r\nUkryj "
+            L"rozpraszające funkcje i ustaw pustą stronę główną\r\nUstawia puste strony startowe i nowe "
+            L"karty. Ukrywa Copilot, Rewards, sugestie zakupowe i podglądy kart oraz wyłącza komunikaty "
+            L"promocyjne i automatyczny import z innych przeglądarek.\r\n\r\nPo zmianie tych opcji zamknij "
+            L"wszystkie okna Edge i uruchom przeglądarkę ponownie. Wyłączenie opcji lub zamknięcie Pilox "
+            L"przywraca zapisane ustawienia przeglądarki.\r\n\r\nOGÓLNE\r\nJęzyk "
             L"aplikacji\r\nWybierz język w ustawieniach. Zmiana obowiązuje od razu po zastosowaniu ustawień i"
             L" zostaje zapisana na kolejne uruchomienia. Początkowo używany jest język interfejsu Windows lub"
             L" amerykański angielski.\r\n\r\nZapisuj ustawienia w formacie XML\r\nZapisuje ustawienia Piloksa"
@@ -1633,6 +1757,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_TASKBAR_TAB, L"Panel úloh" },
         LocalizedText{ TXT_START_TAB, L"Ponuka Štart" },
         LocalizedText{ TXT_EXPLORER_TAB, L"Prieskumník" },
+        LocalizedText{ TXT_EDGE_TAB, L"Microsoft Edge" },
+        LocalizedText{ TXT_EDGE_SQUARE, L"Obsah webových stránok bez zaoblenia a okrajov" },
+        LocalizedText{ TXT_EDGE_SIMPLIFY, L"Skryť rušivé funkcie a vyprázdniť úvodnú stránku" },
         LocalizedText{ TXT_GENERAL_TAB, L"Všeobecné" },
         LocalizedText{ TXT_IMPORT_SETTINGS_LABEL, L"Importovať &XML…" },
         LocalizedText{ TXT_EXPORT_SETTINGS_LABEL, L"Exportovať X&ML…" },
@@ -1745,7 +1872,16 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"\r\nSkryje v Prieskumníkovi položky, ktorých názov sa začína bodkou, napríklad .git. Po zmene "
             L"nastavenia obnovte priečinok. Položky uvidíte po zapnutí zobrazenia skrytých položiek.\r\n\r\n"
             L"Skryť titulok a ikonu Prieskumníka\r\nSkryje titulok a ikonu v záhlaví okien priečinkov "
-            L"Prieskumníka.\r\n\r\nVŠEOBECNÉ\r\nJazyk aplikácie\r\nJazyk vyberiete v Nastaveniach. Zmena sa "
+            L"Prieskumníka.\r\n\r\nMICROSOFT EDGE\r\nObe voľby sú predvolene zapnuté. Pilox počas behu "
+            L"udržiava vybrané nastavenia prehliadača.\r\n\r\nObsah webových stránok bez zaoblenia a "
+            L"okrajov\r\nOdstráni zaoblenie webových stránok a vnútorný rámček a upraví vzhľad kariet a "
+            L"panela s adresou. Graficky náročné webové aplikácie môžu byť pri tejto voľbe pomalšie.\r\n\r\n"
+            L"Skryť rušivé funkcie a vyprázdniť úvodnú stránku\r\nNastaví prázdnu úvodnú stránku aj nové "
+            L"karty. Skrýva Copilot, Rewards, nákupné odporúčania a náhľady kariet a potláča propagačné "
+            L"ponuky a automatické importy z iných prehliadačov.\r\n\r\nPo zmene týchto volieb zatvorte "
+            L"všetky okná Edge a prehliadač znovu spustite. Vypnutie voľby alebo ukončenie Piloxu obnoví "
+            L"uložené nastavenia prehliadača.\r\n\r\nVŠEOBECNÉ\r\nJazyk aplikácie\r\nJazyk vyberiete v "
+            L"Nastaveniach. Zmena sa "
             L"prejaví hneď po použití nastavení a zostane uložená aj pri ďalšom spustení. Prvýkrát sa použije"
             L" jazyk rozhrania Windows alebo americká angličtina.\r\n\r\nNastavenia ukladať do XML\r\nUkladá "
             L"nastavenia Piloxu a polohy jeho okien do súboru XML.\r\n\r\nSpúšťať s Windows\r\nSpustí Pilox "
@@ -1779,6 +1915,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_TASKBAR_TAB, L"Proceslinje" },
         LocalizedText{ TXT_START_TAB, L"Menuen Start" },
         LocalizedText{ TXT_EXPLORER_TAB, L"Stifinder" },
+        LocalizedText{ TXT_EDGE_TAB, L"Microsoft Edge" },
+        LocalizedText{ TXT_EDGE_SQUARE, L"Webindhold uden afrundede hjørner og margener" },
+        LocalizedText{ TXT_EDGE_SIMPLIFY, L"Skjul distraktioner, og brug en tom startside" },
         LocalizedText{ TXT_GENERAL_TAB, L"Generelt" },
         LocalizedText{ TXT_IMPORT_SETTINGS_LABEL, L"Importer &XML…" },
         LocalizedText{ TXT_EXPORT_SETTINGS_LABEL, L"Eksporter X&ML…" },
@@ -1895,7 +2034,16 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"x64.\r\n\r\nSkjul filer og mapper, der begynder med et punktum\r\nSkjuler elementer i "
             L"Stifinder, hvis navn begynder med punktum, f.eks. .git. Opdater mappen efter ændringen. Slå "
             L"visning af skjulte elementer til for at se dem.\r\n\r\nSkjul Stifinders titel og ikon\r\n"
-            L"Skjuler titel og ikon i titellinjerne på Stifinders mappevinduer.\r\n\r\nGENERELT\r\n"
+            L"Skjuler titel og ikon i titellinjerne på Stifinders mappevinduer.\r\n\r\nMICROSOFT EDGE\r\n"
+            L"Begge indstillinger er slået til som standard. Pilox fastholder de valgte "
+            L"browserindstillinger, mens programmet kører.\r\n\r\nWebindhold uden afrundede hjørner og "
+            L"margener\r\nFjerner afrundede hjørner og den indvendige ramme på websider og tilpasser faner "
+            L"og adresselinjen. Grafiktunge webapps kan køre langsommere med denne indstilling.\r\n\r\nSkjul "
+            L"distraktioner, og brug en tom startside\r\nBruger tomme startsider og nye faner. Skjuler "
+            L"Copilot, Rewards, indkøbsforslag og forhåndsvisning af faner og undertrykker reklamebeskeder "
+            L"og automatisk import fra andre browsere.\r\n\r\nLuk alle Edge-vinduer, og åbn browseren igen "
+            L"efter ændringer. Hvis du slår en indstilling fra eller afslutter Pilox, gendannes de gemte "
+            L"browserindstillinger.\r\n\r\nGENERELT\r\n"
             L"Programsprog\r\nVælg sproget i indstillingerne. Det skifter, når du anvender indstillingerne, "
             L"og valget gemmes til senere brug. Første gang bruges Windows-grænsefladens sprog eller "
             L"amerikansk engelsk.\r\n\r\nGem indstillinger i XML\r\nGemmer Pilox-indstillinger og "
@@ -1931,6 +2079,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_TASKBAR_TAB, L"Tehtäväpalkki" },
         LocalizedText{ TXT_START_TAB, L"Käynnistä-valikko" },
         LocalizedText{ TXT_EXPLORER_TAB, L"Resurssienhallinta" },
+        LocalizedText{ TXT_EDGE_TAB, L"Microsoft Edge" },
+        LocalizedText{ TXT_EDGE_SQUARE, L"Verkkosisältö ilman pyöristettyjä kulmia ja marginaaleja" },
+        LocalizedText{ TXT_EDGE_SIMPLIFY, L"Piilota häiriötekijät ja käytä tyhjää aloitussivua" },
         LocalizedText{ TXT_GENERAL_TAB, L"Yleiset" },
         LocalizedText{ TXT_IMPORT_SETTINGS_LABEL, L"Tuo &XML…" },
         LocalizedText{ TXT_EXPORT_SETTINGS_LABEL, L"Vie X&ML…" },
@@ -2048,7 +2199,17 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Resurssienhallinnassa kohteet, joiden nimi alkaa pisteellä, kuten .git. Päivitä kansio "
             L"asetuksen muuttamisen jälkeen. Ota piilotetut kohteet näkyviin, jos haluat nähdä ne.\r\n\r\n"
             L"Piilota Resurssienhallinnan nimi ja kuvake\r\nPiilottaa otsikon ja kuvakkeen "
-            L"Resurssienhallinnan kansioikkunoiden otsikkopalkeista.\r\n\r\nYLEISET\r\nSovelluksen kieli\r\n"
+            L"Resurssienhallinnan kansioikkunoiden otsikkopalkeista.\r\n\r\nMICROSOFT EDGE\r\nMolemmat "
+            L"valinnat ovat oletusarvoisesti käytössä. Pilox ylläpitää valittuja selainasetuksia ollessaan "
+            L"käynnissä.\r\n\r\nVerkkosisältö ilman pyöristettyjä kulmia ja marginaaleja\r\nPoistaa "
+            L"verkkosivujen pyöristetyt kulmat ja sisäkehyksen sekä muuttaa välilehtien ja osoiterivin "
+            L"ulkoasua. Grafiikaltaan vaativat verkkosovellukset voivat toimia hitaammin tämän valinnan "
+            L"kanssa.\r\n\r\nPiilota häiriötekijät ja käytä tyhjää aloitussivua\r\nKäyttää tyhjiä "
+            L"aloitussivuja ja uusia välilehtiä. Piilottaa Copilotin, Rewardsin, ostosehdotukset ja "
+            L"välilehtien esikatselut sekä estää mainoskehotteita ja automaattisen tuonnin muista "
+            L"selaimista.\r\n\r\nSulje muutosten jälkeen kaikki Edge-ikkunat ja avaa selain uudelleen. "
+            L"Valinnan poistaminen käytöstä tai Piloxin sulkeminen palauttaa tallennetut "
+            L"selainasetukset.\r\n\r\nYLEISET\r\nSovelluksen kieli\r\n"
             L"Valitse kieli asetuksista. Kieli vaihtuu, kun otat asetukset käyttöön, ja valinta tallennetaan "
             L"seuraavia käynnistyskertoja varten. Aluksi käytetään Windowsin käyttöliittymän kieltä tai "
             L"amerikanenglantia.\r\n\r\nTallenna asetukset XML-muodossa\r\nTallentaa Piloxin asetukset ja "
@@ -2084,6 +2245,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_TASKBAR_TAB, L"Verkstika" },
         LocalizedText{ TXT_START_TAB, L"Upphafsvalmynd" },
         LocalizedText{ TXT_EXPLORER_TAB, L"Skráasafn" },
+        LocalizedText{ TXT_EDGE_TAB, L"Microsoft Edge" },
+        LocalizedText{ TXT_EDGE_SQUARE, L"Vefefni án ávalra horna og spássía" },
+        LocalizedText{ TXT_EDGE_SIMPLIFY, L"Fela truflandi eiginleika og nota tóma upphafssíðu" },
         LocalizedText{ TXT_GENERAL_TAB, L"Almennt" },
         LocalizedText{ TXT_IMPORT_SETTINGS_LABEL, L"Flytja inn &XML…" },
         LocalizedText{ TXT_EXPORT_SETTINGS_LABEL, L"Flytja út X&ML…" },
@@ -2199,6 +2363,15 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"\r\nFelur atriði í Skráasafni sem bera heiti sem byrja á punkti, til dæmis .git. Endurnýjaðu "
             L"möppuna eftir breytingu. Kveiktu á birtingu falinna atriða til að sjá þau.\r\n\r\nFela titil og"
             L" tákn í File Explorer\r\nFelur titil og tákn á titilstikum möppuglugga Skráarkönnuðar.\r\n\r\n"
+            L"MICROSOFT EDGE\r\nBáðir valkostir eru sjálfgefið virkir. Pilox viðheldur völdum stillingum "
+            L"vafrans meðan það er í gangi.\r\n\r\nVefefni án ávalra horna og spássía\r\nFjarlægir ávöl horn "
+            L"og innri ramma vefsíðna og breytir útliti flipa og veffangastikunnar. Vefforrit með krefjandi "
+            L"grafík geta orðið hægari með þessum valkosti.\r\n\r\nFela truflandi eiginleika og nota tóma "
+            L"upphafssíðu\r\nNotar auðar upphafssíður og nýja flipa. Felur Copilot, Rewards, "
+            L"verslunartillögur og forskoðun flipa og kemur í veg fyrir auglýsingaboð og sjálfvirkan "
+            L"innflutning úr öðrum vöfrum.\r\n\r\nLokaðu öllum Edge-gluggum og opnaðu vafrann aftur eftir "
+            L"breytingar. Ef slökkt er á valkosti eða Pilox er lokað eru vistaðar stillingar vafrans "
+            L"endurheimtar.\r\n\r\n"
             L"ALMENNT\r\nTungumál forrits\r\nVeldu tungumál í stillingum. Breytingin tekur gildi þegar "
             L"stillingunum er beitt og valið helst við næstu ræsingu. Fyrst er notað tungumál "
             L"Windows-viðmótsins eða bandarísk enska.\r\n\r\nVista stillingar á XML-sniði\r\nVistar "
@@ -2233,6 +2406,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_TASKBAR_TAB, L"Oppgavelinje" },
         LocalizedText{ TXT_START_TAB, L"Start-meny" },
         LocalizedText{ TXT_EXPLORER_TAB, L"Filutforsker" },
+        LocalizedText{ TXT_EDGE_TAB, L"Microsoft Edge" },
+        LocalizedText{ TXT_EDGE_SQUARE, L"Nettinnhold uten avrundede hjørner og marger" },
+        LocalizedText{ TXT_EDGE_SIMPLIFY, L"Skjul distraksjoner og bruk en tom startside" },
         LocalizedText{ TXT_GENERAL_TAB, L"Generelt" },
         LocalizedText{ TXT_IMPORT_SETTINGS_LABEL, L"Importer &XML…" },
         LocalizedText{ TXT_EXPORT_SETTINGS_LABEL, L"Eksporter X&ML…" },
@@ -2349,7 +2525,16 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"med punktum\r\nSkjuler elementer i Filutforsker som har navn som begynner med punktum, for "
             L"eksempel .git. Oppdater mappen etter at du har endret innstillingen. Slå på visning av skjulte "
             L"elementer for å se dem.\r\n\r\nSkjul tittel og ikon i Filutforsker\r\nSkjuler tittel og ikon i "
-            L"tittellinjene til Filutforskers mappevinduer.\r\n\r\nGENERELT\r\nProgramspråk\r\nVelg språk i "
+            L"tittellinjene til Filutforskers mappevinduer.\r\n\r\nMICROSOFT EDGE\r\nBegge valgene er på som "
+            L"standard. Pilox opprettholder de valgte nettleserinnstillingene mens programmet kjører.\r\n\r\n"
+            L"Nettinnhold uten avrundede hjørner og marger\r\nFjerner avrundede hjørner og den indre rammen "
+            L"på nettsider og justerer faner og adresselinjen. Grafikkrevende nettapper kan kjøre "
+            L"langsommere med dette valget.\r\n\r\nSkjul distraksjoner og bruk en tom startside\r\nBruker "
+            L"tomme startsider og nye faner. Skjuler Copilot, Rewards, handleforslag og forhåndsvisning av "
+            L"faner og undertrykker reklamevarsler og automatisk import fra andre nettlesere.\r\n\r\nLukk "
+            L"alle Edge-vinduer og åpne nettleseren på nytt etter endringer. Hvis du slår av et valg eller "
+            L"avslutter Pilox, gjenopprettes de lagrede nettleserinnstillingene.\r\n\r\nGENERELT\r\n"
+            L"Programspråk\r\nVelg språk i "
             L"innstillingene. Språket endres når du tar innstillingene i bruk, og valget lagres for senere "
             L"oppstarter. Første gang brukes språket i Windows-grensesnittet eller amerikansk engelsk.\r\n"
             L"\r\nLagre innstillinger i XML\r\nLagrer Pilox-innstillinger og vindusplasseringer i en XML-fil."
@@ -2384,6 +2569,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_TASKBAR_TAB, L"Aktivitetsfält" },
         LocalizedText{ TXT_START_TAB, L"Start-menyn" },
         LocalizedText{ TXT_EXPLORER_TAB, L"Utforskaren" },
+        LocalizedText{ TXT_EDGE_TAB, L"Microsoft Edge" },
+        LocalizedText{ TXT_EDGE_SQUARE, L"Webbinnehåll utan rundade hörn och marginaler" },
+        LocalizedText{ TXT_EDGE_SIMPLIFY, L"Dölj distraktioner och använd en tom startsida" },
         LocalizedText{ TXT_GENERAL_TAB, L"Allmänt" },
         LocalizedText{ TXT_IMPORT_SETTINGS_LABEL, L"Importera &XML…" },
         LocalizedText{ TXT_EXPORT_SETTINGS_LABEL, L"Exportera X&ML…" },
@@ -2500,7 +2688,16 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L" filer och mappar som börjar med en punkt\r\nDöljer objekt i Utforskaren vars namn börjar med "
             L"en punkt, till exempel .git. Uppdatera mappen när du har ändrat inställningen. Aktivera visning"
             L" av dolda objekt för att se dem.\r\n\r\nDölj Utforskarens titel och ikon\r\nDöljer titel och "
-            L"ikon i namnlisterna på Utforskarens mappfönster.\r\n\r\nALLMÄNT\r\nProgramspråk\r\nVälj språk i"
+            L"ikon i namnlisterna på Utforskarens mappfönster.\r\n\r\nMICROSOFT EDGE\r\nBåda alternativen är "
+            L"aktiverade som standard. Pilox upprätthåller de valda webbläsarinställningarna medan "
+            L"programmet körs.\r\n\r\nWebbinnehåll utan rundade hörn och marginaler\r\nTar bort rundade hörn "
+            L"och den inre ramen på webbsidor och justerar flikar och adressfältet. Grafikintensiva "
+            L"webbappar kan köras långsammare med det här alternativet.\r\n\r\nDölj distraktioner och använd "
+            L"en tom startsida\r\nAnvänder tomma startsidor och nya flikar. Döljer Copilot, Rewards, "
+            L"shoppingförslag och förhandsvisningar av flikar och förhindrar reklammeddelanden och "
+            L"automatisk import från andra webbläsare.\r\n\r\nStäng alla Edge-fönster och öppna webbläsaren "
+            L"igen efter ändringar. Om du stänger av ett alternativ eller avslutar Pilox återställs de "
+            L"sparade webbläsarinställningarna.\r\n\r\nALLMÄNT\r\nProgramspråk\r\nVälj språk i"
             L" inställningarna. Språket ändras när du verkställer inställningarna och valet sparas till "
             L"kommande starter. Första gången används Windows-gränssnittets språk eller amerikansk engelska."
             L"\r\n\r\nSpara inställningar i XML\r\nSparar Pilox inställningar och fönsterpositioner i en "
@@ -2535,6 +2732,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_TASKBAR_TAB, L"Görev çubuğu" },
         LocalizedText{ TXT_START_TAB, L"Başlat menüsü" },
         LocalizedText{ TXT_EXPLORER_TAB, L"Dosya Gezgini" },
+        LocalizedText{ TXT_EDGE_TAB, L"Microsoft Edge" },
+        LocalizedText{ TXT_EDGE_SQUARE,
+            L"Web içeriğinde yuvarlatılmış köşeleri ve kenar boşluklarını kaldır"
+        },
+        LocalizedText{ TXT_EDGE_SIMPLIFY, L"Dikkat dağıtan özellikleri gizle ve boş giriş sayfası kullan" },
         LocalizedText{ TXT_GENERAL_TAB, L"Genel" },
         LocalizedText{ TXT_IMPORT_SETTINGS_LABEL, L"&XML içe aktar…" },
         LocalizedText{ TXT_EXPORT_SETTINGS_LABEL, L"X&ML dışa aktar…" },
@@ -2650,7 +2852,17 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"öğeleri gizler, örneğin .git. Ayarı değiştirdikten sonra klasörü yenileyin. Bu öğeleri görmek "
             L"için gizli öğeleri göstermeyi etkinleştirin.\r\n\r\nDosya Gezgini başlığını ve simgesini gizle"
             L"\r\nDosya Gezgini klasör pencerelerinin başlık çubuklarındaki başlığı ve simgeyi gizler.\r\n"
-            L"\r\nGENEL\r\nUygulama dili\r\nDili ayarlardan seçin. Değişiklik, ayarları uyguladığınızda hemen"
+            L"\r\nMICROSOFT EDGE\r\nHer iki seçenek de varsayılan olarak açıktır. Pilox çalışırken seçilen "
+            L"tarayıcı ayarlarını korur.\r\n\r\nWeb içeriğinde yuvarlatılmış köşeleri ve kenar boşluklarını "
+            L"kaldır\r\nWeb sayfalarının yuvarlatılmış köşelerini ve iç çerçevesini kaldırır, sekmeleri ve "
+            L"adres çubuğunu düzenler. Yoğun grafik kullanan web uygulamaları bu seçenekle daha yavaş "
+            L"çalışabilir.\r\n\r\nDikkat dağıtan özellikleri gizle ve boş giriş sayfası kullan\r\nBoş "
+            L"başlangıç sayfaları ve yeni sekmeler kullanır. Copilot, Rewards, alışveriş önerileri ve sekme "
+            L"önizlemelerini gizler; tanıtım istemlerini ve diğer tarayıcılardan otomatik içe aktarmayı "
+            L"engeller.\r\n\r\nBu seçenekleri değiştirdikten sonra tüm Edge pencerelerini kapatıp tarayıcıyı "
+            L"yeniden açın. Bir seçeneği kapatmak veya Pilox'tan çıkmak, kaydedilen tarayıcı ayarlarını geri "
+            L"yükler.\r\n\r\nGENEL\r\nUygulama dili\r\nDili ayarlardan seçin. Değişiklik, ayarları "
+            L"uyguladığınızda hemen"
             L" geçerli olur ve sonraki açılışlar için kaydedilir. Başlangıçta Windows arayüzünün dili, "
             L"desteklenmiyorsa ABD İngilizcesi kullanılır.\r\n\r\nAyarları XML biçiminde kaydet\r\nPilox "
             L"ayarlarını ve pencere konumlarını bir XML dosyasına kaydeder.\r\n\r\nWindows ile başlat\r\n"
@@ -2685,6 +2897,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_TASKBAR_TAB, L"Tegumiriba" },
         LocalizedText{ TXT_START_TAB, L"Menüü Start" },
         LocalizedText{ TXT_EXPLORER_TAB, L"Failihaldur" },
+        LocalizedText{ TXT_EDGE_TAB, L"Microsoft Edge" },
+        LocalizedText{ TXT_EDGE_SQUARE, L"Veebisisu ilma ümarate nurkade ja veeristeta" },
+        LocalizedText{ TXT_EDGE_SIMPLIFY, L"Peida segavad funktsioonid ja kasuta tühja avalehte" },
         LocalizedText{ TXT_GENERAL_TAB, L"Üldine" },
         LocalizedText{ TXT_IMPORT_SETTINGS_LABEL, L"Impordi &XML…" },
         LocalizedText{ TXT_EXPORT_SETTINGS_LABEL, L"Ekspordi X&ML…" },
@@ -2798,7 +3013,16 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"failihalduris üksused, mille nimi algab punktiga, näiteks .git. Pärast sätte muutmist "
             L"värskendage kausta. Nende üksuste nägemiseks lülitage sisse peidetud üksuste kuvamine.\r\n\r\n"
             L"Peida Exploreri pealkiri ja ikoon\r\nPeidab tiitli ja ikooni File Exploreri kaustaakende "
-            L"tiitliribadel.\r\n\r\nÜLDINE\r\nRakenduse keel\r\nValige keel sätetest. Keel muutub sätete "
+            L"tiitliribadel.\r\n\r\nMICROSOFT EDGE\r\nMõlemad valikud on vaikimisi sisse lülitatud. Pilox "
+            L"hoiab valitud brauseriseaded kehtivana kogu töötamise ajal.\r\n\r\nVeebisisu ilma ümarate "
+            L"nurkade ja veeristeta\r\nEemaldab veebilehtede ümarad nurgad ja sisemise raami ning muudab "
+            L"vahelehtede ja aadressiriba välimust. Graafikamahukad veebirakendused võivad selle valikuga "
+            L"aeglasemalt töötada.\r\n\r\nPeida segavad funktsioonid ja kasuta tühja avalehte\r\nKasutab "
+            L"tühje avalehti ja uusi vahelehti. Peidab Copiloti, Rewardsi, ostusoovitused ja vahelehtede "
+            L"eelvaated ning tõkestab reklaamteated ja automaatse importimise teistest brauseritest.\r\n\r\n"
+            L"Pärast nende valikute muutmist sulgege kõik Edge’i aknad ja avage brauser uuesti. Valiku "
+            L"väljalülitamine või Piloxi sulgemine taastab salvestatud brauseriseaded.\r\n\r\nÜLDINE\r\n"
+            L"Rakenduse keel\r\nValige keel sätetest. Keel muutub sätete "
             L"rakendamisel ja valik salvestatakse järgmisteks käivitusteks. Algul kasutatakse Windowsi "
             L"kasutajaliidese keelt või USA inglise keelt.\r\n\r\nSalvesta sätted XML-vormingus\r\nSalvestab "
             L"Piloxi sätted ja akende asukohad XML-faili.\r\n\r\nKäivita koos Windowsiga\r\nKäivitab Piloxi "
@@ -2832,6 +3056,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_TASKBAR_TAB, L"Tascbharra" },
         LocalizedText{ TXT_START_TAB, L"Roghchlár Tosaigh" },
         LocalizedText{ TXT_EXPLORER_TAB, L"Taiscéalaí" },
+        LocalizedText{ TXT_EDGE_TAB, L"Microsoft Edge" },
+        LocalizedText{ TXT_EDGE_SQUARE, L"Ábhar gréasáin gan coirnéil chruinne ná imeall" },
+        LocalizedText{ TXT_EDGE_SIMPLIFY, L"Folaigh seachráin agus úsáid leathanach baile bán" },
         LocalizedText{ TXT_GENERAL_TAB, L"Ginearálta" },
         LocalizedText{ TXT_IMPORT_SETTINGS_LABEL, L"Iompórtáil &XML…" },
         LocalizedText{ TXT_EXPORT_SETTINGS_LABEL, L"Easpórtáil X&ML…" },
@@ -2957,7 +3184,17 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Folaíonn sé míreanna sa Taiscéalaí a dtosaíonn a n-ainm le ponc, mar shampla .git. Athnuaigh an"
             L" fillteán tar éis an socrú a athrú. Cas air taispeáint na míreanna folaithe chun iad a "
             L"fheiceáil.\r\n\r\nFolaigh teideal agus deilbhín Explorer\r\nFolaíonn sé an teideal agus an "
-            L"deilbhín i mbarraí teidil fhuinneoga fillteán an Taiscéalaí.\r\n\r\nGINEARÁLTA\r\nTeanga an "
+            L"deilbhín i mbarraí teidil fhuinneoga fillteán an Taiscéalaí.\r\n\r\nMICROSOFT EDGE\r\nTá an dá "
+            L"rogha ar siúl de réir réamhshocraithe. Coinníonn Pilox na socruithe roghnaithe brabhsálaí i "
+            L"bhfeidhm agus é ag rith.\r\n\r\nÁbhar gréasáin gan coirnéil chruinne ná imeall\r\nBaineann sé "
+            L"cúinní cruinnithe agus an fráma istigh de leathanaigh ghréasáin agus athraíonn sé na cluaisíní "
+            L"agus an barra seoltaí. D’fhéadfadh aipeanna gréasáin le grafaicí troma a bheith níos "
+            L"moille.\r\n\r\nFolaigh seachráin agus úsáid leathanach baile bán\r\nÚsáideann sé leathanaigh "
+            L"tosaigh agus cluaisíní nua bána. Folaíonn sé Copilot, Rewards, moltaí siopadóireachta agus "
+            L"réamhamhairc cluaisíní, agus cuireann sé cosc ar theachtaireachtaí fógraíochta agus ar "
+            L"iompórtáil uathoibríoch ó bhrabhsálaithe eile.\r\n\r\nTar éis na roghanna seo a athrú, dún "
+            L"gach fuinneog Edge agus oscail an brabhsálaí arís. Má mhúchann tú rogha nó má scoireann tú de "
+            L"Pilox, athchóirítear na socruithe brabhsálaí sábháilte.\r\n\r\nGINEARÁLTA\r\nTeanga an "
             L"fheidhmchláir\r\nRoghnaigh an teanga sna socruithe. Athraíonn sí nuair a chuireann tú na "
             L"socruithe i bhfeidhm agus coinnítear an rogha do thosuithe ina dhiaidh sin. Úsáidtear teanga "
             L"chomhéadan Windows ar dtús, nó Béarla SAM mura dtacaítear léi.\r\n\r\nSábháil socruithe in XML"
@@ -2995,6 +3232,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_TASKBAR_TAB, L"Užduočių juosta" },
         LocalizedText{ TXT_START_TAB, L"Pradžios meniu" },
         LocalizedText{ TXT_EXPLORER_TAB, L"Failų naršyklė" },
+        LocalizedText{ TXT_EDGE_TAB, L"Microsoft Edge" },
+        LocalizedText{ TXT_EDGE_SQUARE, L"Žiniatinklio turinys be užapvalintų kampų ir paraščių" },
+        LocalizedText{ TXT_EDGE_SIMPLIFY,
+            L"Slėpti dėmesį blaškančias funkcijas ir naudoti tuščią pradžios puslapį"
+        },
         LocalizedText{ TXT_GENERAL_TAB, L"Bendrosios" },
         LocalizedText{ TXT_IMPORT_SETTINGS_LABEL, L"Importuoti &XML…" },
         LocalizedText{ TXT_EXPORT_SETTINGS_LABEL, L"Eksportuoti X&ML…" },
@@ -3110,7 +3352,17 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"kurių pavadinimas prasideda tašku, pavyzdžiui, .git. Pakeitę nuostatą atnaujinkite aplanko "
             L"rodinį. Norėdami matyti šiuos elementus, įjunkite paslėptų elementų rodymą.\r\n\r\nSlėpti "
             L"naršyklės pavadinimą ir piktogramą\r\nPaslepia pavadinimą ir piktogramą Failų naršyklės aplankų"
-            L" langų pavadinimų juostose.\r\n\r\nBENDROSIOS\r\nProgramos kalba\r\nKalbą pasirinkite "
+            L" langų pavadinimų juostose.\r\n\r\nMICROSOFT EDGE\r\nAbi parinktys įjungtos pagal "
+            L"numatytuosius nustatymus. Kol Pilox veikia, jis palaiko pasirinktus naršyklės "
+            L"nustatymus.\r\n\r\nŽiniatinklio turinys be užapvalintų kampų ir paraščių\r\nPašalina "
+            L"užapvalintus tinklalapių kampus ir vidinį rėmelį, pakeičia kortelių ir adreso juostos "
+            L"išvaizdą. Daug grafikos naudojančios žiniatinklio programos su šia parinktimi gali veikti "
+            L"lėčiau.\r\n\r\nSlėpti dėmesį blaškančias funkcijas ir naudoti tuščią pradžios puslapį\r\n"
+            L"Naudoja tuščius pradžios puslapius ir naujas korteles. Paslepia Copilot, Rewards, apsipirkimo "
+            L"pasiūlymus ir kortelių peržiūras, slopina reklaminius pranešimus ir automatinį importavimą iš "
+            L"kitų naršyklių.\r\n\r\nPakeitę šias parinktis, uždarykite visus Edge langus ir vėl atidarykite "
+            L"naršyklę. Išjungus parinktį arba uždarius Pilox, atkuriami išsaugoti naršyklės "
+            L"nustatymai.\r\n\r\nBENDROSIOS\r\nProgramos kalba\r\nKalbą pasirinkite "
             L"nuostatose. Pritaikius nuostatas kalba iškart pasikeičia, o pasirinkimas išsaugomas kitiems "
             L"paleidimams. Iš pradžių naudojama Windows sąsajos kalba arba JAV anglų kalba.\r\n\r\nĮrašyti "
             L"parametrus XML formatu\r\nĮrašo „Pilox“ parametrus ir langų padėtis į XML failą.\r\n\r\n"
@@ -3146,6 +3398,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_TASKBAR_TAB, L"Uzdevumjosla" },
         LocalizedText{ TXT_START_TAB, L"Sākuma izvēlne" },
         LocalizedText{ TXT_EXPLORER_TAB, L"Failu pārlūks" },
+        LocalizedText{ TXT_EDGE_TAB, L"Microsoft Edge" },
+        LocalizedText{ TXT_EDGE_SQUARE, L"Tīmekļa saturs bez noapaļotiem stūriem un apmalēm" },
+        LocalizedText{ TXT_EDGE_SIMPLIFY, L"Paslēpt traucējošās iespējas un izmantot tukšu sākumlapu" },
         LocalizedText{ TXT_GENERAL_TAB, L"Vispārīgi" },
         LocalizedText{ TXT_IMPORT_SETTINGS_LABEL, L"Importēt &XML…" },
         LocalizedText{ TXT_EXPORT_SETTINGS_LABEL, L"Eksportēt X&ML…" },
@@ -3261,7 +3516,16 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Paslēpj Failu pārlūkā vienumus, kuru nosaukums sākas ar punktu, piemēram, .git. Pēc iestatījuma"
             L" maiņas atsvaidziniet mapi. Lai šos vienumus redzētu, ieslēdziet paslēpto vienumu rādīšanu.\r\n"
             L"\r\nPaslēpt Explorer virsrakstu un ikonu\r\nPaslēpj virsrakstu un ikonu Failu pārlūka mapju "
-            L"logu virsrakstjoslās.\r\n\r\nVISPĀRĪGI\r\nProgrammas valoda\r\nIzvēlieties valodu iestatījumos."
+            L"logu virsrakstjoslās.\r\n\r\nMICROSOFT EDGE\r\nAbas opcijas pēc noklusējuma ir ieslēgtas. "
+            L"Pilox darbības laikā uztur izvēlētos pārlūka iestatījumus.\r\n\r\nTīmekļa saturs bez "
+            L"noapaļotiem stūriem un apmalēm\r\nNoņem tīmekļa lapu noapaļotos stūrus un iekšējo rāmi un "
+            L"pielāgo cilnes un adreses joslu. Grafiski prasīgas tīmekļa lietotnes ar šo opciju var "
+            L"darboties lēnāk.\r\n\r\nPaslēpt traucējošās iespējas un izmantot tukšu sākumlapu\r\nIzmanto "
+            L"tukšas sākumlapas un jaunas cilnes. Paslēpj Copilot, Rewards, iepirkšanās ieteikumus un ciļņu "
+            L"priekšskatījumus, kā arī novērš reklāmas paziņojumus un automātisku importēšanu no citiem "
+            L"pārlūkiem.\r\n\r\nPēc šo opciju maiņas aizveriet visus Edge logus un atveriet pārlūku vēlreiz. "
+            L"Izslēdzot opciju vai aizverot Pilox, tiek atjaunoti saglabātie pārlūka iestatījumi.\r\n\r\n"
+            L"VISPĀRĪGI\r\nProgrammas valoda\r\nIzvēlieties valodu iestatījumos."
             L" Valoda mainās, tiklīdz lietojat iestatījumus, un izvēle tiek saglabāta nākamajām palaišanas "
             L"reizēm. Sākumā tiek izmantota Windows saskarnes valoda vai ASV angļu valoda.\r\n\r\nSaglabāt "
             L"iestatījumus XML formātā\r\nSaglabā Pilox iestatījumus un logu novietojumu XML failā.\r\n\r\n"
@@ -3297,6 +3561,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_TASKBAR_TAB, L"Tálca" },
         LocalizedText{ TXT_START_TAB, L"Start menü" },
         LocalizedText{ TXT_EXPLORER_TAB, L"Fájlkezelő" },
+        LocalizedText{ TXT_EDGE_TAB, L"Microsoft Edge" },
+        LocalizedText{ TXT_EDGE_SQUARE, L"Webtartalom lekerekített sarkok és margók nélkül" },
+        LocalizedText{ TXT_EDGE_SIMPLIFY, L"Zavaró funkciók elrejtése és üres kezdőlap használata" },
         LocalizedText{ TXT_GENERAL_TAB, L"Általános" },
         LocalizedText{ TXT_IMPORT_SETTINGS_LABEL, L"&XML importálása…" },
         LocalizedText{ TXT_EXPORT_SETTINGS_LABEL, L"X&ML exportálása…" },
@@ -3414,7 +3681,17 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"ponttal kezdődő nevű elemeket, például a .git mappát. A módosítás után frissítse a mappát. Az "
             L"elemek megtekintéséhez kapcsolja be a rejtett elemek megjelenítését.\r\n\r\nIntéző címének és "
             L"ikonjának elrejtése\r\nElrejti a címet és az ikont a Fájlkezelő mappaablakainak címsorában.\r\n"
-            L"\r\nÁLTALÁNOS\r\nAlkalmazás nyelve\r\nVálasszon nyelvet a beállításokban. A nyelv a beállítások"
+            L"\r\nMICROSOFT EDGE\r\nMindkét beállítás alapértelmezés szerint be van kapcsolva. A Pilox futás "
+            L"közben fenntartja a böngésző kiválasztott beállításait.\r\n\r\nWebtartalom lekerekített sarkok "
+            L"és margók nélkül\r\nEltávolítja a weboldalak lekerekített sarkait és belső keretét, és "
+            L"módosítja a lapok és a címsor megjelenését. A nagy grafikai igényű webalkalmazások ezzel a "
+            L"beállítással lassabbak lehetnek.\r\n\r\nZavaró funkciók elrejtése és üres kezdőlap "
+            L"használata\r\nÜres kezdőoldalakat és új lapokat használ. Elrejti a Copilotot, a Rewardsot, a "
+            L"vásárlási javaslatokat és a lapok előnézetét, valamint letiltja a reklámüzeneteket és az "
+            L"automatikus importálást más böngészőkből.\r\n\r\nA beállítások módosítása után zárja be az "
+            L"Edge összes ablakát, majd nyissa meg újra a böngészőt. Egy beállítás kikapcsolása vagy a Pilox "
+            L"bezárása visszaállítja a mentett böngészőbeállításokat.\r\n\r\nÁLTALÁNOS\r\nAlkalmazás "
+            L"nyelve\r\nVálasszon nyelvet a beállításokban. A nyelv a beállítások"
             L" alkalmazásakor azonnal megváltozik, és a választás megmarad a későbbi indításokra. Kezdetben a"
             L" Windows felületének nyelve vagy az amerikai angol használatos.\r\n\r\nBeállítások mentése "
             L"XML-formátumban\r\nA Pilox beállításait és ablakainak helyét XML-fájlba menti.\r\n\r\nIndítás a"
@@ -3451,6 +3728,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_TASKBAR_TAB, L"Strixxa tal-kompiti" },
         LocalizedText{ TXT_START_TAB, L"Menu Start" },
         LocalizedText{ TXT_EXPLORER_TAB, L"Esploratur" },
+        LocalizedText{ TXT_EDGE_TAB, L"Microsoft Edge" },
+        LocalizedText{ TXT_EDGE_SQUARE, L"Kontenut tal-web mingħajr kantunieri tondi u marġini" },
+        LocalizedText{ TXT_EDGE_SIMPLIFY, L"Aħbi d-distrazzjonijiet u uża paġna ewlenija vojta" },
         LocalizedText{ TXT_GENERAL_TAB, L"Ġenerali" },
         LocalizedText{ TXT_IMPORT_SETTINGS_LABEL, L"Importa &XML…" },
         LocalizedText{ TXT_EXPORT_SETTINGS_LABEL, L"Esporta X&ML…" },
@@ -3569,7 +3849,17 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Aħbi fajls u folders li jibdew b’punt\r\nJaħbi fl-Esploratur l-oġġetti li isimhom jibda b’punt,"
             L" bħal .git. Aġġorna l-folder wara li tibdel dan l-issettjar. Biex tarahom, ixgħel l-għażla li "
             L"turi l-oġġetti moħbija.\r\n\r\nAħbi t-titlu u l-ikona ta’ Explorer\r\nJaħbi t-titlu u l-ikona "
-            L"fl-istrixxi tat-titlu tat-twieqi tal-folders tal-Explorer.\r\n\r\nĠENERALI\r\nLingwa "
+            L"fl-istrixxi tat-titlu tat-twieqi tal-folders tal-Explorer.\r\n\r\nMICROSOFT EDGE\r\nIż-żewġ "
+            L"għażliet huma mixgħula b’mod awtomatiku. Pilox iżomm is-settings magħżula tal-browser fis-seħħ "
+            L"waqt li jkun qed jaħdem.\r\n\r\nKontenut tal-web mingħajr kantunieri tondi u marġini\r\nIneħħi "
+            L"l-kantunieri ttondjati u l-qafas ta’ ġewwa tal-paġni web u jaġġusta t-tabs u l-istrixxa "
+            L"tal-indirizzi. Apps tal-web bi grafika intensiva jistgħu jaħdmu aktar bil-mod b’din "
+            L"l-għażla.\r\n\r\nAħbi d-distrazzjonijiet u uża paġna ewlenija vojta\r\nJuża paġni tal-bidu u "
+            L"tabs ġodda vojta. Jaħbi Copilot, Rewards, suġġerimenti tax-xiri u previżjonijiet tat-tabs, u "
+            L"jwaqqaf messaġġi promozzjonali u importazzjonijiet awtomatiċi minn browsers oħra.\r\n\r\nWara "
+            L"li tibdel dawn l-għażliet, agħlaq it-twieqi kollha ta’ Edge u erġa’ iftaħ il-browser. It-tifi "
+            L"ta’ għażla jew l-għeluq ta’ Pilox jirrestawra s-settings salvati tal-browser.\r\n\r\n"
+            L"ĠENERALI\r\nLingwa "
             L"tal-applikazzjoni\r\nAgħżel il-lingwa mis-settings. Il-lingwa tinbidel meta tapplika s-settings"
             L" u l-għażla tinżamm għad-darba li jmiss. Għall-ewwel tintuża l-lingwa tal-interface "
             L"tal-Windows, jew l-Ingliż Amerikan.\r\n\r\nIssejvja s-settings f’XML\r\nIsalva l-issettjar ta’ "
@@ -3605,6 +3895,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_TASKBAR_TAB, L"Taakbalk" },
         LocalizedText{ TXT_START_TAB, L"Startmenu" },
         LocalizedText{ TXT_EXPLORER_TAB, L"Verkenner" },
+        LocalizedText{ TXT_EDGE_TAB, L"Microsoft Edge" },
+        LocalizedText{ TXT_EDGE_SQUARE, L"Webinhoud zonder afgeronde hoeken en marges" },
+        LocalizedText{ TXT_EDGE_SIMPLIFY, L"Afleidingen verbergen en een lege startpagina gebruiken" },
         LocalizedText{ TXT_GENERAL_TAB, L"Algemeen" },
         LocalizedText{ TXT_IMPORT_SETTINGS_LABEL, L"&XML importeren…" },
         LocalizedText{ TXT_EXPORT_SETTINGS_LABEL, L"X&ML exporteren…" },
@@ -3724,7 +4017,16 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Verkenner items waarvan de naam met een punt begint, zoals .git. Vernieuw de map nadat je deze "
             L"instelling hebt gewijzigd. Schakel de weergave van verborgen items in om ze te zien.\r\n\r\n"
             L"Titel en pictogram van Verkenner verbergen\r\nVerbergt de titel en het pictogram in de "
-            L"titelbalken van mapvensters van Verkenner.\r\n\r\nALGEMEEN\r\nTaal van toepassing\r\nKies de "
+            L"titelbalken van mapvensters van Verkenner.\r\n\r\nMICROSOFT EDGE\r\nBeide opties staan "
+            L"standaard aan. Pilox houdt de gekozen browserinstellingen actief zolang het programma "
+            L"draait.\r\n\r\nWebinhoud zonder afgeronde hoeken en marges\r\nVerwijdert afgeronde hoeken en "
+            L"het binnenkader van webpagina’s en past tabbladen en de adresbalk aan. Grafisch veeleisende "
+            L"webapps kunnen met deze optie trager werken.\r\n\r\nAfleidingen verbergen en een lege "
+            L"startpagina gebruiken\r\nGebruikt lege startpagina’s en nieuwe tabbladen. Verbergt Copilot, "
+            L"Rewards, winkeltips en tabbladvoorbeelden en onderdrukt reclameberichten en automatische "
+            L"imports uit andere browsers.\r\n\r\nSluit na wijzigingen alle Edge-vensters en open de browser "
+            L"opnieuw. Als u een optie uitschakelt of Pilox afsluit, worden de opgeslagen "
+            L"browserinstellingen hersteld.\r\n\r\nALGEMEEN\r\nTaal van toepassing\r\nKies de "
             L"taal in de instellingen. De taal verandert zodra u de instellingen toepast en de keuze blijft "
             L"bewaard voor volgende starts. Aanvankelijk wordt de taal van de Windows-interface gebruikt, met"
             L" Amerikaans Engels als alternatief.\r\n\r\nInstellingen opslaan in XML\r\nSlaat de "
@@ -3761,6 +4063,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_TASKBAR_TAB, L"Bară de activități" },
         LocalizedText{ TXT_START_TAB, L"Meniu Start" },
         LocalizedText{ TXT_EXPLORER_TAB, L"Explorator" },
+        LocalizedText{ TXT_EDGE_TAB, L"Microsoft Edge" },
+        LocalizedText{ TXT_EDGE_SQUARE, L"Conținut web fără colțuri rotunjite și margini" },
+        LocalizedText{ TXT_EDGE_SIMPLIFY, L"Ascunde distragerile și folosește o pagină de pornire goală" },
         LocalizedText{ TXT_GENERAL_TAB, L"General" },
         LocalizedText{ TXT_IMPORT_SETTINGS_LABEL, L"Import &XML…" },
         LocalizedText{ TXT_EXPORT_SETTINGS_LABEL, L"Export X&ML…" },
@@ -3879,7 +4184,17 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"în Explorator elementele ale căror nume încep cu punct, de exemplu .git. Reîmprospătați "
             L"folderul după ce schimbați această setare. Activați afișarea elementelor ascunse pentru a le "
             L"vedea.\r\n\r\nAscunde titlul și pictograma Explorer\r\nAscunde titlul și pictograma din barele "
-            L"de titlu ale ferestrelor de foldere din Explorer.\r\n\r\nGENERAL\r\nLimba aplicației\r\nAlegeți"
+            L"de titlu ale ferestrelor de foldere din Explorer.\r\n\r\nMICROSOFT EDGE\r\nAmbele opțiuni sunt "
+            L"activate implicit. Pilox menține setările alese ale browserului cât timp rulează.\r\n\r\n"
+            L"Conținut web fără colțuri rotunjite și margini\r\nElimină colțurile rotunjite și cadrul "
+            L"interior al paginilor web și ajustează filele și bara de adrese. Aplicațiile web cu grafică "
+            L"solicitantă pot funcționa mai lent cu această opțiune.\r\n\r\nAscunde distragerile și "
+            L"folosește o pagină de pornire goală\r\nFolosește pagini de pornire și file noi goale. Ascunde "
+            L"Copilot, Rewards, sugestiile de cumpărături și previzualizările filelor și suprimă mesajele "
+            L"promoționale și importurile automate din alte browsere.\r\n\r\nDupă modificarea acestor "
+            L"opțiuni, închideți toate ferestrele Edge și redeschideți browserul. Dezactivarea unei opțiuni "
+            L"sau închiderea Pilox restabilește setările salvate ale browserului.\r\n\r\nGENERAL\r\nLimba "
+            L"aplicației\r\nAlegeți"
             L" limba din setări. Limba se schimbă imediat ce aplicați setările, iar alegerea se păstrează "
             L"pentru pornirile ulterioare. Inițial se folosește limba interfeței Windows sau engleza "
             L"americană.\r\n\r\nSalvează setările în XML\r\nSalvează setările Pilox și pozițiile ferestrelor "
@@ -3915,6 +4230,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_TASKBAR_TAB, L"Γραμμή εργασιών" },
         LocalizedText{ TXT_START_TAB, L"Μενού Έναρξη" },
         LocalizedText{ TXT_EXPLORER_TAB, L"Εξερεύνηση" },
+        LocalizedText{ TXT_EDGE_TAB, L"Microsoft Edge" },
+        LocalizedText{ TXT_EDGE_SQUARE, L"Περιεχόμενο ιστού χωρίς στρογγυλεμένες γωνίες και περιθώρια" },
+        LocalizedText{ TXT_EDGE_SIMPLIFY, L"Απόκρυψη περισπασμών και χρήση κενής αρχικής σελίδας" },
         LocalizedText{ TXT_GENERAL_TAB, L"Γενικά" },
         LocalizedText{ TXT_IMPORT_SETTINGS_LABEL, L"Εισαγωγή &XML…" },
         LocalizedText{ TXT_EXPORT_SETTINGS_LABEL, L"Εξαγωγή X&ML…" },
@@ -4038,7 +4356,18 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"αρχίζει με τελεία, όπως το .git. Ανανεώστε τον φάκελο μετά την αλλαγή της ρύθμισης. "
             L"Ενεργοποιήστε την εμφάνιση κρυφών στοιχείων για να τα δείτε.\r\n\r\nΑπόκρυψη τίτλου και "
             L"εικονιδίου Εξερεύνησης\r\nΑποκρύπτει τον τίτλο και το εικονίδιο στις γραμμές τίτλου των "
-            L"παραθύρων φακέλων της Εξερεύνησης.\r\n\r\nΓΕΝΙΚΑ\r\nΓλώσσα εφαρμογής\r\nΕπιλέξτε γλώσσα από τις"
+            L"παραθύρων φακέλων της Εξερεύνησης.\r\n\r\nMICROSOFT EDGE\r\nΚαι οι δύο επιλογές είναι ενεργές "
+            L"από προεπιλογή. Το Pilox διατηρεί τις επιλεγμένες ρυθμίσεις του προγράμματος περιήγησης όσο "
+            L"εκτελείται.\r\n\r\nΠεριεχόμενο ιστού χωρίς στρογγυλεμένες γωνίες και περιθώρια\r\nΑφαιρεί τις "
+            L"στρογγυλεμένες γωνίες και το εσωτερικό πλαίσιο των ιστοσελίδων και προσαρμόζει τις καρτέλες "
+            L"και τη γραμμή διευθύνσεων. Οι εφαρμογές ιστού με απαιτητικά γραφικά μπορεί να είναι πιο "
+            L"αργές.\r\n\r\nΑπόκρυψη περισπασμών και χρήση κενής αρχικής σελίδας\r\nΧρησιμοποιεί κενές "
+            L"αρχικές σελίδες και νέες καρτέλες. Κρύβει τα Copilot και Rewards, τις προτάσεις αγορών και τις "
+            L"προεπισκοπήσεις καρτελών και καταστέλλει διαφημιστικά μηνύματα και αυτόματες εισαγωγές από "
+            L"άλλα προγράμματα περιήγησης.\r\n\r\nΜετά τις αλλαγές, κλείστε όλα τα παράθυρα του Edge και "
+            L"ανοίξτε ξανά το πρόγραμμα περιήγησης. Η απενεργοποίηση μιας επιλογής ή το κλείσιμο του Pilox "
+            L"επαναφέρει τις αποθηκευμένες ρυθμίσεις περιήγησης.\r\n\r\nΓΕΝΙΚΑ\r\nΓλώσσα εφαρμογής\r\n"
+            L"Επιλέξτε γλώσσα από τις"
             L" ρυθμίσεις. Η γλώσσα αλλάζει μόλις εφαρμόσετε τις ρυθμίσεις και η επιλογή διατηρείται για τις "
             L"επόμενες εκκινήσεις. Αρχικά χρησιμοποιείται η γλώσσα των Windows ή τα αγγλικά ΗΠΑ.\r\n\r\n"
             L"Αποθήκευση ρυθμίσεων σε XML\r\nΑποθηκεύει τις ρυθμίσεις του Pilox και τις θέσεις των παραθύρων "
@@ -4076,6 +4405,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_TASKBAR_TAB, L"Traka zadataka" },
         LocalizedText{ TXT_START_TAB, L"Meni Start" },
         LocalizedText{ TXT_EXPLORER_TAB, L"Istraživač" },
+        LocalizedText{ TXT_EDGE_TAB, L"Microsoft Edge" },
+        LocalizedText{ TXT_EDGE_SQUARE, L"Web sadržaj bez zaobljenih uglova i margina" },
+        LocalizedText{ TXT_EDGE_SIMPLIFY, L"Sakrij ometajuće funkcije i koristi praznu početnu stranicu" },
         LocalizedText{ TXT_GENERAL_TAB, L"Općenito" },
         LocalizedText{ TXT_IMPORT_SETTINGS_LABEL, L"Uvezi &XML…" },
         LocalizedText{ TXT_EXPORT_SETTINGS_LABEL, L"Izvezi X&ML…" },
@@ -4193,7 +4525,16 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"datoteke i mape čiji naziv počinje tačkom\r\nSkriva u Istraživaču stavke čiji naziv počinje "
             L"tačkom, kao što je .git. Osvježite mapu nakon promjene postavke. Uključite prikaz skrivenih "
             L"stavki da biste ih vidjeli.\r\n\r\nSakrij naslov i ikonu Explorera\r\nSkriva naslov i ikonu u "
-            L"naslovnim trakama prozora fascikli Explorera.\r\n\r\nOPĆENITO\r\nJezik programa\r\nOdaberite "
+            L"naslovnim trakama prozora fascikli Explorera.\r\n\r\nMICROSOFT EDGE\r\nObje opcije su "
+            L"podrazumijevano uključene. Pilox održava izabrane postavke preglednika dok radi.\r\n\r\nWeb "
+            L"sadržaj bez zaobljenih uglova i margina\r\nUklanja zaobljene uglove i unutrašnji okvir "
+            L"web-stranica i prilagođava kartice i adresnu traku. Grafički zahtjevne web-aplikacije mogu "
+            L"raditi sporije uz ovu opciju.\r\n\r\nSakrij ometajuće funkcije i koristi praznu početnu "
+            L"stranicu\r\nKoristi prazne početne stranice i nove kartice. Skriva Copilot, Rewards, "
+            L"prijedloge za kupovinu i preglede kartica te potiskuje promotivne poruke i automatski uvoz iz "
+            L"drugih preglednika.\r\n\r\nNakon promjene ovih opcija zatvorite sve prozore Edgea i ponovo "
+            L"otvorite preglednik. Isključivanje opcije ili zatvaranje Piloxa vraća sačuvane postavke "
+            L"preglednika.\r\n\r\nOPĆENITO\r\nJezik programa\r\nOdaberite "
             L"jezik u postavkama. Jezik se mijenja čim primijenite postavke, a izbor se čuva za naredna "
             L"pokretanja. Prvi put koristi se jezik Windows interfejsa ili američki engleski.\r\n\r\nČuvaj "
             L"postavke u XML formatu\r\nSprema postavke Piloxa i položaje njegovih prozora u XML datoteku."
@@ -4228,6 +4569,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_TASKBAR_TAB, L"Programska traka" },
         LocalizedText{ TXT_START_TAB, L"Izbornik Start" },
         LocalizedText{ TXT_EXPLORER_TAB, L"Explorer" },
+        LocalizedText{ TXT_EDGE_TAB, L"Microsoft Edge" },
+        LocalizedText{ TXT_EDGE_SQUARE, L"Web-sadržaj bez zaobljenih kutova i margina" },
+        LocalizedText{ TXT_EDGE_SIMPLIFY, L"Sakrij ometajuće značajke i koristi praznu početnu stranicu" },
         LocalizedText{ TXT_GENERAL_TAB, L"Općenito" },
         LocalizedText{ TXT_IMPORT_SETTINGS_LABEL, L"Uvezi &XML…" },
         LocalizedText{ TXT_EXPORT_SETTINGS_LABEL, L"Izvezi X&ML…" },
@@ -4344,7 +4688,16 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"naziv počinje točkom\r\nSakriva u Eksploreru stavke čiji naziv počinje točkom, kao što je .git."
             L" Osvježite mapu nakon promjene postavke. Uključite prikaz skrivenih stavki da biste ih vidjeli."
             L"\r\n\r\nSakrij naslov i ikonu Explorera\r\nSkriva naslov i ikonu u naslovnim trakama prozora "
-            L"mapa Explorera.\r\n\r\nOPĆENITO\r\nJezik programa\r\nOdaberite jezik u postavkama. Jezik se "
+            L"mapa Explorera.\r\n\r\nMICROSOFT EDGE\r\nObje su mogućnosti uključene prema zadanim "
+            L"postavkama. Pilox održava odabrane postavke preglednika dok je pokrenut.\r\n\r\nWeb-sadržaj "
+            L"bez zaobljenih kutova i margina\r\nUklanja zaobljene kutove i unutarnji okvir web-stranica te "
+            L"prilagođava kartice i adresnu traku. Grafički zahtjevne web-aplikacije mogu raditi sporije uz "
+            L"ovu mogućnost.\r\n\r\nSakrij ometajuće značajke i koristi praznu početnu stranicu\r\n"
+            L"Upotrebljava prazne početne stranice i nove kartice. Skriva Copilot, Rewards, prijedloge za "
+            L"kupnju i pretpreglede kartica te suzbija promotivne poruke i automatski uvoz iz drugih "
+            L"preglednika.\r\n\r\nNakon promjene ovih mogućnosti zatvorite sve prozore Edgea i ponovno "
+            L"otvorite preglednik. Isključivanje mogućnosti ili zatvaranje Piloxa vraća spremljene postavke "
+            L"preglednika.\r\n\r\nOPĆENITO\r\nJezik programa\r\nOdaberite jezik u postavkama. Jezik se "
             L"mijenja čim primijenite postavke, a odabir se sprema za buduća pokretanja. Prvi se put koristi "
             L"jezik sučelja Windowsa ili američki engleski.\r\n\r\nSpremaj postavke u XML formatu\r\nSprema "
             L"postavke Piloxa i položaje njegovih prozora u XML datoteku.\r\n\r\nPokreni sa sustavom Windows"
@@ -4379,6 +4732,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_TASKBAR_TAB, L"Opravilna vrstica" },
         LocalizedText{ TXT_START_TAB, L"Meni Start" },
         LocalizedText{ TXT_EXPLORER_TAB, L"Raziskovalec" },
+        LocalizedText{ TXT_EDGE_TAB, L"Microsoft Edge" },
+        LocalizedText{ TXT_EDGE_SQUARE, L"Spletna vsebina brez zaobljenih vogalov in robov" },
+        LocalizedText{ TXT_EDGE_SIMPLIFY, L"Skrij moteče funkcije in uporabi prazno domačo stran" },
         LocalizedText{ TXT_GENERAL_TAB, L"Splošno" },
         LocalizedText{ TXT_IMPORT_SETTINGS_LABEL, L"Uvozi &XML…" },
         LocalizedText{ TXT_EXPORT_SETTINGS_LABEL, L"Izvozi X&ML…" },
@@ -4494,7 +4850,16 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"mape, katerih ime se začne s piko\r\nV Raziskovalcu skrije elemente, katerih ime se začne s "
             L"piko, na primer .git. Po spremembi nastavitve osvežite mapo. Za ogled vklopite prikaz skritih "
             L"elementov.\r\n\r\nSkrij naslov in ikono Raziskovalca\r\nSkrije naslov in ikono v naslovnih "
-            L"vrsticah oken map Raziskovalca.\r\n\r\nSPLOŠNO\r\nJezik programa\r\nJezik izberite v "
+            L"vrsticah oken map Raziskovalca.\r\n\r\nMICROSOFT EDGE\r\nObe možnosti sta privzeto vključeni. "
+            L"Pilox med delovanjem ohranja izbrane nastavitve brskalnika.\r\n\r\nSpletna vsebina brez "
+            L"zaobljenih vogalov in robov\r\nOdstrani zaobljene vogale in notranji okvir spletnih strani ter "
+            L"prilagodi zavihke in naslovno vrstico. Grafično zahtevne spletne aplikacije lahko s to "
+            L"možnostjo delujejo počasneje.\r\n\r\nSkrij moteče funkcije in uporabi prazno domačo stran\r\n"
+            L"Uporablja prazne začetne strani in nove zavihke. Skrije Copilot, Rewards, nakupovalne predloge "
+            L"in predoglede zavihkov ter preprečuje promocijska sporočila in samodejni uvoz iz drugih "
+            L"brskalnikov.\r\n\r\nPo spremembi teh možnosti zaprite vsa okna Edge in ponovno odprite "
+            L"brskalnik. Izklop možnosti ali zaprtje Piloxa obnovi shranjene nastavitve brskalnika.\r\n\r\n"
+            L"SPLOŠNO\r\nJezik programa\r\nJezik izberite v "
             L"nastavitvah. Sprememba začne veljati takoj, ko uporabite nastavitve, in se shrani za prihodnje "
             L"zagone. Sprva se uporabi jezik vmesnika Windows ali ameriška angleščina.\r\n\r\nShranjuj "
             L"nastavitve v obliki XML\r\nShrani nastavitve Piloxa in položaje njegovih oken v datoteko XML."
@@ -4529,6 +4894,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_TASKBAR_TAB, L"Traka zadataka" },
         LocalizedText{ TXT_START_TAB, L"Meni Start" },
         LocalizedText{ TXT_EXPLORER_TAB, L"Istraživač" },
+        LocalizedText{ TXT_EDGE_TAB, L"Microsoft Edge" },
+        LocalizedText{ TXT_EDGE_SQUARE, L"Web sadržaj bez zaobljenih uglova i margina" },
+        LocalizedText{ TXT_EDGE_SIMPLIFY, L"Sakrij ometajuće funkcije i koristi praznu početnu stranicu" },
         LocalizedText{ TXT_GENERAL_TAB, L"Opšte" },
         LocalizedText{ TXT_IMPORT_SETTINGS_LABEL, L"Uvezi &XML…" },
         LocalizedText{ TXT_EXPORT_SETTINGS_LABEL, L"Izvezi X&ML…" },
@@ -4645,7 +5013,16 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"stavke čiji naziv počinje tačkom, na primjer .git. Osvježite fasciklu nakon promjene "
             L"podešavanja. Uključite prikaz skrivenih stavki da biste ih vidjeli.\r\n\r\nSakrij naslov i "
             L"ikonu Explorera\r\nSkriva naslov i ikonu u naslovnim trakama prozora fascikli Explorera.\r\n"
-            L"\r\nOPŠTE\r\nJezik programa\r\nIzaberite jezik u podešavanjima. Jezik se mijenja čim "
+            L"\r\nMICROSOFT EDGE\r\nObje opcije su podrazumijevano uključene. Pilox održava izabrana "
+            L"podešavanja pregledača dok radi.\r\n\r\nWeb sadržaj bez zaobljenih uglova i margina\r\nUklanja "
+            L"zaobljene uglove i unutrašnji okvir veb-stranica i prilagođava kartice i adresnu traku. "
+            L"Grafički zahtjevne veb-aplikacije mogu raditi sporije uz ovu opciju.\r\n\r\nSakrij ometajuće "
+            L"funkcije i koristi praznu početnu stranicu\r\nKoristi prazne početne stranice i nove kartice. "
+            L"Skriva Copilot, Rewards, prijedloge za kupovinu i preglede kartica te potiskuje promotivne "
+            L"poruke i automatski uvoz iz drugih pregledača.\r\n\r\nNakon promjene ovih opcija zatvorite sve "
+            L"prozore Edgea i ponovo otvorite pregledač. Isključivanje opcije ili zatvaranje Piloxa vraća "
+            L"sačuvana podešavanja pregledača.\r\n\r\nOPŠTE\r\nJezik programa\r\nIzaberite jezik u "
+            L"podešavanjima. Jezik se mijenja čim "
             L"primijenite podešavanja, a izbor se čuva za naredna pokretanja. Prvi put koristi se jezik "
             L"Windows interfejsa ili američki engleski.\r\n\r\nČuvaj podešavanja u XML formatu\r\nČuva "
             L"podešavanja Piloxa i položaje njegovih prozora u XML datoteci.\r\n\r\nPokreni uz Windows\r\n"
@@ -4680,6 +5057,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_TASKBAR_TAB, L"Панэль задач" },
         LocalizedText{ TXT_START_TAB, L"Меню «Пуск»" },
         LocalizedText{ TXT_EXPLORER_TAB, L"Правадыр" },
+        LocalizedText{ TXT_EDGE_TAB, L"Microsoft Edge" },
+        LocalizedText{ TXT_EDGE_SQUARE, L"Вэб-змесціва без закругленых вуглоў і палёў" },
+        LocalizedText{ TXT_EDGE_SIMPLIFY,
+            L"Схаваць адцягваючыя функцыі і выкарыстоўваць пустую хатнюю старонку"
+        },
         LocalizedText{ TXT_GENERAL_TAB, L"Агульныя" },
         LocalizedText{ TXT_IMPORT_SETTINGS_LABEL, L"Імпартаваць &XML…" },
         LocalizedText{ TXT_EXPORT_SETTINGS_LABEL, L"Экспартаваць X&ML…" },
@@ -4794,7 +5176,16 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L" з кропкі\r\nХавае ў Правадыры элементы, назвы якіх пачынаюцца з кропкі, напрыклад .git. Пасля "
             L"змены параметра абнавіце папку. Каб убачыць гэтыя элементы, уключыце паказ схаваных элементаў."
             L"\r\n\r\nСхаваць загаловак і значок Правадыра\r\nХавае загаловак і значок у радках загалоўкаў "
-            L"вокнаў папак Правадыра.\r\n\r\nАГУЛЬНЫЯ\r\nМова праграмы\r\nВыберыце мову ў наладах. Мова "
+            L"вокнаў папак Правадыра.\r\n\r\nMICROSOFT EDGE\r\nАбодва параметры ўключаны па змаўчанні. Pilox "
+            L"падтрымлівае выбраныя налады браўзера, пакуль працуе.\r\n\r\nВэб-змесціва без закругленых "
+            L"вуглоў і палёў\r\nПрыбірае закругленыя вуглы і ўнутраную рамку вэб-старонак, змяняе выгляд "
+            L"укладак і адраснага радка. Графічна патрабавальныя вэб-праграмы з гэтым параметрам могуць "
+            L"працаваць павольней.\r\n\r\nСхаваць адцягваючыя функцыі і выкарыстоўваць пустую хатнюю "
+            L"старонку\r\nВыкарыстоўвае пустыя пачатковыя старонкі і новыя ўкладкі. Хавае Copilot, Rewards, "
+            L"прапановы пакупак і папярэдні прагляд укладак, а таксама блакуе рэкламныя паведамленні і "
+            L"аўтаматычны імпарт з іншых браўзераў.\r\n\r\nПасля змены гэтых параметраў зачыніце ўсе вокны "
+            L"Edge і зноў адкрыйце браўзер. Адключэнне параметра або закрыццё Pilox аднаўляе захаваныя "
+            L"налады браўзера.\r\n\r\nАГУЛЬНЫЯ\r\nМова праграмы\r\nВыберыце мову ў наладах. Мова "
             L"змяняецца адразу пасля ўжывання налад, а выбар захоўваецца для наступных запускаў. Спачатку "
             L"выкарыстоўваецца мова інтэрфейсу Windows або амерыканская англійская.\r\n\r\nЗахоўваць налады ў"
             L" фармаце XML\r\nЗахоўвае налады Pilox і размяшчэнне яго вокнаў у файле XML.\r\n\r\nЗапускаць "
@@ -4829,6 +5220,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_TASKBAR_TAB, L"Лента на задачите" },
         LocalizedText{ TXT_START_TAB, L"Меню „Старт“" },
         LocalizedText{ TXT_EXPLORER_TAB, L"Файлов мениджър" },
+        LocalizedText{ TXT_EDGE_TAB, L"Microsoft Edge" },
+        LocalizedText{ TXT_EDGE_SQUARE, L"Уеб съдържание без заоблени ъгли и полета" },
+        LocalizedText{ TXT_EDGE_SIMPLIFY, L"Скриване на разсейващите функции и празна начална страница" },
         LocalizedText{ TXT_GENERAL_TAB, L"Общи" },
         LocalizedText{ TXT_IMPORT_SETTINGS_LABEL, L"Импортирай &XML…" },
         LocalizedText{ TXT_EXPORT_SETTINGS_LABEL, L"Експортирай X&ML…" },
@@ -4946,7 +5340,17 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Файловия мениджър елементите, чиито имена започват с точка, например .git. Обновете папката "
             L"след промяната. За да видите тези елементи, включете показването на скрити елементи.\r\n\r\n"
             L"Скриване на заглавието и иконата на Explorer\r\nСкрива заглавието и иконата в заглавните ленти "
-            L"на прозорците на папки в Explorer.\r\n\r\nОБЩИ\r\nЕзик на програмата\r\nИзберете език от "
+            L"на прозорците на папки в Explorer.\r\n\r\nMICROSOFT EDGE\r\nИ двете опции са включени по "
+            L"подразбиране. Pilox поддържа избраните настройки на браузъра, докато работи.\r\n\r\nУеб "
+            L"съдържание без заоблени ъгли и полета\r\nПремахва заоблените ъгли и вътрешната рамка на уеб "
+            L"страниците и променя разделите и адресната лента. Уеб приложенията с тежка графика може да "
+            L"работят по-бавно с тази опция.\r\n\r\nСкриване на разсейващите функции и празна начална "
+            L"страница\r\nИзползва празни начални страници и нови раздели. Скрива Copilot, Rewards, "
+            L"предложенията за пазаруване и прегледите на раздели и потиска рекламните съобщения и "
+            L"автоматичното импортиране от други браузъри.\r\n\r\nСлед промяна на тези опции затворете "
+            L"всички прозорци на Edge и отворете браузъра отново. Изключването на опция или затварянето на "
+            L"Pilox възстановява запазените настройки на браузъра.\r\n\r\nОБЩИ\r\nЕзик на програмата\r\n"
+            L"Изберете език от "
             L"настройките. Езикът се сменя веднага след прилагането им, а изборът се запазва за следващите "
             L"стартирания. Първоначално се използва езикът на интерфейса на Windows или американски "
             L"английски.\r\n\r\nЗаписвай настройките във формат XML\r\nЗапазва настройките на Pilox и "
@@ -4982,6 +5386,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_TASKBAR_TAB, L"Лента со задачи" },
         LocalizedText{ TXT_START_TAB, L"Мени Старт" },
         LocalizedText{ TXT_EXPLORER_TAB, L"Истражувач" },
+        LocalizedText{ TXT_EDGE_TAB, L"Microsoft Edge" },
+        LocalizedText{ TXT_EDGE_SQUARE, L"Веб-содржина без заоблени агли и маргини" },
+        LocalizedText{ TXT_EDGE_SIMPLIFY,
+            L"Сокриј ги функциите што одвлекуваат внимание и користи празна почетна страница"
+        },
         LocalizedText{ TXT_GENERAL_TAB, L"Општо" },
         LocalizedText{ TXT_IMPORT_SETTINGS_LABEL, L"Увези &XML…" },
         LocalizedText{ TXT_EXPORT_SETTINGS_LABEL, L"Извези X&ML…" },
@@ -5104,7 +5513,17 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"датотеки и папки чии имиња почнуваат со точка\r\nГи крие во Истражувачот ставките чие име "
             L"почнува со точка, на пример .git. Освежете ја папката откако ќе ја смените поставката. Вклучете"
             L" го приказот на скриени ставки за да ги видите.\r\n\r\nСкриј наслов и икона на Explorer\r\nГи "
-            L"крие насловот и иконата во насловните ленти на прозорците на папки во Explorer.\r\n\r\nОПШТО"
+            L"крие насловот и иконата во насловните ленти на прозорците на папки во Explorer.\r\n\r\n"
+            L"MICROSOFT EDGE\r\nДвете опции се стандардно вклучени. Pilox ги одржува избраните поставки на "
+            L"прелистувачот додека работи.\r\n\r\nВеб-содржина без заоблени агли и маргини\r\nГи отстранува "
+            L"заоблените агли и внатрешната рамка на веб-страниците и ги приспособува јазичињата и адресната "
+            L"лента. Веб-апликациите со сложена графика може да работат побавно со оваа опција.\r\n\r\n"
+            L"Сокриј ги функциите што одвлекуваат внимание и користи празна почетна страница\r\nКористи "
+            L"празни почетни страници и нови јазичиња. Ги крие Copilot, Rewards, предлозите за купување и "
+            L"прегледите на јазичињата и ги спречува рекламните пораки и автоматското увезување од други "
+            L"прелистувачи.\r\n\r\nПо промена на овие опции, затворете ги сите прозорци на Edge и повторно "
+            L"отворете го прелистувачот. Исклучувањето опција или затворањето на Pilox ги враќа зачуваните "
+            L"поставки на прелистувачот.\r\n\r\nОПШТО"
             L"\r\nЈазик на програмата\r\nИзберете јазик од поставките. Јазикот се менува штом ги примените "
             L"поставките, а изборот се зачувува за следните стартувања. Првично се користи јазикот на "
             L"интерфејсот на Windows или американски англиски.\r\n\r\nЗачувувај ги поставките во формат XML"
@@ -5141,6 +5560,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_TASKBAR_TAB, L"Трака задатака" },
         LocalizedText{ TXT_START_TAB, L"Мени Старт" },
         LocalizedText{ TXT_EXPLORER_TAB, L"Истраживач" },
+        LocalizedText{ TXT_EDGE_TAB, L"Microsoft Edge" },
+        LocalizedText{ TXT_EDGE_SQUARE, L"Веб-садржај без заобљених углова и маргина" },
+        LocalizedText{ TXT_EDGE_SIMPLIFY, L"Сакриј ометајуће функције и користи празну почетну страницу" },
         LocalizedText{ TXT_GENERAL_TAB, L"Опште" },
         LocalizedText{ TXT_IMPORT_SETTINGS_LABEL, L"Увези &XML…" },
         LocalizedText{ TXT_EXPORT_SETTINGS_LABEL, L"Извези X&ML…" },
@@ -5256,7 +5678,16 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L" чији назив почиње тачком\r\nСакрива у Истраживачу ставке чији назив почиње тачком, на пример "
             L".git. Освежите фасциклу након промене подешавања. Укључите приказ скривених ставки да бисте их "
             L"видели.\r\n\r\nСакриј наслов и икону Explorera\r\nСкрива наслов и икону у насловним тракама "
-            L"прозора фасцикли Explorera.\r\n\r\nОПШТЕ\r\nЈезик програма\r\nИзаберите језик у подешавањима. "
+            L"прозора фасцикли Explorera.\r\n\r\nMICROSOFT EDGE\r\nОбе опције су подразумевано укључене. "
+            L"Pilox одржава изабрана подешавања прегледача док ради.\r\n\r\nВеб-садржај без заобљених углова "
+            L"и маргина\r\nУклања заобљене углове и унутрашњи оквир веб-страница и прилагођава картице и "
+            L"адресну траку. Графички захтевне веб-апликације могу радити спорије уз ову опцију.\r\n\r\n"
+            L"Сакриј ометајуће функције и користи празну почетну страницу\r\nКористи празне почетне странице "
+            L"и нове картице. Скрива Copilot, Rewards, предлоге за куповину и прегледе картица и потискује "
+            L"промотивне поруке и аутоматски увоз из других прегледача.\r\n\r\nНакон промене ових опција "
+            L"затворите све прозоре Edge-а и поново отворите прегледач. Искључивање опције или затварање "
+            L"Pilox-а враћа сачувана подешавања прегледача.\r\n\r\nОПШТЕ\r\nЈезик програма\r\nИзаберите "
+            L"језик у подешавањима. "
             L"Језик се мења чим примените подешавања, а избор се чува за наредна покретања. Први пут користи "
             L"се језик Windows интерфејса или амерички енглески.\r\n\r\nЧувај подешавања у XML формату\r\n"
             L"Чува подешавања Piloxa и положаје његових прозора у XML датотеци.\r\n\r\nПокрени уз Windows\r\n"
@@ -5290,6 +5721,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_TASKBAR_TAB, L"Панель завдань" },
         LocalizedText{ TXT_START_TAB, L"Меню «Пуск»" },
         LocalizedText{ TXT_EXPLORER_TAB, L"Провідник" },
+        LocalizedText{ TXT_EDGE_TAB, L"Microsoft Edge" },
+        LocalizedText{ TXT_EDGE_SQUARE, L"Вебвміст без заокруглених кутів і полів" },
+        LocalizedText{ TXT_EDGE_SIMPLIFY,
+            L"Приховати відволікальні функції й використовувати порожню домашню сторінку"
+        },
         LocalizedText{ TXT_GENERAL_TAB, L"Загальні" },
         LocalizedText{ TXT_IMPORT_SETTINGS_LABEL, L"Імпортувати &XML…" },
         LocalizedText{ TXT_EXPORT_SETTINGS_LABEL, L"Експортувати X&ML…" },
@@ -5407,7 +5843,16 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L" яких починаються з крапки\r\nПриховує у Провіднику елементи, назви яких починаються з крапки, "
             L"наприклад .git. Після зміни параметра оновіть папку. Щоб побачити ці елементи, увімкніть показ "
             L"прихованих елементів.\r\n\r\nПриховати заголовок і піктограму Провідника\r\nПриховує заголовок "
-            L"і піктограму в рядках заголовків вікон папок Провідника.\r\n\r\nЗАГАЛЬНІ\r\nМова програми\r\n"
+            L"і піктограму в рядках заголовків вікон папок Провідника.\r\n\r\nMICROSOFT EDGE\r\nОбидва "
+            L"параметри ввімкнено типово. Pilox підтримує вибрані налаштування браузера, поки працює.\r\n\r\n"
+            L"Вебвміст без заокруглених кутів і полів\r\nПрибирає заокруглені кути й внутрішню рамку "
+            L"вебсторінок та змінює вигляд вкладок і адресного рядка. Графічно вимогливі вебзастосунки з цим "
+            L"параметром можуть працювати повільніше.\r\n\r\nПриховати відволікальні функції й "
+            L"використовувати порожню домашню сторінку\r\nВикористовує порожні початкові сторінки й нові "
+            L"вкладки. Приховує Copilot, Rewards, пропозиції покупок і попередній перегляд вкладок та блокує "
+            L"рекламні повідомлення й автоматичний імпорт з інших браузерів.\r\n\r\nПісля зміни цих "
+            L"параметрів закрийте всі вікна Edge й знову відкрийте браузер. Вимкнення параметра або закриття "
+            L"Pilox відновлює збережені налаштування браузера.\r\n\r\nЗАГАЛЬНІ\r\nМова програми\r\n"
             L"Виберіть мову в налаштуваннях. Мова змінюється одразу після застосування налаштувань, а вибір "
             L"зберігається для наступних запусків. Спочатку використовується мова інтерфейсу Windows або "
             L"американська англійська.\r\n\r\nЗберігати налаштування у форматі XML\r\nЗберігає налаштування "
@@ -5443,6 +5888,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_TASKBAR_TAB, L"Панель задач" },
         LocalizedText{ TXT_START_TAB, L"Меню «Пуск»" },
         LocalizedText{ TXT_EXPLORER_TAB, L"Проводник" },
+        LocalizedText{ TXT_EDGE_TAB, L"Microsoft Edge" },
+        LocalizedText{ TXT_EDGE_SQUARE, L"Веб-содержимое без скруглённых углов и полей" },
+        LocalizedText{ TXT_EDGE_SIMPLIFY,
+            L"Скрыть отвлекающие функции и использовать пустую домашнюю страницу"
+        },
         LocalizedText{ TXT_GENERAL_TAB, L"Общие" },
         LocalizedText{ TXT_IMPORT_SETTINGS_LABEL, L"Импортировать &XML…" },
         LocalizedText{ TXT_EXPORT_SETTINGS_LABEL, L"Экспортировать X&ML…" },
@@ -5560,6 +6010,16 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"названия которых начинаются с точки, например .git. После изменения настройки обновите папку. "
             L"Чтобы увидеть эти элементы, включите показ скрытых элементов.\r\n\r\nСкрыть заголовок и значок "
             L"Проводника\r\nСкрывает заголовок и значок в строках заголовков окон папок Проводника.\r\n\r\n"
+            L"MICROSOFT EDGE\r\nОба параметра включены по умолчанию. Pilox поддерживает выбранные настройки "
+            L"браузера, пока работает.\r\n\r\nВеб-содержимое без скруглённых углов и полей\r\nУбирает "
+            L"закруглённые углы и внутреннюю рамку веб-страниц и меняет вид вкладок и адресной строки. "
+            L"Графически требовательные веб-приложения с этим параметром могут работать медленнее.\r\n\r\n"
+            L"Скрыть отвлекающие функции и использовать пустую домашнюю страницу\r\nИспользует пустые "
+            L"начальные страницы и новые вкладки. Скрывает Copilot, Rewards, предложения покупок и "
+            L"предпросмотр вкладок, а также блокирует рекламные сообщения и автоматический импорт из других "
+            L"браузеров.\r\n\r\nПосле изменения этих параметров закройте все окна Edge и снова откройте "
+            L"браузер. Отключение параметра или закрытие Pilox восстанавливает сохранённые настройки "
+            L"браузера.\r\n\r\n"
             L"ОБЩИЕ\r\nЯзык программы\r\nВыберите язык в настройках. Язык меняется сразу после применения "
             L"настроек, а выбор сохраняется для следующих запусков. Изначально используется язык интерфейса "
             L"Windows или американский английский.\r\n\r\nСохранять настройки в формате XML\r\nСохраняет "

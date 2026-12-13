@@ -109,6 +109,24 @@ etter at du har endret innstillingen. Slå på visning av skjulte elementer for 
 
 Skjuler tittel og ikon i tittellinjene til Filutforskers mappevinduer.
 
+## Microsoft Edge
+
+Begge valgene er på som standard. Pilox opprettholder de valgte nettleserinnstillingene mens programmet
+kjører.
+
+### Nettinnhold uten avrundede hjørner og marger
+
+Fjerner avrundede hjørner og den indre rammen på nettsider og justerer faner og adresselinjen. Grafikkrevende
+nettapper kan kjøre langsommere med dette valget.
+
+### Skjul distraksjoner og bruk en tom startside
+
+Bruker tomme startsider og nye faner. Skjuler Copilot, Rewards, handleforslag og forhåndsvisning av faner og
+undertrykker reklamevarsler og automatisk import fra andre nettlesere.
+
+Lukk alle Edge-vinduer og åpne nettleseren på nytt etter endringer. Hvis du slår av et valg eller avslutter
+Pilox, gjenopprettes de lagrede nettleserinnstillingene.
+
 ## Generelt
 
 ### Programspråk

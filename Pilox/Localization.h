@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.2.0
+ * Last modified for version 1.4.0.0
  */
 
 #pragma once
@@ -148,6 +148,9 @@ enum TextId {
     TXT_TASKBAR_TAB,
     TXT_START_TAB,
     TXT_EXPLORER_TAB,
+    TXT_EDGE_TAB,
+    TXT_EDGE_SQUARE,
+    TXT_EDGE_SIMPLIFY,
     TXT_GENERAL_TAB,
     TXT_START_WITH_WINDOWS,
     TXT_XML_STORAGE_LABEL,

@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.3.0.0
+ * Last modified for version 1.4.0.0
  */
 
 #include "SettingsStorage.h"
@@ -31,6 +31,7 @@
 #include "ModernPrintDialog.h"
 #include "Localization.h"
 #include "SettingsForm.h"
+#include "EdgeSettingsController.h"
 #include "resource.h"
 #include "NativePlatform.h"
 #include "StartupRegistration.h"
@@ -192,6 +193,7 @@ HRESULT shellError = S_OK;
 HRESULT startError = S_OK;
 HRESULT switcherError = S_OK;
 HRESULT explorerError = S_OK;
+HRESULT edgeError = S_OK;
 
 /// Active print job and modern print dialog.
 static PrintJob* activePrintJob = nullptr;
@@ -207,6 +209,7 @@ StartMenuController startMenuController;
 WindowSwitcherController windowSwitcherController;
 ExplorerAppearanceController explorerAppearanceController;
 SettingsForm settingsForm;
+EdgeSettingsController edgeSettingsController;
 StartupRegistration startupRegistration;
 
 /// Information forms, placement storage and print state, in initialization order.
@@ -297,6 +300,9 @@ static HRESULT GetOperationError() {
     }
     if (FAILED(explorerError)) {
         return explorerError;
+    }
+    if (FAILED(edgeError)) {
+        return edgeError;
     }
     return settingsError;
 }
@@ -509,6 +515,8 @@ static AppearanceSettings ReadCurrentAppearance() {
         classicMicrophone,
         visualStylesController.GetHeaderStyle()
     };
+    settings.squareEdgeContent = edgeSettingsController.HasSquareContent();
+    settings.simplifyEdge = edgeSettingsController.IsSimplified();
     return settings;
 }
 
@@ -703,6 +711,7 @@ static void ApplyAppearancePreferences() {
     animateTrayChevron = settings.animateTrayChevron;
     classicMicrophone = settings.classicMicrophone;
     disableSmoothScroll = settings.disableSmoothScroll;
+    edgeError = edgeSettingsController.SetEnabled(settings.squareEdgeContent, settings.simplifyEdge);
     UpdateTray();
     if (current.animateTrayChevron != settings.animateTrayChevron
             || current.classicMicrophone != settings.classicMicrophone) {
@@ -763,6 +772,7 @@ static void InitializeAppearance(const AppearanceSettings& requested) {
     animateTrayChevron = settings.animateTrayChevron;
     classicMicrophone = settings.classicMicrophone;
     disableSmoothScroll = settings.disableSmoothScroll;
+    edgeError = edgeSettingsController.SetEnabled(settings.squareEdgeContent, settings.simplifyEdge);
     if (settings.classic) {
         ClassicMode mode = ClassicMode::Standard;
         if (settings.windows2000Controls) {
@@ -871,6 +881,7 @@ static void RefreshAppearance(UINT message) {
     HRESULT previousError = GetOperationError();
     startError = startMenuController.Refresh(message == WM_TIMER);
     switcherError = windowSwitcherController.Refresh();
+    edgeError = edgeSettingsController.Refresh();
     if (message == WM_TIMER) {
         explorerError = explorerAppearanceController.GetLastError();
     } else {
@@ -1040,6 +1051,7 @@ static LRESULT CALLBACK WindowProcedure(HWND window, UINT message, WPARAM wParam
         case WM_ENDSESSION:
             if (wParam) {
                 settingsForm.Close();
+                edgeSettingsController.Stop();
                 startMenuController.Stop();
                 windowSwitcherController.Stop();
                 explorerAppearanceController.Stop();
@@ -1055,6 +1067,7 @@ static LRESULT CALLBACK WindowProcedure(HWND window, UINT message, WPARAM wParam
             }
             ApplyStartupPreference();
             CloseInformationWindows();
+            edgeError = edgeSettingsController.Stop();
             startError = startMenuController.Stop();
             switcherError = windowSwitcherController.Stop();
             explorerError = explorerAppearanceController.Stop();
@@ -2393,7 +2406,7 @@ void RefreshInformationWindows() {
         return;
     }
     AppLanguage language = GetApplicationLanguage();
-    helpForm.Refresh(language, true);
+    helpForm.RefreshLanguage();
     aboutForm.Refresh(language);
     RefreshInformationCommandsLanguage();
 }
@@ -2436,7 +2449,7 @@ void ShowInformationWindow(bool help) {
     }
     AppLanguage language = GetApplicationLanguage();
     if (help) {
-        helpForm.Show(nullptr, hInstance, informationSettings, helpWindowState, language, true);
+        helpForm.Show(nullptr, &helpWindowState);
     } else {
         aboutForm.Show(nullptr, hInstance, informationSettings, aboutWindowState, language);
     }
@@ -3465,6 +3478,92 @@ void CloseInformationCommands() {
     searchWindow = nullptr;
 }
 
+/// Saves captured Help placement through the application's established settings backend.
+static void SaveHelpWindowState(PersistWindowState* sender, const PersistWindowStateEventArgs&,
+        void* context) {
+    AppSettings* settings = static_cast<AppSettings*>(context);
+    if (settings != nullptr) {
+        settings->helpWindowState = sender->GetState();
+        SaveInformationWindowPositions(*settings);
+    }
+}
+
+/// Applies application-specific Help icons and native themes.
+void ApplyHelpFormStyle(HWND window) {
+    const int ids[] = { ID_INFO_TEXT, ID_INFO_CLOSE, ID_INFO_SIZE_GRIP };
+    for (int id : ids) {
+        SetWindowTheme(GetDlgItem(window, id), nullptr, nullptr);
+    }
+    SetWindowTheme(window, nullptr, nullptr);
+    ApplyInformationFormIcons(window, GetModuleHandleW(nullptr));
+}
+
+/// Loads the Help template with the application's effective initial dialog font.
+DLGTEMPLATE* LoadHelpFormTemplate(HINSTANCE instance, HWND owner) {
+    return LoadSystemDialogTemplate(instance, IDD_HELP, owner);
+}
+
+/// Handles application-specific Help messages without changing the shared form's lifetime.
+INT_PTR HandleHelpFormMessage(HWND, HWND owner, PersistWindowState& placement, UINT message,
+        WPARAM wParam, LPARAM) {
+    if (message == WM_HELP) {
+        SendMessageW(owner, WM_COMMAND, ID_HELP_CONTENTS, 0);
+        return TRUE;
+    }
+    if (message == WM_SYSCOMMAND && (wParam & 0xFFF0) == SC_SCREENSAVE && ShouldInhibitScreenSaver()) {
+        return TRUE;
+    }
+    if (message == WM_NCDESTROY) {
+        ResetInformationWordBreak();
+        placement.SetSavedHandler(nullptr);
+    }
+    return FALSE;
+}
+
+/// Synchronizes application commands after Help is shown or closed.
+void HelpFormVisibilityChanged(HWND window, HWND owner) {
+    if (window != nullptr) {
+        UpdateInformationWindowsTopmost(owner);
+    }
+}
+
+/// Updates the Help captions and text from the owning application's current preferences.
+void RefreshHelpForm(HWND window, HWND) {
+    AppLanguage language = GetApplicationLanguage();
+    std::wstring title = std::wstring(PRODUCT_NAME) + L" — " + GetLocalizedText(language, TXT_HELP);
+    SetWindowTextW(window, title.c_str());
+    std::wstring text = InformationHelpText(language, true);
+    SetDlgItemTextW(window, ID_INFO_TEXT, text.c_str());
+    SetDlgItemTextW(window, ID_INFO_CLOSE, Mnemonic(language, TXT_CLOSE).c_str());
+}
+
+/// Attaches the application's Help text behavior and persisted placement.
+bool InitializeHelpForm(HWND window, HWND owner, PersistWindowState& placement) {
+    HWND text = GetDlgItem(window, ID_INFO_TEXT);
+    SendMessageW(text, EM_SETWORDBREAKPROC, 0, reinterpret_cast<LPARAM>(InformationWordBreakProc));
+    if (!SetWindowSubclass(text, InformationTextSubclassProc, INFORMATION_TEXT_SUBCLASS_ID, 0)) {
+        return false;
+    }
+    RefreshHelpForm(window, owner);
+    SendMessageW(text, EM_SETSEL, 0, 0);
+    placement.SetSavingOptions(PersistWindowStateSavingOptions::None);
+    placement.SetDetectionOptions(WindowDetectionOptions::NoDetection);
+    placement.SetUseWindowsDefaultLocation(false);
+    placement.SetUseWindowsDefaultSize(false);
+    placement.Load(informationSettings.helpWindowState);
+    placement.SetDisableSaveSize(false);
+    placement.SetDisableSaveWindowState(false);
+    placement.SetSavedHandler(SaveHelpWindowState, &informationSettings);
+    const PersistWindowStateData& saved = placement.GetState();
+    bool defaultPosition = saved.x == CW_USEDEFAULT || saved.y == CW_USEDEFAULT;
+    if (defaultPosition && !PositionInformationWindowByWindowsDefault(window)
+            || !placement.Attach(window, "HelpForm")) {
+        return false;
+    }
+    UpdateInformationWindowsTopmost(owner);
+    return true;
+}
+
 /// Parses approved startup options, enforces single-instance startup and runs the controller.
 int WINAPI wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE previousInstance, _In_ PWSTR commandLine,
         _In_ int showCommand) {
@@ -3597,6 +3696,7 @@ int WINAPI wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE previousInstance
         exitCode = static_cast<int>(message.wParam);
     }
     settingsForm.Close();
+    edgeSettingsController.Stop();
     startMenuController.Stop();
     windowSwitcherController.Stop();
     explorerAppearanceController.Stop();

@@ -109,6 +109,24 @@ Döljer objekt i Utforskaren vars namn börjar med en punkt, till exempel .git. 
 
 Döljer titel och ikon i namnlisterna på Utforskarens mappfönster.
 
+## Microsoft Edge
+
+Båda alternativen är aktiverade som standard. Pilox upprätthåller de valda webbläsarinställningarna medan
+programmet körs.
+
+### Webbinnehåll utan rundade hörn och marginaler
+
+Tar bort rundade hörn och den inre ramen på webbsidor och justerar flikar och adressfältet. Grafikintensiva
+webbappar kan köras långsammare med det här alternativet.
+
+### Dölj distraktioner och använd en tom startsida
+
+Använder tomma startsidor och nya flikar. Döljer Copilot, Rewards, shoppingförslag och förhandsvisningar av
+flikar och förhindrar reklammeddelanden och automatisk import från andra webbläsare.
+
+Stäng alla Edge-fönster och öppna webbläsaren igen efter ändringar. Om du stänger av ett alternativ eller
+avslutar Pilox återställs de sparade webbläsarinställningarna.
+
 ## Allmänt
 
 ### Programspråk

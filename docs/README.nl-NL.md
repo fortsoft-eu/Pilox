@@ -112,6 +112,24 @@ instelling hebt gewijzigd. Schakel de weergave van verborgen items in om ze te z
 
 Verbergt de titel en het pictogram in de titelbalken van mapvensters van Verkenner.
 
+## Microsoft Edge
+
+Beide opties staan standaard aan. Pilox houdt de gekozen browserinstellingen actief zolang het programma
+draait.
+
+### Webinhoud zonder afgeronde hoeken en marges
+
+Verwijdert afgeronde hoeken en het binnenkader van webpagina’s en past tabbladen en de adresbalk aan. Grafisch
+veeleisende webapps kunnen met deze optie trager werken.
+
+### Afleidingen verbergen en een lege startpagina gebruiken
+
+Gebruikt lege startpagina’s en nieuwe tabbladen. Verbergt Copilot, Rewards, winkeltips en tabbladvoorbeelden
+en onderdrukt reclameberichten en automatische imports uit andere browsers.
+
+Sluit na wijzigingen alle Edge-vensters en open de browser opnieuw. Als u een optie uitschakelt of Pilox
+afsluit, worden de opgeslagen browserinstellingen hersteld.
+
 ## Algemeen
 
 ### Taal van toepassing

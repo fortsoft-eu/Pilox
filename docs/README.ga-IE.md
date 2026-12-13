@@ -114,6 +114,25 @@ Folaíonn sé míreanna sa Taiscéalaí a dtosaíonn a n-ainm le ponc, mar shamp
 
 Folaíonn sé an teideal agus an deilbhín i mbarraí teidil fhuinneoga fillteán an Taiscéalaí.
 
+## Microsoft Edge
+
+Tá an dá rogha ar siúl de réir réamhshocraithe. Coinníonn Pilox na socruithe roghnaithe brabhsálaí i bhfeidhm
+agus é ag rith.
+
+### Ábhar gréasáin gan coirnéil chruinne ná imeall
+
+Baineann sé cúinní cruinnithe agus an fráma istigh de leathanaigh ghréasáin agus athraíonn sé na cluaisíní
+agus an barra seoltaí. D’fhéadfadh aipeanna gréasáin le grafaicí troma a bheith níos moille.
+
+### Folaigh seachráin agus úsáid leathanach baile bán
+
+Úsáideann sé leathanaigh tosaigh agus cluaisíní nua bána. Folaíonn sé Copilot, Rewards, moltaí siopadóireachta
+agus réamhamhairc cluaisíní, agus cuireann sé cosc ar theachtaireachtaí fógraíochta agus ar iompórtáil
+uathoibríoch ó bhrabhsálaithe eile.
+
+Tar éis na roghanna seo a athrú, dún gach fuinneog Edge agus oscail an brabhsálaí arís. Má mhúchann tú rogha
+nó má scoireann tú de Pilox, athchóirítear na socruithe brabhsálaí sábháilte.
+
 ## Ginearálta
 
 ### Teanga an fheidhmchláir

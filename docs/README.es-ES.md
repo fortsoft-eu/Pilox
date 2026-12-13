@@ -112,6 +112,25 @@ después de cambiar este ajuste. Activa la opción de mostrar elementos ocultos 
 
 Oculta el título y el icono en las barras de título de las ventanas de carpetas del Explorador.
 
+## Microsoft Edge
+
+Ambas opciones están activadas de forma predeterminada. Pilox mantiene los ajustes elegidos del navegador
+mientras está en ejecución.
+
+### Contenido web sin esquinas redondeadas ni márgenes
+
+Elimina las esquinas redondeadas y el marco interior de las páginas web y ajusta las pestañas y la barra de
+direcciones. Las aplicaciones web con gráficos exigentes pueden funcionar más despacio.
+
+### Ocultar distracciones y usar una página de inicio vacía
+
+Usa páginas de inicio y pestañas nuevas vacías. Oculta Copilot, Rewards, las sugerencias de compra y las
+vistas previas de pestañas, y suprime los avisos promocionales y las importaciones automáticas desde otros
+navegadores.
+
+Tras cambiar estas opciones, cierre todas las ventanas de Edge y vuelva a abrir el navegador. Desactivar una
+opción o salir de Pilox restaura los ajustes guardados del navegador.
+
 ## General
 
 ### Idioma de la aplicación

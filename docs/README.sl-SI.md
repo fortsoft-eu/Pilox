@@ -109,6 +109,23 @@ mapo. Za ogled vklopite prikaz skritih elementov.
 
 Skrije naslov in ikono v naslovnih vrsticah oken map Raziskovalca.
 
+## Microsoft Edge
+
+Obe možnosti sta privzeto vključeni. Pilox med delovanjem ohranja izbrane nastavitve brskalnika.
+
+### Spletna vsebina brez zaobljenih vogalov in robov
+
+Odstrani zaobljene vogale in notranji okvir spletnih strani ter prilagodi zavihke in naslovno vrstico.
+Grafično zahtevne spletne aplikacije lahko s to možnostjo delujejo počasneje.
+
+### Skrij moteče funkcije in uporabi prazno domačo stran
+
+Uporablja prazne začetne strani in nove zavihke. Skrije Copilot, Rewards, nakupovalne predloge in predoglede
+zavihkov ter preprečuje promocijska sporočila in samodejni uvoz iz drugih brskalnikov.
+
+Po spremembi teh možnosti zaprite vsa okna Edge in ponovno odprite brskalnik. Izklop možnosti ali zaprtje
+Piloxa obnovi shranjene nastavitve brskalnika.
+
 ## Splošno
 
 ### Jezik programa

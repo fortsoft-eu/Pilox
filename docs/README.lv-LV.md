@@ -110,6 +110,23 @@ atsvaidziniet mapi. Lai šos vienumus redzētu, ieslēdziet paslēpto vienumu r�
 
 Paslēpj virsrakstu un ikonu Failu pārlūka mapju logu virsrakstjoslās.
 
+## Microsoft Edge
+
+Abas opcijas pēc noklusējuma ir ieslēgtas. Pilox darbības laikā uztur izvēlētos pārlūka iestatījumus.
+
+### Tīmekļa saturs bez noapaļotiem stūriem un apmalēm
+
+Noņem tīmekļa lapu noapaļotos stūrus un iekšējo rāmi un pielāgo cilnes un adreses joslu. Grafiski prasīgas
+tīmekļa lietotnes ar šo opciju var darboties lēnāk.
+
+### Paslēpt traucējošās iespējas un izmantot tukšu sākumlapu
+
+Izmanto tukšas sākumlapas un jaunas cilnes. Paslēpj Copilot, Rewards, iepirkšanās ieteikumus un ciļņu
+priekšskatījumus, kā arī novērš reklāmas paziņojumus un automātisku importēšanu no citiem pārlūkiem.
+
+Pēc šo opciju maiņas aizveriet visus Edge logus un atveriet pārlūku vēlreiz. Izslēdzot opciju vai aizverot
+Pilox, tiek atjaunoti saglabātie pārlūka iestatījumi.
+
 ## Vispārīgi
 
 ### Programmas valoda

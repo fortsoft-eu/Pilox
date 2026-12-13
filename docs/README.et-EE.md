@@ -108,6 +108,24 @@ kausta. Nende üksuste nägemiseks lülitage sisse peidetud üksuste kuvamine.
 
 Peidab tiitli ja ikooni File Exploreri kaustaakende tiitliribadel.
 
+## Microsoft Edge
+
+Mõlemad valikud on vaikimisi sisse lülitatud. Pilox hoiab valitud brauseriseaded kehtivana kogu töötamise
+ajal.
+
+### Veebisisu ilma ümarate nurkade ja veeristeta
+
+Eemaldab veebilehtede ümarad nurgad ja sisemise raami ning muudab vahelehtede ja aadressiriba välimust.
+Graafikamahukad veebirakendused võivad selle valikuga aeglasemalt töötada.
+
+### Peida segavad funktsioonid ja kasuta tühja avalehte
+
+Kasutab tühje avalehti ja uusi vahelehti. Peidab Copiloti, Rewardsi, ostusoovitused ja vahelehtede eelvaated
+ning tõkestab reklaamteated ja automaatse importimise teistest brauseritest.
+
+Pärast nende valikute muutmist sulgege kõik Edge’i aknad ja avage brauser uuesti. Valiku väljalülitamine või
+Piloxi sulgemine taastab salvestatud brauseriseaded.
+
 ## Üldine
 
 ### Rakenduse keel

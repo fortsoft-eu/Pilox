@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.2.0
+ * Last modified for version 1.4.0.0
  */
 
 #define NOMINMAX
@@ -704,9 +704,10 @@ bool FindForm::Initialize() {
     ApplyOptions(Options());
     SetFonts(true);
     RefreshLanguage();
+    HWND sourceWindow = GetParent(target);
     RECT bounds = RECT{};
     RECT ownerBounds = RECT{};
-    if (GetWindowRect(ownerWindow, &ownerBounds) && GetWindowRect(window, &bounds)) {
+    if (GetWindowRect(sourceWindow, &ownerBounds) && GetWindowRect(window, &bounds)) {
         int x = ownerBounds.left + (ownerBounds.right - ownerBounds.left - bounds.right + bounds.left) / 2;
         int y = ownerBounds.top + (ownerBounds.bottom - ownerBounds.top - bounds.bottom + bounds.top) / 2;
         SetWindowPos(window, nullptr, x, y, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
@@ -759,12 +760,16 @@ void FindForm::ReplaceTarget(HWND original, HWND replacement) {
 }
 
 /// Opens or activates the modeless search form only when its selected edit contains text.
-void FindForm::Show(HWND owner) {
+void FindForm::Show(HWND owner, const wchar_t* registryPath) {
     if (!CanSearch()) {
         return;
     }
     ownerWindow = owner;
     if (!window) {
+        if (registryPath != nullptr && !placement.SetRegistryPath(registryPath)) {
+            MessageBoxW(owner, T(TXT_FIND_FAILED), PRODUCT_NAME, MB_OK | MB_ICONERROR);
+            return;
+        }
         HINSTANCE instance = GetModuleHandleW(nullptr);
         DLGTEMPLATE* definition = LoadSystemDialogTemplate(instance, IDD_FIND, nullptr);
         if (!definition) {

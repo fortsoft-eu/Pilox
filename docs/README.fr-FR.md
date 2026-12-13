@@ -111,6 +111,25 @@ après avoir changé ce réglage. Affichez les éléments masqués pour les retr
 
 Masque le titre et l’icône dans les barres de titre des fenêtres de dossiers de l’Explorateur.
 
+## Microsoft Edge
+
+Les deux options sont activées par défaut. Pilox maintient les réglages choisis du navigateur pendant son
+fonctionnement.
+
+### Contenu web sans coins arrondis ni marges
+
+Supprime les coins arrondis et le cadre intérieur des pages web et ajuste les onglets et la barre d’adresse.
+Les applications web graphiques exigeantes peuvent être plus lentes avec cette option.
+
+### Masquer les distractions et utiliser une page d’accueil vide
+
+Utilise des pages de démarrage et de nouveaux onglets vides. Masque Copilot, Rewards, les conseils d’achat et
+les aperçus d’onglets, et bloque les offres promotionnelles et les imports automatiques depuis d’autres
+navigateurs.
+
+Après une modification, fermez toutes les fenêtres Edge et relancez le navigateur. Désactiver une option ou
+quitter Pilox rétablit les réglages enregistrés du navigateur.
+
 ## Général
 
 ### Langue de l’application

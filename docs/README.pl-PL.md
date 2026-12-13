@@ -110,6 +110,23 @@ ustawienia odśwież folder. Aby zobaczyć te elementy, włącz wyświetlanie el
 
 Ukrywa tytuł i ikonę na paskach tytułu okien folderów Eksploratora.
 
+## Microsoft Edge
+
+Obie opcje są domyślnie włączone. Pilox utrzymuje wybrane ustawienia przeglądarki podczas działania.
+
+### Treść stron bez zaokrąglonych rogów i marginesów
+
+Usuwa zaokrąglone narożniki i wewnętrzną ramkę stron oraz zmienia wygląd kart i paska adresu. Wymagające
+graficznie aplikacje internetowe mogą działać wolniej przy tej opcji.
+
+### Ukryj rozpraszające funkcje i ustaw pustą stronę główną
+
+Ustawia puste strony startowe i nowe karty. Ukrywa Copilot, Rewards, sugestie zakupowe i podglądy kart oraz
+wyłącza komunikaty promocyjne i automatyczny import z innych przeglądarek.
+
+Po zmianie tych opcji zamknij wszystkie okna Edge i uruchom przeglądarkę ponownie. Wyłączenie opcji lub
+zamknięcie Pilox przywraca zapisane ustawienia przeglądarki.
+
 ## Ogólne
 
 ### Język aplikacji

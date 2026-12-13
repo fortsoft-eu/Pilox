@@ -109,6 +109,23 @@ podešavanja. Uključite prikaz skrivenih stavki da biste ih vidjeli.
 
 Skriva naslov i ikonu u naslovnim trakama prozora fascikli Explorera.
 
+## Microsoft Edge
+
+Obje opcije su podrazumijevano uključene. Pilox održava izabrana podešavanja pregledača dok radi.
+
+### Web sadržaj bez zaobljenih uglova i margina
+
+Uklanja zaobljene uglove i unutrašnji okvir veb-stranica i prilagođava kartice i adresnu traku. Grafički
+zahtjevne veb-aplikacije mogu raditi sporije uz ovu opciju.
+
+### Sakrij ometajuće funkcije i koristi praznu početnu stranicu
+
+Koristi prazne početne stranice i nove kartice. Skriva Copilot, Rewards, prijedloge za kupovinu i preglede
+kartica te potiskuje promotivne poruke i automatski uvoz iz drugih pregledača.
+
+Nakon promjene ovih opcija zatvorite sve prozore Edgea i ponovo otvorite pregledač. Isključivanje opcije ili
+zatvaranje Piloxa vraća sačuvana podešavanja pregledača.
+
 ## Opšte
 
 ### Jezik programa

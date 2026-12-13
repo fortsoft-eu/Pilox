@@ -111,6 +111,23 @@ this setting. Turn on Show hidden items to see them.
 
 Hides the title and icon in the title bars of Explorer folder windows.
 
+## Microsoft Edge
+
+Both options are on by default. Pilox keeps the selected browser settings applied while it runs.
+
+### Remove rounded corners and margins from web content
+
+Removes rounded webpage corners and the inner frame, and adjusts tabs and the address bar. Graphics-intensive
+web apps may run more slowly with this option.
+
+### Hide distractions and use a blank home page
+
+Uses blank startup pages and new tabs. Hides Copilot, Rewards, shopping suggestions and tab previews, and
+suppresses promotional prompts and automatic imports from other browsers.
+
+After changing these options, close all Edge windows and reopen the browser. Disabling an option or exiting
+Pilox restores the saved browser settings.
+
 ## General
 
 ### Application language

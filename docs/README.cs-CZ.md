@@ -107,6 +107,23 @@ složky. Položky uvidíte, když zapnete zobrazení skrytých položek.
 
 Skryje titulek a ikonu v záhlaví oken složek Průzkumníka.
 
+## Microsoft Edge
+
+Obě volby jsou ve výchozím stavu zapnuté. Pilox za běhu udržuje vybrané nastavení prohlížeče.
+
+### Obsah webových stránek bez zaoblení a okrajů
+
+Odstraní zaoblení webových stránek a vnitřní rámeček a upraví vzhled karet a adresního řádku. Graficky náročné
+webové aplikace mohou být při této volbě pomalejší.
+
+### Skrýt rušivé funkce a vyprázdnit úvodní stránku
+
+Nastaví prázdnou úvodní stránku i nové karty. Skrývá Copilot, Rewards, nákupní doporučení a náhledy karet a
+potlačuje propagační nabídky a automatické importy z jiných prohlížečů.
+
+Po změně těchto voleb zavřete všechna okna Edge a prohlížeč znovu spusťte. Vypnutí volby nebo ukončení Piloxu
+obnoví uložené nastavení prohlížeče.
+
 ## Obecné
 
 ### Jazyk aplikace

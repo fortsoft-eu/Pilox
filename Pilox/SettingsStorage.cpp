@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.2.0
+ * Last modified for version 1.4.0.0
  */
 
 #include "SettingsStorage.h"
@@ -54,6 +54,8 @@ constexpr DWORD StandardHeaderFlag = 0x80000;
 constexpr DWORD ClassicHeaderFlag = 0x100000;
 constexpr DWORD UnthemedHeaderFlag = 0x200000;
 constexpr DWORD DisableUnsavedWarningFlag = 0x400000;
+constexpr DWORD RoundedEdgeContentFlag = 0x1000000;
+constexpr DWORD EdgeDistractionsFlag = 0x2000000;
 constexpr DWORD SharpCornersFlag = 0x01;
 constexpr DWORD BasicFramesFlag = 0x02;
 constexpr DWORD ClassicFlag = 0x04;
@@ -1074,6 +1076,8 @@ HRESULT LoadAppearanceSettings(const wchar_t* path, AppearanceSettings& settings
     settings.animateTrayChevron = (flags & DisableTrayChevronAnimationFlag) == 0;
     settings.classicMicrophone = (flags & ModernMicrophoneFlag) == 0;
     settings.warnOnUnsavedChanges = (flags & DisableUnsavedWarningFlag) == 0;
+    settings.squareEdgeContent = (flags & RoundedEdgeContentFlag) == 0;
+    settings.simplifyEdge = (flags & EdgeDistractionsFlag) == 0;
     return S_OK;
 }
 
@@ -1140,6 +1144,12 @@ HRESULT SaveAppearanceSettings(const wchar_t* path, const AppearanceSettings& se
     }
     if (!settings.classicMicrophone) {
         flags |= ModernMicrophoneFlag;
+    }
+    if (!settings.squareEdgeContent) {
+        flags |= RoundedEdgeContentFlag;
+    }
+    if (!settings.simplifyEdge) {
+        flags |= EdgeDistractionsFlag;
     }
     if (!settings.warnOnUnsavedChanges) {
         flags |= DisableUnsavedWarningFlag;

@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.3.0.0
+ * Last modified for version 1.4.0.0
  */
 
 #pragma once
@@ -202,3 +202,22 @@ HRESULT ExtractPayloadResource(int identifier, const std::wstring& path);
 HRESULT ExtractVisualStylesHook(int identifier, const std::wstring& directory, const wchar_t* name,
     std::wstring& path, HANDLE& imageFile);
 HRESULT PreparePayloadDirectory(std::wstring& directory);
+
+/// Loads the Help template with the application's effective initial dialog font.
+DLGTEMPLATE* LoadHelpFormTemplate(HINSTANCE instance, HWND owner);
+
+/// Applies application-specific Help icons and native themes.
+void ApplyHelpFormStyle(HWND window);
+
+/// Updates the Help captions and text from the owning application's current preferences.
+void RefreshHelpForm(HWND window, HWND owner);
+
+/// Attaches the application's Help text behavior and persisted placement.
+bool InitializeHelpForm(HWND window, HWND owner, PersistWindowState& placement);
+
+/// Handles application-specific Help messages without changing the shared form's lifetime.
+INT_PTR HandleHelpFormMessage(HWND window, HWND owner, PersistWindowState& placement, UINT message,
+    WPARAM wParam, LPARAM lParam);
+
+/// Synchronizes application commands after Help is shown or closed.
+void HelpFormVisibilityChanged(HWND window, HWND owner);

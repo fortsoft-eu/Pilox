@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.2.0
+ * Last modified for version 1.4.0.0
  */
 
 #pragma once
@@ -62,6 +62,8 @@ struct AppearanceSettings {
     bool classicMicrophone = true;
     WindowHeaderStyle headerStyle = WindowHeaderStyle::System;
     bool warnOnUnsavedChanges = true;
+    bool squareEdgeContent = true;
+    bool simplifyEdge = true;
 };
 
 /// Selects the full-window appearance mode used by the visual-style hooks.

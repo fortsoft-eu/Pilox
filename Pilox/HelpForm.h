@@ -21,62 +21,63 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.0.0
  */
 
 #pragma once
 
-#include "Localization.h"
+#include <windows.h>
 #include "PersistWindowState.h"
-#include <string>
 
-struct AppSettings;
-
-/// Manages the resizable Help dialog, its controls and fonts, and its saved placement.
+/// Hosts modeless Help with native controls and saved placement.
 class HelpForm {
 
-public:
-    /// Returns this form's native window, or null while it is closed.
-    HWND GetWindow() const;
+private:
+    /// Native dialog, its owner, current system font and initialization state.
+    HWND window;
+    HWND ownerWindow;
+    HFONT uiFont;
+    bool ownsUiFont;
+    bool initialized;
 
-    /// Creates or activates the shared Help form, optionally using the native modal dialog loop.
-    void Show(HWND owner, HINSTANCE module, AppSettings& preferences, PersistWindowState& state,
-        AppLanguage selectedLanguage, bool applicationMode, bool modalDialog = false);
+    /// Help-window placement and cross-process instance handling.
+    PersistWindowState savedPlacement;
+    PersistWindowState* placement;
 
-    /// Updates this form's localized captions and content without changing the other form.
-    void Refresh(AppLanguage selectedLanguage, bool applicationMode);
-
-    /// Applies the effective application font and theme to the Help controls.
+    /// Refreshes caption icons and applies the current system message font to the text and Close button.
     bool ApplyStyle(bool updateFont = true);
 
-    /// Destroys this form and releases its controls and owned fonts.
-    void Close() const;
-
-private:
-    HWND window = nullptr;
-    HWND ownerWindow = nullptr;
-    HFONT uiFont = nullptr;
-    HINSTANCE instance = nullptr;
-    AppSettings* settings = nullptr;
-    PersistWindowState* placement = nullptr;
-    AppLanguage language = LANG_EN_US;
-    bool appMode = false;
-    bool ownsFont = false;
-    bool initialized = false;
-    bool modal = false;
-
-    /// Initializes native controls and placement for either creation mode.
-    bool Initialize();
-
-    /// Anchors the Help edit and Close button to the current client area.
+    /// Fits the Help edit, Close button and size grip to the current client area.
     void Layout() const;
 
-    /// Handles this form's native commands, layout, theme, DPI changes and resource cleanup.
-    INT_PTR HandleMessage(UINT message, WPARAM wParam, LPARAM lParam);
+    /// Applies the suggested DPI-change bounds, rebuilds fonts and updates the dialog layout.
+    INT_PTR HandleDpiChange(LPARAM lParam);
 
-    /// Saves captured placement without committing pending animation preferences.
-    static void StateSaved(PersistWindowState* sender, const PersistWindowStateEventArgs&, void* context);
+    /// Loads Help text, installs native edit behavior and attaches persisted placement.
+    bool Initialize();
 
-    /// Associates the native dialog with its form object and dispatches only this form's messages.
-    static INT_PTR CALLBACK DialogProc(HWND dialog, UINT message, WPARAM wParam, LPARAM lParam);
+    /// Handles native dialog commands, sizing, theme changes and closing.
+    static INT_PTR CALLBACK DialogProc(HWND window, UINT message, WPARAM wParam, LPARAM lParam);
+
+public:
+    /// Initializes an unopened modeless Help form and its font state.
+    HelpForm();
+
+    /// Closes Help and releases its owned font.
+    ~HelpForm();
+
+    /// Shows or activates modeless Help, optionally using an application-maintained placement tracker.
+    void Show(HWND owner, PersistWindowState* state = nullptr);
+
+    /// Closes the active modeless dialog.
+    void Close() const;
+
+    /// Refreshes the localized title, Close button and Help contents.
+    void RefreshLanguage() const;
+
+    /// Routes modeless keyboard input through the native dialog manager.
+    bool Translate(MSG* message) const;
+
+    /// Returns the dialog handle, or null when it is closed.
+    HWND GetWindow() const;
 };

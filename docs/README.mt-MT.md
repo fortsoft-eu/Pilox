@@ -112,6 +112,24 @@ l-issettjar. Biex tarahom, ixgħel l-għażla li turi l-oġġetti moħbija.
 
 Jaħbi t-titlu u l-ikona fl-istrixxi tat-titlu tat-twieqi tal-folders tal-Explorer.
 
+## Microsoft Edge
+
+Iż-żewġ għażliet huma mixgħula b’mod awtomatiku. Pilox iżomm is-settings magħżula tal-browser fis-seħħ waqt li
+jkun qed jaħdem.
+
+### Kontenut tal-web mingħajr kantunieri tondi u marġini
+
+Ineħħi l-kantunieri ttondjati u l-qafas ta’ ġewwa tal-paġni web u jaġġusta t-tabs u l-istrixxa tal-indirizzi.
+Apps tal-web bi grafika intensiva jistgħu jaħdmu aktar bil-mod b’din l-għażla.
+
+### Aħbi d-distrazzjonijiet u uża paġna ewlenija vojta
+
+Juża paġni tal-bidu u tabs ġodda vojta. Jaħbi Copilot, Rewards, suġġerimenti tax-xiri u previżjonijiet tat-
+tabs, u jwaqqaf messaġġi promozzjonali u importazzjonijiet awtomatiċi minn browsers oħra.
+
+Wara li tibdel dawn l-għażliet, agħlaq it-twieqi kollha ta’ Edge u erġa’ iftaħ il-browser. It-tifi ta’ għażla
+jew l-għeluq ta’ Pilox jirrestawra s-settings salvati tal-browser.
+
 ## Ġenerali
 
 ### Lingwa tal-applikazzjoni

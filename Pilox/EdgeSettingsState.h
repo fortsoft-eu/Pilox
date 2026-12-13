@@ -1,0 +1,58 @@
+﻿/**
+ * This is open-source software licensed under the terms of the MIT License.
+ *
+ * Copyright (c) 2026 Petr Červinka - FortSoft <cervinka@fortsoft.eu>
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ **
+ * Last modified for version 1.4.0.0
+ */
+
+#pragma once
+
+#include <windows.h>
+#include <string>
+#include <vector>
+
+/// Keeps original and applied registry data for conditional restoration.
+struct EdgeRegistryValue {
+    HKEY root = nullptr;
+    std::wstring path;
+    std::wstring name;
+    bool present = false;
+    DWORD type = REG_NONE;
+    DWORD appliedType = REG_NONE;
+    std::vector<BYTE> data;
+    std::vector<BYTE> appliedData;
+};
+
+/// Keeps original and applied shortcut arguments for conditional restoration.
+struct EdgeShortcutState {
+    std::wstring path;
+    std::wstring arguments;
+    std::wstring appliedArguments;
+};
+
+/// Reads the complete, validated recovery record without applying its contents.
+HRESULT ReadEdgeSettingsState(const std::wstring& path, std::vector<EdgeRegistryValue>& values,
+    std::vector<EdgeShortcutState>& shortcuts);
+
+/// Atomically saves original and applied values for recovery after an interrupted session.
+HRESULT WriteEdgeSettingsState(const std::wstring& path, const std::vector<EdgeRegistryValue>& values,
+    const std::vector<EdgeShortcutState>& shortcuts);

@@ -109,6 +109,24 @@ Slå visning af skjulte elementer til for at se dem.
 
 Skjuler titel og ikon i titellinjerne på Stifinders mappevinduer.
 
+## Microsoft Edge
+
+Begge indstillinger er slået til som standard. Pilox fastholder de valgte browserindstillinger, mens
+programmet kører.
+
+### Webindhold uden afrundede hjørner og margener
+
+Fjerner afrundede hjørner og den indvendige ramme på websider og tilpasser faner og adresselinjen. Grafiktunge
+webapps kan køre langsommere med denne indstilling.
+
+### Skjul distraktioner, og brug en tom startside
+
+Bruger tomme startsider og nye faner. Skjuler Copilot, Rewards, indkøbsforslag og forhåndsvisning af faner og
+undertrykker reklamebeskeder og automatisk import fra andre browsere.
+
+Luk alle Edge-vinduer, og åbn browseren igen efter ændringer. Hvis du slår en indstilling fra eller afslutter
+Pilox, gendannes de gemte browserindstillinger.
+
 ## Generelt
 
 ### Programsprog

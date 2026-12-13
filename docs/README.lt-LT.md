@@ -111,6 +111,24 @@ atnaujinkite aplanko rodinį. Norėdami matyti šiuos elementus, įjunkite pasl�
 
 Paslepia pavadinimą ir piktogramą Failų naršyklės aplankų langų pavadinimų juostose.
 
+## Microsoft Edge
+
+Abi parinktys įjungtos pagal numatytuosius nustatymus. Kol Pilox veikia, jis palaiko pasirinktus naršyklės
+nustatymus.
+
+### Žiniatinklio turinys be užapvalintų kampų ir paraščių
+
+Pašalina užapvalintus tinklalapių kampus ir vidinį rėmelį, pakeičia kortelių ir adreso juostos išvaizdą. Daug
+grafikos naudojančios žiniatinklio programos su šia parinktimi gali veikti lėčiau.
+
+### Slėpti dėmesį blaškančias funkcijas ir naudoti tuščią pradžios puslapį
+
+Naudoja tuščius pradžios puslapius ir naujas korteles. Paslepia Copilot, Rewards, apsipirkimo pasiūlymus ir
+kortelių peržiūras, slopina reklaminius pranešimus ir automatinį importavimą iš kitų naršyklių.
+
+Pakeitę šias parinktis, uždarykite visus Edge langus ir vėl atidarykite naršyklę. Išjungus parinktį arba
+uždarius Pilox, atkuriami išsaugoti naršyklės nustatymai.
+
 ## Bendrosios
 
 ### Programos kalba

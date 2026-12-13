@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.0.0
  */
 
 #pragma once
@@ -180,7 +180,7 @@ public:
     void ReplaceTarget(HWND original, HWND replacement);
 
     /// Opens or activates the modeless search form only when its selected edit contains text.
-    void Show(HWND owner);
+    void Show(HWND owner, const wchar_t* registryPath = nullptr);
 
     /// Closes the form while retaining expressions and options only in this running instance.
     void Close() const;

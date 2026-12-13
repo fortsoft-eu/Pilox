@@ -110,6 +110,24 @@ muuttamisen jälkeen. Ota piilotetut kohteet näkyviin, jos haluat nähdä ne.
 
 Piilottaa otsikon ja kuvakkeen Resurssienhallinnan kansioikkunoiden otsikkopalkeista.
 
+## Microsoft Edge
+
+Molemmat valinnat ovat oletusarvoisesti käytössä. Pilox ylläpitää valittuja selainasetuksia ollessaan
+käynnissä.
+
+### Verkkosisältö ilman pyöristettyjä kulmia ja marginaaleja
+
+Poistaa verkkosivujen pyöristetyt kulmat ja sisäkehyksen sekä muuttaa välilehtien ja osoiterivin ulkoasua.
+Grafiikaltaan vaativat verkkosovellukset voivat toimia hitaammin tämän valinnan kanssa.
+
+### Piilota häiriötekijät ja käytä tyhjää aloitussivua
+
+Käyttää tyhjiä aloitussivuja ja uusia välilehtiä. Piilottaa Copilotin, Rewardsin, ostosehdotukset ja
+välilehtien esikatselut sekä estää mainoskehotteita ja automaattisen tuonnin muista selaimista.
+
+Sulje muutosten jälkeen kaikki Edge-ikkunat ja avaa selain uudelleen. Valinnan poistaminen käytöstä tai
+Piloxin sulkeminen palauttaa tallennetut selainasetukset.
+
 ## Yleiset
 
 ### Sovelluksen kieli

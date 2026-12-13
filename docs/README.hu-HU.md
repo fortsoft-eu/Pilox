@@ -111,6 +111,24 @@ mappát. Az elemek megtekintéséhez kapcsolja be a rejtett elemek megjeleníté
 
 Elrejti a címet és az ikont a Fájlkezelő mappaablakainak címsorában.
 
+## Microsoft Edge
+
+Mindkét beállítás alapértelmezés szerint be van kapcsolva. A Pilox futás közben fenntartja a böngésző
+kiválasztott beállításait.
+
+### Webtartalom lekerekített sarkok és margók nélkül
+
+Eltávolítja a weboldalak lekerekített sarkait és belső keretét, és módosítja a lapok és a címsor megjelenését.
+A nagy grafikai igényű webalkalmazások ezzel a beállítással lassabbak lehetnek.
+
+### Zavaró funkciók elrejtése és üres kezdőlap használata
+
+Üres kezdőoldalakat és új lapokat használ. Elrejti a Copilotot, a Rewardsot, a vásárlási javaslatokat és a
+lapok előnézetét, valamint letiltja a reklámüzeneteket és az automatikus importálást más böngészőkből.
+
+A beállítások módosítása után zárja be az Edge összes ablakát, majd nyissa meg újra a böngészőt. Egy beállítás
+kikapcsolása vagy a Pilox bezárása visszaállítja a mentett böngészőbeállításokat.
+
 ## Általános
 
 ### Alkalmazás nyelve

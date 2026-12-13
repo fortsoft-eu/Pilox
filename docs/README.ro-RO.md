@@ -110,6 +110,23 @@ ce schimbați această setare. Activați afișarea elementelor ascunse pentru a 
 
 Ascunde titlul și pictograma din barele de titlu ale ferestrelor de foldere din Explorer.
 
+## Microsoft Edge
+
+Ambele opțiuni sunt activate implicit. Pilox menține setările alese ale browserului cât timp rulează.
+
+### Conținut web fără colțuri rotunjite și margini
+
+Elimină colțurile rotunjite și cadrul interior al paginilor web și ajustează filele și bara de adrese.
+Aplicațiile web cu grafică solicitantă pot funcționa mai lent cu această opțiune.
+
+### Ascunde distragerile și folosește o pagină de pornire goală
+
+Folosește pagini de pornire și file noi goale. Ascunde Copilot, Rewards, sugestiile de cumpărături și
+previzualizările filelor și suprimă mesajele promoționale și importurile automate din alte browsere.
+
+După modificarea acestor opțiuni, închideți toate ferestrele Edge și redeschideți browserul. Dezactivarea unei
+opțiuni sau închiderea Pilox restabilește setările salvate ale browserului.
+
 ## General
 
 ### Limba aplicației

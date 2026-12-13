@@ -110,6 +110,24 @@ Ordner nach einer Änderung. Blenden Sie ausgeblendete Elemente ein, um sie zu s
 
 Blendet Titel und Symbol in den Titelleisten der Explorer-Ordnerfenster aus.
 
+## Microsoft Edge
+
+Beide Optionen sind standardmäßig aktiviert. Pilox hält die gewählten Browsereinstellungen während seiner
+Ausführung aufrecht.
+
+### Webinhalte ohne abgerundete Ecken und Ränder
+
+Entfernt abgerundete Ecken und den inneren Rahmen von Webseiten und passt Tabs und Adressleiste an.
+Grafikintensive Webanwendungen können mit dieser Option langsamer laufen.
+
+### Ablenkungen ausblenden und leere Startseite verwenden
+
+Verwendet leere Startseiten und neue Tabs. Blendet Copilot, Rewards, Einkaufsempfehlungen und Tabvorschauen
+aus und unterdrückt Werbehinweise und automatische Importe aus anderen Browsern.
+
+Schließen Sie nach Änderungen alle Edge-Fenster und starten Sie den Browser erneut. Das Deaktivieren einer
+Option oder Beenden von Pilox stellt die gespeicherten Browsereinstellungen wieder her.
+
 ## Allgemein
 
 ### Anwendungssprache

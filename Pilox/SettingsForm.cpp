@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.2.0
+ * Last modified for version 1.4.0.0
  */
 
 #include "SettingsForm.h"
@@ -47,6 +47,7 @@ static constexpr int SettingsPages[] = {
     IDD_SETTINGS_TASKBAR,
     IDD_SETTINGS_START,
     IDD_SETTINGS_EXPLORER,
+    IDD_SETTINGS_EDGE,
     IDD_SETTINGS_GENERAL
 };
 
@@ -55,6 +56,7 @@ static constexpr TextId SettingsPageTitles[] = {
     TXT_TASKBAR_TAB,
     TXT_START_TAB,
     TXT_EXPLORER_TAB,
+    TXT_EDGE_TAB,
     TXT_GENERAL_TAB
 };
 
@@ -416,12 +418,14 @@ static void LayoutSettingsControlRows(HWND window, bool allOptions) {
         ID_SETTINGS_START_ICON
     };
     const int explorerRows[]{ ID_SETTINGS_EXPLORER, ID_SETTINGS_DOTFILES, ID_SETTINGS_EXPLORER_TITLE };
+    const int edgeRows[]{ ID_SETTINGS_EDGE_SQUARE, ID_SETTINGS_EDGE_SIMPLIFY };
     HWND windowsPage = GetDlgItem(window, IDD_SETTINGS_WINDOWS);
     AlignSettingsControlRows(windowsPage, windowRows, ARRAYSIZE(windowRows));
     AlignSettingsControlRows(GetDlgItem(window, IDD_SETTINGS_TASKBAR), taskbarRows, ARRAYSIZE(taskbarRows));
     AlignSettingsControlRows(GetDlgItem(window, IDD_SETTINGS_START), startRows, ARRAYSIZE(startRows));
     AlignSettingsControlRows(GetDlgItem(window, IDD_SETTINGS_EXPLORER), explorerRows,
         ARRAYSIZE(explorerRows));
+    AlignSettingsControlRows(GetDlgItem(window, IDD_SETTINGS_EDGE), edgeRows, ARRAYSIZE(edgeRows));
     AlignSettingsControlRows(GetDlgItem(window, IDD_SETTINGS_GENERAL), generalRows, ARRAYSIZE(generalRows));
     HWND group = GetSettingsControl(window, ID_SETTINGS_STYLE_GROUP);
     HWND first = GetSettingsControl(window, ID_SETTINGS_CLASSIC);
@@ -492,8 +496,21 @@ void SettingsForm::LoadStoredWindow() {
         DWORD size = sizeof(selected);
         LSTATUS result = ReadSettingsValue(HKEY_CURRENT_USER, registryPath, L"SettingsFormTab",
             RRF_RT_REG_DWORD, nullptr, &selected, &size);
-        if (result == ERROR_SUCCESS && size == sizeof(selected) && selected < ARRAYSIZE(SettingsPages)) {
-            selectedPage = static_cast<int>(selected);
+        if (result == ERROR_SUCCESS && size == sizeof(selected)) {
+            DWORD identifier = selected;
+            if (selected <= 4) {
+                if (selected == 4) {
+                    identifier = IDD_SETTINGS_GENERAL;
+                } else {
+                    identifier = SettingsPages[selected];
+                }
+            }
+            for (int index = 0; index < static_cast<int>(ARRAYSIZE(SettingsPages)); ++index) {
+                if (identifier == static_cast<DWORD>(SettingsPages[index])) {
+                    selectedPage = index;
+                    break;
+                }
+            }
         } else if (result != ERROR_SUCCESS
                 && result != ERROR_FILE_NOT_FOUND
                 && result != ERROR_PATH_NOT_FOUND) {
@@ -683,6 +700,8 @@ void SettingsForm::UpdateCaptions() {
     SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_SWITCHER), T(TXT_CLASSIC_SWITCHER));
     SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_EXPLORER), T(TXT_CLASSIC_EXPLORER));
     SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_EXPLORER_TITLE), T(TXT_HIDE_EXPLORER_TITLE_ICON));
+    SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_EDGE_SQUARE), T(TXT_EDGE_SQUARE));
+    SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_EDGE_SIMPLIFY), T(TXT_EDGE_SIMPLIFY));
     SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_STYLE_GROUP), T(TXT_VISUAL_STYLES_GROUP));
     SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_LANGUAGE_LABEL), T(TXT_LANGUAGE));
     SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_AUTOSTART), T(TXT_START_WITH_WINDOWS));
@@ -801,6 +820,10 @@ void SettingsForm::LoadControls() {
         settings.classicExplorer ? BST_CHECKED : BST_UNCHECKED, 0);
     SendMessageW(GetSettingsControl(window, ID_SETTINGS_EXPLORER_TITLE), BM_SETCHECK,
         settings.hideExplorerTitleIcon ? BST_CHECKED : BST_UNCHECKED, 0);
+    SendMessageW(GetSettingsControl(window, ID_SETTINGS_EDGE_SQUARE), BM_SETCHECK,
+        settings.squareEdgeContent ? BST_CHECKED : BST_UNCHECKED, 0);
+    SendMessageW(GetSettingsControl(window, ID_SETTINGS_EDGE_SIMPLIFY), BM_SETCHECK,
+        settings.simplifyEdge ? BST_CHECKED : BST_UNCHECKED, 0);
     int selected = ID_SETTINGS_CLASSIC;
     if (settings.classic && !settings.windows2000) {
         selected = ID_SETTINGS_UNTHEMED;
@@ -851,6 +874,8 @@ void SettingsForm::LoadControls() {
 AppearanceSettings SettingsForm::ReadControls() const {
     AppearanceSettings settings = callbacks.read();
     settings.warnOnUnsavedChanges = IsSettingsChecked(window, ID_SETTINGS_WARN_UNSAVED);
+    settings.squareEdgeContent = IsSettingsChecked(window, ID_SETTINGS_EDGE_SQUARE);
+    settings.simplifyEdge = IsSettingsChecked(window, ID_SETTINGS_EDGE_SIMPLIFY);
     if (windows11) {
         settings.sharpCorners = IsSettingsChecked(window, ID_SETTINGS_SHARP);
         settings.compactTaskbar = IsSettingsChecked(window, ID_SETTINGS_TASKBAR);
@@ -982,7 +1007,7 @@ HRESULT SettingsForm::Apply() {
         return result;
     }
     if (*registryPath) {
-        DWORD selectedTab = static_cast<DWORD>(selectedPage);
+        DWORD selectedTab = static_cast<DWORD>(SettingsPages[selectedPage]);
         result = HRESULT_FROM_WIN32(WriteSettingsValue(registryPath, L"SettingsFormTab", REG_DWORD,
             &selectedTab, sizeof(selectedTab)));
         if (FAILED(result)) {
@@ -1144,14 +1169,6 @@ void SettingsForm::LayoutPages() {
     SendMessageW(tabs, TCM_ADJUSTRECT, TRUE, reinterpret_cast<LPARAM>(&bounds));
     LONG tabWidth = bounds.right - bounds.left;
     LONG tabHeight = bounds.bottom - bounds.top;
-    LONG headerWidth = 0;
-    for (int index = 0; index < static_cast<int>(ARRAYSIZE(SettingsPages)); ++index) {
-        RECT header = {};
-        if (TabCtrl_GetItemRect(tabs, index, &header)) {
-            headerWidth += header.right - header.left;
-        }
-    }
-    tabWidth = std::max(tabWidth, headerWidth - 2 * bounds.left);
     SIZE button = SettingsButtonSize(window);
     RECT outer = {};
     RECT client = {};
@@ -1277,7 +1294,7 @@ void SettingsForm::OnDestroy() {
         if (FAILED(position)) {
             OutputDebugStringW(L"Pilox: Could not save the Settings window position.\r\n");
         }
-        DWORD selected = static_cast<DWORD>(selectedPage);
+        DWORD selected = static_cast<DWORD>(SettingsPages[selectedPage]);
         LSTATUS result = WriteSettingsValue(registryPath, L"SettingsFormTab", REG_DWORD, &selected,
             sizeof(selected));
         if (result != ERROR_SUCCESS) {

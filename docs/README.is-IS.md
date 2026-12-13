@@ -107,6 +107,23 @@ breytingu. Kveiktu á birtingu falinna atriða til að sjá þau.
 
 Felur titil og tákn á titilstikum möppuglugga Skráarkönnuðar.
 
+## Microsoft Edge
+
+Báðir valkostir eru sjálfgefið virkir. Pilox viðheldur völdum stillingum vafrans meðan það er í gangi.
+
+### Vefefni án ávalra horna og spássía
+
+Fjarlægir ávöl horn og innri ramma vefsíðna og breytir útliti flipa og veffangastikunnar. Vefforrit með
+krefjandi grafík geta orðið hægari með þessum valkosti.
+
+### Fela truflandi eiginleika og nota tóma upphafssíðu
+
+Notar auðar upphafssíður og nýja flipa. Felur Copilot, Rewards, verslunartillögur og forskoðun flipa og kemur
+í veg fyrir auglýsingaboð og sjálfvirkan innflutning úr öðrum vöfrum.
+
+Lokaðu öllum Edge-gluggum og opnaðu vafrann aftur eftir breytingar. Ef slökkt er á valkosti eða Pilox er lokað
+eru vistaðar stillingar vafrans endurheimtar.
+
 ## Almennt
 
 ### Tungumál forrits
