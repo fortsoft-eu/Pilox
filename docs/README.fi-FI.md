@@ -112,8 +112,7 @@ Piilottaa otsikon ja kuvakkeen Resurssienhallinnan kansioikkunoiden otsikkopalke
 
 ## Microsoft Edge
 
-Molemmat valinnat ovat oletusarvoisesti käytössä. Pilox ylläpitää valittuja selainasetuksia ollessaan
-käynnissä.
+Nämä valinnat ovat oletusarvoisesti käytössä. Pilox ylläpitää valittuja selainasetuksia ollessaan käynnissä.
 
 ### Verkkosisältö ilman pyöristettyjä kulmia ja marginaaleja
 
@@ -124,6 +123,12 @@ Grafiikaltaan vaativat verkkosovellukset voivat toimia hitaammin tämän valinna
 
 Käyttää tyhjiä aloitussivuja ja uusia välilehtiä. Piilottaa Copilotin, Rewardsin, ostosehdotukset ja
 välilehtien esikatselut sekä estää mainoskehotteita ja automaattisen tuonnin muista selaimista.
+
+### Pidä ikkuna auki viimeisen välilehden sulkeutuessa
+
+Viimeisen verkkosivuvälilehden sulkeminen jättää tavallisen ikkunan auki ja avaa uuden välilehden. Vaatii
+Edgen version 159 tai uudemman. Ei koske InPrivatea, vierasikkunoita eikä jo avoimen uuden välilehden
+sulkemista. Henkilökohtaiset Microsoft-tilit voivat estää asetuksen pakottamisen.
 
 Sulje muutosten jälkeen kaikki Edge-ikkunat ja avaa selain uudelleen. Valinnan poistaminen käytöstä tai
 Piloxin sulkeminen palauttaa tallennetut selainasetukset.

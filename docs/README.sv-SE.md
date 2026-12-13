@@ -111,7 +111,7 @@ Döljer titel och ikon i namnlisterna på Utforskarens mappfönster.
 
 ## Microsoft Edge
 
-Båda alternativen är aktiverade som standard. Pilox upprätthåller de valda webbläsarinställningarna medan
+De här alternativen är aktiverade som standard. Pilox upprätthåller de valda webbläsarinställningarna medan
 programmet körs.
 
 ### Webbinnehåll utan rundade hörn och marginaler
@@ -123,6 +123,12 @@ webbappar kan köras långsammare med det här alternativet.
 
 Använder tomma startsidor och nya flikar. Döljer Copilot, Rewards, shoppingförslag och förhandsvisningar av
 flikar och förhindrar reklammeddelanden och automatisk import från andra webbläsare.
+
+### Behåll fönstret öppet när den sista fliken stängs
+
+När den sista webbsidesfliken stängs förblir ett vanligt fönster öppet med en ny flik. Kräver Edge 159 eller
+senare. Gäller inte InPrivate, gästfönster eller stängning av en redan öppen ny flik. Personliga
+Microsoft-konton kan hindra att inställningen tillämpas.
 
 Stäng alla Edge-fönster och öppna webbläsaren igen efter ändringar. Om du stänger av ett alternativ eller
 avslutar Pilox återställs de sparade webbläsarinställningarna.

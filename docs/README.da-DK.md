@@ -111,7 +111,7 @@ Skjuler titel og ikon i titellinjerne på Stifinders mappevinduer.
 
 ## Microsoft Edge
 
-Begge indstillinger er slået til som standard. Pilox fastholder de valgte browserindstillinger, mens
+Disse indstillinger er slået til som standard. Pilox fastholder de valgte browserindstillinger, mens
 programmet kører.
 
 ### Webindhold uden afrundede hjørner og margener
@@ -123,6 +123,12 @@ webapps kan køre langsommere med denne indstilling.
 
 Bruger tomme startsider og nye faner. Skjuler Copilot, Rewards, indkøbsforslag og forhåndsvisning af faner og
 undertrykker reklamebeskeder og automatisk import fra andre browsere.
+
+### Behold vinduet åbent, når den sidste fane lukkes
+
+Når den sidste websidefane lukkes, forbliver et almindeligt vindue åbent med en ny fane. Kræver Edge 159 eller
+nyere. Gælder ikke InPrivate, gæstevinduer eller lukning af en allerede åben ny fane. Personlige
+Microsoft-konti kan forhindre, at indstillingen gennemtvinges.
 
 Luk alle Edge-vinduer, og åbn browseren igen efter ændringer. Hvis du slår en indstilling fra eller afslutter
 Pilox, gendannes de gemte browserindstillinger.

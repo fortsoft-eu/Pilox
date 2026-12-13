@@ -110,8 +110,7 @@ Peidab tiitli ja ikooni File Exploreri kaustaakende tiitliribadel.
 
 ## Microsoft Edge
 
-Mõlemad valikud on vaikimisi sisse lülitatud. Pilox hoiab valitud brauseriseaded kehtivana kogu töötamise
-ajal.
+Need valikud on vaikimisi sisse lülitatud. Pilox hoiab valitud brauseriseaded kehtivana kogu töötamise ajal.
 
 ### Veebisisu ilma ümarate nurkade ja veeristeta
 
@@ -122,6 +121,12 @@ Graafikamahukad veebirakendused võivad selle valikuga aeglasemalt töötada.
 
 Kasutab tühje avalehti ja uusi vahelehti. Peidab Copiloti, Rewardsi, ostusoovitused ja vahelehtede eelvaated
 ning tõkestab reklaamteated ja automaatse importimise teistest brauseritest.
+
+### Hoia aken viimase vahelehe sulgemisel avatuna
+
+Viimase veebilehe vahelehe sulgemisel jääb tavaline aken uue vahelehega avatuks. Vajab Edge’i versiooni 159
+või uuemat. Ei kehti InPrivate’i, külalisakende ega juba avatud uue vahelehe sulgemise kohta. Isiklikud
+Microsofti kontod võivad selle sätte jõustamist takistada.
 
 Pärast nende valikute muutmist sulgege kõik Edge’i aknad ja avage brauser uuesti. Valiku väljalülitamine või
 Piloxi sulgemine taastab salvestatud brauseriseaded.

@@ -113,7 +113,7 @@ Hides the title and icon in the title bars of Explorer folder windows.
 
 ## Microsoft Edge
 
-Both options are on by default. Pilox keeps the selected browser settings applied while it runs.
+These options are on by default. Pilox keeps the selected browser settings applied while it runs.
 
 ### Remove rounded corners and margins from web content
 
@@ -124,6 +124,12 @@ web apps may run more slowly with this option.
 
 Uses blank startup pages and new tabs. Hides Copilot, Rewards, shopping suggestions and tab previews, and
 suppresses promotional prompts and automatic imports from other browsers.
+
+### Keep the window open when the last tab closes
+
+Closing the last webpage tab leaves a regular window open with a new tab. Requires Edge 159 or later. This
+excludes InPrivate, guest windows, and closing an existing new tab. Personal Microsoft accounts may prevent
+Edge from enforcing this setting.
 
 After changing these options, close all Edge windows and reopen the browser. Disabling an option or exiting
 Pilox restores the saved browser settings.

@@ -112,7 +112,7 @@ Ascunde titlul și pictograma din barele de titlu ale ferestrelor de foldere din
 
 ## Microsoft Edge
 
-Ambele opțiuni sunt activate implicit. Pilox menține setările alese ale browserului cât timp rulează.
+Aceste opțiuni sunt activate implicit. Pilox menține setările alese ale browserului cât timp rulează.
 
 ### Conținut web fără colțuri rotunjite și margini
 
@@ -123,6 +123,12 @@ Aplicațiile web cu grafică solicitantă pot funcționa mai lent cu această op
 
 Folosește pagini de pornire și file noi goale. Ascunde Copilot, Rewards, sugestiile de cumpărături și
 previzualizările filelor și suprimă mesajele promoționale și importurile automate din alte browsere.
+
+### Păstrează fereastra deschisă după ultima filă
+
+La închiderea ultimei file cu o pagină web, fereastra normală rămâne deschisă cu o filă nouă. Necesită Edge
+159 sau mai nou. Nu se aplică ferestrelor InPrivate, celor pentru invitați sau închiderii unei file noi deja
+deschise. Conturile Microsoft personale pot împiedica impunerea acestei setări.
 
 După modificarea acestor opțiuni, închideți toate ferestrele Edge și redeschideți browserul. Dezactivarea unei
 opțiuni sau închiderea Pilox restabilește setările salvate ale browserului.

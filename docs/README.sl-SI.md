@@ -111,7 +111,7 @@ Skrije naslov in ikono v naslovnih vrsticah oken map Raziskovalca.
 
 ## Microsoft Edge
 
-Obe možnosti sta privzeto vključeni. Pilox med delovanjem ohranja izbrane nastavitve brskalnika.
+Te možnosti so privzeto vključene. Pilox med delovanjem ohranja izbrane nastavitve brskalnika.
 
 ### Spletna vsebina brez zaobljenih vogalov in robov
 
@@ -122,6 +122,12 @@ Grafično zahtevne spletne aplikacije lahko s to možnostjo delujejo počasneje.
 
 Uporablja prazne začetne strani in nove zavihke. Skrije Copilot, Rewards, nakupovalne predloge in predoglede
 zavihkov ter preprečuje promocijska sporočila in samodejni uvoz iz drugih brskalnikov.
+
+### Ob zaprtju zadnjega zavihka ohrani odprto okno
+
+Po zaprtju zadnjega zavihka s spletno stranjo ostane običajno okno odprto z novim zavihkom. Zahteva Edge 159
+ali novejši. Ne velja za InPrivate, gostujoča okna ali zaprtje že odprtega novega zavihka. Osebni Microsoftovi
+računi lahko preprečijo uveljavljanje te nastavitve.
 
 Po spremembi teh možnosti zaprite vsa okna Edge in ponovno odprite brskalnik. Izklop možnosti ali zaprtje
 Piloxa obnovi shranjene nastavitve brskalnika.

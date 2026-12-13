@@ -111,7 +111,7 @@ Skriva naslov i ikonu u naslovnim trakama prozora fascikli Explorera.
 
 ## Microsoft Edge
 
-Obje opcije su podrazumijevano uključene. Pilox održava izabrana podešavanja pregledača dok radi.
+Ove opcije su podrazumijevano uključene. Pilox održava izabrana podešavanja pregledača dok radi.
 
 ### Web sadržaj bez zaobljenih uglova i margina
 
@@ -122,6 +122,12 @@ zahtjevne veb-aplikacije mogu raditi sporije uz ovu opciju.
 
 Koristi prazne početne stranice i nove kartice. Skriva Copilot, Rewards, prijedloge za kupovinu i preglede
 kartica te potiskuje promotivne poruke i automatski uvoz iz drugih pregledača.
+
+### Ne zatvaraj prozor zatvaranjem posljednje kartice
+
+Zatvaranje posljednje kartice s veb-stranicom ostavlja običan prozor otvoren s novom karticom. Zahtijeva Edge
+159 ili noviji. Ne odnosi se na InPrivate, prozore gosta ili zatvaranje već otvorene nove kartice. Lični
+Microsoft nalozi mogu spriječiti nametanje ovog podešavanja.
 
 Nakon promjene ovih opcija zatvorite sve prozore Edgea i ponovo otvorite pregledač. Isključivanje opcije ili
 zatvaranje Piloxa vraća sačuvana podešavanja pregledača.

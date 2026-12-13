@@ -115,8 +115,8 @@ Nasconde il titolo e l’icona nelle barre del titolo delle finestre delle carte
 
 ## Microsoft Edge
 
-Entrambe le opzioni sono attive per impostazione predefinita. Pilox mantiene le impostazioni scelte del
-browser mentre è in esecuzione.
+Queste opzioni sono attive per impostazione predefinita. Pilox mantiene le impostazioni scelte del browser
+mentre è in esecuzione.
 
 ### Contenuto web senza angoli arrotondati e margini
 
@@ -127,6 +127,12 @@ indirizzi. Le applicazioni web con grafica impegnativa possono risultare più le
 
 Usa pagine iniziali e nuove schede vuote. Nasconde Copilot, Rewards, i suggerimenti per gli acquisti e le
 anteprime delle schede, e limita gli avvisi promozionali e le importazioni automatiche da altri browser.
+
+### Mantieni la finestra aperta dopo l’ultima scheda
+
+Chiudendo l’ultima scheda web, la finestra normale resta aperta con una nuova scheda. Richiede Edge 159 o
+successivo. Non si applica a InPrivate, finestre ospite o alla chiusura di una nuova scheda già aperta. Gli
+account Microsoft personali possono impedire l’applicazione di questa impostazione.
 
 Dopo aver modificato queste opzioni, chiudere tutte le finestre di Edge e riaprire il browser. Disattivare
 un’opzione o uscire da Pilox ripristina le impostazioni salvate del browser.

@@ -112,7 +112,7 @@ Blendet Titel und Symbol in den Titelleisten der Explorer-Ordnerfenster aus.
 
 ## Microsoft Edge
 
-Beide Optionen sind standardmäßig aktiviert. Pilox hält die gewählten Browsereinstellungen während seiner
+Diese Optionen sind standardmäßig aktiviert. Pilox hält die gewählten Browsereinstellungen während seiner
 Ausführung aufrecht.
 
 ### Webinhalte ohne abgerundete Ecken und Ränder
@@ -124,6 +124,12 @@ Grafikintensive Webanwendungen können mit dieser Option langsamer laufen.
 
 Verwendet leere Startseiten und neue Tabs. Blendet Copilot, Rewards, Einkaufsempfehlungen und Tabvorschauen
 aus und unterdrückt Werbehinweise und automatische Importe aus anderen Browsern.
+
+### Fenster beim Schließen des letzten Tabs offen lassen
+
+Nach dem Schließen des letzten Webseiten-Tabs bleibt ein normales Fenster mit einem neuen Tab offen. Erfordert
+Edge 159 oder neuer. Gilt nicht für InPrivate, Gastfenster oder das Schließen eines bereits geöffneten neuen
+Tabs. Persönliche Microsoft-Konten können die Durchsetzung dieser Einstellung verhindern.
 
 Schließen Sie nach Änderungen alle Edge-Fenster und starten Sie den Browser erneut. Das Deaktivieren einer
 Option oder Beenden von Pilox stellt die gespeicherten Browsereinstellungen wieder her.

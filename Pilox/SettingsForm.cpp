@@ -418,7 +418,11 @@ static void LayoutSettingsControlRows(HWND window, bool allOptions) {
         ID_SETTINGS_START_ICON
     };
     const int explorerRows[]{ ID_SETTINGS_EXPLORER, ID_SETTINGS_DOTFILES, ID_SETTINGS_EXPLORER_TITLE };
-    const int edgeRows[]{ ID_SETTINGS_EDGE_SQUARE, ID_SETTINGS_EDGE_SIMPLIFY };
+    const int edgeRows[]{
+        ID_SETTINGS_EDGE_SQUARE,
+        ID_SETTINGS_EDGE_SIMPLIFY,
+        ID_SETTINGS_EDGE_KEEP_OPEN
+    };
     HWND windowsPage = GetDlgItem(window, IDD_SETTINGS_WINDOWS);
     AlignSettingsControlRows(windowsPage, windowRows, ARRAYSIZE(windowRows));
     AlignSettingsControlRows(GetDlgItem(window, IDD_SETTINGS_TASKBAR), taskbarRows, ARRAYSIZE(taskbarRows));
@@ -702,6 +706,7 @@ void SettingsForm::UpdateCaptions() {
     SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_EXPLORER_TITLE), T(TXT_HIDE_EXPLORER_TITLE_ICON));
     SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_EDGE_SQUARE), T(TXT_EDGE_SQUARE));
     SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_EDGE_SIMPLIFY), T(TXT_EDGE_SIMPLIFY));
+    SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_EDGE_KEEP_OPEN), T(TXT_EDGE_KEEP_OPEN));
     SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_STYLE_GROUP), T(TXT_VISUAL_STYLES_GROUP));
     SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_LANGUAGE_LABEL), T(TXT_LANGUAGE));
     SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_AUTOSTART), T(TXT_START_WITH_WINDOWS));
@@ -824,6 +829,8 @@ void SettingsForm::LoadControls() {
         settings.squareEdgeContent ? BST_CHECKED : BST_UNCHECKED, 0);
     SendMessageW(GetSettingsControl(window, ID_SETTINGS_EDGE_SIMPLIFY), BM_SETCHECK,
         settings.simplifyEdge ? BST_CHECKED : BST_UNCHECKED, 0);
+    SendMessageW(GetSettingsControl(window, ID_SETTINGS_EDGE_KEEP_OPEN), BM_SETCHECK,
+        settings.keepEdgeWindowOpen ? BST_CHECKED : BST_UNCHECKED, 0);
     int selected = ID_SETTINGS_CLASSIC;
     if (settings.classic && !settings.windows2000) {
         selected = ID_SETTINGS_UNTHEMED;
@@ -876,6 +883,7 @@ AppearanceSettings SettingsForm::ReadControls() const {
     settings.warnOnUnsavedChanges = IsSettingsChecked(window, ID_SETTINGS_WARN_UNSAVED);
     settings.squareEdgeContent = IsSettingsChecked(window, ID_SETTINGS_EDGE_SQUARE);
     settings.simplifyEdge = IsSettingsChecked(window, ID_SETTINGS_EDGE_SIMPLIFY);
+    settings.keepEdgeWindowOpen = IsSettingsChecked(window, ID_SETTINGS_EDGE_KEEP_OPEN);
     if (windows11) {
         settings.sharpCorners = IsSettingsChecked(window, ID_SETTINGS_SHARP);
         settings.compactTaskbar = IsSettingsChecked(window, ID_SETTINGS_TASKBAR);

@@ -517,6 +517,7 @@ static AppearanceSettings ReadCurrentAppearance() {
     };
     settings.squareEdgeContent = edgeSettingsController.HasSquareContent();
     settings.simplifyEdge = edgeSettingsController.IsSimplified();
+    settings.keepEdgeWindowOpen = edgeSettingsController.KeepsWindowOpen();
     return settings;
 }
 
@@ -711,7 +712,8 @@ static void ApplyAppearancePreferences() {
     animateTrayChevron = settings.animateTrayChevron;
     classicMicrophone = settings.classicMicrophone;
     disableSmoothScroll = settings.disableSmoothScroll;
-    edgeError = edgeSettingsController.SetEnabled(settings.squareEdgeContent, settings.simplifyEdge);
+    edgeError = edgeSettingsController.SetEnabled(settings.squareEdgeContent, settings.simplifyEdge,
+        settings.keepEdgeWindowOpen);
     UpdateTray();
     if (current.animateTrayChevron != settings.animateTrayChevron
             || current.classicMicrophone != settings.classicMicrophone) {
@@ -772,7 +774,8 @@ static void InitializeAppearance(const AppearanceSettings& requested) {
     animateTrayChevron = settings.animateTrayChevron;
     classicMicrophone = settings.classicMicrophone;
     disableSmoothScroll = settings.disableSmoothScroll;
-    edgeError = edgeSettingsController.SetEnabled(settings.squareEdgeContent, settings.simplifyEdge);
+    edgeError = edgeSettingsController.SetEnabled(settings.squareEdgeContent, settings.simplifyEdge,
+        settings.keepEdgeWindowOpen);
     if (settings.classic) {
         ClassicMode mode = ClassicMode::Standard;
         if (settings.windows2000Controls) {

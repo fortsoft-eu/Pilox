@@ -114,7 +114,7 @@ Jaħbi t-titlu u l-ikona fl-istrixxi tat-titlu tat-twieqi tal-folders tal-Explor
 
 ## Microsoft Edge
 
-Iż-żewġ għażliet huma mixgħula b’mod awtomatiku. Pilox iżomm is-settings magħżula tal-browser fis-seħħ waqt li
+Dawn l-għażliet huma mixgħula b’mod awtomatiku. Pilox iżomm is-settings magħżula tal-browser fis-seħħ waqt li
 jkun qed jaħdem.
 
 ### Kontenut tal-web mingħajr kantunieri tondi u marġini
@@ -124,8 +124,14 @@ Apps tal-web bi grafika intensiva jistgħu jaħdmu aktar bil-mod b’din l-għa�
 
 ### Aħbi d-distrazzjonijiet u uża paġna ewlenija vojta
 
-Juża paġni tal-bidu u tabs ġodda vojta. Jaħbi Copilot, Rewards, suġġerimenti tax-xiri u previżjonijiet tat-
-tabs, u jwaqqaf messaġġi promozzjonali u importazzjonijiet awtomatiċi minn browsers oħra.
+Juża paġni tal-bidu u tabs ġodda vojta. Jaħbi Copilot, Rewards, suġġerimenti tax-xiri u previżjonijiet
+tat-tabs, u jwaqqaf messaġġi promozzjonali u importazzjonijiet awtomatiċi minn browsers oħra.
+
+### Żomm it-tieqa miftuħa meta tingħalaq l-aħħar tab
+
+Meta tingħalaq l-aħħar tab b’paġna web, tieqa normali tibqa’ miftuħa b’tab ġdida. Jeħtieġ Edge 159 jew aktar
+ġdid. Ma japplikax għal InPrivate, twieqi tal-mistiedna jew għall-għeluq ta’ tab ġdida diġà miftuħa. Kontijiet
+personali ta’ Microsoft jistgħu jipprevjenu l-infurzar ta’ dan is-setting.
 
 Wara li tibdel dawn l-għażliet, agħlaq it-twieqi kollha ta’ Edge u erġa’ iftaħ il-browser. It-tifi ta’ għażla
 jew l-għeluq ta’ Pilox jirrestawra s-settings salvati tal-browser.

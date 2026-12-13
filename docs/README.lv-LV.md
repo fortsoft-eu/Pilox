@@ -112,7 +112,7 @@ Paslēpj virsrakstu un ikonu Failu pārlūka mapju logu virsrakstjoslās.
 
 ## Microsoft Edge
 
-Abas opcijas pēc noklusējuma ir ieslēgtas. Pilox darbības laikā uztur izvēlētos pārlūka iestatījumus.
+Šīs opcijas pēc noklusējuma ir ieslēgtas. Pilox darbības laikā uztur izvēlētos pārlūka iestatījumus.
 
 ### Tīmekļa saturs bez noapaļotiem stūriem un apmalēm
 
@@ -123,6 +123,12 @@ tīmekļa lietotnes ar šo opciju var darboties lēnāk.
 
 Izmanto tukšas sākumlapas un jaunas cilnes. Paslēpj Copilot, Rewards, iepirkšanās ieteikumus un ciļņu
 priekšskatījumus, kā arī novērš reklāmas paziņojumus un automātisku importēšanu no citiem pārlūkiem.
+
+### Neaizvērt logu, aizverot pēdējo cilni
+
+Aizverot pēdējo tīmekļa lapas cilni, parastais logs paliek atvērts ar jaunu cilni. Nepieciešams Edge 159 vai
+jaunāks. Neattiecas uz InPrivate, viesa logiem vai jau atvērtas jaunas cilnes aizvēršanu. Personiskie
+Microsoft konti var liegt šī iestatījuma piespiedu piemērošanu.
 
 Pēc šo opciju maiņas aizveriet visus Edge logus un atveriet pārlūku vēlreiz. Izslēdzot opciju vai aizverot
 Pilox, tiek atjaunoti saglabātie pārlūka iestatījumi.

@@ -109,7 +109,7 @@ Felur titil og tákn á titilstikum möppuglugga Skráarkönnuðar.
 
 ## Microsoft Edge
 
-Báðir valkostir eru sjálfgefið virkir. Pilox viðheldur völdum stillingum vafrans meðan það er í gangi.
+Þessir valkostir eru sjálfgefið virkir. Pilox viðheldur völdum stillingum vafrans meðan það er í gangi.
 
 ### Vefefni án ávalra horna og spássía
 
@@ -120,6 +120,12 @@ krefjandi grafík geta orðið hægari með þessum valkosti.
 
 Notar auðar upphafssíður og nýja flipa. Felur Copilot, Rewards, verslunartillögur og forskoðun flipa og kemur
 í veg fyrir auglýsingaboð og sjálfvirkan innflutning úr öðrum vöfrum.
+
+### Halda glugganum opnum þegar síðasta flipa er lokað
+
+Þegar síðasta vefsíðuflipa er lokað helst venjulegur gluggi opinn með nýjum flipa. Krefst Edge 159 eða nýrri
+útgáfu. Gildir ekki fyrir InPrivate, gestaglugga eða lokun á nýjum flipa sem er þegar opinn. Persónulegir
+Microsoft-reikningar geta komið í veg fyrir að stillingunni sé framfylgt.
 
 Lokaðu öllum Edge-gluggum og opnaðu vafrann aftur eftir breytingar. Ef slökkt er á valkosti eða Pilox er lokað
 eru vistaðar stillingar vafrans endurheimtar.

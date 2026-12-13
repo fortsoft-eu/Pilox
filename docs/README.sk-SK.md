@@ -110,7 +110,7 @@ Skryje titulok a ikonu v záhlaví okien priečinkov Prieskumníka.
 
 ## Microsoft Edge
 
-Obe voľby sú predvolene zapnuté. Pilox počas behu udržiava vybrané nastavenia prehliadača.
+Tieto voľby sú predvolene zapnuté. Pilox počas behu udržiava vybrané nastavenia prehliadača.
 
 ### Obsah webových stránok bez zaoblenia a okrajov
 
@@ -121,6 +121,12 @@ náročné webové aplikácie môžu byť pri tejto voľbe pomalšie.
 
 Nastaví prázdnu úvodnú stránku aj nové karty. Skrýva Copilot, Rewards, nákupné odporúčania a náhľady kariet a
 potláča propagačné ponuky a automatické importy z iných prehliadačov.
+
+### Nezatvárať okno po zatvorení poslednej karty
+
+Po zatvorení poslednej webovej karty ponechá bežné okno otvorené s novou kartou. Vyžaduje Edge 159 alebo
+novší. Nevzťahuje sa na InPrivate, hosťa ani zatvorenie už otvorenej novej karty. Osobné konto Microsoft môže
+brániť vynúteniu tohto nastavenia.
 
 Po zmene týchto volieb zatvorte všetky okná Edge a prehliadač znovu spustite. Vypnutie voľby alebo ukončenie
 Piloxu obnoví uložené nastavenia prehliadača.

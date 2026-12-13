@@ -113,7 +113,7 @@ Elrejti a címet és az ikont a Fájlkezelő mappaablakainak címsorában.
 
 ## Microsoft Edge
 
-Mindkét beállítás alapértelmezés szerint be van kapcsolva. A Pilox futás közben fenntartja a böngésző
+Ezek a beállítások alapértelmezés szerint be vannak kapcsolva. A Pilox futás közben fenntartja a böngésző
 kiválasztott beállításait.
 
 ### Webtartalom lekerekített sarkok és margók nélkül
@@ -125,6 +125,12 @@ A nagy grafikai igényű webalkalmazások ezzel a beállítással lassabbak lehe
 
 Üres kezdőoldalakat és új lapokat használ. Elrejti a Copilotot, a Rewardsot, a vásárlási javaslatokat és a
 lapok előnézetét, valamint letiltja a reklámüzeneteket és az automatikus importálást más böngészőkből.
+
+### Az ablak maradjon nyitva az utolsó lap bezárásakor
+
+Az utolsó weboldallap bezárásakor a normál ablak nyitva marad egy új lappal. Edge 159 vagy újabb verzió
+szükséges. Nem vonatkozik az InPrivate és vendégablakokra, illetve egy már megnyitott új lap bezárására. A
+személyes Microsoft-fiókok megakadályozhatják a beállítás kényszerítését.
 
 A beállítások módosítása után zárja be az Edge összes ablakát, majd nyissa meg újra a böngészőt. Egy beállítás
 kikapcsolása vagy a Pilox bezárása visszaállítja a mentett böngészőbeállításokat.

@@ -56,6 +56,7 @@ constexpr DWORD UnthemedHeaderFlag = 0x200000;
 constexpr DWORD DisableUnsavedWarningFlag = 0x400000;
 constexpr DWORD RoundedEdgeContentFlag = 0x1000000;
 constexpr DWORD EdgeDistractionsFlag = 0x2000000;
+constexpr DWORD CloseEdgeLastTabFlag = 0x4000000;
 constexpr DWORD SharpCornersFlag = 0x01;
 constexpr DWORD BasicFramesFlag = 0x02;
 constexpr DWORD ClassicFlag = 0x04;
@@ -1078,6 +1079,7 @@ HRESULT LoadAppearanceSettings(const wchar_t* path, AppearanceSettings& settings
     settings.warnOnUnsavedChanges = (flags & DisableUnsavedWarningFlag) == 0;
     settings.squareEdgeContent = (flags & RoundedEdgeContentFlag) == 0;
     settings.simplifyEdge = (flags & EdgeDistractionsFlag) == 0;
+    settings.keepEdgeWindowOpen = (flags & CloseEdgeLastTabFlag) == 0;
     return S_OK;
 }
 
@@ -1150,6 +1152,9 @@ HRESULT SaveAppearanceSettings(const wchar_t* path, const AppearanceSettings& se
     }
     if (!settings.simplifyEdge) {
         flags |= EdgeDistractionsFlag;
+    }
+    if (!settings.keepEdgeWindowOpen) {
+        flags |= CloseEdgeLastTabFlag;
     }
     if (!settings.warnOnUnsavedChanges) {
         flags |= DisableUnsavedWarningFlag;

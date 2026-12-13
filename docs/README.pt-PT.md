@@ -115,7 +115,7 @@ Oculta o título e o ícone nas barras de título das janelas de pastas do Explo
 
 ## Microsoft Edge
 
-Ambas as opções estão ativadas por predefinição. O Pilox mantém as definições escolhidas do navegador enquanto
+Estas opções estão ativadas por predefinição. O Pilox mantém as definições escolhidas do navegador enquanto
 estiver em execução.
 
 ### Conteúdo Web sem cantos arredondados nem margens
@@ -128,6 +128,12 @@ endereços. As aplicações Web com gráficos exigentes podem ficar mais lentas 
 Utiliza páginas iniciais e novos separadores vazios. Oculta o Copilot, o Rewards, as sugestões de compras e as
 pré-visualizações dos separadores, e suprime avisos promocionais e importações automáticas de outros
 navegadores.
+
+### Manter a janela aberta ao fechar o último separador
+
+Ao fechar o último separador Web, a janela normal mantém-se aberta com um novo separador. Requer o Edge 159 ou
+posterior. Não se aplica ao InPrivate, a janelas de convidado nem ao fecho de um novo separador já aberto. As
+contas Microsoft pessoais podem impedir a imposição desta definição.
 
 Após alterar estas opções, feche todas as janelas do Edge e volte a abrir o navegador. Desativar uma opção ou
 sair do Pilox restaura as definições guardadas do navegador.

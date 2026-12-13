@@ -112,7 +112,7 @@ Ukrywa tytuł i ikonę na paskach tytułu okien folderów Eksploratora.
 
 ## Microsoft Edge
 
-Obie opcje są domyślnie włączone. Pilox utrzymuje wybrane ustawienia przeglądarki podczas działania.
+Te opcje są domyślnie włączone. Pilox utrzymuje wybrane ustawienia przeglądarki podczas działania.
 
 ### Treść stron bez zaokrąglonych rogów i marginesów
 
@@ -123,6 +123,12 @@ graficznie aplikacje internetowe mogą działać wolniej przy tej opcji.
 
 Ustawia puste strony startowe i nowe karty. Ukrywa Copilot, Rewards, sugestie zakupowe i podglądy kart oraz
 wyłącza komunikaty promocyjne i automatyczny import z innych przeglądarek.
+
+### Nie zamykaj okna po zamknięciu ostatniej karty
+
+Po zamknięciu ostatniej karty ze stroną zwykłe okno pozostaje otwarte z nową kartą. Wymaga Edge 159 lub
+nowszego. Nie dotyczy InPrivate, okien gościa ani zamykania już otwartej nowej karty. Osobiste konta Microsoft
+mogą uniemożliwiać wymuszanie tego ustawienia.
 
 Po zmianie tych opcji zamknij wszystkie okna Edge i uruchom przeglądarkę ponownie. Wyłączenie opcji lub
 zamknięcie Pilox przywraca zapisane ustawienia przeglądarki.

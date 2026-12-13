@@ -116,8 +116,8 @@ Folaíonn sé an teideal agus an deilbhín i mbarraí teidil fhuinneoga fillteá
 
 ## Microsoft Edge
 
-Tá an dá rogha ar siúl de réir réamhshocraithe. Coinníonn Pilox na socruithe roghnaithe brabhsálaí i bhfeidhm
-agus é ag rith.
+Tá na roghanna seo ar siúl de réir réamhshocraithe. Coinníonn Pilox na socruithe roghnaithe brabhsálaí i
+bhfeidhm agus é ag rith.
 
 ### Ábhar gréasáin gan coirnéil chruinne ná imeall
 
@@ -129,6 +129,12 @@ agus an barra seoltaí. D’fhéadfadh aipeanna gréasáin le grafaicí troma a 
 Úsáideann sé leathanaigh tosaigh agus cluaisíní nua bána. Folaíonn sé Copilot, Rewards, moltaí siopadóireachta
 agus réamhamhairc cluaisíní, agus cuireann sé cosc ar theachtaireachtaí fógraíochta agus ar iompórtáil
 uathoibríoch ó bhrabhsálaithe eile.
+
+### Coinnigh an fhuinneog ar oscailt tar éis an chluaisín deiridh
+
+Má dhúntar an cluaisín deiridh le leathanach gréasáin, fanann gnáthfhuinneog ar oscailt le cluaisín nua.
+Teastaíonn Edge 159 nó níos nuaí. Ní bhaineann sé le InPrivate, fuinneoga aoi ná cluaisín nua atá oscailte
+cheana a dhúnadh. D’fhéadfadh cuntais phearsanta Microsoft cosc a chur ar fhorfheidhmiú an tsocraithe.
 
 Tar éis na roghanna seo a athrú, dún gach fuinneog Edge agus oscail an brabhsálaí arís. Má mhúchann tú rogha
 nó má scoireann tú de Pilox, athchóirítear na socruithe brabhsálaí sábháilte.

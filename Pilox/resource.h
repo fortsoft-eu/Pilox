@@ -72,6 +72,7 @@
 #define ID_SETTINGS_MICROPHONE                  4133
 #define ID_SETTINGS_EDGE_SQUARE                 4134
 #define ID_SETTINGS_EDGE_SIMPLIFY               4135
+#define ID_SETTINGS_EDGE_KEEP_OPEN              4136
 #define IDR_SWITCHER_HOST64                     111
 #define IDM_TOGGLE_COMPACT_START                1012
 #define DIALOG_BUTTON_WIDTH_DLU                 43
@@ -116,7 +117,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE                122
 #define _APS_NEXT_COMMAND_VALUE                 40028
-#define _APS_NEXT_CONTROL_VALUE                 4136
+#define _APS_NEXT_CONTROL_VALUE                 4137
 #define _APS_NEXT_SYMED_VALUE                   116
 #endif
 #endif

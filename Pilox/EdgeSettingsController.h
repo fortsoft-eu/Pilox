@@ -38,15 +38,17 @@ public:
     EdgeSettingsController(const EdgeSettingsController&) = delete;
     EdgeSettingsController& operator=(const EdgeSettingsController&) = delete;
 
-    HRESULT SetEnabled(bool squareContent, bool simplify);
+    HRESULT SetEnabled(bool squareContent, bool simplify, bool keepWindowOpen);
     HRESULT Refresh(bool force = false);
     HRESULT Stop();
     bool HasSquareContent() const;
     bool IsSimplified() const;
+    bool KeepsWindowOpen() const;
 
 private:
     bool squareContent = false;
     bool simplify = false;
+    bool keepWindowOpen = false;
     bool recovered = false;
     ULONGLONG refreshed = 0;
     HRESULT lastError = S_OK;

@@ -114,7 +114,7 @@ Verbergt de titel en het pictogram in de titelbalken van mapvensters van Verkenn
 
 ## Microsoft Edge
 
-Beide opties staan standaard aan. Pilox houdt de gekozen browserinstellingen actief zolang het programma
+Deze opties staan standaard aan. Pilox houdt de gekozen browserinstellingen actief zolang het programma
 draait.
 
 ### Webinhoud zonder afgeronde hoeken en marges
@@ -126,6 +126,12 @@ veeleisende webapps kunnen met deze optie trager werken.
 
 Gebruikt lege startpagina’s en nieuwe tabbladen. Verbergt Copilot, Rewards, winkeltips en tabbladvoorbeelden
 en onderdrukt reclameberichten en automatische imports uit andere browsers.
+
+### Venster openhouden als het laatste tabblad sluit
+
+Na het sluiten van het laatste webpaginatabblad blijft een normaal venster open met een nieuw tabblad. Vereist
+Edge 159 of nieuwer. Geldt niet voor InPrivate, gastvensters of het sluiten van een al geopend nieuw tabblad.
+Persoonlijke Microsoft-accounts kunnen het afdwingen van deze instelling verhinderen.
 
 Sluit na wijzigingen alle Edge-vensters en open de browser opnieuw. Als u een optie uitschakelt of Pilox
 afsluit, worden de opgeslagen browserinstellingen hersteld.

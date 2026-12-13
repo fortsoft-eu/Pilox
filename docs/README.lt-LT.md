@@ -113,7 +113,7 @@ Paslepia pavadinimą ir piktogramą Failų naršyklės aplankų langų pavadinim
 
 ## Microsoft Edge
 
-Abi parinktys įjungtos pagal numatytuosius nustatymus. Kol Pilox veikia, jis palaiko pasirinktus naršyklės
+Šios parinktys įjungtos pagal numatytuosius nustatymus. Kol Pilox veikia, jis palaiko pasirinktus naršyklės
 nustatymus.
 
 ### Žiniatinklio turinys be užapvalintų kampų ir paraščių
@@ -125,6 +125,12 @@ grafikos naudojančios žiniatinklio programos su šia parinktimi gali veikti l�
 
 Naudoja tuščius pradžios puslapius ir naujas korteles. Paslepia Copilot, Rewards, apsipirkimo pasiūlymus ir
 kortelių peržiūras, slopina reklaminius pranešimus ir automatinį importavimą iš kitų naršyklių.
+
+### Uždarius paskutinę kortelę palikti langą atvertą
+
+Uždarius paskutinę tinklalapio kortelę įprastas langas lieka atvertas su nauja kortele. Reikia Edge 159 ar
+naujesnės versijos. Netaikoma InPrivate, svečio langams ar jau atvertos naujos kortelės uždarymui. Asmeninės
+Microsoft paskyros gali neleisti priverstinai taikyti šio nustatymo.
 
 Pakeitę šias parinktis, uždarykite visus Edge langus ir vėl atidarykite naršyklę. Išjungus parinktį arba
 uždarius Pilox, atkuriami išsaugoti naršyklės nustatymai.

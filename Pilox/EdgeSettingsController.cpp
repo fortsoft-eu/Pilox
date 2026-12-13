@@ -336,10 +336,15 @@ HRESULT EdgeSettingsController::WriteValue(HKEY root, const wchar_t* path, const
     return SetValue(root, path, name, type, data, size);
 }
 
-/// Maintains startup, blank-page, and distraction policies for the selected options.
+/// Maintains startup, blank-page, last-tab, and distraction policies for the selected options.
 HRESULT EdgeSettingsController::ApplyPolicies() {
     HRESULT result = S_OK;
     DWORD disabled = 0;
+    if (keepWindowOpen) {
+        DWORD enabled = 1;
+        RecordFailure(result, WriteValue(HKEY_CURRENT_USER, PolicyPath,
+            L"SpawnNtpOnLastTabCloseEnabled", REG_DWORD, &enabled, sizeof(enabled)));
+    }
     RecordFailure(result, WriteValue(HKEY_CURRENT_USER, PolicyPath, L"StartupBoostEnabled", REG_DWORD,
         &disabled, sizeof(disabled)));
     RecordFailure(result, WriteValue(HKEY_CURRENT_USER, PolicyPath, L"BackgroundModeEnabled", REG_DWORD,
@@ -450,6 +455,10 @@ std::wstring EdgeSettingsController::ConfigureArguments(const std::wstring& argu
         if (!hasPage) {
             configured.push_back(std::wstring(L"about:blank"));
         }
+    }
+    if (keepWindowOpen) {
+        AddListArgument(configured, L"--enable-features=",
+            L"msSpawnNtpOnLastTabClose,msSpawnNtpOnLastTabClosePrefsDefaultOn");
     }
     AddListArgument(configured, L"--disable-features=", disabled);
     std::wstring result;
@@ -616,8 +625,8 @@ HRESULT EdgeSettingsController::ApplyShortcuts() {
     return result;
 }
 
-/// Recovers an interrupted session and reapplies overrides when either option changes.
-HRESULT EdgeSettingsController::SetEnabled(bool square, bool clean) {
+/// Recovers an interrupted session and reapplies overrides when the selected options change.
+HRESULT EdgeSettingsController::SetEnabled(bool square, bool clean, bool keepOpen) {
     if (!recovered) {
         HRESULT result = InitializeStorage();
         if (FAILED(result)) {
@@ -639,20 +648,21 @@ HRESULT EdgeSettingsController::SetEnabled(bool square, bool clean) {
             return result;
         }
     }
-    if (squareContent != square || simplify != clean) {
+    if (squareContent != square || simplify != clean || keepWindowOpen != keepOpen) {
         HRESULT result = Stop();
         if (FAILED(result)) {
             return result;
         }
         squareContent = square;
         simplify = clean;
+        keepWindowOpen = keepOpen;
     }
     return Refresh(true);
 }
 
 /// Reasserts selected overrides at ten-second intervals or immediately when forced.
 HRESULT EdgeSettingsController::Refresh(bool force) {
-    if (!squareContent && !simplify) {
+    if (!squareContent && !simplify && !keepWindowOpen) {
         return S_OK;
     }
     ULONGLONG now = GetTickCount64();
@@ -679,6 +689,7 @@ HRESULT EdgeSettingsController::Stop() {
     if (values.empty() && shortcuts.empty()) {
         squareContent = false;
         simplify = false;
+        keepWindowOpen = false;
         refreshed = 0;
         lastError = SaveState();
         return lastError;
@@ -760,6 +771,7 @@ HRESULT EdgeSettingsController::Stop() {
     if (SUCCEEDED(result)) {
         squareContent = false;
         simplify = false;
+        keepWindowOpen = false;
         refreshed = 0;
     }
     lastError = result;
@@ -774,4 +786,9 @@ bool EdgeSettingsController::HasSquareContent() const {
 /// Returns whether distraction suppression and blank pages are requested.
 bool EdgeSettingsController::IsSimplified() const {
     return simplify;
+}
+
+/// Returns whether closing the last webpage should keep a regular Edge window open.
+bool EdgeSettingsController::KeepsWindowOpen() const {
+    return keepWindowOpen;
 }

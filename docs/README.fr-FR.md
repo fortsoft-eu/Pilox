@@ -113,7 +113,7 @@ Masque le titre et l’icône dans les barres de titre des fenêtres de dossiers
 
 ## Microsoft Edge
 
-Les deux options sont activées par défaut. Pilox maintient les réglages choisis du navigateur pendant son
+Ces options sont activées par défaut. Pilox maintient les réglages choisis du navigateur pendant son
 fonctionnement.
 
 ### Contenu web sans coins arrondis ni marges
@@ -126,6 +126,12 @@ Les applications web graphiques exigeantes peuvent être plus lentes avec cette 
 Utilise des pages de démarrage et de nouveaux onglets vides. Masque Copilot, Rewards, les conseils d’achat et
 les aperçus d’onglets, et bloque les offres promotionnelles et les imports automatiques depuis d’autres
 navigateurs.
+
+### Garder la fenêtre ouverte après le dernier onglet
+
+Fermer le dernier onglet web laisse une fenêtre normale ouverte avec un nouvel onglet. Nécessite Edge 159 ou
+ultérieur. Ne concerne pas InPrivate, les fenêtres invitées ni la fermeture d’un nouvel onglet déjà ouvert. Un
+compte Microsoft personnel peut empêcher l’application de ce réglage.
 
 Après une modification, fermez toutes les fenêtres Edge et relancez le navigateur. Désactiver une option ou
 quitter Pilox rétablit les réglages enregistrés du navigateur.

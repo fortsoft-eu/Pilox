@@ -111,7 +111,7 @@ Skjuler tittel og ikon i tittellinjene til Filutforskers mappevinduer.
 
 ## Microsoft Edge
 
-Begge valgene er på som standard. Pilox opprettholder de valgte nettleserinnstillingene mens programmet
+Disse valgene er på som standard. Pilox opprettholder de valgte nettleserinnstillingene mens programmet
 kjører.
 
 ### Nettinnhold uten avrundede hjørner og marger
@@ -123,6 +123,12 @@ nettapper kan kjøre langsommere med dette valget.
 
 Bruker tomme startsider og nye faner. Skjuler Copilot, Rewards, handleforslag og forhåndsvisning av faner og
 undertrykker reklamevarsler og automatisk import fra andre nettlesere.
+
+### Behold vinduet åpent når den siste fanen lukkes
+
+Når den siste nettsidefanen lukkes, forblir et vanlig vindu åpent med en ny fane. Krever Edge 159 eller nyere.
+Gjelder ikke InPrivate, gjestevinduer eller lukking av en allerede åpen ny fane. Personlige Microsoft-kontoer
+kan hindre at innstillingen håndheves.
 
 Lukk alle Edge-vinduer og åpne nettleseren på nytt etter endringer. Hvis du slår av et valg eller avslutter
 Pilox, gjenopprettes de lagrede nettleserinnstillingene.

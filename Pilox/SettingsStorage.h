@@ -64,6 +64,7 @@ struct AppearanceSettings {
     bool warnOnUnsavedChanges = true;
     bool squareEdgeContent = true;
     bool simplifyEdge = true;
+    bool keepEdgeWindowOpen = true;
 };
 
 /// Selects the full-window appearance mode used by the visual-style hooks.
