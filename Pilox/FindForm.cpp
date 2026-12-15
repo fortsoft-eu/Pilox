@@ -37,6 +37,9 @@
 /// Refreshes layout after Windows completes native dialog DPI scaling.
 static const UINT nativeDialogDpiChangedMessage = WM_APP + 25;
 
+/// Associates the query edit with its owning form for host-controlled overwrite handling.
+static const wchar_t findInputProperty[] = L"FindForm.InputOwner";
+
 /// Matching flags stored with one search-history entry.
 static const DWORD findMatchCase = 0x01;
 static const DWORD findBackward = 0x02;
@@ -174,6 +177,7 @@ FindForm::FindForm()
         target(nullptr),
         lastTarget(nullptr),
         uiFont(nullptr),
+        inputProcedure(nullptr),
         minimumWidth(380),
         fixedHeight(0),
         query(nullptr),
@@ -185,6 +189,7 @@ FindForm::FindForm()
         lastMatchStart(-1),
         lastMatchLength(0),
         ownsUiFont(false),
+        overwriteMode(false),
         matchCase(false),
         backward(false),
         wholeWords(false),
@@ -692,11 +697,35 @@ void FindForm::FindNext(HWND owner, bool reverse) {
     }
 }
 
+/// Applies host-controlled overwrite selection before forwarding each character to the native edit.
+LRESULT CALLBACK FindForm::InputProc(HWND input, UINT message, WPARAM wParam, LPARAM lParam) {
+    FindForm* form = static_cast<FindForm*>(GetPropW(input, findInputProperty));
+    WNDPROC original = form->inputProcedure;
+    if (message == WM_NCDESTROY) {
+        SetWindowLongPtrW(input, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(original));
+        RemovePropW(input, findInputProperty);
+    }
+    if (message == WM_CHAR) {
+        form->PrepareOverwrite(input, static_cast<wchar_t>(wParam));
+    }
+    return CallWindowProcW(original, input, message, wParam, lParam);
+}
+
 /// Initializes the editable combo, native controls, icons and persisted form placement.
 bool FindForm::Initialize() {
     HWND combo = GetDlgItem(window, IDC_FIND_TEXT);
     HWND input = ::GetWindow(combo, GW_CHILD);
     if (!input || !InstallSelectionEditHandler(input)) {
+        return false;
+    }
+    inputProcedure = reinterpret_cast<WNDPROC>(GetWindowLongPtrW(input, GWLP_WNDPROC));
+    if (!SetPropW(input, findInputProperty, this)) {
+        return false;
+    }
+    SetLastError(0);
+    LONG_PTR previous = SetWindowLongPtrW(input, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(InputProc));
+    if (!previous && GetLastError()) {
+        RemovePropW(input, findInputProperty);
         return false;
     }
     SendMessageW(input, EM_SETLIMITTEXT, 0x7FFFFFFE, 0);
@@ -910,13 +939,16 @@ INT_PTR CALLBACK FindForm::DialogProc(HWND window, UINT message, WPARAM wParam, 
     return FALSE;
 }
 
-/// Preserves the reference form's Insert overwrite mode through native edit selection.
-void FindForm::PrepareOverwrite(MSG* message) const {
-    HWND input = ::GetWindow(GetDlgItem(window, IDC_FIND_TEXT), GW_CHILD);
-    if (message->message != WM_CHAR || message->hwnd != input || !(GetKeyState(VK_INSERT) & 1)) {
+/// Applies the host application's current insert/overwrite mode; the default is insertion.
+void FindForm::SetOverwriteMode(bool enabled) {
+    overwriteMode = enabled;
+}
+
+/// Replaces the next character only when the host application has explicitly enabled overwrite mode.
+void FindForm::PrepareOverwrite(HWND input, wchar_t character) const {
+    if (!overwriteMode) {
         return;
     }
-    wchar_t character = static_cast<wchar_t>(message->wParam);
     WORD type = 0;
     if (!GetStringTypeW(CT_CTYPE1, &character, 1, &type) || type & C1_CNTRL) {
         return;
@@ -929,25 +961,47 @@ void FindForm::PrepareOverwrite(MSG* message) const {
     }
 }
 
+/// Handles search and navigation keys without translating character-producing keys again.
+bool FindForm::HandleKeyDown(MSG* message) {
+    if (!window
+            || message->message != WM_KEYDOWN
+            || message->hwnd != window && !IsChild(window, message->hwnd)) {
+        return false;
+    }
+    HWND close = GetDlgItem(window, IDCANCEL);
+    HWND combo = GetDlgItem(window, IDC_FIND_TEXT);
+    bool dropped = SendMessageW(combo, CB_GETDROPPEDSTATE, 0, 0) != FALSE;
+    if (message->wParam == VK_RETURN && (message->hwnd == close || GetFocus() == close)) {
+        HandleClose();
+        return true;
+    }
+    if (message->wParam == VK_F3 || message->wParam == VK_RETURN && !dropped) {
+        FindNext(ownerWindow, (GetKeyState(VK_SHIFT) & 0x8000) != 0);
+        return true;
+    }
+    if (message->wParam == L'F' && GetKeyState(VK_CONTROL) & 0x8000) {
+        Show(ownerWindow);
+        return true;
+    }
+    if (message->wParam == VK_ESCAPE && !dropped) {
+        HandleClose();
+        return true;
+    }
+    if (message->wParam == VK_TAB) {
+        SendMessageW(window, WM_NEXTDLGCTL, (GetKeyState(VK_SHIFT) & 0x8000) != 0, FALSE);
+        return true;
+    }
+    return false;
+}
+
 /// Routes search shortcuts and native dialog navigation only for this form and its children.
 bool FindForm::Translate(MSG* message) {
     if (!window || message->hwnd != window && !IsChild(window, message->hwnd)) {
         return false;
     }
-    if (message->message == WM_KEYDOWN) {
-        if (message->wParam == VK_F3
-            || message->wParam == VK_RETURN
-                && GetFocus() != GetDlgItem(window, IDCANCEL)
-                && !SendDlgItemMessageW(window, IDC_FIND_TEXT, CB_GETDROPPEDSTATE, 0, 0)) {
-            FindNext(ownerWindow, (GetKeyState(VK_SHIFT) & 0x8000) != 0);
-            return true;
-        }
-        if (message->wParam == L'F' && GetKeyState(VK_CONTROL) & 0x8000) {
-            Show(ownerWindow);
-            return true;
-        }
+    if (HandleKeyDown(message)) {
+        return true;
     }
-    PrepareOverwrite(message);
     return IsDialogMessageW(window, message) != FALSE;
 }
 
