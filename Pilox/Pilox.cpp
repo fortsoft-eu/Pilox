@@ -72,6 +72,11 @@ struct StartPayloadEntry {
     const wchar_t* name;
 };
 
+struct OperationError {
+    HRESULT result;
+    TextId action;
+};
+
 /// Controller commands exchanged with the application instance.
 constexpr WPARAM ApplyCommand = 1;
 constexpr WPARAM RestoreCommand = 2;
@@ -269,42 +274,42 @@ static bool ParseCommandLineOptions(int count, const wchar_t* const* arguments, 
 }
 
 /// Returns the first recorded failure among the active appearance features and settings.
-static HRESULT GetOperationError() {
+static OperationError GetOperationError() {
     if (FAILED(cornerError)) {
-        return cornerError;
+        return OperationError{ cornerError, TXT_SHARP_CORNERS };
     }
     if (FAILED(basicThemeError)) {
-        return basicThemeError;
+        return OperationError{ basicThemeError, TXT_BASIC_THEME };
     }
     if (FAILED(visualStylesError)) {
-        return visualStylesError;
+        return OperationError{ visualStylesError, TXT_NATIVE_STYLES };
     }
     if (FAILED(dotFilesError)) {
-        return dotFilesError;
+        return OperationError{ dotFilesError, TXT_HIDE_DOTFILES };
     }
     if (FAILED(headerError)) {
-        return headerError;
+        return OperationError{ headerError, TXT_VISUAL_STYLES_GROUP };
     }
     if (FAILED(shellError)) {
-        return shellError;
+        return OperationError{ shellError, TXT_TASKBAR_TAB };
     }
     HRESULT explorerMenusError = visualStylesController.GetExplorerMenusError();
     if (FAILED(explorerMenusError)) {
-        return explorerMenusError;
+        return OperationError{ explorerMenusError, TXT_CLASSIC_EXPLORER };
     }
     if (FAILED(startError)) {
-        return startError;
+        return OperationError{ startError, TXT_COMPACT_START };
     }
     if (FAILED(switcherError)) {
-        return switcherError;
+        return OperationError{ switcherError, TXT_CLASSIC_SWITCHER };
     }
     if (FAILED(explorerError)) {
-        return explorerError;
+        return OperationError{ explorerError, TXT_HIDE_EXPLORER_TITLE_ICON };
     }
     if (FAILED(edgeError)) {
-        return edgeError;
+        return OperationError{ edgeError, TXT_EDGE_TAB };
     }
-    return settingsError;
+    return OperationError{ settingsError, TXT_SETTINGS };
 }
 
 /// Adds or updates the native notification-area icon with the fixed Pilox tooltip.
@@ -363,7 +368,7 @@ static void SetEnabled(bool enabled) {
     }
     UpdateTray();
     if (FAILED(cornerError)) {
-        ShowError(T(TXT_OPERATION_FAILED), cornerError);
+        ShowError(T(TXT_SHARP_CORNERS), cornerError);
     }
 }
 
@@ -373,7 +378,7 @@ static void SetWindowHeaderStyle(WindowHeaderStyle style) {
     headerError = visualStylesController.SetHeaderStyle(controllerWindow, style);
     UpdateTray();
     if (FAILED(headerError)) {
-        ShowError(T(TXT_OPERATION_FAILED), headerError);
+        ShowError(T(TXT_VISUAL_STYLES_GROUP), headerError);
     }
 }
 
@@ -395,7 +400,7 @@ static void SetBasicThemeEnabled(bool enabled) {
     }
     UpdateTray();
     if (FAILED(basicThemeError)) {
-        ShowError(T(TXT_OPERATION_FAILED), basicThemeError);
+        ShowError(T(TXT_BASIC_THEME), basicThemeError);
     }
 }
 
@@ -418,7 +423,7 @@ static void SetVisualStylesDisabled(bool disabled, ClassicMode mode = ClassicMod
     shellError = shellController.RefreshFonts();
     UpdateTray();
     if (FAILED(visualStylesError)) {
-        ShowError(T(TXT_OPERATION_FAILED), visualStylesError);
+        ShowError(T(TXT_NATIVE_STYLES), visualStylesError);
     }
 }
 
@@ -428,7 +433,7 @@ static void SetDotFilesHidden(bool enabled) {
     dotFilesError = visualStylesController.SetDotFilesHidden(controllerWindow, enabled);
     UpdateTray();
     if (FAILED(dotFilesError)) {
-        ShowError(T(TXT_OPERATION_FAILED), dotFilesError);
+        ShowError(T(TXT_HIDE_DOTFILES), dotFilesError);
     }
 }
 
@@ -442,7 +447,7 @@ static void SetCompactTaskbar(bool enabled, bool classicVolume = shellController
         shellController.UsesClassicExplorer(), classicVolume);
     UpdateTray();
     if (FAILED(shellError)) {
-        ShowError(T(TXT_OPERATION_FAILED), shellError);
+        ShowError(T(TXT_TASKBAR_TAB), shellError);
     }
 }
 
@@ -454,7 +459,7 @@ static void SetCompactStart(bool enabled) {
     cornerError = cornerController.GetLastError();
     UpdateTray();
     if (FAILED(startError)) {
-        ShowError(T(TXT_OPERATION_FAILED), startError);
+        ShowError(T(TXT_COMPACT_START), startError);
     }
 }
 
@@ -464,7 +469,7 @@ static void SetClassicSwitcher(bool enabled) {
     switcherError = windowSwitcherController.SetEnabled(enabled);
     UpdateTray();
     if (FAILED(switcherError)) {
-        ShowError(T(TXT_OPERATION_FAILED), switcherError);
+        ShowError(T(TXT_CLASSIC_SWITCHER), switcherError);
     }
 }
 
@@ -478,7 +483,7 @@ static void SetClassicExplorer(bool enabled) {
     }
     UpdateTray();
     if (FAILED(shellError)) {
-        ShowError(T(TXT_OPERATION_FAILED), shellError);
+        ShowError(T(TXT_CLASSIC_EXPLORER), shellError);
     }
 }
 
@@ -488,7 +493,7 @@ static void SetExplorerTitleHidden(bool enabled) {
     explorerError = explorerAppearanceController.SetEnabled(enabled);
     UpdateTray();
     if (FAILED(explorerError)) {
-        ShowError(T(TXT_OPERATION_FAILED), explorerError);
+        ShowError(T(TXT_HIDE_EXPLORER_TITLE_ICON), explorerError);
     }
 }
 
@@ -643,7 +648,7 @@ static void StoreAppearance() {
     settingsForm.Refresh();
     UpdateTray();
     if (FAILED(settingsError)) {
-        ShowError(T(TXT_OPERATION_FAILED), settingsError);
+        ShowError(T(TXT_SETTINGS), settingsError);
     }
 }
 
@@ -651,7 +656,7 @@ static void StoreAppearance() {
 static HRESULT SaveAppearancePreferences(const AppearanceSettings& settings) {
     settingsError = SaveAppearanceSettings(SettingsPath, settings);
     if (FAILED(settingsError)) {
-        ShowError(T(TXT_OPERATION_FAILED), settingsError);
+        ShowError(T(TXT_SETTINGS), settingsError);
         return settingsError;
     }
     appearancePreferences = settings;
@@ -837,11 +842,14 @@ static void InitializeAppearance(const AppearanceSettings& requested) {
         cornerError = cornerController.GetLastError();
     }
     UpdateTray();
+    TextId action = TXT_WINDOWS_TAB;
     if (SUCCEEDED(result)) {
-        result = GetOperationError();
+        OperationError error = GetOperationError();
+        result = error.result;
+        action = error.action;
     }
     if (FAILED(result)) {
-        ShowError(T(TXT_OPERATION_FAILED), result);
+        ShowError(T(action), result);
     }
 }
 
@@ -889,7 +897,7 @@ static bool IsAppearanceCommandSupported(WPARAM command) {
 
 /// Refreshes feature controllers, reports a newly observed failure and updates the tray icon.
 static void RefreshAppearance(UINT message) {
-    HRESULT previousError = GetOperationError();
+    OperationError previousError = GetOperationError();
     startError = startMenuController.Refresh(message == WM_TIMER);
     switcherError = windowSwitcherController.Refresh();
     edgeError = edgeSettingsController.Refresh();
@@ -925,9 +933,10 @@ static void RefreshAppearance(UINT message) {
         visualStylesController.Refresh();
         visualStylesError = visualStylesController.GetLastError();
     }
-    HRESULT operationError = GetOperationError();
-    if (FAILED(operationError) && operationError != previousError) {
-        ShowError(T(TXT_OPERATION_FAILED), operationError);
+    OperationError error = GetOperationError();
+    if (FAILED(error.result)
+            && (error.result != previousError.result || error.action != previousError.action)) {
+        ShowError(T(error.action), error.result);
     }
     UpdateTray();
 }
@@ -951,7 +960,7 @@ static LRESULT CALLBACK WindowProcedure(HWND window, UINT message, WPARAM wParam
         shellError = shellController.ExplorerRestarted();
         UpdateTray();
         if (FAILED(shellError)) {
-            ShowError(T(TXT_OPERATION_FAILED), shellError);
+            ShowError(T(TXT_TASKBAR_TAB), shellError);
         }
         return 0;
     }
@@ -966,7 +975,7 @@ static LRESULT CALLBACK WindowProcedure(HWND window, UINT message, WPARAM wParam
             settingsForm.Refresh();
             UpdateTray();
             if (FAILED(shellError)) {
-                ShowError(T(TXT_OPERATION_FAILED), shellError);
+                ShowError(T(TXT_TASKBAR_TAB), shellError);
             }
             return 0;
         case WM_SETTINGCHANGE:
@@ -994,7 +1003,7 @@ static LRESULT CALLBACK WindowProcedure(HWND window, UINT message, WPARAM wParam
                 startError = startMenuController.Restart();
                 UpdateTray();
                 if (FAILED(startError)) {
-                    ShowError(T(TXT_OPERATION_FAILED), startError);
+                    ShowError(T(TXT_COMPACT_START), startError);
                 }
             } else if (wParam == ExitCommand) {
                 PostMessageW(window, WM_CLOSE, 0, 0);
@@ -1089,8 +1098,8 @@ static LRESULT CALLBACK WindowProcedure(HWND window, UINT message, WPARAM wParam
             visualStylesError = visualStylesController.StopAll();
             basicThemeError = basicThemeController.Stop();
             cornerError = cornerController.Stop();
-            if (FAILED(GetOperationError())) {
-                ShowError(T(TXT_OPERATION_FAILED), GetOperationError());
+            if (OperationError error = GetOperationError(); FAILED(error.result)) {
+                ShowError(T(error.action), error.result);
             }
             DestroyWindow(window);
             return 0;
@@ -2452,7 +2461,8 @@ void ShowInformationWindow(bool help) {
         HRESULT result = informationProcess.Show(help);
         if (FAILED(result)) {
             wchar_t error[512] = {};
-            swprintf_s(error, L"%s\n0x%08lX", T(TXT_OPERATION_FAILED), result);
+            swprintf_s(error, L"%s: %s\n0x%08lX", T(help ? TXT_HELP : TXT_ABOUT),
+                T(TXT_OPERATION_FAILED), result);
             MessageBoxW(nullptr, error, PRODUCT_NAME, MB_OK | MB_ICONERROR);
         }
         return;
@@ -3259,17 +3269,20 @@ HRESULT ExtractPayloadResource(int identifier, const std::wstring& path) {
     return FAILED(result) ? result : PublishCachedPayload(identifier, path, size, checksum);
 }
 
-/// Keeps the fixed DLL available through host startup after verifying its embedded size and checksum.
+/// Keeps the selected hook image available through host startup without replacing an older mapped image.
 HRESULT ExtractVisualStylesHook(int identifier, const std::wstring& directory, const wchar_t* name,
         std::wstring& path, HANDLE& imageFile) {
-    path = directory + L"\\" + name + L".dll";
     imageFile = INVALID_HANDLE_VALUE;
     DWORD size = 0;
     DWORD checksum = 0;
     HRESULT result = ReadPayloadIdentity(identifier, size, checksum);
-    if (SUCCEEDED(result)) {
-        result = PublishCachedPayload(identifier, path, size, checksum);
+    if (FAILED(result)) {
+        return result;
     }
+    wchar_t fileName[96]{};
+    swprintf_s(fileName, L"%s.%08lX.dll", name, checksum);
+    path = directory + L"\\" + fileName;
+    result = PublishCachedPayload(identifier, path, size, checksum);
     if (FAILED(result)) {
         return result;
     }
@@ -3508,7 +3521,6 @@ void ApplyHelpFormStyle(HWND window) {
     for (int id : ids) {
         SetWindowTheme(GetDlgItem(window, id), nullptr, nullptr);
     }
-    SetWindowTheme(window, nullptr, nullptr);
     ApplyInformationFormIcons(window, GetModuleHandleW(nullptr));
 }
 
@@ -3553,6 +3565,7 @@ void RefreshHelpForm(HWND window, HWND) {
 
 /// Attaches the application's Help text behavior and persisted placement.
 bool InitializeHelpForm(HWND window, HWND owner, PersistWindowState& placement) {
+    SetWindowTheme(window, nullptr, nullptr);
     HWND text = GetDlgItem(window, ID_INFO_TEXT);
     SendMessageW(text, EM_SETWORDBREAKPROC, 0, reinterpret_cast<LPARAM>(InformationWordBreakProc));
     if (!SetWindowSubclass(text, InformationTextSubclassProc, INFORMATION_TEXT_SUBCLASS_ID, 0)) {
