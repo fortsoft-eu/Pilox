@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.0.0
+ * Last modified for version 1.4.1.0
  */
 
 #include "SettingsStorage.h"
@@ -179,6 +179,7 @@ bool startupRegistered = false;
 bool startupPreferenceChanged = false;
 bool allOptions = false;
 bool automaticStartup = false;
+static bool edgeInstalled = false;
 
 /// Information-form placement, process and printing flags.
 static bool savePlacement = false;
@@ -663,6 +664,22 @@ static HRESULT SaveAppearancePreferences(const AppearanceSettings& settings) {
     return S_OK;
 }
 
+/// Applies the saved browser options only while Edge is installed.
+static void ApplyEdgePreferences(const AppearanceSettings& requested, bool installed) {
+    edgeInstalled = installed;
+    settingsForm.SetEdgeInstalled(installed);
+    bool square = installed && requested.squareEdgeContent;
+    bool simplify = installed && requested.simplifyEdge;
+    bool keepOpen = installed && requested.keepEdgeWindowOpen;
+    edgeError = edgeSettingsController.SetEnabled(square, simplify, keepOpen);
+    if (!installed || SUCCEEDED(edgeError)) {
+        HRESULT hookResult = visualStylesController.SetEdgeOptions(controllerWindow, simplify, keepOpen);
+        if (SUCCEEDED(edgeError)) {
+            edgeError = hookResult;
+        }
+    }
+}
+
 /// Applies supported preferences to each feature controller and updates recorded failures.
 static void ApplyAppearancePreferences() {
     AppearanceSettings requested = appearancePreferences;
@@ -717,12 +734,7 @@ static void ApplyAppearancePreferences() {
     animateTrayChevron = settings.animateTrayChevron;
     classicMicrophone = settings.classicMicrophone;
     disableSmoothScroll = settings.disableSmoothScroll;
-    edgeError = edgeSettingsController.SetEnabled(settings.squareEdgeContent, settings.simplifyEdge,
-        settings.keepEdgeWindowOpen);
-    if (SUCCEEDED(edgeError)) {
-        edgeError = visualStylesController.SetEdgeOptions(controllerWindow, settings.simplifyEdge,
-            settings.keepEdgeWindowOpen);
-    }
+    ApplyEdgePreferences(settings, EdgeSettingsController::IsInstalled());
     UpdateTray();
     if (current.animateTrayChevron != settings.animateTrayChevron
             || current.classicMicrophone != settings.classicMicrophone) {
@@ -783,12 +795,7 @@ static void InitializeAppearance(const AppearanceSettings& requested) {
     animateTrayChevron = settings.animateTrayChevron;
     classicMicrophone = settings.classicMicrophone;
     disableSmoothScroll = settings.disableSmoothScroll;
-    edgeError = edgeSettingsController.SetEnabled(settings.squareEdgeContent, settings.simplifyEdge,
-        settings.keepEdgeWindowOpen);
-    if (SUCCEEDED(edgeError)) {
-        edgeError = visualStylesController.SetEdgeOptions(controllerWindow, settings.simplifyEdge,
-            settings.keepEdgeWindowOpen);
-    }
+    ApplyEdgePreferences(settings, EdgeSettingsController::IsInstalled());
     if (settings.classic) {
         ClassicMode mode = ClassicMode::Standard;
         if (settings.windows2000Controls) {
@@ -900,9 +907,14 @@ static void RefreshAppearance(UINT message) {
     OperationError previousError = GetOperationError();
     startError = startMenuController.Refresh(message == WM_TIMER);
     switcherError = windowSwitcherController.Refresh();
-    edgeError = edgeSettingsController.Refresh();
-    if (SUCCEEDED(edgeError)) {
-        edgeError = visualStylesController.GetEdgeError();
+    bool installed = EdgeSettingsController::IsInstalled();
+    if (edgeInstalled != installed) {
+        ApplyEdgePreferences(appearancePreferences, installed);
+    } else if (installed) {
+        edgeError = edgeSettingsController.Refresh();
+        if (SUCCEEDED(edgeError)) {
+            edgeError = visualStylesController.GetEdgeError();
+        }
     }
     if (message == WM_TIMER) {
         explorerError = explorerAppearanceController.GetLastError();

@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.0.0
+ * Last modified for version 1.4.1.0
  */
 
 #pragma once
@@ -38,6 +38,7 @@ public:
     EdgeSettingsController(const EdgeSettingsController&) = delete;
     EdgeSettingsController& operator=(const EdgeSettingsController&) = delete;
 
+    static bool IsInstalled();
     HRESULT SetEnabled(bool squareContent, bool simplify, bool keepWindowOpen);
     HRESULT Refresh(bool force = false);
     HRESULT Stop();

@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.0.0
+ * Last modified for version 1.4.1.0
  */
 
 #include "SettingsForm.h"
@@ -68,6 +68,12 @@ constexpr int SettingsStyleControls[] = {
     ID_SETTINGS_CLASSIC_HEADER,
     ID_SETTINGS_WINDOWS2000,
     ID_SETTINGS_COLORS
+};
+
+constexpr int SettingsEdgeControls[]{
+    ID_SETTINGS_EDGE_SQUARE,
+    ID_SETTINGS_EDGE_SIMPLIFY,
+    ID_SETTINGS_EDGE_KEEP_OPEN
 };
 
 /// Private layout messages and footer and storage commands.
@@ -424,18 +430,14 @@ static void LayoutSettingsControlRows(HWND window, bool allOptions) {
         ID_SETTINGS_START_ICON
     };
     const int explorerRows[]{ ID_SETTINGS_EXPLORER, ID_SETTINGS_DOTFILES, ID_SETTINGS_EXPLORER_TITLE };
-    const int edgeRows[]{
-        ID_SETTINGS_EDGE_SQUARE,
-        ID_SETTINGS_EDGE_SIMPLIFY,
-        ID_SETTINGS_EDGE_KEEP_OPEN
-    };
     HWND windowsPage = GetDlgItem(window, IDD_SETTINGS_WINDOWS);
     AlignSettingsControlRows(windowsPage, windowRows, ARRAYSIZE(windowRows));
     AlignSettingsControlRows(GetDlgItem(window, IDD_SETTINGS_TASKBAR), taskbarRows, ARRAYSIZE(taskbarRows));
     AlignSettingsControlRows(GetDlgItem(window, IDD_SETTINGS_START), startRows, ARRAYSIZE(startRows));
     AlignSettingsControlRows(GetDlgItem(window, IDD_SETTINGS_EXPLORER), explorerRows,
         ARRAYSIZE(explorerRows));
-    AlignSettingsControlRows(GetDlgItem(window, IDD_SETTINGS_EDGE), edgeRows, ARRAYSIZE(edgeRows));
+    AlignSettingsControlRows(GetDlgItem(window, IDD_SETTINGS_EDGE), SettingsEdgeControls,
+        ARRAYSIZE(SettingsEdgeControls));
     AlignSettingsControlRows(GetDlgItem(window, IDD_SETTINGS_GENERAL), generalRows, ARRAYSIZE(generalRows));
     HWND group = GetSettingsControl(window, ID_SETTINGS_STYLE_GROUP);
     HWND first = GetSettingsControl(window, ID_SETTINGS_CLASSIC);
@@ -541,6 +543,25 @@ void SettingsForm::SetAllOptions(bool enabled) {
             LoadControls();
         }
         LayoutPages();
+    }
+}
+
+/// Updates Edge controls and their change baseline when the browser is installed or removed.
+void SettingsForm::SetEdgeInstalled(bool installed) {
+    if (edgeInstalled == installed) {
+        return;
+    }
+    edgeInstalled = installed;
+    if (!window) {
+        return;
+    }
+    LoadEdgeControls(callbacks.read());
+    const int* end = SettingsEdgeControls + ARRAYSIZE(SettingsEdgeControls);
+    for (size_t index = 0; index < initialValues.size(); ++index) {
+        int identifier = controls[index].id;
+        if (std::find(SettingsEdgeControls, end, identifier) != end) {
+            initialValues[index] = SettingsControlValue(window, identifier);
+        }
     }
 }
 
@@ -788,6 +809,19 @@ void SettingsForm::UpdateAvailability() {
     UpdateStyleControls();
 }
 
+/// Displays saved Edge options only when the browser is available.
+void SettingsForm::LoadEdgeControls(const AppearanceSettings& settings) const {
+    SendMessageW(GetSettingsControl(window, ID_SETTINGS_EDGE_SQUARE), BM_SETCHECK,
+        edgeInstalled && settings.squareEdgeContent ? BST_CHECKED : BST_UNCHECKED, 0);
+    SendMessageW(GetSettingsControl(window, ID_SETTINGS_EDGE_SIMPLIFY), BM_SETCHECK,
+        edgeInstalled && settings.simplifyEdge ? BST_CHECKED : BST_UNCHECKED, 0);
+    SendMessageW(GetSettingsControl(window, ID_SETTINGS_EDGE_KEEP_OPEN), BM_SETCHECK,
+        edgeInstalled && settings.keepEdgeWindowOpen ? BST_CHECKED : BST_UNCHECKED, 0);
+    for (int identifier : SettingsEdgeControls) {
+        SetSettingsSupported(window, identifier, edgeInstalled);
+    }
+}
+
 /// Loads saved preferences into supported controls and resets the change baseline.
 void SettingsForm::LoadControls() {
     initialValues.clear();
@@ -831,12 +865,7 @@ void SettingsForm::LoadControls() {
         settings.classicExplorer ? BST_CHECKED : BST_UNCHECKED, 0);
     SendMessageW(GetSettingsControl(window, ID_SETTINGS_EXPLORER_TITLE), BM_SETCHECK,
         settings.hideExplorerTitleIcon ? BST_CHECKED : BST_UNCHECKED, 0);
-    SendMessageW(GetSettingsControl(window, ID_SETTINGS_EDGE_SQUARE), BM_SETCHECK,
-        settings.squareEdgeContent ? BST_CHECKED : BST_UNCHECKED, 0);
-    SendMessageW(GetSettingsControl(window, ID_SETTINGS_EDGE_SIMPLIFY), BM_SETCHECK,
-        settings.simplifyEdge ? BST_CHECKED : BST_UNCHECKED, 0);
-    SendMessageW(GetSettingsControl(window, ID_SETTINGS_EDGE_KEEP_OPEN), BM_SETCHECK,
-        settings.keepEdgeWindowOpen ? BST_CHECKED : BST_UNCHECKED, 0);
+    LoadEdgeControls(settings);
     int selected = ID_SETTINGS_CLASSIC;
     if (settings.classic && !settings.windows2000) {
         selected = ID_SETTINGS_UNTHEMED;
@@ -887,9 +916,11 @@ void SettingsForm::LoadControls() {
 AppearanceSettings SettingsForm::ReadControls() const {
     AppearanceSettings settings = callbacks.read();
     settings.warnOnUnsavedChanges = IsSettingsChecked(window, ID_SETTINGS_WARN_UNSAVED);
-    settings.squareEdgeContent = IsSettingsChecked(window, ID_SETTINGS_EDGE_SQUARE);
-    settings.simplifyEdge = IsSettingsChecked(window, ID_SETTINGS_EDGE_SIMPLIFY);
-    settings.keepEdgeWindowOpen = IsSettingsChecked(window, ID_SETTINGS_EDGE_KEEP_OPEN);
+    if (edgeInstalled) {
+        settings.squareEdgeContent = IsSettingsChecked(window, ID_SETTINGS_EDGE_SQUARE);
+        settings.simplifyEdge = IsSettingsChecked(window, ID_SETTINGS_EDGE_SIMPLIFY);
+        settings.keepEdgeWindowOpen = IsSettingsChecked(window, ID_SETTINGS_EDGE_KEEP_OPEN);
+    }
     if (windows11) {
         settings.sharpCorners = IsSettingsChecked(window, ID_SETTINGS_SHARP);
         settings.compactTaskbar = IsSettingsChecked(window, ID_SETTINGS_TASKBAR);

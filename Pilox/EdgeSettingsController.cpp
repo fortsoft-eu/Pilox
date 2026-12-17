@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.0.0
+ * Last modified for version 1.4.1.0
  */
 
 #include "EdgeSettingsController.h"
@@ -75,6 +75,10 @@ static constexpr EdgePolicy CleanPolicies[] = {
     EdgePolicy{ L"PersonalizationReportingEnabled", 0 }
 };
 
+/// Standard app registration for the Chromium-based Edge browser.
+static constexpr wchar_t EdgeAppPath[] =
+    L"Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\msedge.exe";
+
 /// Existing Edge shell handlers whose arguments are maintained.
 static constexpr const wchar_t* CommandPaths[] = {
     L"Software\\Classes\\MSEdgeHTM\\shell\\open\\command",
@@ -92,6 +96,59 @@ static constexpr const KNOWNFOLDERID* ShortcutFolders[] = {
     &FOLDERID_CommonStartMenu,
     &FOLDERID_UserPinned
 };
+
+/// Checks that a registration refers to an existing Edge browser executable.
+static bool IsEdgeExecutable(const wchar_t* path) {
+    if (PathIsRelativeW(path) || _wcsicmp(PathFindFileNameW(path), L"msedge.exe") != 0) {
+        return false;
+    }
+    DWORD attributes = GetFileAttributesW(path);
+    return attributes != INVALID_FILE_ATTRIBUTES && (attributes & FILE_ATTRIBUTE_DIRECTORY) == 0;
+}
+
+/// Reads a registered executable path or extracts it from a shell command.
+static bool IsRegisteredEdgeExecutable(HKEY root, const wchar_t* key, REGSAM view, bool command) {
+    HKEY registrationKey = nullptr;
+    LSTATUS result = RegOpenKeyExW(root, key, 0, KEY_QUERY_VALUE | view, &registrationKey);
+    if (result != ERROR_SUCCESS) {
+        return false;
+    }
+    wchar_t registration[32768];
+    DWORD size = sizeof(registration);
+    result = RegGetValueW(registrationKey, nullptr, nullptr, RRF_RT_REG_SZ, nullptr, registration, &size);
+    RegCloseKey(registrationKey);
+    if (result != ERROR_SUCCESS || !registration[0]) {
+        return false;
+    }
+    if (!command) {
+        PathUnquoteSpacesW(registration);
+        return IsEdgeExecutable(registration);
+    }
+    int count = 0;
+    wchar_t** arguments = CommandLineToArgvW(registration, &count);
+    bool installed = arguments != nullptr && count > 0 && IsEdgeExecutable(arguments[0]);
+    LocalFree(arguments);
+    return installed;
+}
+
+/// Finds a registered Edge browser for the current user or the whole computer.
+bool EdgeSettingsController::IsInstalled() {
+    const HKEY roots[]{ HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE };
+    const REGSAM views[]{ KEY_WOW64_64KEY, KEY_WOW64_32KEY };
+    for (HKEY root : roots) {
+        for (REGSAM view : views) {
+            if (IsRegisteredEdgeExecutable(root, EdgeAppPath, view, false)) {
+                return true;
+            }
+            for (const wchar_t* path : CommandPaths) {
+                if (IsRegisteredEdgeExecutable(root, path, view, true)) {
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
+}
 
 /// Validates that recovery entries belong to Edge before any original values are restored.
 static bool IsExpectedState(const std::vector<EdgeRegistryValue>& values,

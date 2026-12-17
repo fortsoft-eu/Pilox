@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.0.0
+ * Last modified for version 1.4.1.0
  */
 
 #pragma once
@@ -63,6 +63,7 @@ public:
     void Initialize(HINSTANCE instance, const wchar_t* registryPath, const SettingsFormCallbacks& callbacks,
         bool windows11, bool allOptions = false, bool windows8 = true);
     void SetAllOptions(bool enabled);
+    void SetEdgeInstalled(bool installed);
     HRESULT Show();
     void Refresh();
     bool TranslateMessage(MSG* message);
@@ -81,6 +82,7 @@ private:
     bool updatingLayout = false;
     bool windows11 = false;
     bool windows8 = false;
+    bool edgeInstalled = false;
     bool languageDropdownOpen = false;
     bool languageSelectionAccepted = false;
     LRESULT dropdownInitialLanguage = CB_ERR;
@@ -94,6 +96,7 @@ private:
     void UpdateCaptions();
     void LoadStoredWindow();
     void LoadControls();
+    void LoadEdgeControls(const AppearanceSettings& settings) const;
     void SelectStyle(int identifier);
     void UpdateStyleControls() const;
     void UpdateAvailability();
