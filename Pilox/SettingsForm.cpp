@@ -349,11 +349,17 @@ bool IsSettingsChecked(HWND window, int identifier) {
 
 /// Maps authored dialog units and positions a Settings control without activation.
 static void PositionSettingsControl(HWND window, const SettingsControlLayout& layout) {
+    HWND control = GetSettingsControl(window, layout.id);
     RECT bounds = layout.bounds;
-    RECT height = { 0, 0, 0, bounds.bottom - bounds.top };
     MapDialogRect(window, &bounds);
+    if (layout.id == ID_SETTINGS_IMPORT || layout.id == ID_SETTINGS_EXPORT) {
+        SetWindowPos(control, nullptr, bounds.left, bounds.top, 0, 0,
+            SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
+        return;
+    }
+    RECT height = { 0, 0, 0, layout.bounds.bottom - layout.bounds.top };
     MapDialogRect(window, &height);
-    SetWindowPos(GetSettingsControl(window, layout.id), nullptr, bounds.left, bounds.top,
+    SetWindowPos(control, nullptr, bounds.left, bounds.top,
         bounds.right - bounds.left, height.bottom, SWP_NOZORDER | SWP_NOACTIVATE);
 }
 
@@ -1044,7 +1050,7 @@ void SettingsForm::AlignLanguageRow() const {
     SetWindowPos(combo, HWND_TOP, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
 }
 
-/// Measures a footer button while preserving its authored native height.
+/// Fits the footer captions while preserving the current native button height.
 static SIZE SettingsButtonSize(HWND window) {
     HFONT font = reinterpret_cast<HFONT>(SendMessageW(window, WM_GETFONT, 0, 0));
     SIZE size = {};
@@ -1052,21 +1058,25 @@ static SIZE SettingsButtonSize(HWND window) {
         HWND button = GetDlgItem(window, identifier);
         SIZE authored = DialogResourceControlSize(IDD_SETTINGS, identifier, font);
         size.cx = PreferredButtonWidth(button, std::max(size.cx, authored.cx), 12);
-        size.cy = std::max(size.cy, authored.cy);
     }
+    RECT bounds = {};
+    GetWindowRect(GetDlgItem(window, IDOK), &bounds);
+    size.cy = bounds.bottom - bounds.top;
     return size;
 }
 
-/// Measures an XML storage button using its authored native dimensions.
+/// Fits the XML storage captions while preserving the current native button height.
 static SIZE SettingsStorageButtonSize(HWND window) {
     HFONT font = reinterpret_cast<HFONT>(SendMessageW(window, WM_GETFONT, 0, 0));
     SIZE size = {};
     for (int identifier : SettingsStorageControls) {
+        HWND button = GetSettingsControl(window, identifier);
         SIZE authored = DialogResourceControlSize(IDD_SETTINGS_GENERAL, identifier, font);
-        size.cx = PreferredButtonWidth(GetSettingsControl(window, identifier),
-            std::max(size.cx, authored.cx), 12);
-        size.cy = std::max(size.cy, authored.cy);
+        size.cx = PreferredButtonWidth(button, std::max(size.cx, authored.cx), 12);
     }
+    RECT bounds = {};
+    GetWindowRect(GetSettingsControl(window, ID_SETTINGS_IMPORT), &bounds);
+    size.cy = bounds.bottom - bounds.top;
     return size;
 }
 
@@ -1086,7 +1096,7 @@ static void LayoutStorageButtons(HWND window) {
     AlignControlBaseline(GetSettingsControl(window, ID_SETTINGS_EXPORT), first);
 }
 
-/// Positions the footer buttons using the authored sizes, gaps and native text widths.
+/// Positions the footer buttons using their current height, authored gaps and native text widths.
 void SettingsForm::LayoutButtons() const {
     if (!window) {
         return;
