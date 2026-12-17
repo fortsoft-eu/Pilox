@@ -107,25 +107,26 @@ static bool IsEdgeExecutable(const wchar_t* path) {
 }
 
 /// Reads a registered executable path or extracts it from a shell command.
-static bool IsRegisteredEdgeExecutable(HKEY root, const wchar_t* key, REGSAM view, bool command) {
+static bool IsRegisteredEdgeExecutable(HKEY root, const wchar_t* key, REGSAM view, bool command,
+        std::vector<wchar_t>& registration) {
     HKEY registrationKey = nullptr;
     LSTATUS result = RegOpenKeyExW(root, key, 0, KEY_QUERY_VALUE | view, &registrationKey);
     if (result != ERROR_SUCCESS) {
         return false;
     }
-    wchar_t registration[32768];
-    DWORD size = sizeof(registration);
-    result = RegGetValueW(registrationKey, nullptr, nullptr, RRF_RT_REG_SZ, nullptr, registration, &size);
+    DWORD size = static_cast<DWORD>(registration.size() * sizeof(wchar_t));
+    result = RegGetValueW(registrationKey, nullptr, nullptr, RRF_RT_REG_SZ, nullptr,
+        registration.data(), &size);
     RegCloseKey(registrationKey);
     if (result != ERROR_SUCCESS || !registration[0]) {
         return false;
     }
     if (!command) {
-        PathUnquoteSpacesW(registration);
-        return IsEdgeExecutable(registration);
+        PathUnquoteSpacesW(registration.data());
+        return IsEdgeExecutable(registration.data());
     }
     int count = 0;
-    wchar_t** arguments = CommandLineToArgvW(registration, &count);
+    wchar_t** arguments = CommandLineToArgvW(registration.data(), &count);
     bool installed = arguments != nullptr && count > 0 && IsEdgeExecutable(arguments[0]);
     LocalFree(arguments);
     return installed;
@@ -135,13 +136,14 @@ static bool IsRegisteredEdgeExecutable(HKEY root, const wchar_t* key, REGSAM vie
 bool EdgeSettingsController::IsInstalled() {
     const HKEY roots[]{ HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE };
     const REGSAM views[]{ KEY_WOW64_64KEY, KEY_WOW64_32KEY };
+    std::vector<wchar_t> registration(32768);
     for (HKEY root : roots) {
         for (REGSAM view : views) {
-            if (IsRegisteredEdgeExecutable(root, EdgeAppPath, view, false)) {
+            if (IsRegisteredEdgeExecutable(root, EdgeAppPath, view, false, registration)) {
                 return true;
             }
             for (const wchar_t* path : CommandPaths) {
-                if (IsRegisteredEdgeExecutable(root, path, view, true)) {
+                if (IsRegisteredEdgeExecutable(root, path, view, true, registration)) {
                     return true;
                 }
             }
