@@ -21,13 +21,14 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.0.0
+ * Last modified for version 1.4.2.0
  */
 
 #pragma once
 
 #include <windows.h>
 #include <cstddef>
+#include <string_view>
 
 /// Matches the two-word string view passed to native Edge URL entry points.
 struct EdgeStringView {
@@ -54,3 +55,10 @@ HRESULT StopEdgeHooks();
 
 /// Keeps the shared MinHook allocator alive whenever a browser thread may still use its trampolines.
 bool RetainsEdgeHooks();
+
+#ifdef _WIN64
+BYTE* FindEdgePattern(HMODULE module, const char* section, std::string_view pattern,
+    const char* reference = nullptr, size_t instruction = 0);
+BYTE* EdgeCallTarget(BYTE* call);
+HRESULT ReportEdgeHookFailure(const wchar_t* operation, void* target, int status);
+#endif

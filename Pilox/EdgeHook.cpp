@@ -21,10 +21,11 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.0.0
+ * Last modified for version 1.4.2.0
  */
 
 #include "EdgeHook.h"
+#include "EdgeToolbarHooks.h"
 #include "MinHook/MinHook.h"
 #include <atomic>
 #include <cstring>
@@ -74,7 +75,10 @@ static IMAGE_NT_HEADERS* ImageHeader(HMODULE module) {
         return nullptr;
     }
     IMAGE_NT_HEADERS* header = reinterpret_cast<IMAGE_NT_HEADERS*>(base + dos->e_lfanew);
-    return header->Signature == IMAGE_NT_SIGNATURE ? header : nullptr;
+    if (header->Signature == IMAGE_NT_SIGNATURE) {
+        return header;
+    }
+    return nullptr;
 }
 
 /// Converts one hexadecimal pattern character to its numeric value.
@@ -89,7 +93,8 @@ static int HexDigit(char value) {
 }
 
 /// Finds a byte pattern with wildcard support in the requested PE section.
-static BYTE* FindEdgePattern(HMODULE module, const char* section, std::string_view pattern) {
+BYTE* FindEdgePattern(HMODULE module, const char* section, std::string_view pattern, const char* reference,
+        size_t instruction) {
     IMAGE_NT_HEADERS* header = ImageHeader(module);
     if (!header) {
         return nullptr;
@@ -129,6 +134,23 @@ static BYTE* FindEdgePattern(HMODULE module, const char* section, std::string_vi
                 ++matched;
             }
             if (matched == bytes.size()) {
+                if (reference) {
+                    LONG displacement = 0;
+                    if (instruction + 7 > bytes.size()) {
+                        return nullptr;
+                    }
+                    std::memcpy(&displacement, begin + offset + instruction + 3, sizeof(displacement));
+                    INT_PTR target = reinterpret_cast<INT_PTR>(begin + offset + instruction + 7)
+                        + displacement;
+                    INT_PTR first = reinterpret_cast<INT_PTR>(module);
+                    size_t length = std::strlen(reference) + 1;
+                    if (target < first
+                            || static_cast<ULONGLONG>(target - first) + length
+                                > header->OptionalHeader.SizeOfImage
+                            || std::memcmp(reinterpret_cast<const void*>(target), reference, length) != 0) {
+                        continue;
+                    }
+                }
                 if (found) {
                     return nullptr;
                 }
@@ -213,14 +235,14 @@ static void* MoveUrlHook(void* destination, void* source) {
 }
 
 /// Resolves the destination of a relative CALL instruction identified by a validated code pattern.
-static BYTE* RelativeCall(BYTE* call) {
+BYTE* EdgeCallTarget(BYTE* call) {
     LONG displacement = 0;
     std::memcpy(&displacement, call + 1, sizeof(displacement));
     return call + 5 + displacement;
 }
 
 /// Records the failed MinHook operation without hiding rollback failures.
-static HRESULT ReportEdgeHookFailure(const wchar_t* operation, void* target, MH_STATUS status) {
+HRESULT ReportEdgeHookFailure(const wchar_t* operation, void* target, int status) {
     wchar_t message[192] = {};
     swprintf_s(message, L"Pilox could not %s Edge hook %p (MinHook status %d).\r\n",
         operation, target, status);
@@ -262,7 +284,14 @@ static HRESULT DisableEdgeHooks() {
 static HRESULT RollbackEdgeHooks(HRESULT failure) {
     edgeOptions.store(0, std::memory_order_release);
     HRESULT result = hooksRetained ? DisableEdgeHooks() : RemoveUnpublishedEdgeHooks();
-    return FAILED(result) ? result : failure;
+    HRESULT toolbar = StopEdgeToolbarHooks();
+    if (SUCCEEDED(result)) {
+        result = toolbar;
+    }
+    if (FAILED(result)) {
+        return result;
+    }
+    return failure;
 }
 
 /// Enables the complete retained set before any browser options can be published.
@@ -354,11 +383,11 @@ static HRESULT PrepareEdgeHooks(HMODULE module) {
     if (!setterCall) {
         return HRESULT_FROM_WIN32(ERROR_REVISION_MISMATCH);
     }
-    BYTE* setter = RelativeCall(setterCall);
+    BYTE* setter = EdgeCallTarget(setterCall);
     if (setter[0] != 0x88 || setter[1] != 0x51 || setter[3] != 0xC3) {
         return HRESULT_FROM_WIN32(ERROR_REVISION_MISMATCH);
     }
-    spawnOwner = reinterpret_cast<SpawnOwner>(RelativeCall(prepare + 79));
+    spawnOwner = reinterpret_cast<SpawnOwner>(EdgeCallTarget(prepare + 79));
     setSpawn = reinterpret_cast<SetSpawn>(setter);
     return CreateEdgeHooks(prepare, construct, move);
 }
@@ -397,7 +426,7 @@ HRESULT UpdateEdgeHooks(HWND owner) {
             edgeOptions.store(0, std::memory_order_release);
             initializationStatus = S_FALSE;
             nextHookAttempt = 0;
-            result = S_OK;
+            result = UpdateEdgeToolbarHooks(module, false);
         } else {
             bool retry = FAILED(initializationStatus)
                 && initializationStatus != HRESULT_FROM_WIN32(ERROR_REVISION_MISMATCH)
@@ -408,6 +437,9 @@ HRESULT UpdateEdgeHooks(HWND owner) {
             }
             result = initializationStatus;
             edgeOptions.store(result == S_OK ? options : 0, std::memory_order_release);
+            if (result == S_OK) {
+                result = UpdateEdgeToolbarHooks(module, (options & EdgeBlankPageFlag) != 0);
+            }
         }
         if (FAILED(result)) {
             SetPropW(owner, EdgeHookErrorProperty, reinterpret_cast<HANDLE>(static_cast<ULONG_PTR>(result)));
@@ -430,6 +462,10 @@ HRESULT StopEdgeHooks() {
     edgeOwner = nullptr;
     edgeOptions.store(0, std::memory_order_release);
     HRESULT result = hooksRetained ? DisableEdgeHooks() : RemoveUnpublishedEdgeHooks();
+    HRESULT toolbar = StopEdgeToolbarHooks();
+    if (SUCCEEDED(result)) {
+        result = toolbar;
+    }
     initializationStatus = S_FALSE;
     nextHookAttempt = 0;
     ReleaseSRWLockExclusive(&edgeHookLock);
@@ -443,7 +479,7 @@ HRESULT StopEdgeHooks() {
 bool RetainsEdgeHooks() {
 #ifdef _WIN64
     AcquireSRWLockShared(&edgeHookLock);
-    bool result = hooksRetained;
+    bool result = hooksRetained || RetainsEdgeToolbarHooks();
     ReleaseSRWLockShared(&edgeHookLock);
     return result;
 #else

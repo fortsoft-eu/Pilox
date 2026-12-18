@@ -54,12 +54,16 @@
     </ItemDefinitionGroup>
     <ItemGroup>
         <ClCompile Include="TaskbarStyleHost.cpp" />
+        <ClCompile Include="NativeSymbols.cpp" />
+        <ClCompile Include="StartSymbols.cpp" />
         <ClCompile Include="DownloadProgress.cpp" />
         <ClCompile Include="TaskbarConnection.cpp" />
         
     </ItemGroup>
     <ItemGroup>
         <ClInclude Include="TaskbarConnection.h" />
+        <ClInclude Include="NativeSymbols.h" />
+        <ClInclude Include="StartSymbols.h" />
         <ClInclude Include="DownloadProgress.h" />
         
         

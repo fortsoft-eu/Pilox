@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.3.0
+ * Last modified for version 1.4.2.0
  */
 
 #pragma once
@@ -32,6 +32,7 @@
 #include <string>
 #include <unknwn.h>
 #include "TaskbarConnection.h"
+#include "ShellRecoveryState.h"
 #include <vector>
 
 /// Prepares, starts and stops the separate window-switcher host.
@@ -133,6 +134,8 @@ public:
     void SetDownloadMessage(const wchar_t* message);
     HRESULT HandleNotification(WPARAM generation, LPARAM event);
     HRESULT ExplorerRestarted();
+    HRESULT Retry();
+    bool IsPaused() const;
     HRESULT RefreshFonts() const;
     HRESULT Stop();
     bool IsEnabled() const;
@@ -166,6 +169,7 @@ private:
     bool restarting = false;
     std::wstring downloadMessage;
     ShellPayload payload;
+    ShellRecoveryState recovery;
 
     HRESULT StartWhenReady();
     HRESULT Start();

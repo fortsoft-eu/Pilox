@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.2.0
  */
 
 #include "SettingsStorage.h"
@@ -321,7 +321,7 @@ static HRESULT AddStartHook(BYTE* target, void* replacement, void** original) {
 }
 
 /// Reads the stored Start-menu appearance flags.
-static HRESULT ReadStartAppearanceFlags(DWORD& flags) {
+HRESULT ReadStartAppearanceFlags(DWORD& flags) {
     flags = 0;
     DWORD size = sizeof(flags);
     LSTATUS result = ReadSettingsValue(HKEY_CURRENT_USER, StartSettings, L"Options", RRF_RT_REG_DWORD,
@@ -495,10 +495,6 @@ static HRESULT PrepareStartCompatibility() {
             status = PrepareStartMenuScrollBars((flags & AutoHideStartScrollBarsFlag) == 0);
             if (SUCCEEDED(status)) {
                 status = PrepareStartMenuPlaces((flags & HideStartSettingsIconFlag) == 0);
-            }
-            if (SUCCEEDED(status)) {
-                status = PrepareStartFileLocation(GetModuleHandleW(L"StartTileData.dll"),
-                    (flags & HideStartFileLocationFlag) == 0);
             }
         }
     }

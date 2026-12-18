@@ -21,14 +21,12 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.2.0
  */
 
 #include "StartFileLocationVerb.h"
 #include <winstring.h>
 #include <utility>
-#include "StartMenuHook.h"
-#include "MinHook/MinHook.h"
 #include <shlobj.h>
 #include <shellapi.h>
 #include <propkey.h>
@@ -39,17 +37,9 @@
 /// COM smart-pointer type used by the file-location verb.
 using Microsoft::WRL::ComPtr;
 
-/// Native Start-menu verb-source entry point.
-using StartVerbSourceFunction = HRESULT (*)(void* source, IInspectable* identifier,
-    IStartNativeVerbVector** verbs);
-
 /// Native file-location caption and Pilox verb provider.
 constexpr UINT OpenFileLocationString = 8505;
 constexpr wchar_t StartFileLocationProvider[] = L"FortSoft.Pilox.FileLocation";
-
-/// Original verb source and resolved tile-identifier offset.
-static StartVerbSourceFunction originalStartVerbs = nullptr;
-static BYTE startVerbTileOffset = 0;
 
 /// Records the failed Start-menu file-location operation and its result.
 static void ReportFileLocationError(HRESULT status) {
@@ -130,43 +120,6 @@ HRESULT EnsureStartFileLocation(IInspectable* identifier, IStartNativeVerbVector
         return status;
     }
     return verbs->Append(verb.Get());
-}
-
-/// Obtains the command collection associated with a Start item.
-static HRESULT GetStartVerbs(void* source, IInspectable* arguments, IStartNativeVerbVector** result) {
-    HRESULT status = originalStartVerbs(source, arguments, result);
-    if (FAILED(status)) {
-        return status;
-    }
-    IStartNativeUnifiedTile* tile =
-        *reinterpret_cast<IStartNativeUnifiedTile**>(static_cast<BYTE*>(source) + startVerbTileOffset);
-    ComPtr<IInspectable> identifier;
-    HRESULT appended = tile->get_Id(&identifier);
-    if (SUCCEEDED(appended)) {
-        appended = EnsureStartFileLocation(identifier.Get(), *result);
-    }
-    if (FAILED(appended)) {
-        ReportFileLocationError(appended);
-    }
-    return status;
-}
-
-/// Installs the Start-menu integration needed to offer the file-location command.
-HRESULT PrepareStartFileLocation(HMODULE module, bool enabled) {
-    if (!enabled) {
-        return S_OK;
-    }
-    BYTE* source = FindStartMenuPattern(module, ".text",
-        "48 89 5C 24 10 55 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 D9 48 81 EC 90 00 00 00 4D 8B E0");
-    BYTE* tile = FindStartMenuPattern(module, ".text",
-        "49 8B 57 ?? 48 8D 05 ?? ?? ?? ?? 4C 8D 4D CF 4C 8B 45 7F 48 8B CB 48 3B F8");
-    if (!source || !tile || tile < source || tile - source > 0x400) {
-        return HRESULT_FROM_WIN32(ERROR_REVISION_MISMATCH);
-    }
-    startVerbTileOffset = tile[3];
-    MH_STATUS status = MH_CreateHook(source, reinterpret_cast<void*>(GetStartVerbs),
-        reinterpret_cast<void**>(&originalStartVerbs));
-    return status == MH_OK ? S_OK : HRESULT_FROM_WIN32(ERROR_INVALID_FUNCTION);
 }
 
 /// Opens the resolved target's containing folder through the native shell.
@@ -261,19 +214,31 @@ HRESULT StartFileLocationVerb::get_Flags(int* value) {
 /// Opens the stored target's file location synchronously.
 HRESULT StartFileLocationVerb::Execute(IInspectable* arguments) {
     UNREFERENCED_PARAMETER(arguments);
-    return OpenStartFileLocation(target);
+    HRESULT initialized = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
+    if (FAILED(initialized) && initialized != RPC_E_CHANGED_MODE) {
+        return initialized;
+    }
+    HRESULT status = OpenStartFileLocation(target);
+    if (SUCCEEDED(initialized)) {
+        CoUninitialize();
+    }
+    return status;
 }
 
-/// Opens the stored target's file location and exposes its result as an asynchronous operation.
+/// Keeps the command alive while opening its file location on a background thread.
 winrt::Windows::Foundation::IAsyncOperation<bool> StartFileLocationVerb::RunAsync() {
-    winrt::check_hresult(OpenStartFileLocation(target));
-    co_return true;
+    ComPtr<StartFileLocationVerb> lifetime(this);
+    co_await winrt::resume_background();
+    co_return SUCCEEDED(Execute(nullptr));
 }
 
 /// Returns the asynchronous file-location operation through its ABI interface.
 HRESULT StartFileLocationVerb::ExecuteAsync(IInspectable* arguments,
         ABI::Windows::Foundation::IAsyncOperation<bool>** result) {
     UNREFERENCED_PARAMETER(arguments);
+    if (!result) {
+        return E_POINTER;
+    }
     winrt::Windows::Foundation::IAsyncOperation<bool> operation = RunAsync();
     *result =
         reinterpret_cast<ABI::Windows::Foundation::IAsyncOperation<bool>*>(winrt::detach_abi(operation));

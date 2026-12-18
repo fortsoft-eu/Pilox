@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.2.0
  */
 
 #pragma once
@@ -126,3 +126,5 @@ HRESULT ScrollStartMenuViewer(const winrt::Windows::UI::Xaml::Controls::ScrollVi
 HRESULT PrepareStartMenuScrolling(const winrt::Windows::UI::Xaml::Window& window);
 HRESULT PrepareStartMenuScrollBars(bool alwaysVisible);
 HRESULT PrepareStartMenuPlaces(bool showSettingsIcon);
+
+HRESULT ReadStartAppearanceFlags(DWORD& flags);

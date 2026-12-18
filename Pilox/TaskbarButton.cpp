@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.1.0.0
+ * Last modified for version 1.4.2.0
  */
 
 #include "TaskbarModel.h"
@@ -470,7 +470,9 @@ FrameworkElement TaskbarButtonSizing::Button() const {
 void TaskbarButtonSizing::Set(const winrt::Windows::UI::Xaml::FrameworkElement& element,
         const winrt::Windows::UI::Xaml::DependencyProperty& property,
         const winrt::Windows::Foundation::IInspectable& value) {
-    if (changes.OverrideProperty(handle, element, property, value)) {
+    bool nativeWidth = element == panel && property == FrameworkElement::WidthProperty();
+    bool applied = changes.OverrideProperty(handle, element, property, value, nativeWidth);
+    if (applied && !nativeWidth) {
         element.SetValue(property, value);
     }
 }
@@ -1536,7 +1538,7 @@ void TaskbarButtonAppearance::UpdateCaption(const TaskbarButtonState& state, UIN
         captionSize = pixels;
         captionText = std::move(text);
     }
-    Canvas::SetLeft(captionImage, label.ActualOffset().x);
+    Canvas::SetLeft(captionImage, root.Padding().Left + label.Margin().Left);
     Canvas::SetTop(captionImage, 0);
     nativeCaption.IsVisible(false);
 }

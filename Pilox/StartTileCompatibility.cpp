@@ -21,10 +21,14 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.2.0
  */
 
 #include "StartTileCompatibility.h"
+#include "StartFileLocationVerb.h"
+#include "StartSymbols.h"
+#include "SettingsStorage.h"
+#include <cstdio>
 #include "StartMenuHook.h"
 #include <roapi.h>
 #include "MinHook/MinHook.h"
@@ -52,6 +56,7 @@ struct StartTileHook {
 using StartClassFactoryExport = HRESULT(WINAPI*)(REFCLSID clsid, REFIID iid, void** result);
 using StartPinProvider = HRESULT(*)(void* provider, IStartNativeUnifiedTile* tile, IInspectable* manager,
     IInspectable* arguments, IStartNativeVerbVector* verbs);
+using StartVerbSource = HRESULT(*)(void* source, IInspectable* arguments, IStartNativeVerbVector** verbs);
 using FindCollection = const StartCollectionFunctions* (*)(std::wstring name);
 
 /// Native pin context and curated tile-collection runtime class.
@@ -67,6 +72,8 @@ constexpr wchar_t StartCollectionManager[] = L"WindowsInternal.Shell.UnifiedTile
 
 /// Original and replacement tile-pinning and class-factory entry points.
 StartPinProvider originalStartPinProvider = nullptr;
+StartVerbSource originalStartVerbSource = nullptr;
+thread_local ComPtr<IInspectable>* currentStartIdentifier = nullptr;
 StartClassFactoryExport originalStartClassFactory = nullptr;
 StartClassFactoryExport replacementStartClassFactory = nullptr;
 
@@ -99,6 +106,9 @@ static HRESULT BuildStartPinVerbs(void* provider, IStartNativeUnifiedTile* tile,
     }
     Microsoft::WRL::ComPtr<IInspectable> identifier;
     status = tile->get_Id(&identifier);
+    if (SUCCEEDED(status) && currentStartIdentifier) {
+        *currentStartIdentifier = identifier;
+    }
     UINT count = 0;
     if (SUCCEEDED(status)) {
         status = verbs->get_Size(&count);
@@ -120,6 +130,28 @@ static HRESULT BuildStartPinVerbs(void* provider, IStartNativeUnifiedTile* tile,
             if (SUCCEEDED(status)) {
                 status = verbs->SetAt(index, replacement.Get());
             }
+        }
+    }
+    return status;
+}
+
+/// Completes the native command list before adding a missing file-location command.
+static HRESULT GetStartVerbs(void* source, IInspectable* arguments, IStartNativeVerbVector** verbs) {
+    ComPtr<IInspectable> identifier;
+    ComPtr<IInspectable>* previous = currentStartIdentifier;
+    currentStartIdentifier = &identifier;
+    HRESULT status = originalStartVerbSource(source, arguments, verbs);
+    currentStartIdentifier = previous;
+    if (SUCCEEDED(status) && identifier && verbs && *verbs) {
+        DWORD flags = 0;
+        HRESULT appended = ReadStartAppearanceFlags(flags);
+        if (SUCCEEDED(appended) && (flags & HideStartFileLocationFlag) == 0) {
+            appended = EnsureStartFileLocation(identifier.Get(), *verbs);
+        }
+        if (FAILED(appended)) {
+            wchar_t message[128]{};
+            swprintf_s(message, L"Pilox Start Open file location failed: 0x%08lX\n", appended);
+            OutputDebugStringW(message);
         }
     }
     return status;
@@ -266,15 +298,52 @@ HRESULT PrepareStartTileCompatibility(HMODULE replacement) {
             return status;
         }
     }
-    BYTE* pinCall = FindStartMenuPattern(native, ".text",
-        "48 89 ?? 24 ?? 4C 8B ?? 4C 8B 44 24 ?? 49 8B ?? ?? 8B ?? E8");
-    BYTE* pinProvider = StartMenuCallTarget(pinCall ? pinCall + 19 : nullptr);
-    if (!pinProvider) {
+    StartSymbolTargets targets;
+    DWORD bytes = sizeof(targets);
+    LSTATUS read = RegGetValueW(HKEY_CURRENT_USER, StartSymbolSettings, StartSymbolValue, RRF_RT_REG_BINARY,
+        nullptr, &targets, &bytes);
+    TaskbarModuleIdentity identity;
+    status = ReadTaskbarModuleIdentity(native, identity);
+    if (read != ERROR_SUCCESS) {
+        return HRESULT_FROM_WIN32(read);
+    }
+    if (FAILED(status)) {
+        return status;
+    }
+    if (bytes != sizeof(targets)
+            || targets.version != 2
+            || targets.identity.signature != identity.signature
+            || targets.identity.age != identity.age
+            || targets.identity.imageSize != identity.imageSize
+            || !targets.pinProvider
+            || targets.pinProvider >= identity.imageSize
+            || !targets.verbSource
+            || targets.verbSource >= identity.imageSize) {
         return HRESULT_FROM_WIN32(ERROR_REVISION_MISMATCH);
+    }
+    BYTE* pinProvider = reinterpret_cast<BYTE*>(native) + targets.pinProvider;
+    MEMORY_BASIC_INFORMATION memory{};
+    if (!VirtualQuery(pinProvider, &memory, sizeof(memory))
+            || memory.AllocationBase != native
+            || memory.State != MEM_COMMIT
+            || !(memory.Protect & 0xF0)) {
+        return HRESULT_FROM_WIN32(ERROR_INVALID_ADDRESS);
     }
     MH_STATUS pinHook = MH_CreateHook(pinProvider, reinterpret_cast<void*>(BuildStartPinVerbs),
         reinterpret_cast<void**>(&originalStartPinProvider));
     if (pinHook != MH_OK) {
+        return HRESULT_FROM_WIN32(ERROR_INVALID_FUNCTION);
+    }
+    BYTE* verbSource = reinterpret_cast<BYTE*>(native) + targets.verbSource;
+    if (!VirtualQuery(verbSource, &memory, sizeof(memory))
+            || memory.AllocationBase != native
+            || memory.State != MEM_COMMIT
+            || !(memory.Protect & 0xF0)) {
+        return HRESULT_FROM_WIN32(ERROR_INVALID_ADDRESS);
+    }
+    MH_STATUS verbsHook = MH_CreateHook(verbSource, reinterpret_cast<void*>(GetStartVerbs),
+        reinterpret_cast<void**>(&originalStartVerbSource));
+    if (verbsHook != MH_OK) {
         return HRESULT_FROM_WIN32(ERROR_INVALID_FUNCTION);
     }
     return PrepareStartContext(native, replacement);

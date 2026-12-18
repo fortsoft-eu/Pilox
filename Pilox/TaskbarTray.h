@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.2.0
+ * Last modified for version 1.4.2.0
  */
 
 #pragma once
@@ -225,6 +225,8 @@ private:
     winrt::Windows::UI::Xaml::FrameworkElement content{ nullptr };
     winrt::Windows::UI::Xaml::Controls::Panel parent{ nullptr };
     winrt::Windows::UI::Xaml::Controls::Button replacement{ nullptr };
+    winrt::Windows::UI::Xaml::Controls::ColumnDefinition column{ nullptr };
+    std::vector<std::pair<winrt::Windows::UI::Xaml::FrameworkElement, int>> shiftedColumns;
     winrt::Windows::UI::Xaml::Controls::Image image{ nullptr };
     winrt::Windows::UI::Xaml::Media::SolidColorBrush hover{ nullptr };
     winrt::Windows::UI::Xaml::Media::SolidColorBrush pressed{ nullptr };
@@ -242,6 +244,8 @@ private:
 
     void OnQueuedUpdate();
     void CreateButton(const winrt::Windows::UI::Xaml::Controls::Panel& container);
+    void InsertColumn(const winrt::Windows::UI::Xaml::Controls::Grid& grid);
+    void RestoreColumn();
     void UpdateImage(UINT resource, UINT currentDpi, bool currentLight);
     void OnClick(const winrt::Windows::Foundation::IInspectable& sender,
         const winrt::Windows::UI::Xaml::RoutedEventArgs& arguments);

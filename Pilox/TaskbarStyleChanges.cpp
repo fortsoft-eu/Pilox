@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.1.0.0
+ * Last modified for version 1.4.2.0
  */
 
 #include "TaskbarModel.h"
@@ -346,6 +346,9 @@ bool TaskbarStyleChanges::OverrideProperty(InstanceHandle handle,
         const winrt::Windows::Foundation::IInspectable& value, bool preserveTemplate) {
     for (const TaskbarPropertyChange& change : changes) {
         if (change.handle == handle && change.object == object && change.property == property) {
+            if (preserveTemplate && change.templateOverride) {
+                change.templateOverride->SetValue(value);
+            }
             return true;
         }
     }
@@ -528,6 +531,21 @@ void TaskbarStyleChanges::ApplyContent(InstanceHandle handle, const std::wstring
     }
 }
 
+/// Fits the native frame and its container to the compact panel without a centered oversized layout slot.
+void TaskbarStyleChanges::ApplyFrameGeometry(InstanceHandle handle, const FrameworkElement& element) {
+    InspectableValue height = winrt::box_value(30.0);
+    InspectableValue top = winrt::box_value(winrt::Windows::UI::Xaml::VerticalAlignment::Top);
+    FrameworkElement parent = VisualTreeHelper::GetParent(element).try_as<FrameworkElement>();
+    if (parent) {
+        OverrideProperty(handle, parent, FrameworkElement::VerticalAlignmentProperty(), top);
+        OverrideProperty(handle, parent, FrameworkElement::MinHeightProperty(), height);
+        OverrideProperty(handle, parent, FrameworkElement::HeightProperty(), height);
+    }
+    OverrideProperty(handle, element, FrameworkElement::VerticalAlignmentProperty(), top);
+    OverrideProperty(handle, element, FrameworkElement::MinHeightProperty(), height);
+    OverrideProperty(handle, element, FrameworkElement::HeightProperty(), height);
+}
+
 /// Attaches or refreshes the layout state associated with a native tray element.
 void TaskbarStyleChanges::ApplyTray(InstanceHandle handle, const FrameworkElement& element) {
     for (const TaskbarTrayChange& existing : trays) {
@@ -535,6 +553,7 @@ void TaskbarStyleChanges::ApplyTray(InstanceHandle handle, const FrameworkElemen
             return;
         }
     }
+    ApplyFrameGeometry(handle, element);
     FrameworkElement parent = VisualTreeHelper::GetParent(element).as<FrameworkElement>();
     std::shared_ptr<TaskbarTrayAlignment> style = std::make_shared<TaskbarTrayAlignment>(element, parent);
     std::shared_ptr<TaskbarTrayLayout> layout = std::make_shared<TaskbarTrayLayout>(*this, handle, element);
@@ -976,6 +995,9 @@ HRESULT TaskbarStyleChanges::Apply(InstanceHandle handle, const std::wstring& ty
                 }
                 parent = VisualTreeHelper::GetParent(parent);
             }
+        } else if (type == L"Taskbar.AugmentedEntryPointButton") {
+            OverrideProperty(handle, element, UIElement::VisibilityProperty(),
+                winrt::box_value(winrt::Windows::UI::Xaml::Visibility::Collapsed));
         } else if (type == L"Taskbar.ExperienceToggleButton" && name == L"LaunchListButton") {
             ApplyStart(handle, element);
         } else if (name == L"ExperienceToggleButtonRootPanel" && StartButton(element)) {
@@ -1002,8 +1024,7 @@ HRESULT TaskbarStyleChanges::Apply(InstanceHandle handle, const std::wstring& ty
                         TaskbarBackground(element), true);
                 }
             }
-            OverrideProperty(handle, element, FrameworkElement::MinHeightProperty(), winrt::box_value(30.0));
-            OverrideProperty(handle, element, FrameworkElement::HeightProperty(), winrt::box_value(30.0));
+            ApplyFrameGeometry(handle, element);
         } else if (StartButton(element)) {
             if (name == L"Icon") {
                 AlignStartIcon(handle, element);

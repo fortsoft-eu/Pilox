@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.2.2.0
+ * Last modified for version 1.4.2.0
  */
 
 #include "TaskbarModel.h"
@@ -845,9 +845,6 @@ void TaskbarTrayAudioIcon::Update() {
         return;
     }
     bool currentLight = view.ActualTheme() == winrt::Windows::UI::Xaml::ElementTheme::Light;
-    if (currentLight && !microphone) {
-        current += 5;
-    }
     double scale = view.XamlRoot() ? view.XamlRoot().RasterizationScale() : 1.0;
     UINT currentDpi = static_cast<UINT>(std::lround(96 * scale));
     if (image && identifier == current && dpi == currentDpi && light == currentLight) {
@@ -877,7 +874,7 @@ void TaskbarTrayAudioIcon::Update() {
     HRESULT result = ReadTaskbarSmallIconPixels(icon, pixels, data);
     DestroyIcon(icon);
     winrt::check_hresult(result);
-    if (microphone && currentLight) {
+    if (currentLight) {
         for (size_t position = 0; position < data.size(); position += 4) {
             for (size_t channel = 0; channel < 3; ++channel) {
                 data[position + channel] = static_cast<BYTE>(data[position + 3] - data[position + channel]);
@@ -1031,6 +1028,10 @@ void TaskbarTrayNotificationIcon::CreateButton(const Panel& container) {
     root.FindName(L"PressedVisual").as<winrt::Windows::UI::Xaml::Shapes::Shape>().Fill(pressed);
     parent = container;
     replacement = button;
+    Grid grid = container.try_as<Grid>();
+    if (grid) {
+        InsertColumn(grid);
+    }
     if (monitorNotifications) {
         input = std::make_shared<TaskbarTrayInput>(button, TaskbarTrayAction::Notifications);
         input->Attach();
@@ -1046,6 +1047,47 @@ void TaskbarTrayNotificationIcon::CreateButton(const Panel& container) {
             OutputDebugStringW(message);
         }
     }
+}
+
+/// Gives the notification button its own native grid column immediately after the clock.
+void TaskbarTrayNotificationIcon::InsertColumn(const Grid& grid) {
+    int position = Grid::GetColumn(view) + Grid::GetColumnSpan(view);
+    if (position < 0 || static_cast<uint32_t>(position) > grid.ColumnDefinitions().Size()) {
+        winrt::throw_hresult(E_UNEXPECTED);
+    }
+    for (const UIElement& child : grid.Children()) {
+        FrameworkElement element = child.try_as<FrameworkElement>();
+        if (element && element != replacement && Grid::GetColumn(element) >= position) {
+            int original = Grid::GetColumn(element);
+            shiftedColumns.push_back(std::pair<FrameworkElement, int>{ element, original });
+            Grid::SetColumn(element, original + 1);
+        }
+    }
+    winrt::Windows::UI::Xaml::Controls::ColumnDefinition definition;
+    definition.Width(winrt::Windows::UI::Xaml::GridLengthHelper::Auto());
+    grid.ColumnDefinitions().InsertAt(static_cast<uint32_t>(position), definition);
+    column = definition;
+    Grid::SetColumn(replacement, position);
+    Grid::SetRow(replacement, Grid::GetRow(view));
+    Grid::SetRowSpan(replacement, Grid::GetRowSpan(view));
+}
+
+/// Removes the owned grid column and restores the original native child positions.
+void TaskbarTrayNotificationIcon::RestoreColumn() {
+    Grid grid = parent.try_as<Grid>();
+    if (grid && column) {
+        uint32_t index = 0;
+        if (grid.ColumnDefinitions().IndexOf(column, index)) {
+            grid.ColumnDefinitions().RemoveAt(index);
+        }
+    }
+    for (const std::pair<FrameworkElement, int>& shifted : shiftedColumns) {
+        if (shifted.first.Parent() == parent && Grid::GetColumn(shifted.first) == shifted.second + 1) {
+            Grid::SetColumn(shifted.first, shifted.second);
+        }
+    }
+    shiftedColumns.clear();
+    column = nullptr;
 }
 
 /// Synchronizes notification icon content, placement and input handling.
@@ -1202,6 +1244,7 @@ void TaskbarTrayNotificationIcon::Detach() {
     if (parent.Children().IndexOf(replacement, index)) {
         parent.Children().RemoveAt(index);
     }
+    RestoreColumn();
     if (native) {
         native.IsVisible(visible);
     }
@@ -2543,7 +2586,9 @@ void TaskbarTrayLayout::Set(const winrt::Windows::UI::Xaml::FrameworkElement& el
     if (std::find(members.begin(), members.end(), element) == members.end()) {
         members.push_back(element);
     }
-    if (changes.OverrideProperty(handle, element, property, value)) {
+    bool nativeWidth = property == FrameworkElement::WidthProperty() && element.Name() == L"ShowDesktopStack";
+    bool applied = changes.OverrideProperty(handle, element, property, value, nativeWidth);
+    if (applied && !nativeWidth) {
         element.SetValue(property, value);
     }
 }

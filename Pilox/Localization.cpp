@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.0.0
+ * Last modified for version 1.4.2.0
  */
 
 #include "Localization.h"
@@ -179,6 +179,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Použít retro ovladač hlasitosti" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Původní rohy oken" },
         LocalizedText{ TXT_OPERATION_FAILED, L"Operaci se nepodařilo dokončit." },
+        LocalizedText{ TXT_SHELL_HOOK_PAUSED, L"Průzkumník se opakovaně neočekávaně ukončil. Hooky "
+            L"prostředí jsou pozastavené. Zkusit znovu?" },
         LocalizedText{ TXT_EXIT, L"Konec" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Čeština" },
         LocalizedText{ TXT_LANGUAGE_LOCALE, L"cs-CZ" },
@@ -345,6 +347,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Use the old-school volume control" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Original window corners" },
         LocalizedText{ TXT_OPERATION_FAILED, L"The operation could not be completed." },
+        LocalizedText{ TXT_SHELL_HOOK_PAUSED, L"Explorer repeatedly closed unexpectedly. Shell hooks are "
+            L"paused. Try again?" },
         LocalizedText{ TXT_EXIT, L"Exit" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"English (US)" },
         LocalizedText{ TXT_LANGUAGE_LOCALE, L"en-US" },
@@ -511,6 +515,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Use the old-school volume control" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Original window corners" },
         LocalizedText{ TXT_OPERATION_FAILED, L"The operation could not be completed." },
+        LocalizedText{ TXT_SHELL_HOOK_PAUSED, L"Explorer repeatedly closed unexpectedly. Shell hooks are "
+            L"paused. Try again?" },
         LocalizedText{ TXT_EXIT, L"Exit" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"English (UK)" },
         LocalizedText{ TXT_LANGUAGE_LOCALE, L"en-GB" },
@@ -677,6 +683,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Use the old-school volume control" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Original window corners" },
         LocalizedText{ TXT_OPERATION_FAILED, L"The operation could not be completed." },
+        LocalizedText{ TXT_SHELL_HOOK_PAUSED, L"Explorer repeatedly closed unexpectedly. Shell hooks are "
+            L"paused. Try again?" },
         LocalizedText{ TXT_EXIT, L"Exit" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"English (Australia)" },
         LocalizedText{ TXT_LANGUAGE_LOCALE, L"en-AU" },
@@ -847,6 +855,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Retro-Lautstärkeregelung verwenden" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Ursprüngliche Fensterecken" },
         LocalizedText{ TXT_OPERATION_FAILED, L"Der Vorgang konnte nicht abgeschlossen werden." },
+        LocalizedText{ TXT_SHELL_HOOK_PAUSED, L"Explorer wurde wiederholt unerwartet beendet. Shell-Hooks "
+            L"sind angehalten. Erneut versuchen?" },
         LocalizedText{ TXT_EXIT, L"Beenden" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Deutsch" },
         LocalizedText{ TXT_LANGUAGE_LOCALE, L"de-DE" },
@@ -1031,6 +1041,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Utiliser le réglage de volume rétro" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Coins de fenêtre d’origine" },
         LocalizedText{ TXT_OPERATION_FAILED, L"L’opération n’a pas pu être terminée." },
+        LocalizedText{ TXT_SHELL_HOOK_PAUSED, L"L’Explorateur s’est fermé plusieurs fois de façon "
+            L"inattendue. Les hooks du shell sont suspendus. Réessayer ?" },
         LocalizedText{ TXT_EXIT, L"Quitter" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Français" },
         LocalizedText{ TXT_LANGUAGE_LOCALE, L"fr-FR" },
@@ -1214,6 +1226,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Usar el control de volumen retro" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Esquinas de ventana originales" },
         LocalizedText{ TXT_OPERATION_FAILED, L"No se pudo completar la operación." },
+        LocalizedText{ TXT_SHELL_HOOK_PAUSED, L"El Explorador se cerró inesperadamente varias veces. Los "
+            L"hooks del shell están en pausa. ¿Reintentar?" },
         LocalizedText{ TXT_EXIT, L"Salir" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Español" },
         LocalizedText{ TXT_LANGUAGE_LOCALE, L"es-ES" },
@@ -1392,6 +1406,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Usa il controllo del volume retrò" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Angoli delle finestre originali" },
         LocalizedText{ TXT_OPERATION_FAILED, L"Impossibile completare l’operazione." },
+        LocalizedText{ TXT_SHELL_HOOK_PAUSED, L"Esplora file si è chiuso più volte in modo imprevisto. Gli "
+            L"hook della shell sono sospesi. Riprovare?" },
         LocalizedText{ TXT_EXIT, L"Esci" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Italiano" },
         LocalizedText{ TXT_LANGUAGE_LOCALE, L"it-IT" },
@@ -1571,6 +1587,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Usar o controlo de volume retro" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Cantos das janelas originais" },
         LocalizedText{ TXT_OPERATION_FAILED, L"Não foi possível concluir a operação." },
+        LocalizedText{ TXT_SHELL_HOOK_PAUSED, L"O Explorador fechou inesperadamente várias vezes. Os hooks "
+            L"da shell estão suspensos. Tentar novamente?" },
         LocalizedText{ TXT_EXIT, L"Sair" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Português" },
         LocalizedText{ TXT_LANGUAGE_LOCALE, L"pt-PT" },
@@ -1744,6 +1762,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Używaj regulatora głośności w stylu retro" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Pierwotne narożniki okien" },
         LocalizedText{ TXT_OPERATION_FAILED, L"Nie można ukończyć operacji." },
+        LocalizedText{ TXT_SHELL_HOOK_PAUSED, L"Eksplorator wielokrotnie nieoczekiwanie zakończył "
+            L"działanie. Hooki powłoki wstrzymano. Spróbować ponownie?" },
         LocalizedText{ TXT_EXIT, L"Zakończ" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Polski" },
         LocalizedText{ TXT_LANGUAGE_LOCALE, L"pl-PL" },
@@ -1913,6 +1933,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Použiť retro ovládač hlasitosti" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Pôvodné rohy okien" },
         LocalizedText{ TXT_OPERATION_FAILED, L"Operáciu sa nepodarilo dokončiť." },
+        LocalizedText{ TXT_SHELL_HOOK_PAUSED, L"Prieskumník sa opakovane neočakávane ukončil. Hooky "
+            L"prostredia sú pozastavené. Skúsiť znova?" },
         LocalizedText{ TXT_EXIT, L"Koniec" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Slovenčina" },
         LocalizedText{ TXT_LANGUAGE_LOCALE, L"sk-SK" },
@@ -2082,6 +2104,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Brug lydstyrkekontrollen i retrostil" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Oprindelige vindueshjørner" },
         LocalizedText{ TXT_OPERATION_FAILED, L"Handlingen kunne ikke fuldføres." },
+        LocalizedText{ TXT_SHELL_HOOK_PAUSED, L"Stifinder lukkede uventet flere gange. Shell-hooks er sat "
+            L"på pause. Prøv igen?" },
         LocalizedText{ TXT_EXIT, L"Afslut" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Dansk" },
         LocalizedText{ TXT_LANGUAGE_LOCALE, L"da-DK" },
@@ -2252,6 +2276,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Käytä retrotyylistä äänenvoimakkuuden säädintä" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Alkuperäiset ikkunankulmat" },
         LocalizedText{ TXT_OPERATION_FAILED, L"Toimintoa ei voitu suorittaa loppuun." },
+        LocalizedText{ TXT_SHELL_HOOK_PAUSED, L"Resurssienhallinta sulkeutui toistuvasti odottamatta. "
+            L"Shell-koukut on keskeytetty. Yritetäänkö uudelleen?" },
         LocalizedText{ TXT_EXIT, L"Lopeta" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Suomi" },
         LocalizedText{ TXT_LANGUAGE_LOCALE, L"fi-FI" },
@@ -2428,6 +2454,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Nota hljóðstyrkstýringu í retróstíl" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Upprunaleg gluggahorn" },
         LocalizedText{ TXT_OPERATION_FAILED, L"Ekki tókst að ljúka aðgerðinni." },
+        LocalizedText{ TXT_SHELL_HOOK_PAUSED, L"Skráarkönnuður lokaðist ítrekað óvænt. Skeljuhengjur eru í "
+            L"bið. Reyna aftur?" },
         LocalizedText{ TXT_EXIT, L"Loka" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Íslenska" },
         LocalizedText{ TXT_LANGUAGE_LOCALE, L"is-IS" },
@@ -2596,6 +2624,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Bruk volumkontrollen i retrostil" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Opprinnelige vindushjørner" },
         LocalizedText{ TXT_OPERATION_FAILED, L"Operasjonen kunne ikke fullføres." },
+        LocalizedText{ TXT_SHELL_HOOK_PAUSED, L"Filutforsker lukket uventet flere ganger. Skallkroker er "
+            L"satt på pause. Prøv igjen?" },
         LocalizedText{ TXT_EXIT, L"Avslutt" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Norsk (bokmål)" },
         LocalizedText{ TXT_LANGUAGE_LOCALE, L"nb-NO" },
@@ -2766,6 +2796,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Använd volymkontrollen i retrostil" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Ursprungliga fönsterhörn" },
         LocalizedText{ TXT_OPERATION_FAILED, L"Åtgärden kunde inte slutföras." },
+        LocalizedText{ TXT_SHELL_HOOK_PAUSED, L"Utforskaren stängdes oväntat flera gånger. Skalkrokar har "
+            L"pausats. Försök igen?" },
         LocalizedText{ TXT_EXIT, L"Avsluta" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Svenska" },
         LocalizedText{ TXT_LANGUAGE_LOCALE, L"sv-SE" },
@@ -2937,6 +2969,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Retro ses düzeyi denetimini kullan" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Özgün pencere köşeleri" },
         LocalizedText{ TXT_OPERATION_FAILED, L"İşlem tamamlanamadı." },
+        LocalizedText{ TXT_SHELL_HOOK_PAUSED, L"Gezgin art arda beklenmedik şekilde kapandı. Kabuk "
+            L"kancaları duraklatıldı. Yeniden denensin mi?" },
         LocalizedText{ TXT_EXIT, L"Çıkış" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Türkçe" },
         LocalizedText{ TXT_LANGUAGE_LOCALE, L"tr-TR" },
@@ -3108,6 +3142,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Kasuta retrostiilis helitugevuse regulaatorit" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Algsed aknanurgad" },
         LocalizedText{ TXT_OPERATION_FAILED, L"Toimingut ei õnnestunud lõpule viia." },
+        LocalizedText{ TXT_SHELL_HOOK_PAUSED, L"Explorer sulgus korduvalt ootamatult. Kesta haagid on "
+            L"peatatud. Kas proovida uuesti?" },
         LocalizedText{ TXT_EXIT, L"Välju" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Eesti" },
         LocalizedText{ TXT_LANGUAGE_LOCALE, L"et-EE" },
@@ -3280,6 +3316,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Úsáid an rialtán fuaime i stíl retró" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Cúinní bunaidh fuinneog" },
         LocalizedText{ TXT_OPERATION_FAILED, L"Níorbh fhéidir an oibríocht a chríochnú." },
+        LocalizedText{ TXT_SHELL_HOOK_PAUSED, L"Dúnadh Explorer gan choinne arís agus arís eile. Tá crúcaí "
+            L"na blaosca ar sos. Bain triail eile as?" },
         LocalizedText{ TXT_EXIT, L"Scoir" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Gaeilge" },
         LocalizedText{ TXT_LANGUAGE_LOCALE, L"ga-IE" },
@@ -3461,6 +3499,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Naudoti retro stiliaus garsumo valdiklį" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Pradiniai langų kampai" },
         LocalizedText{ TXT_OPERATION_FAILED, L"Nepavyko užbaigti operacijos." },
+        LocalizedText{ TXT_SHELL_HOOK_PAUSED, L"Naršyklė kelis kartus netikėtai užsidarė. Apvalkalo "
+            L"kabliai pristabdyti. Bandyti dar kartą?" },
         LocalizedText{ TXT_EXIT, L"Išeiti" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Lietuvių" },
         LocalizedText{ TXT_LANGUAGE_LOCALE, L"lt-LT" },
@@ -3633,6 +3673,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Lietot retro stila skaļuma vadību" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Sākotnējie logu stūri" },
         LocalizedText{ TXT_OPERATION_FAILED, L"Darbību neizdevās pabeigt." },
+        LocalizedText{ TXT_SHELL_HOOK_PAUSED, L"Explorer vairākkārt negaidīti aizvērās. Čaulas pārtvērēji "
+            L"ir apturēti. Mēģināt vēlreiz?" },
         LocalizedText{ TXT_EXIT, L"Iziet" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Latviešu" },
         LocalizedText{ TXT_LANGUAGE_LOCALE, L"lv-LV" },
@@ -3805,6 +3847,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_CLASSIC_VOLUME, L"A retró hangerőszabályzó használata" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Eredeti ablaksarkok" },
         LocalizedText{ TXT_OPERATION_FAILED, L"A művelet nem fejezhető be." },
+        LocalizedText{ TXT_SHELL_HOOK_PAUSED, L"Az Intéző többször váratlanul leállt. A rendszerhéj "
+            L"hookjai szünetelnek. Újrapróbálja?" },
         LocalizedText{ TXT_EXIT, L"Kilépés" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Magyar" },
         LocalizedText{ TXT_LANGUAGE_LOCALE, L"hu-HU" },
@@ -3979,6 +4023,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Uża l-kontroll tal-volum retro" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Kantunieri oriġinali tat-twieqi" },
         LocalizedText{ TXT_OPERATION_FAILED, L"L-operazzjoni ma setgħetx titlesta." },
+        LocalizedText{ TXT_SHELL_HOOK_PAUSED, L"Explorer għalaq bla mistenni diversi drabi. Il-hooks "
+            L"tas-shell huma waqfin. Erġa’ pprova?" },
         LocalizedText{ TXT_EXIT, L"Oħroġ" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Malti" },
         LocalizedText{ TXT_LANGUAGE_LOCALE, L"mt-MT" },
@@ -4153,6 +4199,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_CLASSIC_VOLUME, L"De volumeregeling in retrostijl gebruiken" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Oorspronkelijke vensterhoeken" },
         LocalizedText{ TXT_OPERATION_FAILED, L"De bewerking kon niet worden voltooid." },
+        LocalizedText{ TXT_SHELL_HOOK_PAUSED, L"Verkenner is herhaaldelijk onverwacht gesloten. "
+            L"Shell-hooks zijn gepauzeerd. Opnieuw proberen?" },
         LocalizedText{ TXT_EXIT, L"Afsluiten" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Nederlands" },
         LocalizedText{ TXT_LANGUAGE_LOCALE, L"nl-NL" },
@@ -4329,6 +4377,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Folosește controlul retro al volumului" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Colțuri originale ale ferestrelor" },
         LocalizedText{ TXT_OPERATION_FAILED, L"Operația nu a putut fi finalizată." },
+        LocalizedText{ TXT_SHELL_HOOK_PAUSED, L"Explorer s-a închis în mod repetat în mod neașteptat. "
+            L"Hook-urile shell sunt suspendate. Încercați din nou?" },
         LocalizedText{ TXT_EXIT, L"Ieșire" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Română" },
         LocalizedText{ TXT_LANGUAGE_LOCALE, L"ro-RO" },
@@ -4505,6 +4555,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Χρήση του ρετρό ελέγχου έντασης" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Αρχικές γωνίες παραθύρων" },
         LocalizedText{ TXT_OPERATION_FAILED, L"Δεν ήταν δυνατή η ολοκλήρωση της λειτουργίας." },
+        LocalizedText{ TXT_SHELL_HOOK_PAUSED, L"Η Εξερεύνηση έκλεισε απροσδόκητα επανειλημμένα. Τα hooks "
+            L"του κελύφους έχουν παύσει. Νέα προσπάθεια;" },
         LocalizedText{ TXT_EXIT, L"Έξοδος" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Ελληνικά" },
         LocalizedText{ TXT_LANGUAGE_LOCALE, L"el-GR" },
@@ -4688,6 +4740,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Koristi retro kontrolu jačine zvuka" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Izvorni uglovi prozora" },
         LocalizedText{ TXT_OPERATION_FAILED, L"Operaciju nije moguće dovršiti." },
+        LocalizedText{ TXT_SHELL_HOOK_PAUSED, L"Explorer se više puta neočekivano zatvorio. Hookovi ljuske "
+            L"su pauzirani. Pokušati ponovo?" },
         LocalizedText{ TXT_EXIT, L"Izlaz" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Bosanski" },
         LocalizedText{ TXT_LANGUAGE_LOCALE, L"bs-Latn-BA" },
@@ -4859,6 +4913,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Koristi retro kontrolu glasnoće" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Izvorni kutovi prozora" },
         LocalizedText{ TXT_OPERATION_FAILED, L"Nije moguće dovršiti radnju." },
+        LocalizedText{ TXT_SHELL_HOOK_PAUSED, L"Explorer se više puta neočekivano zatvorio. Hookovi ljuske "
+            L"su pauzirani. Pokušati ponovno?" },
         LocalizedText{ TXT_EXIT, L"Izlaz" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Hrvatski" },
         LocalizedText{ TXT_LANGUAGE_LOCALE, L"hr-HR" },
@@ -5030,6 +5086,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Uporabi retro nadzor glasnosti" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Prvotni vogali oken" },
         LocalizedText{ TXT_OPERATION_FAILED, L"Dejanja ni bilo mogoče dokončati." },
+        LocalizedText{ TXT_SHELL_HOOK_PAUSED, L"Raziskovalec se je večkrat nepričakovano zaprl. Kavlji "
+            L"lupine so začasno ustavljeni. Poskusim znova?" },
         LocalizedText{ TXT_EXIT, L"Izhod" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Slovenščina" },
         LocalizedText{ TXT_LANGUAGE_LOCALE, L"sl-SI" },
@@ -5200,6 +5258,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Koristi retro kontrolu jačine zvuka" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Izvorni uglovi prozora" },
         LocalizedText{ TXT_OPERATION_FAILED, L"Operaciju nije moguće dovršiti." },
+        LocalizedText{ TXT_SHELL_HOOK_PAUSED, L"Explorer se više puta neočekivano zatvorio. Hookovi ljuske "
+            L"su pauzirani. Pokušati ponovo?" },
         LocalizedText{ TXT_EXIT, L"Izlaz" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Crnogorski" },
         LocalizedText{ TXT_LANGUAGE_LOCALE, L"sr-Latn-ME" },
@@ -5370,6 +5430,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Выкарыстоўваць рэгулятар гучнасці ў стылі рэтра" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Першапачатковыя вуглы вокнаў" },
         LocalizedText{ TXT_OPERATION_FAILED, L"Не ўдалося завяршыць аперацыю." },
+        LocalizedText{ TXT_SHELL_HOOK_PAUSED, L"Правадыр некалькі разоў нечакана завяршыў працу. Хукі "
+            L"абалонкі прыпынены. Паспрабаваць зноў?" },
         LocalizedText{ TXT_EXIT, L"Выйсці" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Беларуская" },
         LocalizedText{ TXT_LANGUAGE_LOCALE, L"be-BY" },
@@ -5539,6 +5601,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Използвай ретро регулатора на силата на звука" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Първоначални ъгли на прозорците" },
         LocalizedText{ TXT_OPERATION_FAILED, L"Операцията не можа да бъде завършена." },
+        LocalizedText{ TXT_SHELL_HOOK_PAUSED, L"Explorer се затвори неочаквано няколко пъти. Прихващанията "
+            L"на обвивката са спрени. Нов опит?" },
         LocalizedText{ TXT_EXIT, L"Изход" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Български" },
         LocalizedText{ TXT_LANGUAGE_LOCALE, L"bg-BG" },
@@ -5720,6 +5784,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Користи ја ретро контролата за јачина на звук" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Првобитни агли на прозорците" },
         LocalizedText{ TXT_OPERATION_FAILED, L"Операцијата не можеше да се заврши." },
+        LocalizedText{ TXT_SHELL_HOOK_PAUSED, L"Explorer неочекувано се затвори повеќепати. Куките на "
+            L"обвивката се паузирани. Да се обиде повторно?" },
         LocalizedText{ TXT_EXIT, L"Излез" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Македонски" },
         LocalizedText{ TXT_LANGUAGE_LOCALE, L"mk-MK" },
@@ -5896,6 +5962,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Користи ретро контролу јачине звука" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Изворни углови прозора" },
         LocalizedText{ TXT_OPERATION_FAILED, L"Операцију није могуће довршити." },
+        LocalizedText{ TXT_SHELL_HOOK_PAUSED, L"Explorer се више пута неочекивано затворио. Hook-ови љуске "
+            L"су паузирани. Покушати поново?" },
         LocalizedText{ TXT_EXIT, L"Излаз" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Српски" },
         LocalizedText{ TXT_LANGUAGE_LOCALE, L"sr-Cyrl-RS" },
@@ -6067,6 +6135,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Використовувати регулятор гучності в стилі ретро" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Початкові кути вікон" },
         LocalizedText{ TXT_OPERATION_FAILED, L"Не вдалося завершити операцію." },
+        LocalizedText{ TXT_SHELL_HOOK_PAUSED, L"Провідник неодноразово несподівано завершив роботу. Хуки "
+            L"оболонки призупинено. Спробувати знову?" },
         LocalizedText{ TXT_EXIT, L"Вийти" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Українська" },
         LocalizedText{ TXT_LANGUAGE_LOCALE, L"uk-UA" },
@@ -6242,6 +6312,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_CLASSIC_VOLUME, L"Использовать регулятор громкости в стиле ретро" },
         LocalizedText{ TXT_ORIGINAL_CORNERS, L"Исходные углы окон" },
         LocalizedText{ TXT_OPERATION_FAILED, L"Не удалось завершить операцию." },
+        LocalizedText{ TXT_SHELL_HOOK_PAUSED, L"Проводник неоднократно неожиданно завершал работу. Хуки "
+            L"оболочки приостановлены. Повторить попытку?" },
         LocalizedText{ TXT_EXIT, L"Выход" },
         LocalizedText{ TXT_LANGUAGE_NAME, L"Русский" },
         LocalizedText{ TXT_LANGUAGE_LOCALE, L"ru-RU" },

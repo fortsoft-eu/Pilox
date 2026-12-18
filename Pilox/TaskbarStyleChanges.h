@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.2.0
  */
 
 #pragma once
@@ -87,6 +87,8 @@ private:
     HRESULT DetachButtonIcons(InstanceHandle handle, bool all);
     void ApplyButton(InstanceHandle handle, const winrt::Windows::UI::Xaml::FrameworkElement& element);
     void ApplyContent(InstanceHandle handle, const std::wstring& name,
+        const winrt::Windows::UI::Xaml::FrameworkElement& element);
+    void ApplyFrameGeometry(InstanceHandle handle,
         const winrt::Windows::UI::Xaml::FrameworkElement& element);
     void ApplyTray(InstanceHandle handle, const winrt::Windows::UI::Xaml::FrameworkElement& element);
     HRESULT DetachTrays(InstanceHandle handle, bool all);

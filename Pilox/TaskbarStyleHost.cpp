@@ -21,11 +21,13 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.2.0
  */
 
 #include "TaskbarConnection.h"
 #include "DownloadProgress.h"
+#include "NativeSymbols.h"
+#include "StartSymbols.h"
 #include <objbase.h>
 #include <cstdio>
 #include <cwchar>
@@ -37,21 +39,6 @@
 #include <cstring>
 #include <vector>
 #include <algorithm>
-
-/// Module-specific taskbar symbol resolver.
-using ModuleSymbolResolver = HRESULT(*)(const TaskbarModuleIdentity& identity, const wchar_t* cacheRoot,
-    TaskbarHookTargets& targets);
-
-/// One required symbol file, its cached destination and its open HTTP response.
-struct SymbolDownload {
-    TaskbarModuleIdentity identity;
-    const wchar_t* name;
-    std::filesystem::path destination;
-    ModuleSymbolResolver resolve;
-    HINTERNET request = nullptr;
-    ULONGLONG size = 0;
-    bool required = false;
-};
 
 /// Module range and symbol targets for one enumeration pass.
 struct TaskbarSymbolSearch {
@@ -77,7 +64,6 @@ struct NativeTaskbarHooks {
 static NativeTaskbarHooks* nativeTaskbarHooks = nullptr;
 
 /// Microsoft symbol server and native taskbar symbol names.
-constexpr wchar_t SymbolServer[] = L"msdl.microsoft.com";
 constexpr char FrameSymbol[] =
     "?GetFrameSize@TaskbarConfiguration@implementation@Taskbar@winrt@@SANW4Taskbar" "Size@Shell@UI@" "Windows"
     "Udk@4@@"
@@ -105,231 +91,12 @@ constexpr char VolumeSymbol[] = "?OnIconClicked@?$produce@UVolumeSystemTrayIconD
 
 /// Taskbar and notification-area symbol caching and resolution.
 HRESULT ResolveTaskbarSymbols(const TaskbarModuleIdentity& identity, const wchar_t* pdb,
-    TaskbarHookTargets& targets);
+    void* targets);
 HRESULT ResolveSystemTraySymbols(const TaskbarModuleIdentity& identity, const wchar_t* pdb,
-    TaskbarHookTargets& targets);
-
-/// Builds the Microsoft symbol-server key from the module's PDB signature and age.
-static std::wstring SymbolKey(const TaskbarModuleIdentity& identity) {
-    wchar_t key[64]{};
-    const GUID& id = identity.signature;
-    swprintf_s(key, L"%08lX%04X%04X%02X%02X%02X%02X%02X%02X%02X%02X%lX", id.Data1, id.Data2, id.Data3,
-        id.Data4[0], id.Data4[1], id.Data4[2], id.Data4[3], id.Data4[4], id.Data4[5], id.Data4[6],
-        id.Data4[7], identity.age);
-    return key;
-}
-
-/// Writes a successful HTTP response to the symbol file and observes shutdown requests.
-static HRESULT DownloadResponse(HINTERNET request, const wchar_t* destination, HANDLE stop,
-        DownloadProgress& progress, ULONGLONG& completed, ULONGLONG total) {
-    HANDLE file = CreateFileW(destination, GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS,
-        FILE_ATTRIBUTE_NORMAL, nullptr);
-    if (file == INVALID_HANDLE_VALUE) {
-        return HRESULT_FROM_WIN32(GetLastError());
-    }
-    HRESULT result = S_OK;
-    std::vector<BYTE> buffer(65536);
-    while (true) {
-        if (stop && WaitForSingleObject(stop, 0) == WAIT_OBJECT_0) {
-            result = HRESULT_FROM_WIN32(ERROR_CANCELLED);
-            break;
-        }
-        DWORD read = 0;
-        if (!WinHttpReadData(request, buffer.data(), static_cast<DWORD>(buffer.size()), &read)) {
-            result = HRESULT_FROM_WIN32(GetLastError());
-            break;
-        }
-        if (!read) {
-            break;
-        }
-        DWORD written = 0;
-        BOOL saved = WriteFile(file, buffer.data(), read, &written, nullptr);
-        if (!saved || written != read) {
-            result = HRESULT_FROM_WIN32(saved ? ERROR_WRITE_FAULT : GetLastError());
-            break;
-        }
-        completed += written;
-        result = progress.Update(completed, total);
-        if (FAILED(result)) {
-            break;
-        }
-    }
-    CloseHandle(file);
-    return result;
-}
-
-/// Builds the download User-Agent from the executable's four-part product version.
-static HRESULT GetUserAgent(std::wstring& userAgent) {
-    std::wstring path(32768, L'\0');
-    DWORD length = GetModuleFileNameW(nullptr, path.data(), static_cast<DWORD>(path.size()));
-    if (!length) {
-        return HRESULT_FROM_WIN32(GetLastError());
-    }
-    if (length >= path.size()) {
-        return HRESULT_FROM_WIN32(ERROR_INSUFFICIENT_BUFFER);
-    }
-    path.resize(length);
-    DWORD ignored = 0;
-    DWORD size = GetFileVersionInfoSizeW(path.c_str(), &ignored);
-    if (!size) {
-        return HRESULT_FROM_WIN32(GetLastError());
-    }
-    std::vector<BYTE> data(size);
-    if (!GetFileVersionInfoW(path.c_str(), 0, size, data.data())) {
-        return HRESULT_FROM_WIN32(GetLastError());
-    }
-    VS_FIXEDFILEINFO* information = nullptr;
-    UINT informationSize = 0;
-    BOOL queried = VerQueryValueW(data.data(), L"\\", reinterpret_cast<void**>(&information),
-        &informationSize);
-    if (!queried
-            || !information
-            || informationSize < sizeof(VS_FIXEDFILEINFO)
-            || information->dwSignature != VS_FFI_SIGNATURE) {
-        return HRESULT_FROM_WIN32(ERROR_RESOURCE_DATA_NOT_FOUND);
-    }
-    wchar_t agent[48]{};
-    swprintf_s(agent, L"Pilox/%u.%u.%u.%u",
-        HIWORD(information->dwProductVersionMS),
-        LOWORD(information->dwProductVersionMS),
-        HIWORD(information->dwProductVersionLS),
-        LOWORD(information->dwProductVersionLS));
-    userAgent = agent;
-    return S_OK;
-}
-
-/// Opens a required symbol response and reads its size before any file is transferred.
-static HRESULT OpenSymbolDownload(HINTERNET connection, SymbolDownload& download) {
-    std::wstring path = L"/download/symbols/" + std::wstring(download.name) + L"/"
-        + SymbolKey(download.identity) + L"/" + download.name;
-    download.request = WinHttpOpenRequest(connection, L"GET", path.c_str(), nullptr, WINHTTP_NO_REFERER,
-        WINHTTP_DEFAULT_ACCEPT_TYPES, WINHTTP_FLAG_SECURE);
-    if (!download.request) {
-        return HRESULT_FROM_WIN32(GetLastError());
-    }
-    BOOL sent = WinHttpSendRequest(download.request, WINHTTP_NO_ADDITIONAL_HEADERS, 0,
-        WINHTTP_NO_REQUEST_DATA, 0, 0, 0);
-    if (!sent || !WinHttpReceiveResponse(download.request, nullptr)) {
-        return HRESULT_FROM_WIN32(GetLastError());
-    }
-    DWORD status = 0;
-    DWORD size = sizeof(status);
-    DWORD flags = WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER;
-    BOOL queried = WinHttpQueryHeaders(download.request, flags, WINHTTP_HEADER_NAME_BY_INDEX, &status, &size,
-        WINHTTP_NO_HEADER_INDEX);
-    if (!queried) {
-        return HRESULT_FROM_WIN32(GetLastError());
-    }
-    if (status != HTTP_STATUS_OK) {
-        return status == HTTP_STATUS_NOT_FOUND ? HRESULT_FROM_WIN32(ERROR_FILE_NOT_FOUND) : E_FAIL;
-    }
-    ULONGLONG length = 0;
-    size = sizeof(length);
-    flags = WINHTTP_QUERY_CONTENT_LENGTH | WINHTTP_QUERY_FLAG_NUMBER64;
-    queried = WinHttpQueryHeaders(download.request, flags, WINHTTP_HEADER_NAME_BY_INDEX, &length, &size,
-        WINHTTP_NO_HEADER_INDEX);
-    download.size = download.identity.imageSize;
-    if (queried) {
-        if (length) {
-            download.size = length;
-        }
-    } else {
-        DWORD error = GetLastError();
-        if (error != ERROR_WINHTTP_HEADER_NOT_FOUND) {
-            return HRESULT_FROM_WIN32(error);
-        }
-    }
-    return S_OK;
-}
-
-/// Saves and validates a symbol file while retaining the existing cache-replacement behavior.
-static HRESULT SaveSymbolDownload(SymbolDownload& download, HANDLE stop, TaskbarHookTargets& targets,
-        DownloadProgress& progress, ULONGLONG& completed, ULONGLONG total) {
-    std::filesystem::path path = download.destination;
-    HRESULT result = S_OK;
-    if (download.required) {
-        path.replace_extension(L".partial.pdb");
-        result = DownloadResponse(download.request, path.c_str(), stop, progress, completed, total);
-    }
-    if (SUCCEEDED(result)) {
-        result = download.resolve(download.identity, path.c_str(), targets);
-    }
-    if (download.required) {
-        if (SUCCEEDED(result)) {
-            BOOL moved = MoveFileExW(path.c_str(), download.destination.c_str(),
-                MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH);
-            if (!moved) {
-                result = HRESULT_FROM_WIN32(GetLastError());
-            }
-        }
-        if (FAILED(result) && !DeleteFileW(path.c_str()) && GetLastError() != ERROR_FILE_NOT_FOUND) {
-            OutputDebugStringW(L"Pilox could not remove its temporary symbol download.\n");
-        }
-    }
-    return result;
-}
-
-/// Downloads missing symbol files with one combined byte total and closes every HTTP handle.
-static HRESULT DownloadSymbols(SymbolDownload* downloads, size_t count, HANDLE stop,
-        TaskbarHookTargets& targets, DownloadProgress& progress) {
-    std::wstring userAgent;
-    HRESULT result = GetUserAgent(userAgent);
-    if (FAILED(result)) {
-        return result;
-    }
-    result = progress.Start();
-    if (FAILED(result)) {
-        return result;
-    }
-    HINTERNET session = WinHttpOpen(userAgent.c_str(), WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,
-        WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
-    if (!session) {
-        return HRESULT_FROM_WIN32(GetLastError());
-    }
-    HINTERNET connection = nullptr;
-    if (!WinHttpSetTimeouts(session, 10000, 10000, 15000, 30000)) {
-        result = HRESULT_FROM_WIN32(GetLastError());
-    } else {
-        connection = WinHttpConnect(session, SymbolServer, INTERNET_DEFAULT_HTTPS_PORT, 0);
-        if (!connection) {
-            result = HRESULT_FROM_WIN32(GetLastError());
-        }
-    }
-    ULONGLONG total = 0;
-    for (size_t index = 0; index < count && SUCCEEDED(result); ++index) {
-        SymbolDownload& download = downloads[index];
-        if (download.required) {
-            if (stop && WaitForSingleObject(stop, 0) == WAIT_OBJECT_0) {
-                result = HRESULT_FROM_WIN32(ERROR_CANCELLED);
-                break;
-            }
-            result = OpenSymbolDownload(connection, download);
-            if (SUCCEEDED(result)) {
-                total += download.size;
-            }
-        }
-    }
-    if (SUCCEEDED(result)) {
-        result = progress.Update(0, total);
-    }
-    ULONGLONG completed = 0;
-    for (size_t index = 0; index < count && SUCCEEDED(result); ++index) {
-        result = SaveSymbolDownload(downloads[index], stop, targets, progress, completed, total);
-    }
-    for (size_t index = 0; index < count; ++index) {
-        if (downloads[index].request) {
-            WinHttpCloseHandle(downloads[index].request);
-        }
-    }
-    if (connection) {
-        WinHttpCloseHandle(connection);
-    }
-    WinHttpCloseHandle(session);
-    return result;
-}
+    void* targets);
 
 /// Reuses matching cached files and downloads only missing or mismatched native symbols.
-static HRESULT CacheNativeSymbols(const TaskbarModuleIdentity& identity,
+static HRESULT CacheTaskbarSymbols(const TaskbarModuleIdentity& identity,
         const TaskbarModuleIdentity& trayIdentity, const wchar_t* cacheRoot, HANDLE stop,
         TaskbarHookTargets& targets, DownloadProgress& progress) {
     std::filesystem::path directory(cacheRoot);
@@ -338,36 +105,20 @@ static HRESULT CacheNativeSymbols(const TaskbarModuleIdentity& identity,
     if (error) {
         return HRESULT_FROM_WIN32(error.value());
     }
-    SymbolDownload downloads[]{
-        SymbolDownload{
+    NativeSymbolDownload downloads[]{
+        NativeSymbolDownload{
             identity,
             L"Taskbar.View.pdb",
             directory / L"TaskbarView.pdb",
             ResolveTaskbarSymbols
-        },
-        SymbolDownload{
+        }, NativeSymbolDownload{
             trayIdentity,
             L"SystemTray.pdb",
             directory / L"SystemTray.pdb",
             ResolveSystemTraySymbols
         }
     };
-    bool pending = false;
-    for (SymbolDownload& download : downloads) {
-        HRESULT cached = HRESULT_FROM_WIN32(ERROR_REVISION_MISMATCH);
-        if (GetFileAttributesW(download.destination.c_str()) != INVALID_FILE_ATTRIBUTES) {
-            cached = download.resolve(download.identity, download.destination.c_str(), targets);
-        }
-        download.required = cached == HRESULT_FROM_WIN32(ERROR_REVISION_MISMATCH);
-        if (!download.required && FAILED(cached)) {
-            return cached;
-        }
-        pending = pending || download.required;
-    }
-    if (!pending) {
-        return S_OK;
-    }
-    return DownloadSymbols(downloads, ARRAYSIZE(downloads), stop, targets, progress);
+    return CacheNativeSymbols(downloads, ARRAYSIZE(downloads), stop, &targets, progress);
 }
 
 /// Records supported function offsets found while enumerating module symbols.
@@ -468,14 +219,16 @@ static HRESULT ResolveModuleSymbols(const TaskbarModuleIdentity& identity, const
 
 /// Clears and resolves the taskbar-specific native hook targets.
 HRESULT ResolveTaskbarSymbols(const TaskbarModuleIdentity& identity, const wchar_t* pdb,
-        TaskbarHookTargets& targets) {
+        void* suppliedTargets) {
+    TaskbarHookTargets& targets = *static_cast<TaskbarHookTargets*>(suppliedTargets);
     targets = TaskbarHookTargets{};
     return ResolveModuleSymbols(identity, pdb, targets, false);
 }
 
 /// Clears and resolves the native system-tray click targets.
 HRESULT ResolveSystemTraySymbols(const TaskbarModuleIdentity& identity, const wchar_t* pdb,
-        TaskbarHookTargets& targets) {
+        void* suppliedTargets) {
+    TaskbarHookTargets& targets = *static_cast<TaskbarHookTargets*>(suppliedTargets);
     targets.traySignature = GUID{};
     targets.trayAge = 0;
     targets.clockCurrent = 0;
@@ -504,7 +257,7 @@ static HRESULT PrepareNativeTargets(DWORD explorer, const wchar_t* cache, HANDLE
     TaskbarModuleIdentity trayIdentity;
     HRESULT result = QueryTaskbarIdentity(explorer, identity, &trayIdentity);
     if (SUCCEEDED(result)) {
-        result = CacheNativeSymbols(identity, trayIdentity, cache, stop, status.targets, progress);
+        result = CacheTaskbarSymbols(identity, trayIdentity, cache, stop, status.targets, progress);
     }
     if (SUCCEEDED(result)) {
         status.nativeMetrics = 1;
@@ -598,11 +351,17 @@ static HRESULT StartTaskbarHooks(NativeTaskbarHooks& state, DWORD explorer, cons
     if (!state.windows) {
         return HRESULT_FROM_WIN32(GetLastError());
     }
-    EnumWindows(AttachTaskbarWindowCallback, reinterpret_cast<LPARAM>(&state));
+    state.result = AttachTaskbarWindow(state, FindWindowW(L"Shell_TrayWnd", nullptr));
+    if (SUCCEEDED(state.result)) {
+        EnumWindows(AttachTaskbarWindowCallback, reinterpret_cast<LPARAM>(&state));
+    }
     if (FAILED(state.result)) {
         return state.result;
     }
-    return state.hooks.empty() ? HRESULT_FROM_WIN32(ERROR_NOT_FOUND) : S_OK;
+    if (state.hooks.empty()) {
+        return HRESULT_FROM_WIN32(ERROR_NOT_FOUND);
+    }
+    return S_OK;
 }
 
 /// Stops window observation and releases the worker's native hook and module references.
@@ -635,7 +394,11 @@ static DWORD WaitForTaskbarEvents(const NativeTaskbarHooks& state, DWORD count, 
         DWORD remaining = timeout;
         if (timeout != INFINITE) {
             ULONGLONG elapsed = GetTickCount64() - started;
-            remaining = elapsed < timeout ? timeout - static_cast<DWORD>(elapsed) : 0;
+            if (elapsed < timeout) {
+                remaining = timeout - static_cast<DWORD>(elapsed);
+            } else {
+                remaining = 0;
+            }
         }
         DWORD result = MsgWaitForMultipleObjectsEx(count, handles, remaining, QS_ALLINPUT,
             MWMO_INPUTAVAILABLE);
@@ -683,7 +446,7 @@ static HRESULT RunStyle(const wchar_t* module, const wchar_t* cache) {
     HANDLE done = ControlEvent(L"Done", security.Get());
     HANDLE refresh = ControlEvent(L"Refresh", security.Get(), false);
     HANDLE explorerChange = ControlEvent(L"Explorer", security.Get(), false);
-    HANDLE explorerProcess = OpenProcess(SYNCHRONIZE, FALSE, explorer);
+    HANDLE explorerProcess = OpenProcess(SYNCHRONIZE | PROCESS_QUERY_LIMITED_INFORMATION, FALSE, explorer);
     wchar_t statusName[96]{};
     swprintf_s(statusName, L"Local\\Pilox.Taskbar.%lu.Status", GetCurrentProcessId());
     HANDLE mapping = OpenFileMappingW(FILE_MAP_ALL_ACCESS, FALSE, statusName);
@@ -714,6 +477,7 @@ static HRESULT RunStyle(const wchar_t* module, const wchar_t* cache) {
             || WaitForSingleObject(applicationOwner, 0) != WAIT_TIMEOUT) {
         result = HRESULT_FROM_WIN32(ERROR_CANCELLED);
     } else {
+        status->explorerProcess = explorer;
         result = PrepareNativeTargets(explorer, cache, stop, *status, progress);
     }
     if (SUCCEEDED(result)
@@ -782,6 +546,18 @@ static HRESULT RunStyle(const wchar_t* module, const wchar_t* cache) {
     if (SUCCEEDED(result)) {
         result = detached;
     }
+    if (valid && explorerProcess && WaitForSingleObject(explorerProcess, 0) == WAIT_OBJECT_0) {
+        DWORD exitCode = 0;
+        if (GetExitCodeProcess(explorerProcess, &exitCode)) {
+            status->explorerExitCode = exitCode;
+            wchar_t message[128]{};
+            swprintf_s(message, L"Pilox observed Explorer %lu exit: 0x%08lX.\n", explorer, exitCode);
+            OutputDebugStringW(message);
+            result = HRESULT_FROM_WIN32(ERROR_RESTART_APPLICATION);
+        } else {
+            result = HRESULT_FROM_WIN32(GetLastError());
+        }
+    }
     if (status) {
         if (FAILED(result)) {
             InterlockedCompareExchange(&status->error, result, S_OK);
@@ -810,8 +586,8 @@ static HRESULT RunStyle(const wchar_t* module, const wchar_t* cache) {
 
 /// Runs the shell worker using its executable directory and the inherited IPC connection.
 int wmain(int count, wchar_t** arguments) {
-    UNREFERENCED_PARAMETER(arguments);
-    if (count != 1) {
+    bool startSymbols = count == 2 && wcscmp(arguments[1], L"--start-symbols") == 0;
+    if (count != 1 && !startSymbols) {
         return ERROR_INVALID_PARAMETER;
     }
     std::wstring application(32768, L'\0');
@@ -830,7 +606,11 @@ int wmain(int count, wchar_t** arguments) {
     if (FAILED(result)) {
         return static_cast<int>(result);
     }
-    result = RunStyle(module.c_str(), application.c_str());
+    if (startSymbols) {
+        result = PrepareStartSymbols(application.c_str());
+    } else {
+        result = RunStyle(module.c_str(), application.c_str());
+    }
     CoUninitialize();
     return static_cast<int>(result);
 }

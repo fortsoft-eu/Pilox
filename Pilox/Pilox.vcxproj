@@ -92,6 +92,7 @@
     </ClCompile>
     <ClCompile Include="Pilox.cpp" />
     <ClCompile Include="ShellController.cpp" />
+    <ClCompile Include="ShellRecoveryState.cpp" />
     <ClCompile Include="SettingsForm.cpp" />
     <ClCompile Include="EdgeSettingsController.cpp" />
     <ClCompile Include="EdgeSettingsState.cpp" />
@@ -104,6 +105,7 @@
     
     
     <ClCompile Include="TaskbarConnection.cpp" />
+    <ClCompile Include="TaskbarSettings.cpp" />
     <ClCompile Include="SelectionEdit.cpp" />
     <ClCompile Include="SystemDialogTemplate.cpp" />
     
@@ -129,6 +131,7 @@
     <ClInclude Include="PersistWindowState.h" />
     <ClInclude Include="Pilox.h" />
     <ClInclude Include="ShellController.h" />
+    <ClInclude Include="ShellRecoveryState.h" />
     <ClInclude Include="DownloadProgress.h" />
     <ClInclude Include="SettingsForm.h" />
     <ClInclude Include="EdgeSettingsController.h" />
@@ -145,6 +148,7 @@
     
     
     <ClInclude Include="TaskbarConnection.h" />
+    <ClInclude Include="TaskbarSettings.h" />
     <ClInclude Include="SelectionEdit.h" />
     <ClInclude Include="SystemDialogTemplate.h" />
     

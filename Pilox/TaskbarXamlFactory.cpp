@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.2.0
  */
 
 #include "TaskbarModel.h"
@@ -807,7 +807,7 @@ static HRESULT RefreshNativeGeometry() {
     }
     DWORD_PTR reply = 0;
     SetLastError(ERROR_SUCCESS);
-    if (!SendMessageTimeoutW(taskbar, WM_SETTINGCHANGE, 0, reinterpret_cast<LPARAM>(L"TraySettings"),
+    if (!SendMessageTimeoutW(taskbar, WM_SETTINGCHANGE, SPI_SETLOGICALDPIOVERRIDE, 0,
         SMTO_ABORTIFHUNG, 2000, &reply)) {
         DWORD error = GetLastError();
         return HRESULT_FROM_WIN32(error ? error : ERROR_TIMEOUT);

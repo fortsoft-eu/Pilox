@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.2.0
  */
 
 #include "TaskbarModel.h"
@@ -56,6 +56,9 @@ TaskbarTemplateProperty::TaskbarTemplateProperty(const DependencyObject& supplie
     DiscreteObjectKeyFrame key;
     key.Value(value);
     ObjectAnimationUsingKeyFrames animation;
+    if (name == L"Width") {
+        animation.EnableDependentAnimation(true);
+    }
     animation.KeyFrames().Append(key);
     Storyboard::SetTarget(animation, object);
     Storyboard::SetTargetProperty(animation, name);
@@ -118,6 +121,10 @@ Thickness TaskbarTemplateProperty::CurrentThickness() const {
 
 /// Checks whether the native template property already equals the requested value.
 bool TaskbarTemplateProperty::Matches() const {
+    if (name == L"Width") {
+        return object.as<winrt::Windows::UI::Xaml::FrameworkElement>().Width()
+            == winrt::unbox_value<double>(value);
+    }
     if (name == L"CornerRadius") {
         return CurrentRadius() == winrt::unbox_value<CornerRadius>(value);
     }

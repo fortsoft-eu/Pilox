@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.0.0
+ * Last modified for version 1.4.2.0
  */
 
 #pragma once
@@ -166,6 +166,7 @@ enum TextId {
     TXT_ALREADY_RUNNING,
     TXT_UNSUPPORTED_WINDOWS,
     TXT_DOWNLOADING_FILES,
+    TXT_SHELL_HOOK_PAUSED,
     TXT_COUNT
 };
 

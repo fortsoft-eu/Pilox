@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.1.0.0
+ * Last modified for version 1.4.2.0
  */
 
 #pragma once
@@ -30,7 +30,7 @@
 #include <string>
 
 /// Versioned shell-host protocol, feature bits and diagnostics classes.
-inline constexpr DWORD TaskbarProtocolVersion = 17;
+inline constexpr DWORD TaskbarProtocolVersion = 18;
 inline constexpr wchar_t TaskbarAttachMessage[] = L"Pilox.Taskbar.Attach";
 inline constexpr wchar_t TaskbarAttachResult[] = L"Pilox.Taskbar.Attach.Result";
 inline constexpr DWORD TaskbarIdentityProtocolVersion = 2;
@@ -112,9 +112,11 @@ struct TaskbarStyleStatus {
     TrayPopupStatus popups[6]{};
     LONG explorerRequested = 0;
     LONG explorerActive = 0;
+    DWORD explorerProcess = 0;
+    DWORD explorerExitCode = STILL_ACTIVE;
 };
 
-static_assert(sizeof(TaskbarStyleStatus) == 224);
+static_assert(sizeof(TaskbarStyleStatus) == 232);
 
 /// Owns the security descriptor used for shell-host synchronization objects.
 class TaskbarIpcSecurity {

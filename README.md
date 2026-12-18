@@ -59,7 +59,14 @@ windows. File Explorer folders and console windows keep their usual appearance.
 Makes the Windows 11 taskbar more compact. Disabling or exiting restores the original layout. Requires Windows
 11 x64.
 
-Pilox may need an internet connection the first time you use the compact taskbar.
+Compact taskbar enables small buttons and hides Search and Widgets. Where Windows permits the Widgets policy,
+the Widgets switch stays unavailable while Compact taskbar runs. Otherwise, the taskbar hook hides Widgets.
+Disabling restores the original taskbar layout and previous Widgets availability.
+
+If Explorer repeatedly exits unexpectedly, Pilox pauses the shell hook and offers a manual retry through its
+notification. Other independent features continue to run.
+
+Pilox may need an Internet connection the first time you use the compact taskbar or Compact Start.
 
 ### Animate the hidden icons arrow
 
@@ -123,6 +130,9 @@ web apps may run more slowly with this option.
 
 ### Hide distractions and use a blank home page
 
+Unpins the Favorites toolbar button and keeps it hidden while this option is enabled. The star in the address
+bar remains available.
+
 Uses blank startup pages and new tabs. Hides Copilot, Rewards, shopping suggestions and tab previews, and
 suppresses promotional prompts and automatic imports from other browsers. It also disables background running.
 
@@ -133,7 +143,7 @@ excludes InPrivate and guest windows. With blank new tabs enabled, closing the r
 window open.
 
 After changing these options, close all Edge windows and reopen the browser. Disabling an option or exiting
-Pilox restores the saved browser settings.
+Pilox restores the saved browser policies and shortcuts.
 
 ## General
 

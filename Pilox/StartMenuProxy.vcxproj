@@ -74,6 +74,8 @@
         <ClInclude Include="StartMenuHook.h" />
         
         <ClCompile Include="StartTileCompatibility.cpp" />
+        <ClCompile Include="TaskbarConnection.cpp" />
+        <ClInclude Include="StartSymbols.h" />
         
         
         <ClInclude Include="StartTileCompatibility.h" />

@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.1.0
+ * Last modified for version 1.4.2.0
  */
 
 #include "SettingsStorage.h"
@@ -346,7 +346,11 @@ static void ShowError(const wchar_t* action, HRESULT result) {
     FormatMessageW(FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS, nullptr,
         static_cast<DWORD>(result), 0, systemMessage, ARRAYSIZE(systemMessage), nullptr);
     data.dwInfoFlags = NIIF_WARNING;
-    swprintf_s(data.szInfo, L"%s\n0x%08lX\n%.160s", action, result, systemMessage);
+    if (result == ShellHookPausedStatus) {
+        wcsncpy_s(data.szInfo, T(TXT_SHELL_HOOK_PAUSED), _TRUNCATE);
+    } else {
+        swprintf_s(data.szInfo, L"%s\n0x%08lX\n%.160s", action, result, systemMessage);
+    }
     OutputDebugStringW(data.szInfo);
     Shell_NotifyIconW(NIM_MODIFY, &data);
 }
@@ -978,7 +982,17 @@ static LRESULT CALLBACK WindowProcedure(HWND window, UINT message, WPARAM wParam
     }
     switch (message) {
         case TrayMessage:
-            if (LOWORD(lParam) == WM_CONTEXTMENU) {
+            if (LOWORD(lParam) == NIN_BALLOONUSERCLICK && shellController.IsPaused()) {
+                int choice = MessageBoxW(controllerWindow, T(TXT_SHELL_HOOK_PAUSED), PRODUCT_NAME,
+                    MB_RETRYCANCEL | MB_ICONWARNING | MB_DEFBUTTON2);
+                if (choice == IDRETRY) {
+                    shellError = shellController.Retry();
+                    if (FAILED(shellError)) {
+                        ShowError(T(TXT_TASKBAR_TAB), shellError);
+                    }
+                    UpdateTray();
+                }
+            } else if (LOWORD(lParam) == WM_CONTEXTMENU) {
                 ShowMenu();
             }
             return 0;

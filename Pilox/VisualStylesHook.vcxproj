@@ -69,6 +69,8 @@
         <ClInclude Include="NativePlatform.h" />
         <ClCompile Include="VisualStylesHook.cpp" />
         <ClCompile Include="EdgeHook.cpp" />
+        <ClCompile Include="EdgeToolbarHooks.cpp" />
+        <ClInclude Include="EdgeToolbarHooks.h" />
         <ClInclude Include="EdgeHook.h" />
         <ClCompile Include="WindowHeader.cpp" />
         <ClCompile Include="SystemDialogTemplate.cpp">

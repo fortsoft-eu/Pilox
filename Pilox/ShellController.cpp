@@ -21,12 +21,13 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.3.0.0
+ * Last modified for version 1.4.2.0
  */
 
 #include "ShellController.h"
 #include "DownloadProgress.h"
 #include "TaskbarConnection.h"
+#include "TaskbarSettings.h"
 #include <cstdio>
 #include <vector>
 #include "Pilox.h"
@@ -71,12 +72,27 @@ constexpr GUID StartLauncherService{
 /// Explorer controller used by the window-enumeration callback.
 static ExplorerAppearanceController* currentController = nullptr;
 
+/// Identifies startup failures which can clear after the shell finishes loading or restarts.
+static bool IsTransientShellFailure(HRESULT result) {
+    return result == HRESULT_FROM_WIN32(ERROR_NOT_FOUND)
+        || result == HRESULT_FROM_WIN32(ERROR_MOD_NOT_FOUND)
+        || result == HRESULT_FROM_WIN32(ERROR_BAD_LENGTH)
+        || result == HRESULT_FROM_WIN32(ERROR_TIMEOUT)
+        || result == HRESULT_FROM_WIN32(ERROR_RESTART_APPLICATION);
+}
+
 /// Stops the shell worker and releases the controller's process and IPC resources.
 ShellController::~ShellController() {
     HRESULT result = Stop();
     if (FAILED(result)) {
         wchar_t message[96]{};
         swprintf_s(message, L"Pilox shell shutdown failed: 0x%08lX\n", result);
+        OutputDebugStringW(message);
+    }
+    result = RestoreCompactTaskbarPolicy();
+    if (FAILED(result)) {
+        wchar_t message[128]{};
+        swprintf_s(message, L"Pilox could not restore the native widgets policy: 0x%08lX\n", result);
         OutputDebugStringW(message);
     }
 }
@@ -86,40 +102,62 @@ HRESULT ShellController::SetEnabled(HWND suppliedOwner, UINT suppliedNotificatio
         bool suppliedClassicVolume, bool atLogon) {
     owner = suppliedOwner;
     notification = suppliedNotification;
+    recovery.Reset();
     bool modeChanged = compactTaskbar != value || classicVolume != suppliedClassicVolume;
     bool explorerChanged = explorerMenus != explorer;
     classicVolume = suppliedClassicVolume;
     compactTaskbar = value;
     explorerMenus = explorer;
     enabled = value || explorer;
+    HRESULT nativeSettings;
+    if (value) {
+        nativeSettings = S_OK;
+    } else {
+        nativeSettings = RestoreCompactTaskbarPolicy();
+    }
     if (!enabled) {
         startupAttemptsRemaining = 0;
         restarting = false;
         if (stop && !SetEvent(stop)) {
             return HRESULT_FROM_WIN32(::GetLastError());
         }
-        return S_OK;
+        return nativeSettings;
     }
     if (process) {
         if (modeChanged) {
             restarting = true;
-            return SetEvent(stop) ? S_OK : HRESULT_FROM_WIN32(::GetLastError());
+            if (SetEvent(stop)) {
+                return nativeSettings;
+            }
+            return HRESULT_FROM_WIN32(::GetLastError());
         }
         InterlockedExchange(&status->explorerRequested, explorer ? 1 : 0);
         if (explorerChanged && !SetEvent(explorerChange)) {
             return HRESULT_FROM_WIN32(::GetLastError());
         }
         restarting = WaitForSingleObject(stop, 0) == WAIT_OBJECT_0;
+        if (FAILED(nativeSettings)) {
+            return nativeSettings;
+        }
         return S_FALSE;
     }
-    if (atLogon) {
-        startupAttemptsRemaining = ShellStartupAttempts;
-        nextStartupAttempt = 0;
+    UNREFERENCED_PARAMETER(atLogon);
+    startupAttemptsRemaining = ShellStartupAttempts;
+    nextStartupAttempt = 0;
+    HRESULT started = StartWhenReady();
+    if (FAILED(started)) {
+        return started;
     }
-    return StartWhenReady();
+    if (FAILED(nativeSettings)) {
+        return nativeSettings;
+    }
+    return started;
 }
 
 HRESULT ShellController::StartWhenReady() {
+    if (recovery.IsPaused()) {
+        return ShellHookPausedStatus;
+    }
     if (startupAttemptsRemaining
         && (GetTickCount64() < nextStartupAttempt
             || !GetShellWindow()
@@ -128,6 +166,11 @@ HRESULT ShellController::StartWhenReady() {
     }
     HRESULT result = Start();
     if (FAILED(result)) {
+        if (startupAttemptsRemaining > 1 && IsTransientShellFailure(result)) {
+            --startupAttemptsRemaining;
+            nextStartupAttempt = GetTickCount64() + ShellStartupRetryInterval;
+            return S_FALSE;
+        }
         startupAttemptsRemaining = 0;
         enabled = false;
     }
@@ -209,7 +252,10 @@ HRESULT ShellController::InitializeControl(DWORD childId) {
 
 /// Prepares payloads, starts the suspended shell worker and publishes its startup connection.
 HRESULT ShellController::Start() {
-    HRESULT result = payload.Prepare();
+    HRESULT result = compactTaskbar ? ApplyCompactTaskbarSettings() : S_OK;
+    if (SUCCEEDED(result)) {
+        result = payload.Prepare();
+    }
     if (FAILED(result)) {
         return result;
     }
@@ -299,29 +345,37 @@ HRESULT ShellController::HandleNotification(WPARAM suppliedGeneration, LPARAM ev
     } else if (exitCode && SUCCEEDED(result)) {
         result = HRESULT_FROM_WIN32(exitCode);
     }
+    if (status->explorerProcess && status->explorerExitCode != STILL_ACTIVE) {
+        result = HRESULT_FROM_WIN32(ERROR_RESTART_APPLICATION);
+    }
+    bool paused = enabled
+        && status
+        && recovery.RecordExit(status->explorerProcess, status->explorerExitCode, GetTickCount64());
     bool cancelled = !enabled || restarting;
     bool restart = enabled && restarting;
     restarting = false;
     Release();
+    if (paused) {
+        startupAttemptsRemaining = 0;
+        return ShellHookPausedStatus;
+    }
     if (restart) {
-        return StartWhenReady();
+        startupAttemptsRemaining = ShellStartupAttempts;
+        nextStartupAttempt = GetTickCount64() + recovery.RetryInterval();
+        return S_FALSE;
     }
     if (cancelled) {
         return S_OK;
     }
-    if (startupAttemptsRemaining > 1
-        && (result == HRESULT_FROM_WIN32(ERROR_NOT_FOUND)
-            || result == HRESULT_FROM_WIN32(ERROR_MOD_NOT_FOUND)
-            || result == HRESULT_FROM_WIN32(ERROR_BAD_LENGTH)
-            || result == HRESULT_FROM_WIN32(ERROR_TIMEOUT)
-            || result == HRESULT_FROM_WIN32(ERROR_RESTART_APPLICATION))) {
+    if (startupAttemptsRemaining > 1 && IsTransientShellFailure(result)) {
         --startupAttemptsRemaining;
-        nextStartupAttempt = GetTickCount64() + ShellStartupRetryInterval;
+        const ULONGLONG attempt = static_cast<ULONGLONG>(ShellStartupAttempts) - startupAttemptsRemaining;
+        nextStartupAttempt = GetTickCount64() + ShellStartupRetryInterval * attempt;
         return S_FALSE;
     }
     if (!startupAttemptsRemaining && result == HRESULT_FROM_WIN32(ERROR_RESTART_APPLICATION)) {
         startupAttemptsRemaining = ShellStartupAttempts;
-        nextStartupAttempt = 0;
+        nextStartupAttempt = GetTickCount64() + recovery.RetryInterval();
         return S_FALSE;
     }
     startupAttemptsRemaining = 0;
@@ -333,6 +387,9 @@ HRESULT ShellController::HandleNotification(WPARAM suppliedGeneration, LPARAM ev
 
 /// Reestablishes requested shell integration after Explorer restarts.
 HRESULT ShellController::ExplorerRestarted() {
+    if (recovery.IsPaused()) {
+        return ShellHookPausedStatus;
+    }
     if (!enabled) {
         return S_FALSE;
     }
@@ -342,14 +399,42 @@ HRESULT ShellController::ExplorerRestarted() {
     }
     if (process) {
         restarting = true;
-        return SetEvent(stop) ? S_OK : HRESULT_FROM_WIN32(::GetLastError());
+        if (SetEvent(stop)) {
+            return S_OK;
+        }
+        return HRESULT_FROM_WIN32(::GetLastError());
     }
     return StartWhenReady();
 }
 
+/// Starts another requested shell-hook attempt after the user acknowledges the recovery pause.
+HRESULT ShellController::Retry() {
+    if (!enabled || !recovery.IsPaused()) {
+        return S_FALSE;
+    }
+    recovery.Reset();
+    startupAttemptsRemaining = ShellStartupAttempts;
+    nextStartupAttempt = 0;
+    return StartWhenReady();
+}
+
+/// Returns whether automatic shell-hook injection is paused after repeated abnormal shell exits.
+bool ShellController::IsPaused() const {
+    return recovery.IsPaused();
+}
+
 /// Requests a shell-worker font refresh and returns the published operation status.
 HRESULT ShellController::RefreshFonts() const {
-    return !refresh || SetEvent(refresh) ? S_OK : HRESULT_FROM_WIN32(::GetLastError());
+    if (compactTaskbar) {
+        HRESULT result = ApplyCompactTaskbarSettings();
+        if (FAILED(result)) {
+            return result;
+        }
+    }
+    if (!refresh || SetEvent(refresh)) {
+        return S_OK;
+    }
+    return HRESULT_FROM_WIN32(::GetLastError());
 }
 
 /// Unregisters worker waits and closes owned process, event and shared-mapping handles.
@@ -395,6 +480,7 @@ void ShellController::Release() {
 
 /// Requests shell-worker shutdown and waits for restoration before releasing its connection.
 HRESULT ShellController::Stop() {
+    recovery.Reset();
     startupAttemptsRemaining = 0;
     enabled = false;
     compactTaskbar = false;
@@ -407,7 +493,10 @@ HRESULT ShellController::Stop() {
         }
         DWORD wait = WaitForSingleObject(process, 12000);
         if (wait != WAIT_OBJECT_0) {
-            return HRESULT_FROM_WIN32(wait == WAIT_TIMEOUT ? ERROR_TIMEOUT : ::GetLastError());
+            if (wait == WAIT_TIMEOUT) {
+                return HRESULT_FROM_WIN32(ERROR_TIMEOUT);
+            }
+            return HRESULT_FROM_WIN32(::GetLastError());
         } else if (status) {
             HRESULT restored = InterlockedCompareExchange(&status->restoreResult, S_OK, S_OK);
             if (FAILED(restored) && restored != E_PENDING) {
@@ -446,6 +535,15 @@ bool ShellController::UsesCompactTaskbar() const {
 
 /// Advances a pending logon activation and reads the running shell worker's status.
 HRESULT ShellController::Refresh() {
+    if (compactTaskbar) {
+        HRESULT nativeSettings = ApplyCompactTaskbarSettings();
+        if (FAILED(nativeSettings)) {
+            return nativeSettings;
+        }
+    }
+    if (recovery.IsPaused()) {
+        return ShellHookPausedStatus;
+    }
     if (startupAttemptsRemaining) {
         if (process) {
             return S_FALSE;
@@ -941,6 +1039,41 @@ HRESULT StartMenuController::Prepare() {
     return S_OK;
 }
 
+/// Resolves native Start entry points in the existing 64-bit helper before changing the Start host.
+static HRESULT PrepareStartSymbolCache() {
+    ShellPayload payload;
+    HRESULT result = payload.Prepare();
+    if (FAILED(result)) {
+        return result;
+    }
+    std::wstring executable = payload.Directory() + L"\\PiloxShellHost.exe";
+    std::wstring command = L"\"" + executable + L"\" --start-symbols";
+    std::vector<wchar_t> arguments(command.begin(), command.end());
+    arguments.push_back(L'\0');
+    STARTUPINFOW startup{};
+    startup.cb = sizeof(startup);
+    PROCESS_INFORMATION child{};
+    if (!CreateProcessW(executable.c_str(), arguments.data(), nullptr, nullptr, FALSE, CREATE_NO_WINDOW,
+            nullptr, payload.Directory().c_str(), &startup, &child)) {
+        return HRESULT_FROM_WIN32(GetLastError());
+    }
+    CloseHandle(child.hThread);
+    DWORD wait = WaitForSingleObject(child.hProcess, 120000);
+    DWORD code = 0;
+    if (wait != WAIT_OBJECT_0) {
+        result = HRESULT_FROM_WIN32(wait == WAIT_TIMEOUT ? ERROR_TIMEOUT : GetLastError());
+        if (!TerminateProcess(child.hProcess, ERROR_CANCELLED)) {
+            OutputDebugStringW(L"Pilox could not cancel its Start symbol preparation helper.\n");
+        }
+    } else if (!GetExitCodeProcess(child.hProcess, &code)) {
+        result = HRESULT_FROM_WIN32(GetLastError());
+    } else {
+        result = static_cast<HRESULT>(code);
+    }
+    CloseHandle(child.hProcess);
+    return result;
+}
+
 /// Records the previous local proxy and enables the bundled Start-menu integration.
 HRESULT StartMenuController::Install(bool waitForHook) {
     std::wstring proxy = hostDirectory + L"\\wincorlib.dll";
@@ -1031,7 +1164,10 @@ HRESULT StartMenuController::Restore() {
     if (status == HRESULT_FROM_WIN32(ERROR_FILE_NOT_FOUND)) {
         HRESULT integrated = integration.Restore();
         HRESULT released = ReleaseRuntime();
-        return FAILED(integrated) ? integrated : released;
+        if (FAILED(integrated)) {
+            return integrated;
+        }
+        return released;
     }
     if (FAILED(status)) {
         return status;
@@ -1040,7 +1176,10 @@ HRESULT StartMenuController::Restore() {
     if (GetFileAttributesW(proxy.c_str()) == INVALID_FILE_ATTRIBUTES) {
         HRESULT integrated = integration.Restore();
         HRESULT released = ReleaseRuntime();
-        return FAILED(integrated) ? integrated : released;
+        if (FAILED(integrated)) {
+            return integrated;
+        }
+        return released;
     }
     status = CompareStartFiles(proxy, installed);
     if (FAILED(status)) {
@@ -1048,9 +1187,15 @@ HRESULT StartMenuController::Restore() {
         HRESULT restored = integration.Restore();
         if (SUCCEEDED(original)) {
             HRESULT released = ReleaseRuntime();
-            return FAILED(restored) ? restored : released;
+            if (FAILED(restored)) {
+                return restored;
+            }
+            return released;
         }
-        return FAILED(restored) ? restored : status;
+        if (FAILED(restored)) {
+            return restored;
+        }
+        return status;
     }
     DWORD original = 0;
     DWORD size = sizeof(original);
@@ -1100,6 +1245,9 @@ HRESULT StartMenuController::SetEnabled(bool value, bool atLogon) {
 /// Prepares and applies the requested Start-menu integration.
 HRESULT StartMenuController::Apply(bool value, bool waitForHook) {
     HRESULT status = Prepare();
+    if (SUCCEEDED(status) && value) {
+        status = PrepareStartSymbolCache();
+    }
     if (SUCCEEDED(status)) {
         status = value ? Install(waitForHook) : Restore();
     }
@@ -1245,12 +1393,11 @@ HRESULT StartMenuController::ReleaseRuntime() {
     std::wstring runtime = hostDirectory + L"\\PiloxStartRuntime.dll";
     DWORD attributes = GetFileAttributesW(runtime.c_str());
     if (attributes == INVALID_FILE_ATTRIBUTES) {
-        DWORD error = GetLastError();
+        const DWORD error = GetLastError();
         if (error == ERROR_FILE_NOT_FOUND) {
             return S_FALSE;
-        } else {
-            return HRESULT_FROM_WIN32(error);
         }
+        return HRESULT_FROM_WIN32(error);
     }
     std::wstring source = payload.Directory() + L"\\PiloxStartRuntime.dll";
     HRESULT status = CompareStartFiles(runtime, source);
