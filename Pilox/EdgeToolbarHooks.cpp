@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.1.0
+ * Last modified for version 1.4.2.0
  */
 
 #include "EdgeToolbarHooks.h"
@@ -55,7 +55,9 @@ static thread_local bool synchronizingToolbar = false;
 
 /// Recognizes the actual toolbar preference without depending on localized button captions.
 static bool IsFavoritesPreference(const EdgeStringView* name) {
-    return name && name->text && name->length == sizeof(FavoritesPreference) - 1
+    return name
+        && name->text
+        && name->length == sizeof(FavoritesPreference) - 1
         && std::memcmp(name->text, FavoritesPreference, sizeof(FavoritesPreference) - 1) == 0;
 }
 
@@ -108,8 +110,11 @@ static BYTE* FindToolbarCall(BYTE* function, unsigned requested, BYTE** callSite
 /// Rejects resolved addresses outside executable committed pages belonging to the expected module.
 static bool IsToolbarCode(HMODULE module, const BYTE* address) {
     MEMORY_BASIC_INFORMATION memory{};
-    return address && VirtualQuery(address, &memory, sizeof(memory))
-        && memory.AllocationBase == module && memory.State == MEM_COMMIT && memory.Protect & 0xF0;
+    return address
+        && VirtualQuery(address, &memory, sizeof(memory))
+        && memory.AllocationBase == module
+        && memory.State == MEM_COMMIT
+        && memory.Protect & 0xF0;
 }
 
 /// Resolves preference methods through validated callers and the native Boolean value constructor.
@@ -186,7 +191,10 @@ static HRESULT PrepareToolbarHooks(HMODULE module) {
     if (status != MH_OK) {
         result = ReportEdgeHookFailure(L"create toolbar", setter, status);
         HRESULT removed = RemoveToolbarHooks();
-        return FAILED(removed) ? removed : result;
+        if (FAILED(removed)) {
+            return removed;
+        }
+        return result;
     }
     toolbarTargets[1] = setter;
     toolbarRetained = true;
@@ -220,7 +228,10 @@ HRESULT UpdateEdgeToolbarHooks(HMODULE module, bool enabled) {
         if (status != MH_OK && status != MH_ERROR_ENABLED) {
             result = ReportEdgeHookFailure(L"enable toolbar", target, status);
             HRESULT stopped = StopEdgeToolbarHooks();
-            return FAILED(stopped) ? stopped : result;
+            if (FAILED(stopped)) {
+                return stopped;
+            }
+            return result;
         }
     }
     toolbarEnabled.store(true, std::memory_order_release);

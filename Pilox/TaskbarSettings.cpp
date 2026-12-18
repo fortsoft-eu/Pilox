@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.1.0
+ * Last modified for version 1.4.2.0
  */
 
 #include "TaskbarSettings.h"
@@ -36,7 +36,6 @@ struct NativeTaskbarSetting {
 };
 
 constexpr wchar_t AdvancedSettings[] = L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced";
-
 constexpr wchar_t SearchSettings[] = L"Software\\Microsoft\\Windows\\CurrentVersion\\Search";
 constexpr NativeTaskbarSetting CompactTaskbarSettings[]{
     { AdvancedSettings, L"TaskbarSize", 1 },
@@ -61,8 +60,11 @@ static HRESULT NotifyWidgetPolicy() {
     LRESULT result = SendMessageTimeoutW(HWND_BROADCAST, WM_SETTINGCHANGE, 0,
         reinterpret_cast<LPARAM>(L"Policy"), SMTO_ABORTIFHUNG, 2000, &reply);
     if (!result) {
-        DWORD error = GetLastError();
-        return HRESULT_FROM_WIN32(error ? error : ERROR_TIMEOUT);
+        const DWORD error = GetLastError();
+        if (error) {
+            return HRESULT_FROM_WIN32(error);
+        }
+        return HRESULT_FROM_WIN32(ERROR_TIMEOUT);
     }
     return S_OK;
 }

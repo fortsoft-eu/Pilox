@@ -92,14 +92,8 @@ static int HexDigit(char value) {
     return -1;
 }
 
-/// Finds a byte pattern with wildcard support in the requested PE section.
-BYTE* FindEdgePattern(HMODULE module, const char* section, std::string_view pattern, const char* reference,
-        size_t instruction) {
-    IMAGE_NT_HEADERS* header = ImageHeader(module);
-    if (!header) {
-        return nullptr;
-    }
-    std::vector<int> bytes;
+/// Converts a hexadecimal pattern with wildcards into a sequence of bytes.
+static bool ParseEdgePattern(std::string_view pattern, std::vector<int>& bytes) {
     for (size_t index = 0; index < pattern.size();) {
         if (pattern[index] == ' ') {
             ++index;
@@ -110,52 +104,82 @@ BYTE* FindEdgePattern(HMODULE module, const char* section, std::string_view patt
             int high = HexDigit(pattern[index]);
             int low = HexDigit(pattern[index + 1]);
             if (high < 0 || low < 0) {
-                return nullptr;
+                return false;
             }
             bytes.push_back(high * 16 + low);
             index += 2;
         } else {
-            return nullptr;
+            return false;
         }
+    }
+    return !bytes.empty();
+}
+
+/// Compares a byte sequence against a pattern with wildcard support.
+static bool MatchesEdgePattern(const BYTE* address, const std::vector<int>& bytes) {
+    for (size_t index = 0; index < bytes.size(); ++index) {
+        if (bytes[index] >= 0 && bytes[index] != address[index]) {
+            return false;
+        }
+    }
+    return true;
+}
+
+/// Validates a RIP-relative string reference within the module image.
+static bool MatchesEdgeReference(HMODULE module, DWORD imageSize, const BYTE* address, const char* reference,
+        size_t instruction) {
+    LONG displacement = 0;
+    std::memcpy(&displacement, address + instruction + 3, sizeof(displacement));
+    INT_PTR target = reinterpret_cast<INT_PTR>(address + instruction + 7) + displacement;
+    INT_PTR first = reinterpret_cast<INT_PTR>(module);
+    size_t length = std::strlen(reference) + 1;
+    const bool invalidTarget = target < first
+        || static_cast<ULONGLONG>(target - first) + length > imageSize
+        || std::memcmp(reinterpret_cast<const void*>(target), reference, length) != 0;
+    return !invalidTarget;
+}
+
+/// Finds a unique byte pattern with wildcard support in the requested PE section.
+BYTE* FindEdgePattern(HMODULE module, const char* section, std::string_view pattern, const char* reference,
+        size_t instruction) {
+    IMAGE_NT_HEADERS* header = ImageHeader(module);
+    if (!header) {
+        return nullptr;
+    }
+    std::vector<int> bytes;
+    if (!ParseEdgePattern(pattern, bytes)) {
+        return nullptr;
+    }
+    if (reference && (bytes.size() < 7 || instruction > bytes.size() - 7)) {
+        return nullptr;
     }
     IMAGE_SECTION_HEADER* sections = IMAGE_FIRST_SECTION(header);
     BYTE* found = nullptr;
     for (WORD index = 0; index < header->FileHeader.NumberOfSections; ++index) {
-        IMAGE_SECTION_HEADER& entry = sections[index];
-        if (std::strncmp(reinterpret_cast<const char*>(entry.Name), section, IMAGE_SIZEOF_SHORT_NAME)) {
+        const IMAGE_SECTION_HEADER& entry = sections[index];
+        if (std::strncmp(reinterpret_cast<const char*>(entry.Name),
+            section, IMAGE_SIZEOF_SHORT_NAME)) {
             continue;
         }
         BYTE* begin = reinterpret_cast<BYTE*>(module) + entry.VirtualAddress;
         SIZE_T size = entry.Misc.VirtualSize;
-        for (SIZE_T offset = 0; !bytes.empty() && offset + bytes.size() <= size; ++offset) {
-            size_t matched = 0;
-            while (matched < bytes.size() && (bytes[matched] < 0
-                    || bytes[matched] == begin[offset + matched])) {
-                ++matched;
+        if (bytes.size() > size) {
+            continue;
+        }
+        for (SIZE_T offset = 0; offset <= size - bytes.size(); ++offset) {
+            BYTE* address = begin + offset;
+            if (!MatchesEdgePattern(address, bytes)) {
+                continue;
             }
-            if (matched == bytes.size()) {
-                if (reference) {
-                    LONG displacement = 0;
-                    if (instruction + 7 > bytes.size()) {
-                        return nullptr;
-                    }
-                    std::memcpy(&displacement, begin + offset + instruction + 3, sizeof(displacement));
-                    INT_PTR target = reinterpret_cast<INT_PTR>(begin + offset + instruction + 7)
-                        + displacement;
-                    INT_PTR first = reinterpret_cast<INT_PTR>(module);
-                    size_t length = std::strlen(reference) + 1;
-                    if (target < first
-                            || static_cast<ULONGLONG>(target - first) + length
-                                > header->OptionalHeader.SizeOfImage
-                            || std::memcmp(reinterpret_cast<const void*>(target), reference, length) != 0) {
-                        continue;
-                    }
-                }
-                if (found) {
-                    return nullptr;
-                }
-                found = begin + offset;
+            if (reference
+                && !MatchesEdgeReference(module, header->OptionalHeader.SizeOfImage, address,
+                    reference, instruction)) {
+                continue;
             }
+            if (found) {
+                return nullptr;
+            }
+            found = address;
         }
     }
     return found;

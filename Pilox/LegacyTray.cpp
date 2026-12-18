@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.2.0
  */
 
 #include "TaskbarModel.h"
@@ -172,7 +172,10 @@ HRESULT ShowLegacyTrayBattery(HWND owner, const RECT& anchor) {
     if (!SendMessageTimeoutW(provider, 0x4C9, MAKELPARAM(position.x, position.y),
         MAKELPARAM(NIN_KEYSELECT, 0x4C9), SMTO_ABORTIFHUNG | SMTO_ERRORONEXIT, 1000, &reply)) {
         DWORD error = GetLastError();
-        return HRESULT_FROM_WIN32(error ? error : ERROR_TIMEOUT);
+        if (error) {
+            return HRESULT_FROM_WIN32(error);
+        }
+        return HRESULT_FROM_WIN32(ERROR_TIMEOUT);
     }
     return S_OK;
 }
