@@ -15,7 +15,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. See license.txt.
  **
- * Last modified for version 1.2.1.0
+ * Last modified for version 1.4.3.0
  */
 
 #include "IconPainter.h"
@@ -295,7 +295,7 @@ static HICON _sws_IconPainter_LoadDesktopIcon(void) {
         return NULL;
     }
     wcscat_s(path, MAX_PATH, L"\\imageres.dll");
-    return ExtractIconW(GetModuleHandleW(NULL), path, -110);
+    return ExtractIconW(NULL, path, -110);
 }
 
 /// Requests the small window icon and transfers the callback parameters only when queuing succeeds.

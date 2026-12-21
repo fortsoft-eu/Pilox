@@ -1,10 +1,7 @@
 ﻿/**
  * Modifications for Pilox.
- **
- * This is open-source software licensed under the terms of the MIT License.
- *
- * Copyright (c) 2026 ExplorerPatcher Developers
  * Copyright (c) 2026 Petr Červinka - FortSoft <cervinka@fortsoft.eu>
+ * Copyright (c) 2026 ExplorerPatcher Developers
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -24,19 +21,18 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #pragma once
 
 #include "CuratedTileCollection.h"
 
-#if !NUKE_SHAREDSTARTLAYOUT
 interface IItemLayoutResolver;
 interface IStartLayoutFactory;
-#endif
 
 namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections {
+
     enum StartCollectionUpdateOptions {
         StartCollectionUpdateOptions_None = 0,
         StartCollectionUpdateOptions_ResetGroupPolicyLayoutFileTimestamp = 0x1,
@@ -51,7 +47,9 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections {
 
     class StartTileCollection final
             : public Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<Microsoft::WRL::WinRt>,
-            Microsoft::WRL::FtmBase, CuratedTileCollectionBase, utctc::IStartTileCollection,
+            Microsoft::WRL::FtmBase,
+            CuratedTileCollectionBase,
+            utctc::IStartTileCollection,
             IStartTileCollectionUpdater> {
         InspectableClass(L"CuratedTileCollections.StartTileCollection", BaseTrust);
 
@@ -100,28 +98,25 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections {
         //~ End IStartTileCollectionUpdater Interface
 
     private:
-#if !NUKE_SHAREDSTARTLAYOUT
         void EnsureLayoutFactory();
-#endif
         wil::com_ptr<utctc::ICuratedTileGroup> FindTargetGroup(bool bSingleGroupMode);
         void CreateNewLastGroup(const GUID* groupId, utctc::ICuratedTileGroup** outResult);
-#if !NUKE_SHAREDSTARTLAYOUT
         wil::com_ptr<IItemLayoutResolver> CreateLayoutResolverForCurrentCollection();
         wil::com_ptr<IItemLayoutResolver> CreateLayoutResolverForGroup(utctc::ICuratedTileGroup* group);
-#endif
         bool CanPinToGroup(utctc::ICuratedTileGroup* group, bool bSingleGroupMode);
         void SetGroupAsLastGroup(utctc::ICuratedTileGroup* group);
         void PinTileToGroup(ut::IUnifiedTileIdentifier* identifier, utctc::ICuratedTileGroup* group,
             const RECT* bounds);
         void UnpinFromStartInternal(utctc::ICuratedTile* const tile, utctc::ICuratedTileGroup* const group);
 
-#if !NUKE_SHAREDSTARTLAYOUT
         wil::com_ptr<IStartLayoutFactory> _layoutFactory;
         wil::com_ptr<IItemLayoutResolver> _lastGroupLayoutResolver;
-#endif
         wil::com_ptr<dsct::ICuratedTileCollectionTransformer> _transformer;
         utctc::TilePinSize _tilePinSize{};
         std::vector<std::shared_ptr<dsct::CuratedTile>> _tilesPendingUnpin;
         wil::srwlock _tilesPendingUnpinLock;
     };
+
+    __declspec(dllexport) wil::com_ptr<utctc::ICuratedTileCollection> Create_StartTileGridCollection(
+        CuratedTileCollectionOptionsInternal options, ABI::Windows::System::IUser* user);
 }

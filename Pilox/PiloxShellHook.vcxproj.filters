@@ -156,9 +156,6 @@
     <None Include="MinHook\LICENSE.txt">
       <Filter>Resource Files</Filter>
     </None>
-    <None Include="MinHook\MinHook.def">
-      <Filter>Source Files</Filter>
-    </None>
     <None Include="TaskbarStyleHost.cpp">
       <Filter>Source Files</Filter>
     </None>

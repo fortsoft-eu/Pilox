@@ -1,10 +1,7 @@
 ﻿/**
  * Modifications for Pilox.
- **
- * This is open-source software licensed under the terms of the MIT License.
- *
- * Copyright (c) 2026 ExplorerPatcher Developers
  * Copyright (c) 2026 Petr Červinka - FortSoft <cervinka@fortsoft.eu>
+ * Copyright (c) 2026 ExplorerPatcher Developers
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -24,20 +21,18 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #pragma once
 
 #include <windows.foundation.h>
-
 #include <wrl/implements.h>
 
 inline BOOL SHProcessMessagesUpdateTimeout(ULONGLONG dwStartTick, DWORD dwTimeoutTotal,
         DWORD* pdwTimeoutRemaining) {
     *pdwTimeoutRemaining = 0;
     BOOL bRet = TRUE;
-
     if (dwTimeoutTotal != -1) {
         ULONGLONG dwWaitedTick = GetTickCount64() - dwStartTick;
         if (dwWaitedTick <= dwTimeoutTotal) {
@@ -48,7 +43,6 @@ inline BOOL SHProcessMessagesUpdateTimeout(ULONGLONG dwStartTick, DWORD dwTimeou
     } else {
         *pdwTimeoutRemaining = -1;
     }
-
     return bRet;
 }
 
@@ -56,7 +50,6 @@ inline BOOL PeekMessageWithWakeMask(LPMSG lpMsg, HWND hWnd, UINT wMsgFilterMin, 
         BOOL bRemove, DWORD dwWakeMask) {
     BOOL bRet = FALSE;
     UINT wRemoveMsg = 0;
-
     if (dwWakeMask == QS_ALLINPUT) {
         if (bRemove) {
             wRemoveMsg |= PM_REMOVE;
@@ -66,19 +59,15 @@ inline BOOL PeekMessageWithWakeMask(LPMSG lpMsg, HWND hWnd, UINT wMsgFilterMin, 
         if ((dwWakeMask & QS_INPUT) != 0) {
             wRemoveMsg |= PM_QS_INPUT;
         }
-
         if ((dwWakeMask & (QS_POSTMESSAGE | QS_ALLPOSTMESSAGE)) != 0) {
             wRemoveMsg |= PM_QS_POSTMESSAGE;
         }
-
         if ((dwWakeMask & QS_PAINT) != 0) {
             wRemoveMsg |= PM_QS_PAINT;
         }
-
         if ((dwWakeMask & QS_SENDMESSAGE) != 0) {
             wRemoveMsg |= PM_QS_SENDMESSAGE;
         }
-
         if (wRemoveMsg) {
             if (bRemove) {
                 wRemoveMsg |= PM_REMOVE;
@@ -86,7 +75,6 @@ inline BOOL PeekMessageWithWakeMask(LPMSG lpMsg, HWND hWnd, UINT wMsgFilterMin, 
             bRet = PeekMessageW(lpMsg, hWnd, wMsgFilterMin, wMsgFilterMax, wRemoveMsg);
         }
     }
-
     return bRet;
 }
 
@@ -96,18 +84,14 @@ inline DWORD SHProcessMessagesUntilEventsEx(HWND hwnd, HANDLE* pHandles, DWORD c
     APTTYPEQUALIFIER aptTypeQualifier;
     BOOL fIsASTA = SUCCEEDED(CoGetApartmentType(&aptType, &aptTypeQualifier))
         && aptTypeQualifier == APTTYPEQUALIFIER_APPLICATION_STA
-            && aptType == APTTYPE_STA;
-
+        && aptType == APTTYPE_STA;
     ULONGLONG dwStartTick = GetTickCount64();
     DWORD dwTimeoutRemaining = dwTimeout;
-
     if (cHandles && !pHandles || !pHandles && dwTimeout == INFINITE) {
         SetLastError(ERROR_INVALID_PARAMETER);
         return WAIT_FAILED;
     }
-
     DWORD dwReturn;
-
     do {
         do {
             if (fIsASTA) {
@@ -121,18 +105,15 @@ inline DWORD SHProcessMessagesUntilEventsEx(HWND hwnd, HANDLE* pHandles, DWORD c
                     dwReturn = WAIT_FAILED;
                 }
             } else {
-                dwReturn =
-                    MsgWaitForMultipleObjectsEx(cHandles, pHandles, dwTimeoutRemaining, dwWakeMask, dwFlags);
+                dwReturn = MsgWaitForMultipleObjectsEx(cHandles, pHandles, dwTimeoutRemaining, dwWakeMask,
+                    dwFlags);
             }
-
             if (!SHProcessMessagesUpdateTimeout(dwStartTick, dwTimeout, &dwTimeoutRemaining)) {
                 dwReturn = WAIT_TIMEOUT;
             }
-
             if (dwReturn != cHandles) {
                 break;
             }
-
             MSG msg;
             while (PeekMessageWithWakeMask(&msg, hwnd, 0, 0, TRUE, QS_ALLINPUT)) {
                 if (msg.message == WM_QUIT) {
@@ -163,14 +144,12 @@ inline DWORD SHProcessMessagesUntilEventsEx(HWND hwnd, HANDLE* pHandles, DWORD c
             }
         } while (dwReturn == cHandles);
     } while (dwReturn == WAIT_IO_COMPLETION);
-
     if (dwReturn == WAIT_TIMEOUT && cHandles) {
         DWORD dwReturnTemp = WaitForMultipleObjectsEx(cHandles, pHandles, 0, 0, FALSE);
         if (dwReturnTemp != WAIT_TIMEOUT) {
             dwReturn = dwReturnTemp;
         }
     }
-
     return dwReturn;
 }
 
@@ -180,14 +159,17 @@ HRESULT WaitForCompletion(TOperation* pOperation, COWAIT_FLAGS flags = (COWAIT_F
         HANDLE hEventCancelled = nullptr) {
     class FTMEventDelegate
         : public Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<Microsoft::WRL::ClassicCom>,
-              THandler, Microsoft::WRL::FtmBase> {
+            THandler, Microsoft::WRL::FtmBase> {
+
     public:
-        FTMEventDelegate() : _status(AsyncStatus::Started), _hEventCompleted(nullptr) {
-        }
+        FTMEventDelegate() : _status(AsyncStatus::Started), _hEventCompleted(nullptr) {}
 
         HRESULT RuntimeClassInitialize() {
             _hEventCompleted = CreateEventExW(nullptr, nullptr, FALSE, EVENT_ALL_ACCESS);
-            return _hEventCompleted ? S_OK : HRESULT_FROM_WIN32(GetLastError());
+            if (_hEventCompleted) {
+                return S_OK;
+            }
+            return HRESULT_FROM_WIN32(GetLastError());
         }
 
         STDMETHODIMP Invoke(TOperation*, AsyncStatus status) override {
@@ -219,11 +201,11 @@ HRESULT WaitForCompletion(TOperation* pOperation, COWAIT_FLAGS flags = (COWAIT_F
     if (SUCCEEDED(hr)) {
         hr = pOperation->put_Completed(spCallback.Get());
         if (SUCCEEDED(hr)) {
-            HANDLE rgHandles[] = {spCallback->GetEvent(), nullptr};
+            HANDLE rgHandles[] = { spCallback->GetEvent(), nullptr };
             bool fCancelOp = false;
 #pragma warning(suppress : 26813)
             if (static_cast<int>(flags) == -1
-                    && SHProcessMessagesUntilEventsEx(nullptr, rgHandles, 1, INFINITE, QS_ALLINPUT, 0)
+                && SHProcessMessagesUntilEventsEx(nullptr, rgHandles, 1, INFINITE, QS_ALLINPUT, 0)
                     == WAIT_FAILED) {
                 hr = E_FAIL;
             } else if (SUCCEEDED(hr) && static_cast<int>(flags) != -1) {
@@ -234,12 +216,10 @@ HRESULT WaitForCompletion(TOperation* pOperation, COWAIT_FLAGS flags = (COWAIT_F
                     fCancelOp = true;
                 }
             }
-
             Microsoft::WRL::ComPtr<IAsyncInfo> spAsyncInfo;
             if (fCancelOp && SUCCEEDED(pOperation->QueryInterface(IID_PPV_ARGS(&spAsyncInfo)))) {
                 spAsyncInfo->Cancel();
             }
-
             if (SUCCEEDED(hr) && spCallback->GetStatus() != AsyncStatus::Completed) {
                 if (spAsyncInfo.Get() || SUCCEEDED(pOperation->QueryInterface(IID_PPV_ARGS(&spAsyncInfo)))) {
                     spAsyncInfo->get_ErrorCode(&hr);
@@ -247,7 +227,6 @@ HRESULT WaitForCompletion(TOperation* pOperation, COWAIT_FLAGS flags = (COWAIT_F
             }
         }
     }
-
     return hr;
 }
 

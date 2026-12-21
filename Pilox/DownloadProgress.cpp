@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #include "DownloadProgress.h"
@@ -39,7 +39,10 @@ static HRESULT ReadDownloadMessage(std::wstring& text) {
     HANDLE mapping = OpenFileMappingW(FILE_MAP_READ, FALSE, name);
     if (!mapping) {
         DWORD error = GetLastError();
-        return error == ERROR_FILE_NOT_FOUND ? S_FALSE : HRESULT_FROM_WIN32(error);
+        if (error == ERROR_FILE_NOT_FOUND) {
+            return S_FALSE;
+        }
+        return HRESULT_FROM_WIN32(error);
     }
     const wchar_t* message = static_cast<const wchar_t*>(MapViewOfFile(mapping,
         FILE_MAP_READ, 0, 0, DownloadMessageCharacters * sizeof(wchar_t)));

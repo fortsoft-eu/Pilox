@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.2.0
+ * Last modified for version 1.4.3.0
  */
 
 #include "SettingsStorage.h"
@@ -206,7 +206,10 @@ static HRESULT WINAPI CreateStartObject(REFCLSID clsid, IUnknown* outer, DWORD c
     }
     ComPtr<IClassFactory> factory;
     HRESULT status = getClass(clsid, IID_PPV_ARGS(&factory));
-    return SUCCEEDED(status) ? factory->CreateInstance(outer, iid, result) : status;
+    if (SUCCEEDED(status)) {
+        return factory->CreateInstance(outer, iid, result);
+    }
+    return status;
 }
 
 /// Routes the selected activation request through the legacy Start compatibility path.
@@ -508,7 +511,10 @@ static HRESULT PrepareStartCompatibility() {
 static HRESULT LoadStartModule(const std::wstring& path, HMODULE& module) {
     module = LoadLibraryExW(path.c_str(), nullptr,
         LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_SYSTEM32);
-    return module ? S_OK : HRESULT_FROM_WIN32(GetLastError());
+    if (module) {
+        return S_OK;
+    }
+    return HRESULT_FROM_WIN32(GetLastError());
 }
 
 /// Initializes the bundled Start-menu modules, compatibility adapters and requested hooks.
@@ -604,7 +610,7 @@ extern "C" HRESULT PiloxStartActivation(PCWSTR name, REFIID iid, void** result) 
 }
 
 /// Records the Start proxy module and processes its native load and unload notifications.
-BOOL WINAPI DllMain(HINSTANCE instance, DWORD reason, void* reserved) {
+BOOL APIENTRY DllMain(HINSTANCE instance, DWORD reason, void* reserved) {
     UNREFERENCED_PARAMETER(reserved);
     if (reason == DLL_PROCESS_ATTACH) {
         startInstance = instance;
@@ -621,7 +627,10 @@ static IMAGE_NT_HEADERS* ImageHeader(HMODULE module) {
         return nullptr;
     }
     IMAGE_NT_HEADERS* header = reinterpret_cast<IMAGE_NT_HEADERS*>(base + dos->e_lfanew);
-    return header->Signature == IMAGE_NT_SIGNATURE ? header : nullptr;
+    if (header->Signature == IMAGE_NT_SIGNATURE) {
+        return header;
+    }
+    return nullptr;
 }
 
 /// Converts one hexadecimal pattern character to its numeric value.
@@ -671,8 +680,8 @@ BYTE* FindStartMenuPattern(HMODULE module, const char* section, std::string_view
         SIZE_T size = entry.Misc.VirtualSize;
         for (SIZE_T offset = 0; !bytes.empty() && offset + bytes.size() <= size; ++offset) {
             size_t matched = 0;
-            while (matched < bytes.size() && (bytes[matched] < 0
-                    || bytes[matched] == begin[offset + matched])) {
+            while (matched < bytes.size()
+                    && (bytes[matched] < 0 || bytes[matched] == begin[offset + matched])) {
                 ++matched;
             }
             if (matched == bytes.size()) {

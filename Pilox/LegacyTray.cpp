@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.2.0
+ * Last modified for version 1.4.3.0
  */
 
 #include "TaskbarModel.h"
@@ -129,8 +129,11 @@ HRESULT ConsumeLegacyClockPointer(IInspectable* arguments) {
     if (SUCCEEDED(result)) {
         result = click->get_InputDeviceKind(&device);
     }
-    if (FAILED(result) || secondary) {
-        return FAILED(result) ? result : S_FALSE;
+    if (FAILED(result)) {
+        return result;
+    }
+    if (secondary) {
+        return S_FALSE;
     }
     if (device != 1 && device != 2 && device != 4) {
         return S_FALSE;
@@ -145,7 +148,10 @@ HRESULT ShowLegacyTrayClock(HWND owner, const RECT& anchor) {
     }
     HWND existing = FindWindowW(L"ClockFlyoutWindow", nullptr);
     if (existing) {
-        return PostMessageW(existing, WM_CLOSE, 0, 0) ? S_OK : HRESULT_FROM_WIN32(GetLastError());
+        if (PostMessageW(existing, WM_CLOSE, 0, 0)) {
+            return S_OK;
+        }
+        return HRESULT_FROM_WIN32(GetLastError());
     }
     Microsoft::WRL::ComPtr<ILegacyWin32Clock> clock;
     HRESULT result = CoCreateInstance(LegacyClockClass, nullptr, CLSCTX_INPROC_SERVER | CLSCTX_INPROC_HANDLER,
@@ -170,7 +176,7 @@ HRESULT ShowLegacyTrayBattery(HWND owner, const RECT& anchor) {
     };
     DWORD_PTR reply = 0;
     if (!SendMessageTimeoutW(provider, 0x4C9, MAKELPARAM(position.x, position.y),
-        MAKELPARAM(NIN_KEYSELECT, 0x4C9), SMTO_ABORTIFHUNG | SMTO_ERRORONEXIT, 1000, &reply)) {
+            MAKELPARAM(NIN_KEYSELECT, 0x4C9), SMTO_ABORTIFHUNG | SMTO_ERRORONEXIT, 1000, &reply)) {
         DWORD error = GetLastError();
         if (error) {
             return HRESULT_FROM_WIN32(error);

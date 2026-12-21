@@ -23,8 +23,9 @@ painikkeella.
 Asetukset · Ohje · Tietoja · Lopeta
 
 Windows 11 x64:ssä oletusarvoisesti käytössä olevat päätoiminnot: Alt+Tab Windows 10 -tyyliin; Suorakulmaiset
-ikkunankulmat; Tiivis tehtäväpalkki; Kompakti Käynnistä-valikko; Windows 10:n immersiiviset pikavalikot;
-Piilota pisteellä alkavat tiedostot ja kansiot. Ikkunoiden ulkoasu: Järjestelmä.
+ikkunankulmat; Tiivis tehtäväpalkki; Kompakti Käynnistä-valikko; Windows 10 -tyyliset pikavalikot; Piilota
+pisteellä alkavat tiedostot ja kansiot.
+Ikkunoiden ulkoasu: Järjestelmä.
 
 ## Asetukset
 
@@ -46,7 +47,7 @@ ikkunanvaihtajan. Vaatii Windows 11 x64:n.
 
 ### Suorakulmaiset ikkunankulmat
 
-Muuttaa pyöristetyt ikkunankulmat suorakulmaisiksi.
+Muuttaa pyöristetyt ikkunankulmat suorakulmaisiksi. Vaatii Windows 11:n.
 
 ### Ikkunoiden ulkoasu
 
@@ -58,7 +59,16 @@ kehyksiä. Resurssienhallinnan kansioikkunat ja konsoli-ikkunat säilyttävät t
 Tekee Windows 11:n tehtäväpalkista pienemmän. Poistaminen käytöstä tai sulkeminen palauttaa alkuperäisen
 asettelun. Vaatii Windows 11 x64:n.
 
-Ensimmäisellä käyttökerralla tarvittavia tiedostoja on ehkä ladattava internetistä.
+Tiivis tehtäväpalkki ottaa käyttöön pienet painikkeet ja piilottaa haun ja pienoisohjelmat. Jos Windows sallii
+pienoisohjelmien käytännön muuttamisen, niiden kytkin ei ole käytettävissä tiiviin tehtäväpalkin ollessa
+käytössä. Muussa tapauksessa Pilox piilottaa pienoisohjelmat suoraan tehtäväpalkista. Käytöstä poistaminen
+palauttaa alkuperäisen asettelun ja pienoisohjelmien aiemman käytettävyyden.
+
+Jos Resurssienhallinta sulkeutuu odottamatta useita kertoja, Pilox keskeyttää tehtäväpalkin ja pikavalikoiden
+mukauttamisen. Voit yrittää uudelleen napsauttamalla ilmoitusta. Muut toiminnot ovat edelleen käytössä.
+
+Pilox saattaa tarvita Internet-yhteyden, kun käytät tiivistä tehtäväpalkkia tai kompaktia Käynnistä-valikkoa
+ensimmäisen kerran.
 
 ### Animoi piilotettujen kuvakkeiden nuoli
 
@@ -68,7 +78,7 @@ Kun asetus on pois käytöstä, piilotettujen kuvakkeiden nuoli pysyy paikallaan
 
 Näyttää Windows 10 -tyylisen kuvakkeen, kun mikrofoni on käytössä. Asetus on oletusarvoisesti käytössä.
 
-### Käytä retrotyylistä äänenvoimakkuuden säädintä
+### Käytä Windows 7:n äänenvoimakkuuden säädintä
 
 Valittu: alkuperäinen Windows 7:n äänenvoimakkuussäädin. Ei valittu: Windows 10:n säädin. Edellyttää tiivistä
 tehtäväpalkkia.
@@ -98,7 +108,7 @@ Windowsin asetukset kuin Win+I.
 
 ## Resurssienhallinta
 
-### Windows 10:n immersiiviset pikavalikot
+### Windows 10 -tyyliset pikavalikot
 
 Käyttää Windows 10 -tyylisiä pikavalikoita tiedostoille ja kansioille. Vaatii Windows 11 x64:n.
 
@@ -107,7 +117,7 @@ Käyttää Windows 10 -tyylisiä pikavalikoita tiedostoille ja kansioille. Vaati
 Piilottaa Resurssienhallinnassa kohteet, joiden nimi alkaa pisteellä, kuten .git. Päivitä kansio asetuksen
 muuttamisen jälkeen. Ota piilotetut kohteet näkyviin, jos haluat nähdä ne.
 
-### Piilota Resurssienhallinnan nimi ja kuvake
+### Piilota Resurssienhallinnan otsikko ja kuvake
 
 Piilottaa otsikon ja kuvakkeen Resurssienhallinnan kansioikkunoiden otsikkopalkeista.
 
@@ -122,6 +132,9 @@ Grafiikaltaan vaativat verkkosovellukset voivat toimia hitaammin tämän valinna
 
 ### Piilota häiriötekijät ja käytä tyhjää aloitussivua
 
+Poistaa Suosikit-painikkeen kiinnityksen työkaluriviltä ja pitää sen piilotettuna tämän valinnan ollessa
+käytössä. Osoiterivin tähti pysyy käytettävissä.
+
 Käyttää tyhjiä aloitussivuja ja uusia välilehtiä. Piilottaa Copilotin, Rewardsin, ostosehdotukset ja
 välilehtien esikatselut sekä estää mainoskehotteita ja automaattisen tuonnin muista selaimista. Se poistaa
 käytöstä myös taustalla suorittamisen.
@@ -133,7 +146,7 @@ Edgen version 159 tai uudemman. Ei koske InPrivatea eikä vierasikkunoita. Kun t
 käytössä, ikkuna pysyy auki myös korvaavan välilehden sulkemisen jälkeen.
 
 Sulje muutosten jälkeen kaikki Edge-ikkunat ja avaa selain uudelleen. Valinnan poistaminen käytöstä tai
-Piloxin sulkeminen palauttaa tallennetut selainasetukset.
+Piloxin sulkeminen palauttaa tallennetut selainkäytännöt ja pikakuvakkeet.
 
 ## Yleiset
 
@@ -178,8 +191,9 @@ Pilox on tarkoitettu Windows 8:lle, Windows Server 2012:lle ja uudemmille. Jotki
 
 ## Kääntäminen
 
-Avaa Pilox.slnx Visual Studiossa, jossa on MSVC v145:n x86/x64-työkalut ja Windows SDK 10.0.26100.0, tai käytä
-alla olevia komentoja. Staattisesti linkitetty ajonaikainen kirjasto ei vaadi erillistä asennusta. Tuloste:
+Avaa `Pilox.slnx` Visual Studiossa, jossa on MSVC v145:n x86/x64-työkalut ja Windows SDK 10.0.26100.0
+(`MakePri.exe`), tai käytä alla olevia komentoja. Ensimmäisellä käännöskerralla saatetaan ladata
+NuGet-paketteja. Staattisesti linkitetty ajonaikainen kirjasto ei vaadi erillistä asennusta. Tuloste:
 `Release\Pilox.exe` / `Debug\Pilox.exe`.
 
 [Käännösvaatimukset ja allekirjoitus](../README.md#build)

@@ -15,7 +15,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. See license.txt.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #ifndef _H_SWS_WINDOWHELPERS_H_
@@ -99,10 +99,8 @@ typedef interface IAppResolver_8 IAppResolver_8;
 
 typedef struct IAppResolver_8Vtbl {
     BEGIN_INTERFACE
-    HRESULT(STDMETHODCALLTYPE* QueryInterface)(IAppResolver_8* This,
-        /* [in] */ REFIID riid,
-        /* [annotation][iid_is][out] */
-        _COM_Outptr_ void** ppvObject);
+    HRESULT(STDMETHODCALLTYPE* QueryInterface)(IAppResolver_8* This, /* [in] */ REFIID riid,
+        /* [annotation][iid_is][out] */ _COM_Outptr_ void** ppvObject);
     ULONG(STDMETHODCALLTYPE* AddRef)(IAppResolver_8* This);
     ULONG(STDMETHODCALLTYPE* Release)(IAppResolver_8* This);
     HRESULT(STDMETHODCALLTYPE* GetAppIDForShortcut)(IAppResolver_8* This);
@@ -114,7 +112,7 @@ typedef struct IAppResolver_8Vtbl {
     END_INTERFACE
 } IAppResolver_8Vtbl;
 
-interface IAppResolver_8{
+interface IAppResolver_8 {
     CONST_VTBL struct IAppResolver_8Vtbl* lpVtbl;
 };
 
@@ -189,7 +187,7 @@ inline FILETIME sws_WindowHelpers_GetStartTime() {
 }
 
 inline FILETIME sws_WindowHelpers_GetAncientTime() {
-    ULARGE_INTEGER uli;
+    ULARGE_INTEGER uli = { 0 };
     uli.LowPart = sws_ancient_ft.dwLowDateTime;
     uli.HighPart = sws_ancient_ft.dwHighDateTime;
     uli.QuadPart--;
@@ -272,7 +270,7 @@ inline BOOL _sws_WindowHelpers_IsDesktopRaised() {
 
 inline void _sws_WindowHelpers_ToggleDesktop() {
     PostMessageW(FindWindowExW(NULL, NULL, L"Shell_TrayWnd", NULL), 0x579,
-        3 - _sws_WindowHelpers_IsDesktopRaised(), 0);
+        _sws_WindowHelpers_IsDesktopRaised() ? 2 : 3, 0);
 }
 
 inline BOOL sws_WindowHelpers_IsWindowUWP(HWND hWnd) {
@@ -305,7 +303,7 @@ inline BOOL sws_WindowHelpers_GetOSVersion(PRTL_OSVERSIONINFOW lpRovi) {
 
 // https://stackoverflow.com/questions/47926094/detecting-windows-10-os-build-minor-version
 inline DWORD32 sws_WindowHelpers_GetUBR() {
-    DWORD32 ubr = 0, ubr_size = sizeof(DWORD32);
+    DWORD ubr = 0, ubr_size = sizeof(ubr);
     HKEY hKey;
     LONG lRes = RegOpenKeyExW(HKEY_LOCAL_MACHINE, L"Software\\Microsoft\\Windows NT\\CurrentVersion", 0,
         KEY_READ, &hKey);

@@ -17,59 +17,70 @@ Nativní úpravy prostředí Windows.
 
 ## Použití
 
-Spusťte Pilox.exe. Pilox běží v oznamovací oblasti. Pravým tlačítkem na jeho ikonu otevřete nabídku.
+Spusťte soubor Pilox.exe. Pilox běží v oznamovací oblasti. Kliknutím pravým tlačítkem myši na jeho ikonu
+otevřete nabídku.
 
 Nastavení · Nápověda · O programu · Konec
 
 Hlavní funkce zapnuté ve výchozím stavu ve Windows 11 x64: Alt+Tab ve stylu Windows 10; Ostré rohy oken;
-Kompaktní hlavní panel; Kompaktní nabídka Start; Pohlcující kontextové menu Windows 10; Skrýt soubory a složky
-začínající tečkou.
+Kompaktní hlavní panel; Kompaktní nabídka Start; Kontextové nabídky ve stylu Windows 10; Skrýt soubory a
+složky začínající tečkou.
 Vzhled oken: Systémový.
 
 ## Nastavení
 
 **Uložit:** Uloží a použije nastavení a zavře okno.
 
-**Zrušit:** Zavře Nastavení. Pokud se zobrazí dotaz, můžete změny uložit nebo zahodit.
+**Zrušit:** Zavře okno nastavení. Pokud se zobrazí dotaz, můžete změny uložit nebo zahodit.
 
 **Použít:** Uloží a použije nastavení a ponechá okno otevřené.
 
-Když se všechny karty nevejdou, posuňte jejich záhlaví kolečkem myši. Ctrl+Tab přepne na další kartu;
-Ctrl+Shift+Tab přepne na předchozí kartu.
+Pokud se všechny karty nevejdou, posouvejte jejich záhlaví kolečkem myši. Klávesami Ctrl+Tab přejdete na další
+kartu a klávesami Ctrl+Shift+Tab na předchozí.
 
 ## Okna
 
 ### Alt+Tab ve stylu Windows 10
 
-Alt+Tab zobrazí náhledy oken při přepínání. Vypnutí obnoví předchozí přepínač. Vyžaduje Windows 11 x64.
+Klávesami Alt+Tab můžete přepínat mezi okny s náhledy. Po vypnutí této volby se obnoví původní přepínač oken.
+Vyžaduje Windows 11 x64.
 
 ### Ostré rohy oken
 
-Změní zaoblené rohy oken na ostré.
+Změní zaoblené rohy oken na ostré. Vyžaduje Windows 11.
 
 ### Vzhled oken
 
-„Systémový“ obnoví systémový rám. Ostatní volby mění titulky a rámy podporovaných oken. Okna složek
-Průzkumníka a konzolová okna si zachovají svůj vzhled.
+Volba „Systémový“ obnoví výchozí vzhled oken. Ostatní volby mění záhlaví a rámy podporovaných oken. Okna
+složek Průzkumníka a konzolová okna si zachovají svůj vzhled.
 
 ## Hlavní panel
 
-Zmenší hlavní panel Windows 11. Vypnutí nebo ukončení obnoví původní rozložení. Vyžaduje Windows 11 x64.
+Zmenší hlavní panel ve Windows 11. Po vypnutí volby nebo ukončení Piloxu se obnoví původní rozložení. Vyžaduje
+Windows 11 x64.
 
-Při prvním použití může Pilox potřebovat připojení k internetu.
+Kompaktní hlavní panel používá malá tlačítka a skrývá vyhledávání a widgety. Pokud Windows dovolí změnit
+zásadu pro widgety, nelze je po dobu používání kompaktního panelu zapnout v nastavení Windows. Jinak je Pilox
+skryje přímo na hlavním panelu. Po vypnutí volby se obnoví původní nastavení widgetů.
+
+Pokud se Průzkumník opakovaně neočekávaně ukončí, Pilox pozastaví úpravy hlavního panelu a kontextových
+nabídek. Klikněte na oznámení a zvolte Opakovat. Ostatní funkce zůstávají aktivní.
+
+Při prvním použití kompaktního hlavního panelu nebo kompaktní nabídky Start může Pilox potřebovat připojení k
+Internetu.
 
 ### Animovat šipku skrytých ikon
 
-Vypnutí ponechá šipku skrytých ikon bez animace.
+Když tuto volbu vypnete, šipka skrytých ikon zůstane bez pohybu.
 
 ### Ikona mikrofonu ve stylu Windows 10
 
 Při používání mikrofonu zobrazuje ikonu ve stylu Windows 10. Volba je ve výchozím stavu zapnutá.
 
-### Použít retro ovladač hlasitosti
+### Použít ovládání hlasitosti ve stylu Windows 7
 
-Zaškrtnuto: původní ovladač hlasitosti Windows 7. Nezaškrtnuto: ovladač Windows 10. Vyžaduje kompaktní hlavní
-panel.
+Při zapnuté volbě se zobrazí ovládání hlasitosti ve stylu Windows 7, při vypnuté ve stylu Windows 10. Volba
+vyžaduje kompaktní hlavní panel.
 
 ## Nabídka Start
 
@@ -86,18 +97,18 @@ Zobrazí posuvníky i bez najetí myší. Po vypnutí se použije nastavení Win
 
 ### Vždy nabízet otevření umístění souboru
 
-Přidá příkaz do nabídky po kliknutí pravým tlačítkem na aplikaci, pokud Pilox dokáže najít její soubor nebo
-složku.
+Pokud Pilox najde soubor nebo složku aplikace, přidá do její kontextové nabídky příkaz Otevřít umístění
+souboru.
 
 ### Ikona Nastavení
 
-Zobrazí tlačítko Nastavení Windows v levém sloupci nabídky Start. Otevírá stejné nastavení jako Win+I.
+Zobrazí v levém sloupci nabídky Start tlačítko Nastavení. Otevře stejné okno jako klávesová zkratka Win+I.
 
 ## Průzkumník
 
-### Pohlcující kontextové menu Windows 10
+### Kontextové nabídky ve stylu Windows 10
 
-Použije pro soubory a složky kontextové nabídky ve stylu Windows 10. Vyžaduje Windows 11 x64.
+Zobrazí u souborů a složek kontextové nabídky ve stylu Windows 10. Vyžaduje Windows 11 x64.
 
 ### Skrýt soubory a složky začínající tečkou
 
@@ -106,37 +117,43 @@ složky. Položky uvidíte, když zapnete zobrazení skrytých položek.
 
 ### Skrýt titulek a ikonu Průzkumníka
 
-Skryje titulek a ikonu v záhlaví oken složek Průzkumníka.
+V oknech složek Průzkumníka skryje titulek a ikonu v záhlaví.
 
 ## Microsoft Edge
 
-Tyto volby jsou ve výchozím stavu zapnuté. Pilox za běhu udržuje vybrané nastavení prohlížeče.
+Tyto volby jsou ve výchozím stavu zapnuté. Dokud je Pilox spuštěný, průběžně uplatňuje zvolené nastavení
+prohlížeče.
 
 ### Obsah webových stránek bez zaoblení a okrajů
 
 Odstraní zaoblení webových stránek a vnitřní rámeček a upraví vzhled karet a adresního řádku. Graficky náročné
 webové aplikace mohou být při této volbě pomalejší.
 
-### Skrýt rušivé funkce a vyprázdnit úvodní stránku
+### Skrýt rušivé prvky a nastavit prázdnou úvodní stránku
 
-Nastaví prázdnou úvodní stránku i nové karty. Skrývá Copilot, Rewards, nákupní doporučení a náhledy karet a
-potlačuje propagační nabídky a automatické importy z jiných prohlížečů. Vypíná také běh na pozadí.
+Odepne tlačítko Oblíbené z panelu nástrojů a ponechá ho skryté, dokud je tato volba zapnutá. Hvězdička v
+adresním řádku zůstane dostupná.
+
+Při spuštění prohlížeče i na nových kartách zobrazí prázdnou stránku. Skryje Copilot, Rewards, nákupní
+doporučení a náhledy karet. Potlačí propagační nabídky a automatický import z jiných prohlížečů. Vypne také
+běh prohlížeče na pozadí.
 
 ### Nezavírat okno po zavření poslední karty
 
-Po zavření poslední webové karty ponechá běžné okno otevřené s novou kartou. Vyžaduje Edge 159 nebo novější.
-Nevztahuje se na InPrivate ani okna hosta. Při zapnutých prázdných nových kartách zůstane okno otevřené i po
-zavření náhradní karty.
+Když zavřete poslední kartu s webovou stránkou, v běžném okně se otevře nová karta. Pokud se nové karty
+otevírají prázdné, okno zůstane otevřené i po zavření této nové karty. Volba vyžaduje Edge 159 nebo novější.
+Nevztahuje se na okna InPrivate ani na okna v režimu hosta.
 
-Po změně těchto voleb zavřete všechna okna Edge a prohlížeč znovu spusťte. Vypnutí volby nebo ukončení Piloxu
-obnoví uložené nastavení prohlížeče.
+Po změně těchto voleb zavřete všechna okna Edge a prohlížeč znovu spusťte. Když vypnete některou z voleb nebo
+ukončíte Pilox, program obnoví uložené zásady prohlížeče i původní zástupce.
 
 ## Obecné
 
 ### Jazyk aplikace
 
-Jazyk vyberete v Nastavení. Změna se projeví hned po použití nastavení a zachová se při dalším spuštění.
-Poprvé se použije jazyk rozhraní Windows, případně americká angličtina.
+Jazyk vyberete v nastavení. Změnu potvrdíte tlačítkem Použít nebo Uložit. Pilox si vaši volbu zapamatuje. Při
+prvním spuštění Pilox použije jazyk rozhraní Windows. Pokud pro něj nemá překlad, použije americkou
+angličtinu.
 
 ### Nastavení ukládat do XML
 
@@ -154,27 +171,29 @@ spouštění znovu zapnout.
 
 ### Upozornit na neuložené změny
 
-Při zavírání nastavení s neuloženými změnami se zobrazí dotaz, zda změny uložit.
+Pokud zavíráte okno nastavení s neuloženými změnami, Pilox se zeptá, zda je chcete uložit.
 
 ## Nápověda
 
 Stisknutím F1 v Nastavení otevřete Nápovědu.
 
-V oknech Nápověda a O programu otevře Ctrl+F hledání a Ctrl+P tisk. F3 najde další shodu, Shift+F3 předchozí.
+V oknech Nápověda a O programu otevřete klávesami Ctrl+F hledání a klávesami Ctrl+P tisk. Klávesou F3 přejdete
+na další shodu a kombinací Shift+F3 na předchozí. Po zavření obou oken zůstane Pilox spuštěný.
 
 Text můžete vyhledávat v otevřeném okně Nápověda nebo O programu. Lze rozlišovat velikost písmen, hledat celá
 slova, omezit shodu na začátek či konec řádku, použít regulární výraz a hledat zpětně.
 
 ## Kompatibilita
 
-Pilox je určen pro Windows 8, Windows Server 2012 a novější. Některé funkce vyžadují Windows 11 x64. Volby
-nepoužitelné v daném systému jsou zašedlé a neaktivní.
+Pilox je určen pro Windows 8, Windows Server 2012 a novější verze. Některé funkce vyžadují Windows 11 x64.
+Volby, které nejsou v daném systému dostupné, jsou zašedlé.
 
 ## Sestavení
 
-Otevřete Pilox.slnx ve Visual Studiu s nástroji MSVC v145 pro x86/x64 a Windows SDK 10.0.26100.0 nebo použijte
-níže uvedené příkazy. Běhové knihovny jsou součástí programu. Podle konfigurace vznikne
-`Release\Pilox.exe` nebo `Debug\Pilox.exe`.
+Otevřete `Pilox.slnx` ve Visual Studiu s nástroji MSVC v145 pro x86/x64 a Windows SDK 10.0.26100.0 včetně
+nástroje `MakePri.exe` nebo použijte níže uvedené příkazy. Při prvním sestavení se mohou stáhnout balíčky
+NuGet. Běhové knihovny jsou součástí programu. Podle zvolené konfigurace se vytvoří `Release\Pilox.exe` nebo
+`Debug\Pilox.exe`.
 
 [Požadavky na sestavení a podepisování](../README.md#build)
 

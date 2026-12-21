@@ -23,8 +23,9 @@ para abrir el menú.
 Configuración · Ayuda · Acerca de · Salir
 
 Funciones principales activadas por defecto en Windows 11 x64: Alt+Tab al estilo de Windows 10; Esquinas de
-ventana cuadradas; Barra de tareas compacta; Menú Inicio compacto; Menús contextuales inmersivos de Windows
-10; Ocultar archivos y carpetas que empiezan por un punto. Apariencia de las ventanas: Sistema.
+ventana cuadradas; Barra de tareas compacta; Menú Inicio compacto; Menús contextuales al estilo de Windows 10;
+Ocultar archivos y carpetas que empiezan por un punto.
+Apariencia de las ventanas: Sistema.
 
 ## Configuración
 
@@ -47,7 +48,7 @@ Requiere Windows 11 x64.
 
 ### Esquinas de ventana cuadradas
 
-Cambia las esquinas redondeadas de las ventanas por esquinas cuadradas.
+Cambia las esquinas redondeadas de las ventanas por esquinas cuadradas. Requiere Windows 11.
 
 ### Apariencia de las ventanas
 
@@ -59,7 +60,17 @@ ventanas compatibles. Las ventanas de carpetas del Explorador y las consolas con
 Hace más compacta la barra de tareas de Windows 11. Al desactivar o salir se restaura la distribución
 original. Requiere Windows 11 x64.
 
-En el primer uso puede ser necesario descargar archivos de Internet.
+La barra de tareas compacta activa los botones pequeños y oculta Búsqueda y Widgets. Si Windows permite la
+directiva de Widgets, su interruptor permanece deshabilitado mientras se usa la barra de tareas compacta. En
+caso contrario, Pilox oculta los widgets directamente en la barra de tareas. Al desactivarla se restauran el
+diseño original y la disponibilidad anterior de los widgets.
+
+Si el Explorador de archivos se cierra inesperadamente varias veces, Pilox suspende los cambios en la barra de
+tareas y los menús contextuales. Haga clic en la notificación para volver a intentarlo. Las demás funciones
+siguen activas.
+
+Pilox puede necesitar una conexión a Internet la primera vez que se use la barra de tareas compacta o el menú
+Inicio compacto.
 
 ### Animar la flecha de iconos ocultos
 
@@ -70,7 +81,7 @@ Al desactivarla, la flecha de iconos ocultos permanece inmóvil.
 Muestra un icono al estilo de Windows 10 cuando se usa el micrófono. La opción está activada de forma
 predeterminada.
 
-### Usar el control de volumen retro
+### Usar el control de volumen de Windows 7
 
 Marcado: control de volumen original de Windows 7. Desmarcado: control de Windows 10. Requiere la barra de
 tareas compacta.
@@ -100,7 +111,7 @@ Configuración de Windows que Win+I.
 
 ## Explorador
 
-### Menús contextuales inmersivos de Windows 10
+### Menús contextuales al estilo de Windows 10
 
 Usa menús contextuales al estilo de Windows 10 para archivos y carpetas. Requiere Windows 11 x64.
 
@@ -125,6 +136,9 @@ direcciones. Las aplicaciones web con gráficos exigentes pueden funcionar más 
 
 ### Ocultar distracciones y usar una página de inicio vacía
 
+Desancla el botón Favoritos de la barra de herramientas y lo mantiene oculto mientras esta opción está
+activada. La estrella de la barra de direcciones sigue disponible.
+
 Usa páginas de inicio y pestañas nuevas vacías. Oculta Copilot, Rewards, las sugerencias de compra y las
 vistas previas de pestañas, y suprime los avisos promocionales y las importaciones automáticas desde otros
 navegadores. También desactiva la ejecución en segundo plano.
@@ -136,7 +150,7 @@ o posterior. No se aplica a InPrivate ni a ventanas de invitado. Si se activan l
 cerrar la pestaña de reemplazo también mantiene la ventana abierta.
 
 Tras cambiar estas opciones, cierre todas las ventanas de Edge y vuelva a abrir el navegador. Desactivar una
-opción o salir de Pilox restaura los ajustes guardados del navegador.
+opción o salir de Pilox restaura las directivas guardadas del navegador y los accesos directos.
 
 ## General
 
@@ -171,7 +185,7 @@ Al cerrar Configuración con cambios sin guardar se pregunta si desea guardarlos
 Pulsa F1 en Configuración para abrir la ayuda.
 
 En Ayuda y Acerca de, Ctrl+F abre la búsqueda, F3 y Mayús+F3 buscan la coincidencia siguiente y anterior, y
-Ctrl+P abre la impresión. Cerrar estos formularios no cierra Pilox.
+Ctrl+P abre la impresión. Cerrar estas ventanas no cierra Pilox.
 
 Busca en el texto de la ventana actual de Ayuda o Acerca de. Puede distinguir mayúsculas y minúsculas, buscar
 palabras completas, limitar las coincidencias al principio o final de una línea, usar expresiones regulares y
@@ -184,8 +198,9 @@ Windows 11 x64. Las opciones no aplicables al sistema aparecen atenuadas y no es
 
 ## Compilación
 
-Abra Pilox.slnx en Visual Studio con las herramientas MSVC v145 x86/x64 y Windows SDK 10.0.26100.0, o utilice
-los comandos siguientes. El runtime enlazado estáticamente no necesita una instalación aparte. Salida:
+Abra `Pilox.slnx` en Visual Studio con las herramientas MSVC v145 x86/x64 y Windows SDK 10.0.26100.0
+(`MakePri.exe`), o utilice los comandos siguientes. Durante la primera compilación se pueden descargar
+paquetes NuGet. El runtime enlazado estáticamente no necesita una instalación aparte. Salida:
 `Release\Pilox.exe` / `Debug\Pilox.exe`.
 
 [Requisitos de compilación y firma](../README.md#build)

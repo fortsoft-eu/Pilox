@@ -22,8 +22,9 @@ Käivitage Pilox.exe. Pilox töötab teavitusalal. Menüü avamiseks paremklõps
 Sätted · Spikker · Teave · Välju
 
 Windows 11 x64 vaikimisi lubatud põhifunktsioonid: Alt+Tab Windows 10 stiilis; Kandilised aknanurgad;
-Kompaktne tegumiriba; Kompaktne Start-menüü; Windows 10 kaasahaaravad kontekstimenüüd; Peida punktiga algavad
-failid ja kaustad. Akende kujundus: Süsteemne.
+Kompaktne tegumiriba; Kompaktne Start-menüü; Windows 10 stiilis kontekstimenüüd; Peida punktiga algavad failid
+ja kaustad.
+Akende kujundus: Süsteemne.
 
 ## Sätted
 
@@ -45,7 +46,7 @@ aknavahetaja. Vajalik on Windows 11 x64.
 
 ### Kandilised aknanurgad
 
-Muudab ümarad aknanurgad kandiliseks.
+Muudab ümarad aknanurgad kandiliseks. Vajalik on Windows 11.
 
 ### Akende kujundus
 
@@ -57,7 +58,14 @@ Failihalduri kaustaaknad ja konsooliaknad säilitavad tavapärase välimuse.
 Muudab Windows 11 tegumiriba kompaktsemaks. Keelamine või väljumine taastab algse paigutuse. Vajalik on
 Windows 11 x64.
 
-Esimesel kasutamisel võib olla vaja faile internetist alla laadida.
+Kompaktne tegumiriba lülitab sisse väikesed nupud ning peidab otsingu ja vidinad. Kui Windows lubab vidinate
+poliitikat, ei saa nende lülitit kompaktse tegumiriba töötamise ajal kasutada. Muul juhul peidab Pilox vidinad
+otse tegumiribal. Väljalülitamine taastab tegumiriba algse paigutuse ja vidinate varasema saadavuse.
+
+Kui failihaldur sulgub mitu korda ootamatult, peatab Pilox tegumiriba ja kontekstimenüüde kohandamise. Uuesti
+proovimiseks klõpsake teatisel. Muud funktsioonid töötavad edasi.
+
+Pilox võib kompaktse tegumiriba või kompaktse menüü Start esmakordsel kasutamisel vajada Interneti-ühendust.
 
 ### Animeeri peidetud ikoonide noolt
 
@@ -67,7 +75,7 @@ Keelamisel jääb peidetud ikoonide nool liikumatuks.
 
 Kuvab Windows 10 stiilis ikooni, kui mikrofon on kasutusel. Valik on vaikimisi sisse lülitatud.
 
-### Kasuta retrostiilis helitugevuse regulaatorit
+### Kasuta Windows 7 helitugevuse regulaatorit
 
 Märgitud: Windows 7 algne helitugevuse juhtimine. Märkimata: Windows 10 juhtimine. Vajab kompaktset
 tegumiriba.
@@ -96,7 +104,7 @@ Kuvab kompaktse Start-menüü vasakus veerus algse sätete nupu. See avab samad 
 
 ## Failihaldur
 
-### Windows 10 kaasahaaravad kontekstimenüüd
+### Windows 10 stiilis kontekstimenüüd
 
 Kasutab failide ja kaustade jaoks Windows 10 stiilis kontekstimenüüsid. Vajalik on Windows 11 x64.
 
@@ -105,9 +113,9 @@ Kasutab failide ja kaustade jaoks Windows 10 stiilis kontekstimenüüsid. Vajali
 Peidab failihalduris üksused, mille nimi algab punktiga, näiteks .git. Pärast sätte muutmist värskendage
 kausta. Nende üksuste nägemiseks lülitage sisse peidetud üksuste kuvamine.
 
-### Peida Exploreri pealkiri ja ikoon
+### Peida failihalduri pealkiri ja ikoon
 
-Peidab tiitli ja ikooni File Exploreri kaustaakende tiitliribadel.
+Peidab failihalduri kaustaakende tiitliribal pealkirja ja ikooni.
 
 ## Microsoft Edge
 
@@ -120,6 +128,9 @@ Graafikamahukad veebirakendused võivad selle valikuga aeglasemalt töötada.
 
 ### Peida segavad funktsioonid ja kasuta tühja avalehte
 
+Eemaldab lemmikute nupu tööriistaribalt ja hoiab selle peidetuna, kui see valik on sisse lülitatud.
+Aadressiriba tärn jääb kättesaadavaks.
+
 Kasutab tühje avalehti ja uusi vahelehti. Peidab Copiloti, Rewardsi, ostusoovitused ja vahelehtede eelvaated
 ning tõkestab reklaamteated ja automaatse importimise teistest brauseritest. See keelab ka taustal töötamise.
 
@@ -130,7 +141,7 @@ või uuemat. Ei kehti InPrivate’i ega külalisakende kohta. Kui tühjad uued v
 avatuks ka asendusvahelehe sulgemisel.
 
 Pärast nende valikute muutmist sulgege kõik Edge’i aknad ja avage brauser uuesti. Valiku väljalülitamine või
-Piloxi sulgemine taastab salvestatud brauseriseaded.
+Piloxi sulgemine taastab salvestatud brauseripoliitikad ja otseteed.
 
 ## Üldine
 
@@ -175,9 +186,10 @@ Süsteemile sobimatud valikud on hallid ja keelatud.
 
 ## Koostamine
 
-Avage Pilox.slnx Visual Studios koos MSVC v145 x86/x64 tööriistade ja Windows SDK 10.0.26100.0-ga või kasutage
-allolevaid käske. Staatiliselt lingitud käituskeskkond ei vaja eraldi paigaldamist. Väljund:
-`Release\Pilox.exe` / `Debug\Pilox.exe`.
+Avage `Pilox.slnx` Visual Studios koos MSVC v145 x86/x64 tööriistade ja Windows SDK 10.0.26100.0
+(`MakePri.exe`)-ga või kasutage allolevaid käske. Esimesel kompileerimisel võidakse alla laadida NuGeti
+pakette. Staatiliselt lingitud käituskeskkond ei vaja eraldi paigaldamist. Väljund: `Release\Pilox.exe` /
+`Debug\Pilox.exe`.
 
 [Koostamisnõuded ja allkirjastamine](../README.md#build)
 

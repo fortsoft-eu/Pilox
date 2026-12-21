@@ -23,8 +23,9 @@ menu.
 Definições · Ajuda · Acerca de · Sair
 
 Principais funcionalidades ativadas por predefinição no Windows 11 x64: Alt+Tab ao estilo do Windows 10;
-Cantos das janelas quadrados; Barra de tarefas compacta; Menu Iniciar compacto; Menus de contexto imersivos do
-Windows 10; Ocultar ficheiros e pastas cujo nome começa por um ponto. Aspeto das janelas: Sistema.
+Cantos das janelas quadrados; Barra de tarefas compacta; Menu Iniciar compacto; Menus de contexto ao estilo do
+Windows 10; Ocultar ficheiros e pastas cujo nome começa por um ponto.
+Aspeto das janelas: Sistema.
 
 ## Definições
 
@@ -47,7 +48,7 @@ Requer Windows 11 x64.
 
 ### Cantos das janelas quadrados
 
-Altera os cantos arredondados das janelas para cantos retos.
+Altera os cantos arredondados das janelas para cantos retos. Requer Windows 11.
 
 ### Aspeto das janelas
 
@@ -59,7 +60,17 @@ janelas compatíveis. As janelas de pastas do Explorador de Ficheiros e as conso
 Torna a barra de tarefas do Windows 11 mais compacta. Desativar ou sair repõe a disposição original. Requer
 Windows 11 x64.
 
-Na primeira utilização poderá ser necessário descarregar ficheiros da Internet.
+A barra de tarefas compacta ativa os botões pequenos e oculta Pesquisa e Widgets. Se o Windows permitir a
+política dos widgets, o respetivo interruptor fica indisponível enquanto a barra compacta estiver ativa. Caso
+contrário, o Pilox oculta os widgets diretamente na barra de tarefas. A desativação restaura a disposição
+original e a disponibilidade anterior dos widgets.
+
+Se o Explorador de Ficheiros fechar inesperadamente várias vezes, o Pilox suspende as alterações à barra de
+tarefas e aos menus de contexto. Clique na notificação para tentar novamente. As restantes funções continuam
+ativas.
+
+O Pilox poderá precisar de uma ligação à Internet na primeira utilização da barra de tarefas compacta ou do
+menu Iniciar compacto.
 
 ### Animar a seta dos ícones ocultos
 
@@ -70,7 +81,7 @@ Desativar mantém imóvel a seta dos ícones ocultos.
 Mostra um ícone ao estilo do Windows 10 quando o microfone está a ser utilizado. A opção está ativa por
 predefinição.
 
-### Usar o controlo de volume retro
+### Usar o controlo de volume do Windows 7
 
 Selecionado: controlo de volume original do Windows 7. Não selecionado: controlo do Windows 10. Requer a barra
 de tarefas compacta.
@@ -101,7 +112,7 @@ Windows que Win+I.
 
 ## Explorador
 
-### Menus de contexto imersivos do Windows 10
+### Menus de contexto ao estilo do Windows 10
 
 Usa menus de contexto ao estilo do Windows 10 para ficheiros e pastas. Requer Windows 11 x64.
 
@@ -126,6 +137,9 @@ endereços. As aplicações Web com gráficos exigentes podem ficar mais lentas 
 
 ### Ocultar distrações e usar uma página inicial vazia
 
+Desafixa o botão Favoritos da barra de ferramentas e mantém-no oculto enquanto esta opção estiver ativa. A
+estrela na barra de endereços continua disponível.
+
 Utiliza páginas iniciais e novos separadores vazios. Oculta o Copilot, o Rewards, as sugestões de compras e as
 pré-visualizações dos separadores, e suprime avisos promocionais e importações automáticas de outros
 navegadores. Também desativa a execução em segundo plano.
@@ -137,7 +151,7 @@ posterior. Não se aplica ao InPrivate nem a janelas de convidado. Com novos sep
 o separador de substituição também mantém a janela aberta.
 
 Após alterar estas opções, feche todas as janelas do Edge e volte a abrir o navegador. Desativar uma opção ou
-sair do Pilox restaura as definições guardadas do navegador.
+sair do Pilox restaura as políticas guardadas do navegador e os atalhos.
 
 ## Geral
 
@@ -171,7 +185,7 @@ Ao fechar as definições com alterações por guardar, é perguntado se pretend
 Nas Definições, prima F1 para abrir a ajuda.
 
 Na Ajuda e em Acerca de, Ctrl+F abre a pesquisa, F3 e Shift+F3 procuram a correspondência seguinte e anterior,
-e Ctrl+P abre a impressão. Fechar estes formulários mantém o Pilox em execução.
+e Ctrl+P abre a impressão. O Pilox continua em execução quando fecha estas janelas.
 
 Pesquisa no texto da janela atual de Ajuda ou Acerca de. Pode distinguir maiúsculas de minúsculas, procurar
 palavras inteiras, limitar correspondências ao início ou fim de uma linha, usar expressões regulares e
@@ -184,9 +198,9 @@ O Pilox destina-se ao Windows 8, Windows Server 2012 e versões posteriores. Alg
 
 ## Compilação
 
-Abra Pilox.slnx no Visual Studio com as ferramentas MSVC v145 x86/x64 e Windows SDK 10.0.26100.0 ou utilize os
-comandos abaixo. O runtime ligado estaticamente dispensa uma instalação separada. Saída: `Release\Pilox.exe` /
-`Debug\Pilox.exe`.
+Abra `Pilox.slnx` no Visual Studio com as ferramentas MSVC v145 x86/x64 e Windows SDK 10.0.26100.0
+(`MakePri.exe`) ou utilize os comandos abaixo. A primeira compilação poderá transferir pacotes NuGet. O
+runtime ligado estaticamente dispensa uma instalação separada. Saída: `Release\Pilox.exe` / `Debug\Pilox.exe`.
 
 [Requisitos de compilação e assinatura](../README.md#build)
 

@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.2.0
+ * Last modified for version 1.4.3.0
  */
 
 #include "NativeSymbols.h"
@@ -84,7 +84,12 @@ static HRESULT DownloadResponse(HINTERNET request, const wchar_t* destination, H
 /// Builds the download User-Agent from the executable's four-part product version.
 static HRESULT GetUserAgent(std::wstring& userAgent) {
     std::wstring path(32768, L'\0');
-    DWORD length = GetModuleFileNameW(nullptr, path.data(), static_cast<DWORD>(path.size()));
+    HMODULE module = nullptr;
+    DWORD flags = GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT;
+    if (!GetModuleHandleExW(flags, reinterpret_cast<LPCWSTR>(GetUserAgent), &module)) {
+        return HRESULT_FROM_WIN32(GetLastError());
+    }
+    DWORD length = GetModuleFileNameW(module, path.data(), static_cast<DWORD>(path.size()));
     if (!length) {
         return HRESULT_FROM_WIN32(GetLastError());
     }
@@ -144,7 +149,7 @@ static HRESULT OpenNativeSymbolDownload(HINTERNET connection, NativeSymbolDownlo
         return HRESULT_FROM_WIN32(GetLastError());
     }
     if (status != HTTP_STATUS_OK) {
-        return status == HTTP_STATUS_NOT_FOUND ? HRESULT_FROM_WIN32(ERROR_FILE_NOT_FOUND) : E_FAIL;
+        return MAKE_HRESULT(SEVERITY_ERROR, FACILITY_HTTP, status);
     }
     ULONGLONG length = 0;
     size = sizeof(length);
@@ -193,14 +198,10 @@ static HRESULT SaveNativeSymbolDownload(NativeSymbolDownload& download, HANDLE s
 }
 
 /// Downloads missing symbol files with one combined byte total and closes every HTTP handle.
-static HRESULT DownloadSymbols(NativeSymbolDownload* downloads, size_t count, HANDLE stop,
-        void* targets, DownloadProgress& progress) {
+static HRESULT DownloadSymbols(NativeSymbolDownload* downloads, size_t count, HANDLE stop, void* targets,
+        DownloadProgress& progress) {
     std::wstring userAgent;
     HRESULT result = GetUserAgent(userAgent);
-    if (FAILED(result)) {
-        return result;
-    }
-    result = progress.Start();
     if (FAILED(result)) {
         return result;
     }
@@ -231,6 +232,9 @@ static HRESULT DownloadSymbols(NativeSymbolDownload* downloads, size_t count, HA
                 total += download.size;
             }
         }
+    }
+    if (SUCCEEDED(result)) {
+        result = progress.Start();
     }
     if (SUCCEEDED(result)) {
         result = progress.Update(0, total);

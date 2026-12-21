@@ -1,25 +1,40 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+Modifications for Pilox.
+Copyright (c) 2026 Petr Červinka - FortSoft <cervinka@fortsoft.eu>
+Original source: DefToLib (https://github.com/aubymori/DefToLib).
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License, version 3,
+as published by the Free Software Foundation.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
+
+The complete original license is included in DefToLib.license.txt.
+
+Last modified for version 1.4.3.0
+-->
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <PropertyGroup>
-    <DefToLib_DefsDir Condition="'$(DefToLib_DefsDir)' == ''">defs\</DefToLib_DefsDir>
-  </PropertyGroup>
-  <ItemGroup>
-    <_DefToLib Include="$(DefToLib_DefsDir)*.def" />
-    <None Include="$(DefToLib_DefsDir)*.def" />
-  </ItemGroup>
-  <Target Name="_GenerateDefLib" AfterTargets="ClCompile" Inputs="@(_DefToLib)" Outputs="@(_DefToLib->'$(IntDir)%(Filename).lib')">
-    <Exec Command="powershell.exe -ExecutionPolicy Bypass -File &quot;$(MSBuildThisFileDirectory)DefToLib.ps1&quot; -Def &quot;%(_DefToLib.Identity)&quot; -OutDir &quot;$(IntDir)&quot;"
-          Condition="'$(PlatformShortName)' == 'X86'" />
-    <Exec Command="lib.exe /nologo /def:&quot;%(_DefToLib.Identity)&quot; /machine:$(PlatformShortName) /out:&quot;$(IntDir)%(Filename).lib&quot;"
-          Condition="'$(PlatformShortName)' != 'X86'" />
-  </Target>
-  <PropertyGroup>
-    <_GeneratedLibs>@(_DefToLib->'%(Filename).lib')</_GeneratedLibs>
-  </PropertyGroup>
-  <ItemDefinitionGroup>
-    <Link>
-      <AdditionalLibraryDirectories>$(IntDir);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>$(_GeneratedLibs);%(AdditionalDependencies)</AdditionalDependencies>
-    </Link>
-  </ItemDefinitionGroup>
+	<PropertyGroup>
+		<DefToLib_DefsDir Condition="'$(DefToLib_DefsDir)' == ''">defs\</DefToLib_DefsDir>
+	</PropertyGroup>
+	<ItemGroup>
+		<_DefToLib Include="$(DefToLib_DefsDir)*.def" />
+	</ItemGroup>
+	<Target Name="_GenerateDefLib" AfterTargets="ClCompile" Inputs="@(_DefToLib)" Outputs="@(_DefToLib->'$(IntDir)%(Filename).lib')">
+		<Exec Command="powershell.exe -ExecutionPolicy Bypass -File &quot;$(MSBuildThisFileDirectory)DefToLib.ps1&quot; -Def &quot;%(_DefToLib.Identity)&quot; -OutDir &quot;$(IntDir)&quot;" Condition="'$(PlatformShortName)' == 'X86'" />
+		<Exec Command="lib.exe /nologo /def:&quot;%(_DefToLib.Identity)&quot; /machine:$(PlatformShortName) /out:&quot;$(IntDir)%(Filename).lib&quot;" Condition="'$(PlatformShortName)' != 'X86'" />
+	</Target>
+	<PropertyGroup>
+		<_GeneratedLibs>@(_DefToLib->'%(Filename).lib')</_GeneratedLibs>
+	</PropertyGroup>
+	<ItemDefinitionGroup>
+		<Link>
+			<AdditionalLibraryDirectories>$(IntDir);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+			<AdditionalDependencies>$(_GeneratedLibs);%(AdditionalDependencies)</AdditionalDependencies>
+		</Link>
+	</ItemDefinitionGroup>
 </Project>

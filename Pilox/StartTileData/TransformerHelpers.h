@@ -1,10 +1,7 @@
 ﻿/**
  * Modifications for Pilox.
- **
- * This is open-source software licensed under the terms of the MIT License.
- *
- * Copyright (c) 2026 ExplorerPatcher Developers
  * Copyright (c) 2026 Petr Červinka - FortSoft <cervinka@fortsoft.eu>
+ * Copyright (c) 2026 ExplorerPatcher Developers
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -24,27 +21,27 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #pragma once
 
-#include "DataStoreCache_MoveMe.h"
+#include "DataStoreCache.h"
 #include "InitializationPipelineObjectModel.h"
 #include "InternalAsync.h"
 #include "ExternalFunctions.h"
 
 namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections {
+
     class TransformerHelpers {
+
     public:
         static std::shared_ptr<DataStoreCache::CuratedTileCollectionTransformer::CuratedRoot>
-        EnsureTransformerRoot(const WCHAR* collectionName,
+                EnsureTransformerRoot(const WCHAR* collectionName,
                 const std::shared_ptr<CollectionContext>& context) {
             using namespace DataStoreCache::CuratedTileCollectionTransformer;
-
             wil::com_ptr<ICuratedTileCollectionTransformer> transformer;
             CreateCuratedTileCollectionTransformer(nullptr, context->_user.get(), &transformer);
-
             std::shared_ptr<CuratedRoot> transformerRoot;
             {
                 transformerRoot = transformer->HasLayoutRoot(collectionName)
@@ -59,20 +56,17 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections {
         static bool HasTransformerRoot(const WCHAR* collectionName,
                 const std::shared_ptr<CollectionContext>& context) {
             using namespace DataStoreCache::CuratedTileCollectionTransformer;
-
             wil::com_ptr<ICuratedTileCollectionTransformer> transformer;
             CreateCuratedTileCollectionTransformer(nullptr, context->_user.get(), &transformer);
-
             return transformer->HasLayoutRoot(collectionName);
         }
 
         static std::shared_ptr<DataStoreCache::CuratedTileCollectionTransformer::CuratedRoot>
-        GetTransformerRoot(const WCHAR* collectionName, const std::shared_ptr<CollectionContext>& context) {
+                GetTransformerRoot(const WCHAR* collectionName,
+                const std::shared_ptr<CollectionContext>& context) {
             using namespace DataStoreCache::CuratedTileCollectionTransformer;
-
             wil::com_ptr<ICuratedTileCollectionTransformer> transformer;
             CreateCuratedTileCollectionTransformer(nullptr, context->_user.get(), &transformer);
-
             return transformer->GetCuratedTileCollectionRoot(collectionName,
                 CuratedTileCollectionTransformerOptions_0);
         }
@@ -82,22 +76,17 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections {
                 ABI::Windows::Foundation::IAsyncAction** result) {
             using namespace DataStoreCache::CuratedTileCollectionTransformer;
             using namespace Windows::Internal;
-
             *result = nullptr;
-
             std::shared_ptr<CuratedRoot> transformerRoot = EnsureTransformerRoot(collectionName, context);
-
             std::shared_ptr<ICuratedCollectionBatchCookieImpl> cookie = transformerRoot->BeginBatchUpdate();
             RETURN_IF_FAILED(action());
             Concurrency::task<void> task = transformerRoot->EndBatchUpdate(cookie);
-
             RETURN_IF_FAILED(MakeAsyncAction<Microsoft::WRL::DisableCausality>(
                 ComTaskPoolHandler(TaskApartment::Calling, TaskOptions::None), result, BaseTrust,
                 [task](CNoResult&) -> HRESULT {
                     (void)WaitTask(task);
                     return S_OK;
                 }));
-
             return S_OK;
         }
     };

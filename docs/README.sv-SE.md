@@ -13,7 +13,7 @@
 [Български](README.bg-BG.md) · [Македонски](README.mk-MK.md) · [Српски](README.sr-Cyrl-RS.md) ·
 [Українська](README.uk-UA.md) · [Русский](README.ru-RU.md)
 
-Inbyggd anpassning av Windows.
+Anpassa Windows med Win32.
 
 ## Användning
 
@@ -22,8 +22,9 @@ Starta Pilox.exe. Pilox körs i meddelandefältet. Högerklicka på ikonen för 
 Inställningar · Hjälp · Om · Avsluta
 
 Huvudfunktioner som är aktiverade som standard i Windows 11 x64: Alt+Tab i Windows 10-stil; Fyrkantiga
-fönsterhörn; Kompakt aktivitetsfält; Kompakt Start-meny; Windows 10:s immersiva snabbmenyer; Dölj filer och
-mappar som börjar med en punkt. Fönsterutseende: Systemstandard.
+fönsterhörn; Kompakt aktivitetsfält; Kompakt Start-meny; Snabbmenyer som i Windows 10; Dölj filer och mappar
+som börjar med en punkt.
+Fönsterutseende: Systemstandard.
 
 ## Inställningar
 
@@ -45,7 +46,7 @@ fönsterväxlaren. Kräver Windows 11 x64.
 
 ### Fyrkantiga fönsterhörn
 
-Ändrar rundade fönsterhörn till fyrkantiga.
+Ändrar rundade fönsterhörn till fyrkantiga. Kräver Windows 11.
 
 ### Fönsterutseende
 
@@ -57,7 +58,16 @@ stöds. Mappfönster i Utforskaren och konsolfönster behåller sitt vanliga uts
 Gör aktivitetsfältet i Windows 11 mer kompakt. Inaktivering eller avslut återställer den ursprungliga
 layouten. Kräver Windows 11 x64.
 
-Vid första användningen kan filer behöva hämtas från internet.
+Det kompakta aktivitetsfältet aktiverar små knappar och döljer Sök och Widgetar. Om Windows tillåter principen
+för widgetar är deras reglage otillgängligt medan det kompakta aktivitetsfältet används. I annat fall döljer
+Pilox widgetarna direkt i aktivitetsfältet. Inaktivering återställer den ursprungliga layouten och widgetarnas
+tidigare tillgänglighet.
+
+Om Utforskaren avslutas oväntat flera gånger pausar Pilox anpassningarna av aktivitetsfältet och
+snabbmenyerna. Klicka på aviseringen för att försöka igen. Övriga funktioner fortsätter att fungera.
+
+Pilox kan behöva en Internetanslutning första gången du använder det kompakta aktivitetsfältet eller den
+kompakta Start-menyn.
 
 ### Animera pilen för dolda ikoner
 
@@ -67,7 +77,7 @@ Om alternativet stängs av förblir pilen för dolda ikoner stilla.
 
 Visar en ikon i Windows 10-stil när mikrofonen används. Alternativet är aktiverat som standard.
 
-### Använd volymkontrollen i retrostil
+### Använd volymkontrollen från Windows 7
 
 Markerat: den ursprungliga volymkontrollen i Windows 7. Avmarkerat: kontrollen i Windows 10. Kräver det
 kompakta aktivitetsfältet.
@@ -86,7 +96,7 @@ Mushjulet rullar menyn stegvis utan animering.
 I kompakt Start förblir nödvändiga rullningslister synliga utan att muspekaren hålls över dem. Stäng av för
 att följa Windows-inställningen.
 
-### Erbjud alltid att öppna filsökvägen
+### Visa alltid alternativet Öppna filsökväg
 
 Lägger till kommandot i appens snabbmeny när Pilox kan hitta filen eller mappen.
 
@@ -97,7 +107,7 @@ Windows-inställningar som Win+I.
 
 ## Utforskaren
 
-### Windows 10:s immersiva snabbmenyer
+### Snabbmenyer som i Windows 10
 
 Använder snabbmenyer i Windows 10-stil för filer och mappar. Kräver Windows 11 x64.
 
@@ -122,6 +132,9 @@ webbappar kan köras långsammare med det här alternativet.
 
 ### Dölj distraktioner och använd en tom startsida
 
+Lossar knappen Favoriter från verktygsfältet och håller den dold medan det här alternativet är aktiverat.
+Stjärnan i adressfältet är fortfarande tillgänglig.
+
 Använder tomma startsidor och nya flikar. Döljer Copilot, Rewards, shoppingförslag och förhandsvisningar av
 flikar och förhindrar reklammeddelanden och automatisk import från andra webbläsare. Även körning i bakgrunden
 inaktiveras.
@@ -133,7 +146,7 @@ senare. Gäller inte InPrivate eller gästfönster. Med tomma nya flikar aktiver
 när ersättningsfliken stängs.
 
 Stäng alla Edge-fönster och öppna webbläsaren igen efter ändringar. Om du stänger av ett alternativ eller
-avslutar Pilox återställs de sparade webbläsarinställningarna.
+avslutar Pilox återställs de sparade webbläsarprinciperna och genvägarna.
 
 ## Allmänt
 
@@ -166,7 +179,7 @@ När inställningarna stängs med osparade ändringar visas en fråga om de ska 
 Tryck på F1 i Inställningar för att öppna hjälpen.
 
 I Hjälp och Om öppnar Ctrl+F sökning, F3 och Skift+F3 hittar nästa och föregående träff och Ctrl+P öppnar
-utskrift. Pilox fortsätter att köras när dessa formulär stängs.
+utskrift. Pilox fortsätter att köras när du stänger dessa fönster.
 
 Söker i texten i det aktuella Hjälp- eller Om-fönstret. Du kan skilja mellan stora och små bokstäver, söka
 efter hela ord, begränsa träffar till början eller slutet av en rad, använda reguljära uttryck och söka bakåt.
@@ -178,9 +191,10 @@ Alternativ som inte gäller för systemet är nedtonade och otillgängliga.
 
 ## Bygga
 
-Öppna Pilox.slnx i Visual Studio med MSVC v145-verktyg för x86/x64 och Windows SDK 10.0.26100.0, eller använd
-kommandona nedan. Den statiskt länkade körmiljön kräver ingen separat installation. Resultat:
-`Release\Pilox.exe` / `Debug\Pilox.exe`.
+Öppna `Pilox.slnx` i Visual Studio med MSVC v145-verktyg för x86/x64 och Windows SDK 10.0.26100.0
+(`MakePri.exe`), eller använd kommandona nedan. Vid den första kompileringen kan NuGet-paket behöva hämtas.
+Den statiskt länkade körmiljön kräver ingen separat installation. Resultat: `Release\Pilox.exe` /
+`Debug\Pilox.exe`.
 
 [Byggkrav och signering](../README.md#build)
 

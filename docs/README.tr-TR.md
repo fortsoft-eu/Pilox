@@ -13,7 +13,7 @@
 [Български](README.bg-BG.md) · [Македонски](README.mk-MK.md) · [Српски](README.sr-Cyrl-RS.md) ·
 [Українська](README.uk-UA.md) · [Русский](README.ru-RU.md)
 
-Yerel Windows özelleştirmesi.
+Win32 ile Windows’u özelleştirme.
 
 ## Kullanım
 
@@ -22,8 +22,9 @@ Pilox.exe dosyasını çalıştırın. Pilox bildirim alanında çalışır. Men
 Ayarlar · Yardım · Hakkında · Çıkış
 
 Windows 11 x64’te varsayılan olarak etkin olan başlıca özellikler: Windows 10 tarzında Alt+Tab; Kare pencere
-köşeleri; Kompakt görev çubuğu; Kompakt Başlat menüsü; Windows 10 sürükleyici bağlam menüleri; Noktayla
-başlayan dosya ve klasörleri gizle. Pencere görünümü: Sistem.
+köşeleri; Kompakt görev çubuğu; Kompakt Başlat menüsü; Windows 10 tarzında bağlam menüleri; Noktayla başlayan
+dosya ve klasörleri gizle.
+Pencere görünümü: Sistem.
 
 ## Ayarlar
 
@@ -45,7 +46,7 @@ yüklenir. Windows 11 x64 gerektirir.
 
 ### Kare pencere köşeleri
 
-Yuvarlatılmış pencere köşelerini keskin köşelere dönüştürür.
+Yuvarlatılmış pencere köşelerini keskin köşelere dönüştürür. Windows 11 gerektirir.
 
 ### Pencere görünümü
 
@@ -57,7 +58,16 @@ Sistem, sistem çerçevesini geri yükler. Diğer seçenekler desteklenen pencer
 Windows 11 görev çubuğunu daha kompakt hâle getirir. Kapatma veya çıkış özgün düzeni geri yükler. Windows 11
 x64 gerektirir.
 
-İlk kullanımda gerekli dosyaların internetten indirilmesi gerekebilir.
+Kompakt görev çubuğu küçük düğmeleri etkinleştirir, Arama ve Pencere Öğelerini gizler. Windows, Pencere
+Öğeleri ilkesine izin veriyorsa kompakt görev çubuğu çalışırken ilgili anahtar kullanılamaz. Aksi durumda
+Pilox, Pencere Öğelerini doğrudan görev çubuğunda gizler. Devre dışı bırakılması özgün görev çubuğu düzenini
+ve Pencere Öğelerinin önceki kullanılabilirliğini geri yükler.
+
+Dosya Gezgini art arda beklenmedik şekilde kapanırsa Pilox görev çubuğu ve bağlam menüsü özelleştirmelerini
+duraklatır. Yeniden denemek için bildirime tıklayın. Diğer özellikler çalışmaya devam eder.
+
+Kompakt görev çubuğunu veya kompakt Başlat menüsünü ilk kez kullandığınızda Pilox bir İnternet bağlantısına
+ihtiyaç duyabilir.
 
 ### Gizli simgeler okunu canlandır
 
@@ -67,7 +77,7 @@ Kapatıldığında gizli simgeler oku sabit kalır.
 
 Mikrofon kullanıldığında Windows 10 tarzı bir simge gösterir. Bu seçenek varsayılan olarak açıktır.
 
-### Retro ses düzeyi denetimini kullan
+### Windows 7 ses düzeyi denetimini kullan
 
 İşaretli: özgün Windows 7 ses denetimi. İşaretsiz: Windows 10 denetimi. Kompakt görev çubuğu gerektirir.
 
@@ -95,7 +105,7 @@ Kompakt Başlat’ın sol sütununda özgün Ayarlar düğmesini gösterir. Win+
 
 ## Dosya Gezgini
 
-### Windows 10 sürükleyici bağlam menüleri
+### Windows 10 tarzında bağlam menüleri
 
 Dosya ve klasörler için Windows 10 tarzı bağlam menülerini kullanır. Windows 11 x64 gerektirir.
 
@@ -119,6 +129,9 @@ Yoğun grafik kullanan web uygulamaları bu seçenekle daha yavaş çalışabili
 
 ### Dikkat dağıtan özellikleri gizle ve boş giriş sayfası kullan
 
+Sık Kullanılanlar düğmesini araç çubuğundan kaldırır ve bu seçenek etkinken gizli tutar. Adres çubuğundaki
+yıldız kullanılabilir durumda kalır.
+
 Boş başlangıç sayfaları ve yeni sekmeler kullanır. Copilot, Rewards, alışveriş önerileri ve sekme
 önizlemelerini gizler; tanıtım istemlerini ve diğer tarayıcılardan otomatik içe aktarmayı engeller. Arka
 planda çalışmayı da devre dışı bırakır.
@@ -130,7 +143,7 @@ gerekir. InPrivate veya konuk pencereleri için geçerli değildir. Boş yeni se
 kapatıldığında da pencere açık kalır.
 
 Bu seçenekleri değiştirdikten sonra tüm Edge pencerelerini kapatıp tarayıcıyı yeniden açın. Bir seçeneği
-kapatmak veya Pilox'tan çıkmak, kaydedilen tarayıcı ayarlarını geri yükler.
+kapatmak veya Pilox'tan çıkmak, kaydedilen tarayıcı ilkelerini ve kısayollarını geri yükler.
 
 ## Genel
 
@@ -175,9 +188,9 @@ gerektirir. Sisteme uygulanamayan seçenekler gri ve devre dışı gösterilir.
 
 ## Derleme
 
-Pilox.slnx dosyasını MSVC v145 x86/x64 araçları ve Windows SDK 10.0.26100.0 yüklü Visual Studio’da açın veya
-aşağıdaki komutları kullanın. Statik bağlanan çalışma zamanı ayrı kurulum gerektirmez. Çıktı:
-`Release\Pilox.exe` / `Debug\Pilox.exe`.
+`Pilox.slnx` dosyasını MSVC v145 x86/x64 araçları ve Windows SDK 10.0.26100.0 (`MakePri.exe`) yüklü Visual
+Studio’da açın veya aşağıdaki komutları kullanın. İlk derlemede NuGet paketleri indirilebilir. Statik bağlanan
+çalışma zamanı ayrı kurulum gerektirmez. Çıktı: `Release\Pilox.exe` / `Debug\Pilox.exe`.
 
 [Derleme gereksinimleri ve imzalama](../README.md#build)
 

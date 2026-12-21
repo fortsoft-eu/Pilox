@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.1.0
+ * Last modified for version 1.4.3.0
  */
 
 #pragma once
@@ -63,7 +63,7 @@ private:
     HRESULT ApplyRegistryCommands();
     HRESULT ApplyShortcuts();
     HRESULT ApplyShortcut(const std::wstring& path);
-    HRESULT WriteValue(HKEY root, const wchar_t* path, const wchar_t* name, DWORD type,
-        const void* data, DWORD size);
+    HRESULT WriteValue(HKEY root, const wchar_t* path, const wchar_t* name, DWORD type, const void* data,
+        DWORD size);
     std::wstring ConfigureArguments(const std::wstring& arguments, bool executable) const;
 };

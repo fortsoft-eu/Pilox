@@ -29,7 +29,10 @@
 /// Retains the original Start-experience factory and rejects a null interface.
 HRESULT StartExperienceFactory::RuntimeClassInitialize(IStartExperienceStatics* supplied) {
     inner = supplied;
-    return supplied ? S_OK : E_POINTER;
+    if (supplied) {
+        return S_OK;
+    }
+    return E_POINTER;
 }
 
 /// Wraps the original current-view Start experience in the compatibility adapter.

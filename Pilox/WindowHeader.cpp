@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #include "WindowHeader.h"
@@ -938,7 +938,10 @@ LRESULT WindowHeader::HitTest(POINT point) const {
         }
     }
     if (PtInRect(&layout.caption, local)) {
-        return PtInRect(&layout.icon, local) && GetCaptionIcon(window, dpi) ? HTSYSMENU : HTCAPTION;
+        if (PtInRect(&layout.icon, local) && GetCaptionIcon(window, dpi)) {
+            return HTSYSMENU;
+        }
+        return HTCAPTION;
     }
     constexpr LONG objects[] = { OBJID_VSCROLL, OBJID_HSCROLL };
     for (LONG object : objects) {
@@ -947,7 +950,10 @@ LRESULT WindowHeader::HitTest(POINT point) const {
             && !(scroll.rgstate[0] & STATE_SYSTEM_INVISIBLE)
             && PtInRect(&scroll.rcScrollBar, point);
         if (scrollBarHit) {
-            return object == OBJID_VSCROLL ? HTVSCROLL : HTHSCROLL;
+            if (object == OBJID_VSCROLL) {
+                return HTVSCROLL;
+            }
+            return HTHSCROLL;
         }
     }
     return HTCLIENT;

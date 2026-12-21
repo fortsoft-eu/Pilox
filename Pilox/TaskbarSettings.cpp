@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.2.0
+ * Last modified for version 1.4.3.0
  */
 
 #include "TaskbarSettings.h"
@@ -42,6 +42,10 @@ constexpr NativeTaskbarSetting CompactTaskbarSettings[]{
     { AdvancedSettings, L"TaskbarSi", 0 },
     { AdvancedSettings, L"TaskbarSmallIcons", 1 },
     { AdvancedSettings, L"IconSizePreference", 0 },
+    { AdvancedSettings, L"ShowTaskViewButton", 0 },
+    { AdvancedSettings, L"TaskbarAl", 0 },
+    { AdvancedSettings, L"TaskbarGlomLevel", 2 },
+    { AdvancedSettings, L"MMTaskbarGlomLevel", 2 },
     { SearchSettings, L"SearchboxTaskbarMode", 0 }
 };
 
@@ -233,7 +237,7 @@ HRESULT ApplyCompactTaskbarSettings() {
         DWORD_PTR reply = 0;
         SetLastError(ERROR_SUCCESS);
         if (!SendMessageTimeoutW(HWND_BROADCAST, WM_SETTINGCHANGE, 0,
-            reinterpret_cast<LPARAM>(L"TraySettings"), SMTO_ABORTIFHUNG, 2000, &reply)) {
+                reinterpret_cast<LPARAM>(L"TraySettings"), SMTO_ABORTIFHUNG, 2000, &reply)) {
             DWORD error = GetLastError();
             return HRESULT_FROM_WIN32(error ? error : ERROR_TIMEOUT);
         }

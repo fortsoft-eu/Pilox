@@ -1,10 +1,8 @@
 ﻿/**
  * Modifications for Pilox.
- **
- * This is open-source software licensed under the terms of the MIT License.
- *
- * Copyright (c) 2026 ExplorerPatcher Developers
  * Copyright (c) 2026 Petr Červinka - FortSoft <cervinka@fortsoft.eu>
+ * Copyright (c) 2026 ExplorerPatcher Developers
+ * Copyright (c) Microsoft Corporation. All rights reserved.
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -24,19 +22,10 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #pragma system_header
-
-// Copyright (c) Microsoft Corporation. All rights reserved.
-// Licensed under the MIT License. See LICENSE in the project root for license information.
-
-// The following code is derived from the ATL
-//  library, for use by Winrt types only.
-//
-// Please use ::Windows::Foundation::Collections::Internal::HashMap instead.
-
 #pragma once
 
 #define WINRT_XHASHMAP_H
@@ -50,27 +39,34 @@
 
 #ifndef XWINRT_ASSERT
 // NOTES:
-//  ASSERT does not evaluate its argument in fre builds,
-//  potentially leading to unevaludated variable warnings/errors.
+//  ASSERT does not evaluate its argument in free builds,
+//  potentially leading to unevaluated variable warnings/errors.
 //  temporary is used to avoid this warning, and ensure condition
 //  is always evaluated.
-#define XWINRT_ASSERT(condition)  \
+#define XWINRT_ASSERT(condition) \
     { \
-        auto c=condition; \
+        bool c = static_cast<bool>(condition); \
         ASSERT(c); \
         __pragma(warning(suppress : 4555)) \
         c; \
     }
-#define XWINRT_ASSUME(expr)  do { XWINRT_ASSERT(expr); __analysis_assume(!!(expr)); } while(0)
-#define XWINRT_ENSURE(expr)  \
-        XWINRT_ENSURE_THROW(expr, E_UNEXPECTED)
 
-#define XWINRT_ENSURE_THROW(expr, hr)           \
-        do {                                        \
-            int condValzzz=!!(expr);                \
-            XWINRT_ASSERT(condValzzz);              \
-            if(!(condValzzz)) XRAISE(hr);           \
-        } while (0)
+#define XWINRT_ASSUME(expr) \
+    do { \
+        XWINRT_ASSERT(expr); \
+        __analysis_assume(!!(expr)); \
+    } while (0)
+
+#define XWINRT_ENSURE(expr) XWINRT_ENSURE_THROW(expr, E_UNEXPECTED)
+
+#define XWINRT_ENSURE_THROW(expr, hr) \
+    do { \
+        int condValzzz = !!(expr); \
+        XWINRT_ASSERT(condValzzz); \
+        if (!condValzzz) { \
+            XRAISE(hr); \
+        } \
+    } while (0)
 #endif
 
 #pragma push_macro("XRAISE")
@@ -88,53 +84,71 @@
 //  raise a new failure, with description message.
 // TODO
 //  will use Win8/WinRT error APIs
-#define XRAISE(failure)\
-    { XWINRT_UNWIND_WITH(failure); }
+#define XRAISE(failure) \
+    { \
+        XWINRT_UNWIND_WITH(failure); \
+    }
 
 // PURPOSE
-//  propogate an existing failure
-#define XPROPOGATE(failure)\
+//  propagate an existing failure
+#define XPROPOGATE(failure) \
     XWINRT_UNWIND_WITH(failure)
 
 // INTERNAL
 //  internal implementation detail, for XRAISE and XPROPOGATE
-#define XWINRT_UNWIND_WITH(failure)\
-    { HRESULT hrxxx = (failure); \
-      return hrxxx; }
+#define XWINRT_UNWIND_WITH(failure) \
+    { \
+        HRESULT hrxxx = (failure); \
+        return hrxxx; \
+    }
 
 // PURPOSE
 //  return a logical return value
 // NOTES:
 //  signal_return invokes
-#define XRETURN(result)\
-    { *retval = (result); \
-      return S_OK; }
+#define XRETURN(result) \
+    { \
+        *retval = (result); \
+        return S_OK; \
+    }
 
 // PURPOSE
 //  return from a procedure that has no out-retval result.
 #define XRETURN0() \
-    { return S_OK; }
+    { \
+        return S_OK; \
+    }
 
 // PURPOSE
 //  calling another HRESULT based function
-#define XCALL(expr)\
-    { HRESULT hrzzz = (expr); if (FAILED(hrzzz)) { XPROPOGATE(hrzzz); } }
+#define XCALL(expr) \
+    { \
+        HRESULT hrzzz = (expr); \
+        if (FAILED(hrzzz)) { \
+            XPROPOGATE(hrzzz); \
+        } \
+    }
 
 // PURPOSE
 //   BEGIN_CALL expression END_CALL is an alternate form of
 //   XCALL(expression), but which preserves line numbers.  For use
 //   in multi-line call expressions
-#define BEGIN_XCALL\
-    { HRESULT hrzzz; hrzzz =
+#define BEGIN_XCALL \
+    { \
+        HRESULT hrzzz; \
+        hrzzz =
 
-#define END_XCALL\
-    ; if (FAILED(hrzzz)) { XPROPOGATE(hrzzz); }}
+#define END_XCALL \
+        ; \
+        if (FAILED(hrzzz)) { \
+            XPROPOGATE(hrzzz); \
+        } \
+    }
 
 // PURPOSE
 //  internal namespace, for Windows Runtime implementation details.
 //  do not use directly in non-winrt code.
 namespace XWinRT {
-
     namespace Checked {
         using ::memmove_s;
     }
@@ -143,14 +157,8 @@ namespace XWinRT {
 
     typedef TXPOSITION* XPOSITION;
 
-    struct XPlex // warning variable length structure
-    {
+    struct XPlex { // warning variable length structure
         XPlex* pNext;
-#if NEVER
-        // we never support overriding default packing.  keep to align with
-        //  diffs of Atl
-        DWORD dwReserved[1];
-#endif
 
         void* data() {
             return this + 1;
@@ -164,8 +172,6 @@ namespace XWinRT {
     };
 
     inline XPlex* XPlex::Create(_Inout_ XPlex*& pHead, _In_ size_t nMax, _In_ size_t nElementSize) {
-        XPlex* pPlex;
-
         XWINRT_ASSERT(nMax > 0);
         XWINRT_ASSERT(nElementSize > 0);
 
@@ -174,21 +180,19 @@ namespace XWinRT {
                 || FAILED(SizeTAdd(nBytes, sizeof(XPlex), &nBytes))) {
             return NULL;
         }
-        pPlex = static_cast<XPlex*>(::malloc(nBytes));
+        XPlex* pPlex = static_cast<XPlex*>(::malloc(nBytes));
         if (pPlex == NULL) {
-            return (NULL);
+            return NULL;
         }
 
         pPlex->pNext = pHead;
         pHead = pPlex;
 
-        return (pPlex);
+        return pPlex;
     }
 
     inline void XPlex::FreeDataChain() {
-        XPlex* pPlex;
-
-        pPlex = this;
+        XPlex* pPlex = this;
         while (pPlex != NULL) {
             XPlex* pNextPlex = pPlex->pNext;
             ::free(pPlex);
@@ -196,7 +200,8 @@ namespace XWinRT {
         }
     }
 
-    template <typename T> class CElementTraitsBase {
+    template <typename T>
+    class CElementTraitsBase {
     public:
         typedef const T& INARGTYPE;
         typedef T& OUTARGTYPE;
@@ -214,42 +219,29 @@ namespace XWinRT {
         // own members.
         static void RelocateElements(_Out_bytecap_x_(nElements * sizeof(T)) T* pDest,
                 _In_bytecount_x_(nElements * sizeof(T)) T* pSrc, _In_ size_t nElements) {
-
             Checked::memmove_s(pDest, nElements * sizeof(T), pSrc, nElements * sizeof(T));
         }
     };
 
-    template <typename T> class CDefaultHashTraits {
+    template <typename T>
+    class CDefaultHashTraits {
     public:
         static HRESULT Hash(_In_ void* pOwner, _In_ const T& element, UINT32* puHash) noexcept {
             UNREFERENCED_PARAMETER(pOwner);
-            *puHash = (ULONG(ULONG_PTR(element)));
+            *puHash = ULONG(ULONG_PTR(element));
             return S_OK;
         }
     };
 
-    template <typename T> class CDefaultCompareTraits {
+    template <typename T>
+    class CDefaultCompareTraits {
     public:
         static HRESULT CompareElements(_In_ void* pOwner, _In_ const T& element1, _In_ const T& element2,
                 _Out_ bool* pfEqual) {
             UNREFERENCED_PARAMETER(pOwner);
-            pfEqual = ((element1 == element2) != 0);
+            *pfEqual = (element1 == element2) != 0;
             return S_OK;
         }
-
-#if NEVER
-        static int CompareElementsOrdered(_In_ void* pOwner, _In_ const T& element1, _In_ const T& element2) {
-            UNREFERENCED_PARAMETER(pOwner);
-            if (element1 < element2) {
-                return (-1);
-            } else if (element1 == element2) {
-                return (0);
-            } else {
-                XWINRT_ASSERT(element1 > element2);
-                return (1);
-            }
-        }
-#endif
     };
 
     template <typename T>
@@ -258,39 +250,40 @@ namespace XWinRT {
             public CDefaultHashTraits<T>,
             public CDefaultCompareTraits<T> {};
 
-    template <typename T> class CElementTraits : public CDefaultElementTraits<T> {};
+    template <typename T>
+    class CElementTraits
+            : public CDefaultElementTraits<T> {};
 
-    template <typename T> class CPrimitiveElementTraits : public CDefaultElementTraits<T> {
+    template <typename T>
+    class CPrimitiveElementTraits
+            : public CDefaultElementTraits<T> {
     public:
         typedef T INARGTYPE;
         typedef T& OUTARGTYPE;
     };
 
 #define DECLARE_PRIMITIVE_TRAITS(T) \
-    template<> \
-    class CElementTraits< T > : \
-        public CPrimitiveElementTraits< T > \
-    { \
-    };
+    template <> \
+    class CElementTraits<T> \
+            : public CPrimitiveElementTraits<T> {}
 
-    DECLARE_PRIMITIVE_TRAITS(unsigned char)
-    DECLARE_PRIMITIVE_TRAITS(unsigned short)
-    DECLARE_PRIMITIVE_TRAITS(unsigned int)
-    DECLARE_PRIMITIVE_TRAITS(unsigned long)
-    DECLARE_PRIMITIVE_TRAITS(unsigned __int64)
-    DECLARE_PRIMITIVE_TRAITS(signed char)
-    DECLARE_PRIMITIVE_TRAITS(char)
-    DECLARE_PRIMITIVE_TRAITS(short)
-    DECLARE_PRIMITIVE_TRAITS(int)
-    DECLARE_PRIMITIVE_TRAITS(long)
-    DECLARE_PRIMITIVE_TRAITS(__int64)
-    DECLARE_PRIMITIVE_TRAITS(float)
-    DECLARE_PRIMITIVE_TRAITS(double)
-    DECLARE_PRIMITIVE_TRAITS(bool)
+    DECLARE_PRIMITIVE_TRAITS(unsigned char);
+    DECLARE_PRIMITIVE_TRAITS(unsigned short);
+    DECLARE_PRIMITIVE_TRAITS(unsigned int);
+    DECLARE_PRIMITIVE_TRAITS(unsigned long);
+    DECLARE_PRIMITIVE_TRAITS(unsigned __int64);
+    DECLARE_PRIMITIVE_TRAITS(signed char);
+    DECLARE_PRIMITIVE_TRAITS(char);
+    DECLARE_PRIMITIVE_TRAITS(short);
+    DECLARE_PRIMITIVE_TRAITS(int);
+    DECLARE_PRIMITIVE_TRAITS(long);
+    DECLARE_PRIMITIVE_TRAITS(__int64);
+    DECLARE_PRIMITIVE_TRAITS(float);
+    DECLARE_PRIMITIVE_TRAITS(double);
+    DECLARE_PRIMITIVE_TRAITS(bool);
 #ifdef _NATIVE_WCHAR_T_DEFINED
-    DECLARE_PRIMITIVE_TRAITS(wchar_t)
+    DECLARE_PRIMITIVE_TRAITS(wchar_t);
 #endif
-    //DECLARE_PRIMITIVE_TRAITS( void* )
 
 #undef DECLARE_PRIMITIVE_TRAITS
 
@@ -305,12 +298,11 @@ namespace XWinRT {
         class CPair
                 : public TXPOSITION {
         protected:
-            CPair(/* _In_ */ KINARGTYPE key) : m_key(key) {
-            }
+            CPair(/* _In_ */ KINARGTYPE key) : m_key(key) {}
 
         public:
-            CPair(const CPair&);
-            void operator=(const CPair&);
+            CPair(const CPair&) = delete;
+            void operator=(const CPair&) = delete;
 
             const K m_key;
             V m_value;
@@ -320,19 +312,14 @@ namespace XWinRT {
         class CNode
                 : public CPair {
         public:
-            CNode(
-                /* _In_ */ KINARGTYPE key, _In_ UINT nHash)
-                : CPair(key), m_nHash(nHash) {
-            }
+            CNode(/* _In_ */ KINARGTYPE key, _In_ UINT nHash) : CPair(key), m_nHash(nHash) {}
 
-        public:
             UINT GetHash() const noexcept {
-                return (m_nHash);
+                return m_nHash;
             }
 
-        public:
-            CNode(const CNode&);
-            void operator=(const CNode&);
+            CNode(const CNode&) = delete;
+            void operator=(const CNode&) = delete;
 
             CNode* m_pNext;
             UINT m_nHash;
@@ -349,17 +336,12 @@ namespace XWinRT {
         size_t GetCount() const noexcept;
         bool IsEmpty() const noexcept;
 
-        HRESULT Lookup(
-            /* _In_ */ KINARGTYPE key, _Out_ VOUTARGTYPE value, _Out_ bool* retval) const;
+        HRESULT Lookup(/* _In_ */ KINARGTYPE key, _Out_ VOUTARGTYPE value, _Out_ bool* retval) const;
         HRESULT Lookup(/* _In_ */ KINARGTYPE key, _Out_ const CPair** retval) const noexcept;
         HRESULT Lookup(/* _In_ */ KINARGTYPE key, _Out_ CPair** retval) noexcept;
 
-        HRESULT SetAt(
-            /* _In_ */ KINARGTYPE key,
-            /* _In_ */ VINARGTYPE value,
-            /* _Out_ */ XPOSITION* retval);
-        void SetValueAt(_In_ XPOSITION pos,
-            /* _In_ */ VINARGTYPE value);
+        HRESULT SetAt(/* _In_ */ KINARGTYPE key, /* _In_ */ VINARGTYPE value, /* _Out_ */ XPOSITION* retval);
+        void SetValueAt(_In_ XPOSITION pos, /* _In_ */ VINARGTYPE value);
 
         HRESULT RemoveKey(/* _In_ */ KINARGTYPE key, _Out_ bool* retval) noexcept;
         HRESULT RemoveAll();
@@ -380,9 +362,7 @@ namespace XWinRT {
         V& GetValueAt(_In_ XPOSITION pos);
 
         UINT GetHashTableSize() const noexcept;
-        HRESULT InitHashTable(_In_ UINT nBins,
-            _In_ bool bAllocNow, // default value: true
-            _Out_ bool* retval);
+        HRESULT InitHashTable(_In_ UINT nBins, _In_ bool bAllocNow, _Out_ bool* retval);
 
         void EnableAutoRehash() noexcept;
         void DisableAutoRehash() noexcept;
@@ -390,7 +370,6 @@ namespace XWinRT {
         HRESULT SetOptimalLoad(_In_ float fOptimalLoad, _In_ float fLoThreshold, _In_ float fHiThreshold,
             _In_ bool bRehashNow = false);
 
-        // Implementation
     private:
         void* m_pOwner;
         CNode** m_ppBins;
@@ -406,19 +385,15 @@ namespace XWinRT {
         XPlex* m_pBlocks;
         CNode* m_pFree;
 
-    private:
         bool IsLocked() const noexcept;
         UINT PickSize(_In_ size_t nElements) const noexcept;
-        HRESULT NewNode(
-            /* _In_ */ KINARGTYPE key, _In_ UINT iBin, _In_ UINT nHash, _Out_ CNode** retval);
+        HRESULT NewNode(/* _In_ */ KINARGTYPE key, _In_ UINT iBin, _In_ UINT nHash, _Out_ CNode** retval);
         HRESULT FreeNode(_Inout_ CNode* pNode);
         void FreePlexes() noexcept;
-        HRESULT GetNode(
-            /* _In_ */ KINARGTYPE key, _Out_ UINT& iBin, _Out_ UINT& nHash, _Out_opt_ CNode*& pPrev,
-            _Out_ CNode** ppNode) const noexcept;
-        HRESULT CreateNode(
-            /* _In_ */ KINARGTYPE key, _In_ UINT iBin, _In_ UINT nHash, _Out_ CNode** retval) noexcept
-            /*was throw(...) in ATL*/;
+        HRESULT GetNode(/* _In_ */ KINARGTYPE key, _Out_ UINT& iBin, _Out_ UINT& nHash,
+            _Out_opt_ CNode*& pPrev, _Out_ CNode** ppNode) const noexcept;
+        HRESULT CreateNode(/* _In_ */ KINARGTYPE key, _In_ UINT iBin, _In_ UINT nHash,
+            _Out_ CNode** retval) noexcept; /*was throw(...) in ATL*/
         void RemoveNode(_In_ CNode* pNode, _In_opt_ CNode* pPrev) noexcept;
         CNode* FindNextNode(_In_ CNode* pNode) const noexcept;
         void UpdateRehashThresholds() noexcept;
@@ -428,32 +403,23 @@ namespace XWinRT {
 
     private:
         // Private to prevent use
-        XHashMap(_In_ const XHashMap&) noexcept;
-        XHashMap& operator=(_In_ const XHashMap&) noexcept;
+        XHashMap(_In_ const XHashMap&) noexcept = delete;
+        XHashMap& operator=(_In_ const XHashMap&) noexcept = delete;
     };
 
     template <typename K, typename V, class KTraits, class VTraits>
     inline size_t XHashMap<K, V, KTraits, VTraits>::GetCount() const noexcept {
-        return (m_nElements);
+        return m_nElements;
     }
 
     template <typename K, typename V, class KTraits, class VTraits>
     inline bool XHashMap<K, V, KTraits, VTraits>::IsEmpty() const noexcept {
-        return (m_nElements == 0);
+        return m_nElements == 0;
     }
-
-    //
-    // TODO: remove, not conducive to hresult handling.
-    //
-    //template< typename K, typename V, class KTraits, class VTraits >
-
-    //
-
-    //
 
     template <typename K, typename V, class KTraits, class VTraits>
     inline UINT XHashMap<K, V, KTraits, VTraits>::GetHashTableSize() const noexcept {
-        return (m_nBins);
+        return m_nBins;
     }
 
     template <typename K, typename V, class KTraits, class VTraits>
@@ -470,13 +436,13 @@ namespace XWinRT {
     template <typename K, typename V, class KTraits, class VTraits>
     inline typename XHashMap<K, V, KTraits, VTraits>::CPair* XHashMap<K, V, KTraits, VTraits>::GetAt(
             _In_ XPOSITION pos) noexcept {
-        return (static_cast<CPair*>(pos));
+        return static_cast<CPair*>(pos);
     }
 
     template <typename K, typename V, class KTraits, class VTraits>
     inline const typename XHashMap<K, V, KTraits, VTraits>::CPair* XHashMap<K, V, KTraits, VTraits>::GetAt(
             _In_ XPOSITION pos) const noexcept {
-        return (static_cast<const CPair*>(pos));
+        return static_cast<const CPair*>(pos);
     }
 
     template <typename K, typename V, class KTraits, class VTraits>
@@ -485,7 +451,7 @@ namespace XWinRT {
 
         CNode* pNode = (CNode*)pos;
 
-        return (pNode->m_key);
+        return pNode->m_key;
     }
 
     template <typename K, typename V, class KTraits, class VTraits>
@@ -494,7 +460,7 @@ namespace XWinRT {
 
         CNode* pNode = (CNode*)pos;
 
-        return (pNode->m_value);
+        return pNode->m_value;
     }
 
     template <typename K, typename V, class KTraits, class VTraits>
@@ -503,7 +469,7 @@ namespace XWinRT {
 
         CNode* pNode = (CNode*)pos;
 
-        return (pNode->m_value);
+        return pNode->m_value;
     }
 
     template <typename K, typename V, class KTraits, class VTraits>
@@ -519,12 +485,11 @@ namespace XWinRT {
 
     template <typename K, typename V, class KTraits, class VTraits>
     inline bool XHashMap<K, V, KTraits, VTraits>::IsLocked() const noexcept {
-        return (m_nLockCount != 0);
+        return m_nLockCount != 0;
     }
 
     template <typename K, typename V, class KTraits, class VTraits>
     UINT XHashMap<K, V, KTraits, VTraits>::PickSize(_In_ size_t nElements) const noexcept {
-
         static const UINT s_anPrimes[] = {
             17,
             23,
@@ -598,18 +563,15 @@ namespace XWinRT {
         }
 
         if (s_anPrimes[iPrime] == UINT_MAX) {
-            return (nBinsEstimate);
-        } else {
-            return (s_anPrimes[iPrime]);
+            return nBinsEstimate;
         }
+        return s_anPrimes[iPrime];
     }
 
     template <typename K, typename V, class KTraits, class VTraits>
-    HRESULT XHashMap<K, V, KTraits, VTraits>::CreateNode(
-            KINARGTYPE key, _In_ UINT iBin, _In_ UINT nHash,
-            _Out_ CNode** retval) noexcept /*was throw(...) in ATL*/
-    {
-        CNode* pNode;
+    HRESULT XHashMap<K, V, KTraits, VTraits>::CreateNode(KINARGTYPE key, _In_ UINT iBin, _In_ UINT nHash,
+            _Out_ CNode** retval) noexcept { /*was throw(...) in ATL*/
+        CNode* pNode = nullptr;
 
         if (m_ppBins == NULL) {
             bool bSuccess;
@@ -628,22 +590,22 @@ namespace XWinRT {
     template <typename K, typename V, class KTraits, class VTraits>
     XPOSITION XHashMap<K, V, KTraits, VTraits>::GetStartPosition() const noexcept {
         if (IsEmpty()) {
-            return (NULL);
+            return NULL;
         }
 
         for (UINT iBin = 0; iBin < m_nBins; iBin++) {
             if (m_ppBins[iBin] != NULL) {
-                return (XPOSITION(m_ppBins[iBin]));
+                return XPOSITION(m_ppBins[iBin]);
             }
         }
         XWINRT_ASSERT(false);
 
-        return (NULL);
+        return NULL;
     }
 
     template <typename K, typename V, class KTraits, class VTraits>
     HRESULT XHashMap<K, V, KTraits, VTraits>::SetAt(KINARGTYPE key, VINARGTYPE value, XPOSITION* retval) {
-        CNode* pNode;
+        CNode* pNode = nullptr;
         UINT iBin;
         UINT nHash;
         CNode* pPrev;
@@ -653,7 +615,6 @@ namespace XWinRT {
             XCALL(CreateNode(key, iBin, nHash, &pNode));
 
             pNode->m_value = value;
-
         } else {
             pNode->m_value = value;
         }
@@ -670,15 +631,23 @@ namespace XWinRT {
         pNode->m_value = value;
     }
 
+    // The constructor should not trigger a rehash while the collection is empty.
     template <typename K, typename V, class KTraits, class VTraits>
-    // constructor should not trigger rehash to fail, as the collection
-    // should currently be empty.
     XHashMap<K, V, KTraits, VTraits>::XHashMap(_In_ void* pOwner, _In_ UINT nBins, _In_ float fOptimalLoad,
             _In_ float fLoThreshold, _In_ float fHiThreshold, _In_ UINT nBlockSize) noexcept
-        : m_pOwner(pOwner), m_ppBins(NULL), m_nBins(nBins), m_nElements(0), m_nLockCount(0), // Start unlocked
-          m_fOptimalLoad(fOptimalLoad), m_fLoThreshold(fLoThreshold), m_fHiThreshold(fHiThreshold),
-          m_nHiRehashThreshold(UINT_MAX), m_nLoRehashThreshold(0), m_pBlocks(NULL), m_pFree(NULL),
-          m_nBlockSize(nBlockSize) {
+            : m_pOwner(pOwner),
+            m_ppBins(NULL),
+            m_nBins(nBins),
+            m_nElements(0),
+            m_nLockCount(0), // Start unlocked
+            m_fOptimalLoad(fOptimalLoad),
+            m_fLoThreshold(fLoThreshold),
+            m_fHiThreshold(fHiThreshold),
+            m_nHiRehashThreshold(UINT_MAX),
+            m_nLoRehashThreshold(0),
+            m_pBlocks(NULL),
+            m_pFree(NULL),
+            m_nBlockSize(nBlockSize) {
         XWINRT_ASSERT(nBins > 0);
         XWINRT_ASSERT(nBlockSize > 0);
 
@@ -740,7 +709,7 @@ namespace XWinRT {
     HRESULT XHashMap<K, V, KTraits, VTraits>::SetOptimalLoad(_In_ float fOptimalLoad, _In_ float fLoThreshold,
             _In_ float fHiThreshold, _In_ bool bRehashNow) {
         XWINRT_ASSERT(fOptimalLoad > 0);
-        XWINRT_ASSERT((fLoThreshold >= 0) && (fLoThreshold < fOptimalLoad));
+        XWINRT_ASSERT(fLoThreshold >= 0 && fLoThreshold < fOptimalLoad);
         XWINRT_ASSERT(fHiThreshold > fOptimalLoad);
 
         m_fOptimalLoad = fOptimalLoad;
@@ -749,7 +718,7 @@ namespace XWinRT {
 
         UpdateRehashThresholds();
 
-        if (bRehashNow && ((m_nElements > m_nHiRehashThreshold) || (m_nElements < m_nLoRehashThreshold))) {
+        if (bRehashNow && (m_nElements > m_nHiRehashThreshold || m_nElements < m_nLoRehashThreshold)) {
             XCALL(Rehash(PickSize(m_nElements)));
         }
         XRETURN0();
@@ -796,13 +765,9 @@ namespace XWinRT {
         DisableAutoRehash();
         if (m_ppBins != NULL) {
             for (UINT iBin = 0; iBin < m_nBins; iBin++) {
-                CNode* pNext;
-
-                pNext = m_ppBins[iBin];
+                CNode* pNext = m_ppBins[iBin];
                 while (pNext != NULL) {
-                    CNode* pKill;
-
-                    pKill = pNext;
+                    CNode* pKill = pNext;
                     pNext = pNext->m_pNext;
                     XCALL(FreeNode(pKill));
                 }
@@ -825,10 +790,7 @@ namespace XWinRT {
     }
 
     template <typename K, typename V, class KTraits, class VTraits>
-    // _ATLTRY
-    // _ATLCATCHALL()
     XHashMap<K, V, KTraits, VTraits>::~XHashMap() noexcept {
-
         HRESULT hr = RemoveAll();
         XWINRT_ASSERT(SUCCEEDED(hr));
     }
@@ -836,17 +798,12 @@ namespace XWinRT {
     template <typename K, typename V, class KTraits, class VTraits>
     HRESULT XHashMap<K, V, KTraits, VTraits>::NewNode(KINARGTYPE key, _In_ UINT iBin, _In_ UINT nHash,
             _Out_ CNode** retval) {
-        CNode* pNewNode;
-
         if (m_pFree == NULL) {
-            XPlex* pPlex;
-            CNode* pNode;
-
-            pPlex = XPlex::Create(m_pBlocks, m_nBlockSize, sizeof(CNode));
+            XPlex* pPlex = XPlex::Create(m_pBlocks, m_nBlockSize, sizeof(CNode));
             if (pPlex == NULL) {
                 XRAISE(E_OUTOFMEMORY);
             }
-            pNode = (CNode*)pPlex->data();
+            CNode* pNode = (CNode*)pPlex->data();
             pNode += m_nBlockSize - 1;
             for (int iBlock = m_nBlockSize - 1; iBlock >= 0; iBlock--) {
                 pNode->m_pNext = m_pFree;
@@ -855,7 +812,7 @@ namespace XWinRT {
             }
         }
         XWINRT_ENSURE(m_pFree != NULL);
-        pNewNode = m_pFree;
+        CNode* pNewNode = m_pFree;
         m_pFree = pNewNode->m_pNext;
 
         ::new (pNewNode) CNode(key, nHash);
@@ -865,7 +822,7 @@ namespace XWinRT {
         pNewNode->m_pNext = m_ppBins[iBin];
         m_ppBins[iBin] = pNewNode;
 
-        if ((m_nElements > m_nHiRehashThreshold) && !IsLocked()) {
+        if (m_nElements > m_nHiRehashThreshold && !IsLocked()) {
             XCALL(Rehash(PickSize(m_nElements)));
         }
 
@@ -883,7 +840,7 @@ namespace XWinRT {
         XWINRT_ASSUME(m_nElements > 0);
         m_nElements--;
 
-        if ((m_nElements < m_nLoRehashThreshold) && !IsLocked()) {
+        if (m_nElements < m_nLoRehashThreshold && !IsLocked()) {
             HRESULT hr = Rehash(PickSize(m_nElements));
 
             XWINRT_ASSERT(SUCCEEDED(hr));
@@ -907,8 +864,7 @@ namespace XWinRT {
     template <typename K, typename V, class KTraits, class VTraits>
     HRESULT XHashMap<K, V, KTraits, VTraits>::GetNode(KINARGTYPE key, _Out_ UINT& iBin, _Out_ UINT& nHash,
             _Out_opt_ CNode*& pPrev, _Out_ CNode** retval) const noexcept {
-        CNode* pFollow;
-        pFollow = NULL;
+        CNode* pFollow = NULL;
         pPrev = NULL;
 
         XCALL(KTraits::Hash(m_pOwner, key, &nHash));
@@ -919,7 +875,7 @@ namespace XWinRT {
         }
 
         for (CNode* pNode = m_ppBins[iBin]; pNode != NULL; pNode = pNode->m_pNext) {
-            if ((pNode->GetHash() == nHash)) {
+            if (pNode->GetHash() == nHash) {
                 bool fEquals;
                 XCALL(KTraits::CompareElements(m_pOwner, pNode->m_key, key, &fEquals));
                 if (fEquals) {
@@ -938,12 +894,12 @@ namespace XWinRT {
             _Out_ bool* retval) const {
         UINT iBin;
         UINT nHash;
-        CNode* pNode;
+        CNode* pNode = nullptr;
         CNode* pPrev;
 
         XCALL(GetNode(key, iBin, nHash, pPrev, &pNode));
         if (pNode == NULL) {
-            return (false);
+            XRETURN(false);
         }
 
         value = pNode->m_value;
@@ -956,7 +912,7 @@ namespace XWinRT {
             _Out_ const CPair** retval) const noexcept {
         UINT iBin;
         UINT nHash;
-        CNode* pNode;
+        CNode* pNode = nullptr;
         CNode* pPrev;
 
         XCALL(GetNode(key, iBin, nHash, pPrev, &pNode));
@@ -968,7 +924,7 @@ namespace XWinRT {
     HRESULT XHashMap<K, V, KTraits, VTraits>::Lookup(KINARGTYPE key, _Out_ CPair** retval) noexcept {
         UINT iBin;
         UINT nHash;
-        CNode* pNode;
+        CNode* pNode = nullptr;
         CNode* pPrev;
 
         XCALL(GetNode(key, iBin, nHash, pPrev, &pNode));
@@ -979,12 +935,10 @@ namespace XWinRT {
     template <typename K, typename V, class KTraits, class VTraits>
     HRESULT XHashMap<K, V, KTraits, VTraits>::RemoveKey(/* _In_ */ KINARGTYPE key,
             _Out_ bool* retval) noexcept {
-        CNode* pNode;
+        CNode* pNode = nullptr;
         UINT iBin;
         UINT nHash;
-        CNode* pPrev;
-
-        pPrev = NULL;
+        CNode* pPrev = NULL;
         XCALL(GetNode(key, iBin, nHash, pPrev, &pNode));
         if (pNode == NULL) {
             XRETURN(false);
@@ -1046,7 +1000,6 @@ namespace XWinRT {
         }
 
         if (m_ppBins == NULL) {
-
             bool fIgnored;
             XCALL(InitHashTable(nBins, false, &fIgnored));
             XRETURN0();
@@ -1054,7 +1007,6 @@ namespace XWinRT {
 
         ppBins = new (std::nothrow) CNode*[nBins];
         if (ppBins == NULL) {
-
             XRAISE(E_OUTOFMEMORY);
         }
 
@@ -1062,15 +1014,10 @@ namespace XWinRT {
         memset(ppBins, 0, nBins * sizeof(CNode*));
 
         for (UINT iSrcBin = 0; iSrcBin < m_nBins; iSrcBin++) {
-            CNode* pNode;
-
-            pNode = m_ppBins[iSrcBin];
+            CNode* pNode = m_ppBins[iSrcBin];
             while (pNode != NULL) {
-                CNode* pNext;
-                UINT iDestBin;
-
-                pNext = pNode->m_pNext;
-                iDestBin = pNode->GetHash() % nBins;
+                CNode* pNext = pNode->m_pNext;
+                UINT iDestBin = pNode->GetHash() % nBins;
                 pNode->m_pNext = ppBins[iDestBin];
                 ppBins[iDestBin] = pNode;
 
@@ -1090,14 +1037,11 @@ namespace XWinRT {
     template <typename K, typename V, class KTraits, class VTraits>
     void XHashMap<K, V, KTraits, VTraits>::GetNextAssoc(_Inout_ XPOSITION& pos, _Out_ KOUTARGTYPE key,
             _Out_ VOUTARGTYPE value) const {
-        CNode* pNode;
-        CNode* pNext;
-
         XWINRT_ASSUME(m_ppBins != NULL);
         XWINRT_ENSURE(pos != NULL);
 
-        pNode = (CNode*)pos;
-        pNext = FindNextNode(pNode);
+        CNode* pNode = (CNode*)pos;
+        CNode* pNext = FindNextNode(pNode);
 
         pos = XPOSITION(pNext);
         key = pNode->m_key;
@@ -1107,18 +1051,15 @@ namespace XWinRT {
     template <typename K, typename V, class KTraits, class VTraits>
     const typename XHashMap<K, V, KTraits, VTraits>::CPair* XHashMap<K, V, KTraits, VTraits>::GetNext(
             _Inout_ XPOSITION& pos) const noexcept {
-        CNode* pNode;
-        CNode* pNext;
-
         XWINRT_ASSUME(m_ppBins != NULL);
         XWINRT_ASSERT(pos != NULL);
 
-        pNode = (CNode*)pos;
-        pNext = FindNextNode(pNode);
+        CNode* pNode = (CNode*)pos;
+        CNode* pNext = FindNextNode(pNode);
 
         pos = XPOSITION(pNext);
 
-        return (pNode);
+        return pNode;
     }
 
     template <typename K, typename V, class KTraits, class VTraits>
@@ -1132,55 +1073,46 @@ namespace XWinRT {
 
         pos = XPOSITION(pNext);
 
-        return (pNode);
+        return pNode;
     }
 
     template <typename K, typename V, class KTraits, class VTraits>
     const K& XHashMap<K, V, KTraits, VTraits>::GetNextKey(_Inout_ XPOSITION& pos) const {
-        CNode* pNode;
-        CNode* pNext;
-
         XWINRT_ASSUME(m_ppBins != NULL);
         XWINRT_ENSURE(pos != NULL);
 
-        pNode = (CNode*)pos;
-        pNext = FindNextNode(pNode);
+        CNode* pNode = (CNode*)pos;
+        CNode* pNext = FindNextNode(pNode);
 
         pos = XPOSITION(pNext);
 
-        return (pNode->m_key);
+        return pNode->m_key;
     }
 
     template <typename K, typename V, class KTraits, class VTraits>
     const V& XHashMap<K, V, KTraits, VTraits>::GetNextValue(_Inout_ XPOSITION& pos) const {
-        CNode* pNode;
-        CNode* pNext;
-
         XWINRT_ASSUME(m_ppBins != NULL);
         XWINRT_ENSURE(pos != NULL);
 
-        pNode = (CNode*)pos;
-        pNext = FindNextNode(pNode);
+        CNode* pNode = (CNode*)pos;
+        CNode* pNext = FindNextNode(pNode);
 
         pos = XPOSITION(pNext);
 
-        return (pNode->m_value);
+        return pNode->m_value;
     }
 
     template <typename K, typename V, class KTraits, class VTraits>
     V& XHashMap<K, V, KTraits, VTraits>::GetNextValue(_Inout_ XPOSITION& pos) {
-        CNode* pNode;
-        CNode* pNext;
-
         XWINRT_ASSUME(m_ppBins != NULL);
         XWINRT_ENSURE(pos != NULL);
 
-        pNode = (CNode*)pos;
-        pNext = FindNextNode(pNode);
+        CNode* pNode = (CNode*)pos;
+        CNode* pNext = FindNextNode(pNode);
 
         pos = XPOSITION(pNext);
 
-        return (pNode->m_value);
+        return pNode->m_value;
     }
 
     template <typename K, typename V, class KTraits, class VTraits>
@@ -1196,11 +1128,9 @@ namespace XWinRT {
         if (pNode->m_pNext != NULL) {
             pNext = pNode->m_pNext;
         } else {
-            UINT iBin;
-
             pNext = NULL;
-            iBin = (pNode->GetHash() % m_nBins) + 1;
-            while ((pNext == NULL) && (iBin < m_nBins)) {
+            UINT iBin = pNode->GetHash() % m_nBins + 1;
+            while (pNext == NULL && iBin < m_nBins) {
                 if (m_ppBins[iBin] != NULL) {
                     pNext = m_ppBins[iBin];
                 }
@@ -1209,10 +1139,10 @@ namespace XWinRT {
             }
         }
 
-        return (pNext);
+        return pNext;
     }
 
-}; // namespace XWinRT
+} // namespace XWinRT
 
 // clean up introduced macro names
 #pragma pop_macro("XCALL")

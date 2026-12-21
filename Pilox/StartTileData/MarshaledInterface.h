@@ -1,10 +1,7 @@
 ﻿/**
  * Modifications for Pilox.
- **
- * This is open-source software licensed under the terms of the MIT License.
- *
- * Copyright (c) 2026 ExplorerPatcher Developers
  * Copyright (c) 2026 Petr Červinka - FortSoft <cervinka@fortsoft.eu>
+ * Copyright (c) 2026 ExplorerPatcher Developers
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -24,16 +21,14 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #pragma once
 
 #include <Windows.h>
-
 #include <type_traits>
 #include <wrl/implements.h>
-
 #include "AgileGitPtr.h"
 
 enum MARSHAL_KIND {
@@ -42,19 +37,17 @@ enum MARSHAL_KIND {
 };
 
 class CMarshaledInterface {
+
 public:
-    CMarshaledInterface() {
-    }
+    CMarshaledInterface() {}
 
     template <typename I> CMarshaledInterface(I* pI, MARSHAL_KIND mk) {
         Marshal(__uuidof(I), pI, mk);
     }
 
-    CMarshaledInterface(const CMarshaledInterface& other) : m_marshal(other.m_marshal) {
-    }
+    CMarshaledInterface(const CMarshaledInterface& other) : m_marshal(other.m_marshal) {}
 
-    CMarshaledInterface(CMarshaledInterface&& other) noexcept : m_marshal(std::move(other.m_marshal)) {
-    }
+    CMarshaledInterface(CMarshaledInterface&& other) noexcept : m_marshal(std::move(other.m_marshal)) {}
 
     CMarshaledInterface& operator=(const CMarshaledInterface& other) {
         m_marshal = other.m_marshal;
@@ -86,8 +79,6 @@ public:
         return m_marshal.Get() != nullptr;
     }
 
-    HRESULT AttachStream(IStream*, MSHLFLAGS);
-
 private:
     HRESULT _Unmarshal(REFIID riid, void** ppv, bool fRelease) {
         *ppv = nullptr;
@@ -105,20 +96,18 @@ private:
     }
 
     class CMarshalStream
-        : public Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<Microsoft::WRL::ClassicCom>,
-              IUnknown> {
-    public:
-        HRESULT RuntimeClassInitialize(IStream*);
+            : public Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<
+                Microsoft::WRL::ClassicCom>,
+            IUnknown> {
 
+    public:
         HRESULT RuntimeClassInitialize(REFIID riid, IUnknown* punk, MARSHAL_KIND mk) {
             m_marshalThreadId = GetCurrentThreadId();
             m_marshalingKind = mk;
-
             if (CanUnmarshalMultipleTimes()) {
                 return m_agileRef.Initialize(AGILEREFERENCE_DEFAULT, riid, punk);
-            } else {
-                return CoMarshalInterThreadInterfaceInStream(riid, punk, m_stream.ReleaseAndGetAddressOf());
             }
+            return CoMarshalInterThreadInterfaceInStream(riid, punk, m_stream.ReleaseAndGetAddressOf());
         }
 
         ~CMarshalStream() override {
@@ -128,8 +117,8 @@ private:
                     m_stream.Reset();
                 } else {
                     Microsoft::WRL::ComPtr<IUnknown> spUnknown;
-                    LOG_IF_FAILED(
-                        CoGetInterfaceAndReleaseStream(m_stream.Detach(), IID_PPV_ARGS(&spUnknown)));
+                    LOG_IF_FAILED(CoGetInterfaceAndReleaseStream(m_stream.Detach(),
+                        IID_PPV_ARGS(&spUnknown)));
                 }
             }
         }
@@ -140,12 +129,10 @@ private:
 
         HRESULT Unmarshal(REFIID riid, void** ppv) {
             *ppv = nullptr;
-
             if (CanUnmarshalMultipleTimes()) {
                 return m_agileRef.CopyLocal(riid, ppv);
-            } else {
-                return CoGetInterfaceAndReleaseStream(m_stream.Detach(), riid, ppv);
             }
+            return CoGetInterfaceAndReleaseStream(m_stream.Detach(), riid, ppv);
         }
 
     private:

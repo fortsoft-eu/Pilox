@@ -22,8 +22,8 @@ Spustite Pilox.exe. Pilox beží v oblasti oznámení. Kliknutím pravým tlači
 Nastavenia · Pomoc · O programe · Koniec
 
 Hlavné funkcie predvolene zapnuté vo Windows 11 x64: Alt+Tab v štýle Windows 10; Ostré rohy okien; Kompaktný
-panel úloh; Kompaktná ponuka Štart; Pohlcujúce kontextové ponuky Windows 10; Skryť súbory a priečinky
-začínajúce bodkou.
+panel úloh; Kompaktná ponuka Štart; Kontextové ponuky v štýle Windows 10; Skryť súbory a priečinky začínajúce
+bodkou.
 Vzhľad okien: Systémový.
 
 ## Nastavenia
@@ -45,7 +45,7 @@ Alt+Tab zobrazí pri prepínaní náhľady okien. Vypnutie obnoví predchádzaj�
 
 ### Ostré rohy okien
 
-Zmení zaoblené rohy okien na ostré.
+Zmení zaoblené rohy okien na ostré. Vyžaduje Windows 11.
 
 ### Vzhľad okien
 
@@ -56,7 +56,16 @@ Prieskumníka a konzolové okná si zachovajú svoj vzhľad.
 
 Zmenší panel úloh Windows 11. Vypnutie alebo ukončenie obnoví pôvodné rozloženie. Vyžaduje Windows 11 x64.
 
-Pri prvom použití môže byť potrebné stiahnuť súbory z internetu.
+Kompaktný panel úloh zapne malé tlačidlá a skryje vyhľadávanie a miniaplikácie. Ak Windows dovolí zmenu
+politiky miniaplikácií, ich prepínač zostane počas používania kompaktného panela nedostupný. Inak ich Pilox
+skryje priamo na paneli úloh. Vypnutie obnoví pôvodné rozloženie panela a predchádzajúcu dostupnosť
+miniaplikácií.
+
+Ak sa Prieskumník opakovane neočakávane ukončí, Pilox pozastaví úpravy panela úloh a kontextových ponúk.
+Kliknutím na oznámenie môžete akciu zopakovať. Ostatné funkcie zostanú aktívne.
+
+Pri prvom použití kompaktného panela úloh alebo kompaktnej ponuky Štart môže Pilox potrebovať pripojenie k
+Internetu.
 
 ### Animovať šípku skrytých ikon
 
@@ -66,10 +75,10 @@ Vypnutie ponechá šípku skrytých ikon bez animácie.
 
 Pri používaní mikrofónu zobrazí ikonu v štýle Windows 10. Voľba je predvolene zapnutá.
 
-### Použiť retro ovládač hlasitosti
+### Použiť ovládanie hlasitosti v štýle Windows 7
 
-Začiarknuté: pôvodný ovládač hlasitosti Windows 7. Nezačiarknuté: ovládač Windows 10. Vyžaduje kompaktný panel
-úloh.
+Ak je voľba zapnutá, použije sa ovládanie hlasitosti v štýle Windows 7. Po vypnutí sa použije ovládanie v
+štýle Windows 10. Vyžaduje kompaktný panel úloh.
 
 ## Ponuka Štart
 
@@ -91,12 +100,12 @@ Pridá príkaz do kontextovej ponuky aplikácie, ak Pilox dokáže nájsť jej s
 
 ### Ikona Nastavenia
 
-Zobrazuje pôvodné tlačidlo Nastavenia v ľavom stĺpci kompaktnej ponuky Štart. Otvorí rovnaké systémové
-Nastavenia ako Win+I.
+Zobrazí tlačidlo Nastavenia v ľavom stĺpci ponuky Štart. Otvorí rovnaké nastavenia systému Windows ako
+klávesová skratka Win+I.
 
 ## Prieskumník
 
-### Pohlcujúce kontextové ponuky Windows 10
+### Kontextové ponuky v štýle Windows 10
 
 Použije pre súbory a priečinky kontextové ponuky v štýle Windows 10. Vyžaduje Windows 11 x64.
 
@@ -118,7 +127,10 @@ Tieto voľby sú predvolene zapnuté. Pilox počas behu udržiava vybrané nasta
 Odstráni zaoblenie webových stránok a vnútorný rámček a upraví vzhľad kariet a panela s adresou. Graficky
 náročné webové aplikácie môžu byť pri tejto voľbe pomalšie.
 
-### Skryť rušivé funkcie a vyprázdniť úvodnú stránku
+### Skryť rušivé prvky a nastaviť prázdnu úvodnú stránku
+
+Zruší pripnutie tlačidla Obľúbené na paneli nástrojov a ponechá ho skryté, kým je táto voľba zapnutá.
+Hviezdička v paneli s adresou zostane dostupná.
 
 Nastaví prázdnu úvodnú stránku aj nové karty. Skrýva Copilot, Rewards, nákupné odporúčania a náhľady kariet a
 potláča propagačné ponuky a automatické importy z iných prehliadačov. Vypína aj beh na pozadí.
@@ -130,7 +142,7 @@ novší. Nevzťahuje sa na InPrivate ani okná hosťa. Pri zapnutých prázdnych
 aj po zatvorení náhradnej karty.
 
 Po zmene týchto volieb zatvorte všetky okná Edge a prehliadač znovu spustite. Vypnutie voľby alebo ukončenie
-Piloxu obnoví uložené nastavenia prehliadača.
+Piloxu obnoví uložené zásady prehliadača a odkazy.
 
 ## Všeobecné
 
@@ -161,8 +173,8 @@ Pri zatváraní nastavení s neuloženými zmenami sa zobrazí otázka, či sa m
 
 Stlačením F1 v Nastaveniach otvoríte pomoc.
 
-V Pomoci a O programe otvorí Ctrl+F hľadanie, F3 a Shift+F3 hľadajú ďalšiu a predchádzajúcu zhodu a Ctrl+P
-otvorí tlač. Zatvorenie týchto formulárov neukončí Pilox.
+V oknách Pomoc a O programe otvoríte klávesmi Ctrl+F vyhľadávanie a klávesmi Ctrl+P tlač. Klávesom F3 prejdete
+na nasledujúcu zhodu a kombináciou Shift+F3 na predchádzajúcu. Zatvorením týchto okien neukončíte Pilox.
 
 Hľadá v texte práve otvorenej Pomoci alebo okna O programe. Možno rozlišovať veľkosť písmen, hľadať celé
 slová, obmedziť zhodu na začiatok či koniec riadka, použiť regulárny výraz a hľadať spätne.
@@ -174,9 +186,9 @@ nepoužiteľné v danom systéme sú sivé a neaktívne.
 
 ## Zostavenie
 
-Otvorte Pilox.slnx vo Visual Studiu s nástrojmi MSVC v145 pre x86/x64 a Windows SDK 10.0.26100.0 alebo použite
-príkazy nižšie. Staticky pripojený runtime nevyžaduje ďalšiu inštaláciu. Výstup: `Release\Pilox.exe` /
-`Debug\Pilox.exe`.
+Otvorte `Pilox.slnx` vo Visual Studiu s nástrojmi MSVC v145 pre x86/x64 a Windows SDK 10.0.26100.0
+(`MakePri.exe`) alebo použite príkazy nižšie. Pri prvom zostavení sa môžu stiahnuť balíky NuGet. Staticky
+pripojený runtime nevyžaduje ďalšiu inštaláciu. Výstup: `Release\Pilox.exe` / `Debug\Pilox.exe`.
 
 [Požiadavky na zostavenie a podpisovanie](../README.md#build)
 

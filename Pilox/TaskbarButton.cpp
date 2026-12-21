@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.2.0
+ * Last modified for version 1.4.3.0
  */
 
 #include "TaskbarModel.h"
@@ -326,7 +326,10 @@ static DWORD ReadAnimationSetting(const wchar_t* name, DWORD fallback) {
     DWORD type = 0;
     LSTATUS status = SHRegGetUSValueW(L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
         name, &type, &value, &bytes, FALSE, &fallback, sizeof(fallback));
-    return status == ERROR_SUCCESS && type == REG_DWORD && bytes == sizeof(value) ? value : fallback;
+    if (status == ERROR_SUCCESS && type == REG_DWORD && bytes == sizeof(value)) {
+        return value;
+    }
+    return fallback;
 }
 
 /// Loads taskbar animation settings and respects the native animation preference.
@@ -448,10 +451,8 @@ static bool ButtonBefore(const FrameworkElement& first, const FrameworkElement& 
 }
 
 /// Initializes the transform used to adjust one taskbar button's placement.
-TaskbarButtonSizing::TaskbarButtonSizing(TaskbarStyleChanges& suppliedChanges,
-    InstanceHandle suppliedHandle,
-    const FrameworkElement& suppliedButton,
-    const Grid& suppliedPanel)
+TaskbarButtonSizing::TaskbarButtonSizing(TaskbarStyleChanges& suppliedChanges, InstanceHandle suppliedHandle,
+        const FrameworkElement& suppliedButton, const Grid& suppliedPanel)
         : changes(suppliedChanges),
         handle(suppliedHandle),
         button(suppliedButton),
@@ -1088,10 +1089,8 @@ static DWORD ReadAppearanceSetting(const wchar_t* path, const wchar_t* name, DWO
 
 /// Creates the noninteractive painting surface owned by a styled taskbar button.
 TaskbarButtonAppearance::TaskbarButtonAppearance(TaskbarStyleChanges& suppliedChanges,
-    InstanceHandle suppliedHandle,
-    const Control& suppliedButton,
-    const Grid& suppliedRoot,
-    TaskbarAnimationClock suppliedClock)
+        InstanceHandle suppliedHandle, const Control& suppliedButton, const Grid& suppliedRoot,
+        TaskbarAnimationClock suppliedClock)
         : changes(suppliedChanges),
         handle(suppliedHandle),
         button(suppliedButton),
@@ -2045,12 +2044,21 @@ DWORD TaskbarButtonPalette::Background(bool light) const {
     RegGetValueW(HKEY_CURRENT_USER, key, L"ColorPrevalence", RRF_RT_REG_DWORD, nullptr, &accent, &bytes);
     if (accent) {
         DWORD value = Color(light ? 2 : 6);
-        return transparent ? value & 0xFFFFFF | 0xCC000000 : value;
+        if (transparent) {
+            return value & 0xFFFFFF | 0xCC000000;
+        }
+        return value;
     }
     if (light) {
-        return transparent ? 0xFEF3F3F3 : 0xFFF3F3F3;
+        if (transparent) {
+            return 0xFEF3F3F3;
+        }
+        return 0xFFF3F3F3;
     }
-    return transparent ? 0x80202020 : 0xFF202020;
+    if (transparent) {
+        return 0x80202020;
+    }
+    return 0xFF202020;
 }
 
 /// Renders themed button text into an owned pixel buffer at the requested size.
@@ -2117,9 +2125,8 @@ static void ReportIconError(HRESULT result, const wchar_t* detail) {
 }
 
 /// Records the native icon element and the property changes owned by its replacement.
-TaskbarButtonIcon::TaskbarButtonIcon(const FrameworkElement& suppliedButton,
-    const Image& suppliedImage,
-    const Grid& suppliedPanel)
+TaskbarButtonIcon::TaskbarButtonIcon(const FrameworkElement& suppliedButton, const Image& suppliedImage,
+        const Grid& suppliedPanel)
         : button(suppliedButton),
         image(suppliedImage),
         replacement(),

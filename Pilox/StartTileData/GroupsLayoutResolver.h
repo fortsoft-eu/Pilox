@@ -1,10 +1,7 @@
 ﻿/**
  * Modifications for Pilox.
- **
- * This is open-source software licensed under the terms of the MIT License.
- *
- * Copyright (c) 2026 ExplorerPatcher Developers
  * Copyright (c) 2026 Petr Červinka - FortSoft <cervinka@fortsoft.eu>
+ * Copyright (c) 2026 ExplorerPatcher Developers
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -24,15 +21,15 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #pragma once
 
 #include "ItemLayoutResolver.h"
 
-class CGroupsLayoutResolver
-        : public CItemLayoutResolver {
+class CGroupsLayoutResolver : public CItemLayoutResolver {
+
 public:
     CGroupsLayoutResolver();
     ~CGroupsLayoutResolver() override;
@@ -62,8 +59,8 @@ public:
     //~ Begin IGroupBoundsChangeNotification Interface
     STDMETHODIMP_(void) NewItemAddedBegin() override;
     STDMETHODIMP_(void) NewItemAddedEnd() override;
-    STDMETHODIMP_(void)
-    OnItemsMigrated(IItemLayoutResolver* pDestinationLayoutResolver, REFGUID groupID) override;
+    STDMETHODIMP_(void) OnItemsMigrated(IItemLayoutResolver* pDestinationLayoutResolver,
+        REFGUID groupID) override;
     STDMETHODIMP GroupBoundsChanged(REFGUID groupID) override;
     STDMETHODIMP_(void) GroupEmptiedPending(REFGUID groupID) override;
     STDMETHODIMP_(void) GroupEmptied() override;
@@ -93,9 +90,12 @@ private:
         Microsoft::WRL::ComPtr<class CGroupsLayoutResolverCallbackListener> resolverCallback;
     };
 
+    HRESULT _MigrateItemsForColumnChange(IItemLayoutResolver* pSourceLayout,
+        const LayoutMigrationOptions& migrationOptions);
     HRESULT _RegisterForCallbacksWithSubresolver(IItemLayoutResolver* resolver, REFGUID containerID);
     HRESULT _UnregisterFromCallback(REFGUID groupID);
-    HRESULT _GetGroupSizeWithMarginFromLayoutResolver(IItemLayoutResolver* resolver, Geometry::CSize* size);
+    HRESULT _GetGroupSizeWithMarginFromLayoutResolver(IItemLayoutResolver* resolver,
+        Geometry::CSize* size) const;
     HRESULT _PositionGroupAtPoint(IItemLayoutResolver* resolver, const Geometry::CPoint& destination,
         Geometry::CRect* rect);
     HRESULT _GetResolverBoundsWithMargins(REFGUID itemID, Geometry::CRect* bounds);

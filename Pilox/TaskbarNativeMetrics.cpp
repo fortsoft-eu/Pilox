@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #include "TaskbarModel.h"
@@ -186,7 +186,10 @@ static HRESULT DispatchTrayClick(size_t index, void* object, IInspectable* argum
     std::lock_guard<std::mutex> guard(trayClickGate);
     TrayPopupHookState& hook = trayClicks[index];
     if (!trayHooksActive) {
-        return hook.entry ? hook.entry(object, arguments) : E_UNEXPECTED;
+        if (hook.entry) {
+            return hook.entry(object, arguments);
+        }
+        return E_UNEXPECTED;
     }
     HWND owner = FindWindowW(L"Shell_TrayWnd", nullptr);
     TrayPopupPresenter presenter = ShowLegacyTrayClock;
@@ -479,7 +482,7 @@ HRESULT TaskbarNativeMetrics::WatchElements(TaskbarElementInspection inspection,
     void** vtable = *reinterpret_cast<void***>(winrt::get_abi(element));
     void* address = vtable[UIElementArrangeSlot];
     if (!GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS,
-        reinterpret_cast<LPCWSTR>(address), &xamlModule)) {
+            reinterpret_cast<LPCWSTR>(address), &xamlModule)) {
         return HRESULT_FROM_WIN32(GetLastError());
     }
     if (!initialized) {

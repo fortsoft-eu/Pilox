@@ -15,7 +15,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. See license.txt.
  **
- * Last modified for version 1.3.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #include "WindowSwitcher.h"
@@ -155,16 +155,15 @@ static void _sws_WindowSwitcher_AccessibleCount(sws_WindowSwitcherLayoutWindow* 
         }
     }
     if (window[0].dwCount) {
-        swprintf_s(wszTitle, MAX_PATH, wszFormat, wszTitle2,
-            window[0].dwCount);
+        swprintf_s(wszTitle, MAX_PATH, wszFormat, wszTitle2, window[0].dwCount);
     } else {
         swprintf_s(wszTitle, MAX_PATH, wszFormat, wszTitle2);
     }
 }
 
 /// Selects desktop, window or grouped-application text for drawing and accessibility.
-static void _sws_WindowSwitcher_WindowTitle(sws_WindowSwitcher* _this,
-        sws_WindowSwitcherLayoutWindow* window, WCHAR* title, BOOL accessible) {
+static void _sws_WindowSwitcher_WindowTitle(sws_WindowSwitcher* _this, sws_WindowSwitcherLayoutWindow* window,
+        WCHAR* title, BOOL accessible) {
     if (_this->layout.bIncludeWallpaper && window->hWnd == _this->layout.hWndWallpaper) {
         sws_WindowHelpers_GetDesktopText(title);
         return;
@@ -1079,19 +1078,19 @@ static void _sws_WindowSwitcher_PaintWindow(sws_WindowSwitcher* _this, sws_Paint
     bShouldDrawFlashRectangle = _sws_WindowSwitcher_StepFlash(tshWnd, dwFlags);
     paint->color = rgbFinal;
     if (pWindowList
-            && bIsWindowVisible
-            && (dwFlags & SWS_WINDOWSWITCHER_PAINTFLAGS_REDRAWENTIRE
-                || dwFlags & SWS_WINDOWSWITCHER_PAINTFLAGS_ISFLASHANIMATION && bShouldDrawFlashRectangle
-                || dwFlags & SWS_WINDOWSWITCHER_PAINTFLAGS_ACTIVEMASKORINDEXCHANGED
-                    && (i == _this->cwIndex || i == _this->cwOldIndex))) {
+        && bIsWindowVisible
+        && (dwFlags & SWS_WINDOWSWITCHER_PAINTFLAGS_REDRAWENTIRE
+            || dwFlags & SWS_WINDOWSWITCHER_PAINTFLAGS_ISFLASHANIMATION && bShouldDrawFlashRectangle
+            || dwFlags & SWS_WINDOWSWITCHER_PAINTFLAGS_ACTIVEMASKORINDEXCHANGED
+            && (i == _this->cwIndex || i == _this->cwOldIndex))) {
         _sws_WindowSwitcher_DrawBackground(paint, i);
     }
     if (pWindowList
-            && bIsWindowVisible
-            && _this->layout.iIndex == i
-            && (dwFlags & SWS_WINDOWSWITCHER_PAINTFLAGS_REDRAWENTIRE
-                || dwFlags & SWS_WINDOWSWITCHER_PAINTFLAGS_ACTIVEMASKORINDEXCHANGED
-                    && (i == _this->cwIndex || i == _this->cwOldIndex))) {
+        && bIsWindowVisible
+        && _this->layout.iIndex == i
+        && (dwFlags & SWS_WINDOWSWITCHER_PAINTFLAGS_REDRAWENTIRE
+            || dwFlags & SWS_WINDOWSWITCHER_PAINTFLAGS_ACTIVEMASKORINDEXCHANGED
+            && (i == _this->cwIndex || i == _this->cwOldIndex))) {
         _sws_WindowSwitcher_DrawSelection(_this, paint);
     }
     if (pWindowList
@@ -1109,7 +1108,7 @@ static void _sws_WindowSwitcher_PaintWindow(sws_WindowSwitcher* _this, sws_Paint
             && (dwFlags & SWS_WINDOWSWITCHER_PAINTFLAGS_REDRAWENTIRE
                 || dwFlags & SWS_WINDOWSWITCHER_PAINTFLAGS_ISFLASHANIMATION && bShouldDrawFlashRectangle
                 || dwFlags & SWS_WINDOWSWITCHER_PAINTFLAGS_ACTIVEMASKORINDEXCHANGED
-                    && (i == _this->cwIndex || i == _this->cwOldIndex))
+                && (i == _this->cwIndex || i == _this->cwOldIndex))
             && pWindowList[i].iRowMax
             && pWindowList[i].dwWindowFlags & SWS_WINDOWSWITCHERLAYOUT_WINDOWFLAGS_ISEMPTY) {
         _sws_WindowSwitcher_DrawEmptyPreview(_this, paint, i);
@@ -1119,7 +1118,7 @@ static void _sws_WindowSwitcher_PaintWindow(sws_WindowSwitcher* _this, sws_Paint
             && (dwFlags & SWS_WINDOWSWITCHER_PAINTFLAGS_REDRAWENTIRE
                 || dwFlags & SWS_WINDOWSWITCHER_PAINTFLAGS_ISFLASHANIMATION && bShouldDrawFlashRectangle
                 || dwFlags & SWS_WINDOWSWITCHER_PAINTFLAGS_ACTIVEMASKORINDEXCHANGED
-                    && (i == _this->cwIndex || i == _this->cwOldIndex))
+                && (i == _this->cwIndex || i == _this->cwOldIndex))
             && pWindowList[i].iRowMax) {
         _sws_WindowSwitcher_DrawTitle(_this, paint, i);
     }
@@ -1128,22 +1127,22 @@ static void _sws_WindowSwitcher_PaintWindow(sws_WindowSwitcher* _this, sws_Paint
             && (dwFlags & SWS_WINDOWSWITCHER_PAINTFLAGS_REDRAWENTIRE
                 || dwFlags & SWS_WINDOWSWITCHER_PAINTFLAGS_ISFLASHANIMATION && bShouldDrawFlashRectangle
                 || dwFlags & SWS_WINDOWSWITCHER_PAINTFLAGS_ACTIVEMASKORINDEXCHANGED
-                    && (i == _this->cwIndex || i == _this->cwOldIndex))
+                && (i == _this->cwIndex || i == _this->cwOldIndex))
             && pWindowList[i].hIcon
             && pWindowList[i].iRowMax) {
         _sws_WindowSwitcher_DrawIcon(_this, paint, i);
     }
     if (pWindowList
-            && bIsWindowVisible
-            && _this->cwIndex == i
-            && (dwFlags & SWS_WINDOWSWITCHER_PAINTFLAGS_REDRAWENTIRE
-                || dwFlags & SWS_WINDOWSWITCHER_PAINTFLAGS_ISFLASHANIMATION && bShouldDrawFlashRectangle
-                || dwFlags & SWS_WINDOWSWITCHER_PAINTFLAGS_ACTIVEMASKORINDEXCHANGED)
-            && _this->cwIndex >= 0
-            && _this->cwIndex < _this->layout.pWindowList.cbSize
-            && (_this->cwMask & SWS_WINDOWFLAG_IS_ON_CLOSE || _this->cwMask & SWS_WINDOWFLAG_IS_ON_WINDOW)
-            && !(_this->layout.bIncludeWallpaper
-                && pWindowList[_this->cwIndex].hWnd == _this->layout.hWndWallpaper)) {
+        && bIsWindowVisible
+        && _this->cwIndex == i
+        && (dwFlags & SWS_WINDOWSWITCHER_PAINTFLAGS_REDRAWENTIRE
+            || dwFlags & SWS_WINDOWSWITCHER_PAINTFLAGS_ISFLASHANIMATION && bShouldDrawFlashRectangle
+            || dwFlags & SWS_WINDOWSWITCHER_PAINTFLAGS_ACTIVEMASKORINDEXCHANGED)
+        && _this->cwIndex >= 0
+        && _this->cwIndex < _this->layout.pWindowList.cbSize
+        && (_this->cwMask & SWS_WINDOWFLAG_IS_ON_CLOSE || _this->cwMask & SWS_WINDOWFLAG_IS_ON_WINDOW)
+        && !(_this->layout.bIncludeWallpaper
+            && pWindowList[_this->cwIndex].hWnd == _this->layout.hWndWallpaper)) {
         _sws_WindowSwitcher_DrawCloseButton(_this, paint);
     }
 }
@@ -1576,10 +1575,10 @@ static void _sws_WindowSwitcher_TrackWindow(sws_WindowSwitcher* _this, HWND hWnd
         } else {
             free(tshWnd);
             if ((wParam == HSHELL_WINDOWCREATED
-                || wParam == HSHELL_WINDOWACTIVATED
-                || wParam == HSHELL_RUDEAPPACTIVATED)
-                    && (hWnd == GetForegroundWindow()
-                        || sws_WindowHelpers_GetLastActivePopup(hWnd) == GetForegroundWindow())) {
+                    || wParam == HSHELL_WINDOWACTIVATED
+                    || wParam == HSHELL_RUDEAPPACTIVATED)
+                && (hWnd == GetForegroundWindow()
+                    || sws_WindowHelpers_GetLastActivePopup(hWnd) == GetForegroundWindow())) {
                 sws_tshwnd* found = DPA_FastGetPtr(_this->htshwnds, rv);
                 sws_tshwnd_UpdateTimestamp(found);
                 sws_tshwnd_SetFlashState(found, FALSE);
@@ -1840,7 +1839,7 @@ static LRESULT _sws_WindowSwitcher_NavigateVisible(sws_WindowSwitcher* _this, HW
     RECT rcPrev = pWindowList[_this->layout.iIndex].rcWindow;
     if (((uMsg == WM_KEYDOWN || uMsg == WM_SYSKEYDOWN) && wParam == _this->vkTilde
         || uMsg == WM_HOTKEY
-            && (int)wParam < 0)
+        && (int)wParam < 0)
             && _this->mode == SWS_WINDOWSWITCHER_LAYOUTMODE_FULL
             && pWindowList[_this->layout.iIndex].hWnd != _this->hWndWallpaper) {
         HWND hFw = pWindowList[_this->layout.iIndex].hWnd;
@@ -2223,8 +2222,8 @@ static LRESULT _sws_WindowsSwitcher_WndProc(HWND hWnd, UINT uMsg, WPARAM wParam,
         return DefWindowProcW(hWnd, uMsg, wParam, lParam);
     }
     if (_this->bIsInitialized
-            && (uMsg == _this->msgTaskbarCreated
-                || uMsg == WM_TIMER && wParam == SWS_WINDOWSWITCHER_TIMER_SHELL_HOTKEYS)) {
+        && (uMsg == _this->msgTaskbarCreated
+            || uMsg == WM_TIMER && wParam == SWS_WINDOWSWITCHER_TIMER_SHELL_HOTKEYS)) {
         HRESULT result = _sws_WindowSwitcher_RefreshShellHotkeys(_this);
         if (FAILED(result)) {
             PostQuitMessage((int)result);
@@ -2278,20 +2277,20 @@ static LRESULT _sws_WindowsSwitcher_WndProc(HWND hWnd, UINT uMsg, WPARAM wParam,
         ShowWindow(_this->hWnd, SW_HIDE);
         return 0;
     } else if (uMsg == WM_KEYUP && wParam == VK_MENU && !_this->bWasControl
-            || (uMsg == WM_KEYUP || uMsg == WM_SYSKEYUP) && wParam == VK_SPACE
-            || (uMsg == WM_KEYUP || uMsg == WM_SYSKEYUP) && wParam == VK_RETURN
-            || uMsg == WM_KEYUP
-                && wParam == (_this->mode == SWS_WINDOWSWITCHER_LAYOUTMODE_MINI ? _this->vkTilde : VK_TAB)
-                && !(GetKeyState(VK_MENU) & 0x8000)
-                && !_this->bWasControl) {
+        || (uMsg == WM_KEYUP || uMsg == WM_SYSKEYUP) && wParam == VK_SPACE
+        || (uMsg == WM_KEYUP || uMsg == WM_SYSKEYUP) && wParam == VK_RETURN
+        || uMsg == WM_KEYUP
+            && wParam == (_this->mode == SWS_WINDOWSWITCHER_LAYOUTMODE_MINI ? _this->vkTilde : VK_TAB)
+            && !(GetKeyState(VK_MENU) & 0x8000)
+            && !_this->bWasControl) {
         _sws_WindowSwitcher_SwitchToSelectedItemAndDismiss(_this);
         return 0;
     } else if (uMsg == WM_HOTKEY
-            || uMsg == WM_KEYDOWN
-            || uMsg == WM_SYSKEYDOWN
-            || uMsg == WM_MOUSEWHEEL
-                && _this
-                && _this->dwOriginalScrollWheelBehavior != SWS_SCROLLWHEELBEHAVIOR_DISABLED) {
+        || uMsg == WM_KEYDOWN
+        || uMsg == WM_SYSKEYDOWN
+        || uMsg == WM_MOUSEWHEEL
+            && _this
+            && _this->dwOriginalScrollWheelBehavior != SWS_SCROLLWHEELBEHAVIOR_DISABLED) {
         return _sws_WindowSwitcher_OnNavigationMessage(_this, hWnd, uMsg, wParam, lParam);
     } else if (uMsg == WM_INPUTLANGCHANGE) {
         sws_WindowSwitcher_UnregisterHotkeys(_this);
@@ -2575,19 +2574,19 @@ __declspec(dllexport) sws_error_t sws_WindowSwitcher_Initialize(sws_WindowSwitch
         _this->hWnd = CreateWindowEx(
 #endif
             WS_EX_TOOLWINDOW | WS_EX_LAYERED, _T(SWS_WINDOWSWITCHER_CLASSNAME), L"", WS_POPUP,
-            0, 0, 0, 0, NULL, NULL, GetModuleHandle(NULL), _this
+            0, 0, 0, 0, NULL, NULL, GetModuleHandle(NULL),
 #ifndef _DEBUG
-            ,
-            ZBID_UIACCESS
+            _this, ZBID_UIACCESS);
+#else
+            _this);
 #endif
-        );
         if (!_this->hWnd) {
             rv = sws_error_Report(sws_error_GetFromWin32Error(GetLastError()), NULL);
         }
     }
     if (!rv) {
         if (!SetWinEventHook(EVENT_MIN, EVENT_MAX, NULL, _sws_WindowSwitcher_Wineventproc, 0, 0,
-            WINEVENT_OUTOFCONTEXT | WINEVENT_SKIPOWNPROCESS)) {
+                WINEVENT_OUTOFCONTEXT | WINEVENT_SKIPOWNPROCESS)) {
             rv = sws_error_Report(sws_error_GetFromWin32Error(GetLastError()), NULL);
         }
     }

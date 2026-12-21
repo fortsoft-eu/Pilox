@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.1.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #include "TaskbarModel.h"
@@ -446,7 +446,7 @@ HRESULT TaskbarIpcSecurity::Initialize() {
     swprintf_s(definition, L"D:P(A;;GA;;;SY)(A;;GA;;;%s)S:(ML;;NW;;;ME)", sid);
     LocalFree(sid);
     if (!ConvertStringSecurityDescriptorToSecurityDescriptorW(definition, SDDL_REVISION_1, &descriptor,
-        nullptr)) {
+            nullptr)) {
         return HRESULT_FROM_WIN32(GetLastError());
     }
     attributes.lpSecurityDescriptor = descriptor;
@@ -552,7 +552,11 @@ static HRESULT CompleteModuleProcessExit(HANDLE process, DWORD exitCode) {
         return S_OK;
     }
     if (terminated) {
-        error = wait == WAIT_TIMEOUT ? ERROR_TIMEOUT : GetLastError();
+        if (wait == WAIT_TIMEOUT) {
+            error = ERROR_TIMEOUT;
+        } else {
+            error = GetLastError();
+        }
     }
     return HRESULT_FROM_WIN32(error);
 }
@@ -563,7 +567,10 @@ static HRESULT StopExitingModuleProcess(const RM_PROCESS_INFO& information) {
     HANDLE process = OpenProcess(access, FALSE, information.Process.dwProcessId);
     if (!process) {
         DWORD error = GetLastError();
-        return error == ERROR_INVALID_PARAMETER ? S_FALSE : HRESULT_FROM_WIN32(error);
+        if (error == ERROR_INVALID_PARAMETER) {
+            return S_FALSE;
+        }
+        return HRESULT_FROM_WIN32(error);
     }
     FILETIME created = {};
     FILETIME exited = {};
@@ -676,7 +683,10 @@ HRESULT WaitForModuleRelease(const std::wstring& path, DWORD timeout) {
         }
         if (GetTickCount64() >= deadline) {
             if (recovered) {
-                return FAILED(recoveryResult) ? recoveryResult : HRESULT_FROM_WIN32(ERROR_TIMEOUT);
+                if (FAILED(recoveryResult)) {
+                    return recoveryResult;
+                }
+                return HRESULT_FROM_WIN32(ERROR_TIMEOUT);
             }
             recoveryResult = ReleaseExitingModuleProcesses(path);
             recovered = true;

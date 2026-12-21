@@ -19,11 +19,12 @@ Aðlögun Windows með Win32.
 
 Ræstu Pilox.exe. Pilox keyrir á tilkynningasvæðinu. Hægrismelltu á táknið til að opna valmyndina.
 
-Stillingar · Hjálp · Um · Loka
+Stillingar · Hjálp · Um · Hætta
 
 Helstu eiginleikar sem eru sjálfgefið virkir í Windows 11 x64: Alt+Tab í stíl Windows 10; Rétt horn á gluggum;
-Þétt verkstika; Þétt upphafsvalmynd; Yfirgripsmiklar samhengisvalmyndir Windows 10; Fela skrár og möppur sem
-byrja á punkti. Útlit glugga: Kerfissjálfgefið.
+Þétt verkstika; Þétt upphafsvalmynd; Samhengisvalmyndir eins og í Windows 10; Fela skrár og möppur sem byrja á
+punkti.
+Útlit glugga: Kerfissjálfgefið.
 
 ## Stillingar
 
@@ -45,7 +46,7 @@ Windows 11 x64.
 
 ### Rétt horn á gluggum
 
-Breytir ávölum gluggahornum í rétt horn.
+Breytir ávölum gluggahornum í rétt horn. Krefst Windows 11.
 
 ### Útlit glugga
 
@@ -56,7 +57,14 @@ studdir. Möppugluggar í Skráasafni og skipanalínugluggar halda venjulegu út
 
 Gerir verkstiku Windows 11 þéttari. Slökkt er á breytingunum við afvirkjun eða lokun. Krefst Windows 11 x64.
 
-Við fyrstu notkun gæti þurft að sækja skrár af internetinu.
+Þétt verkstika virkjar litla hnappa og felur leit og græjur. Ef Windows leyfir reglu fyrir græjur er rofi
+þeirra óvirkur á meðan þétt verkstika er í notkun. Annars felur Pilox græjurnar á verkstikunni. Ef slökkt er á
+valkostinum er upprunalegt útlit verkstikunnar og fyrra aðgengi að græjum endurheimt.
+
+Ef Skráasafn lokast ítrekað óvænt gerir Pilox hlé á breytingum á verkstiku og samhengisvalmyndum. Smelltu á
+tilkynninguna til að reyna aftur. Aðrar aðgerðir virka áfram.
+
+Pilox gæti þurft Internettengingu þegar þétt verkstika eða þétt upphafsvalmynd er notuð í fyrsta sinn.
 
 ### Hreyfa ör falinna tákna
 
@@ -66,7 +74,7 @@ Við fyrstu notkun gæti þurft að sækja skrár af internetinu.
 
 Sýnir tákn í stíl Windows 10 þegar hljóðneminn er í notkun. Sjálfgefið er kveikt á valkostinum.
 
-### Nota hljóðstyrkstýringu í retróstíl
+### Nota hljóðstyrkstýringu Windows 7
 
 Valið: upprunaleg hljóðstyrksstýring Windows 7. Óvalið: stýring Windows 10. Krefst þéttrar verkstiku.
 
@@ -95,7 +103,7 @@ Windows-stillingar og Win+I.
 
 ## Skráasafn
 
-### Yfirgripsmiklar samhengisvalmyndir Windows 10
+### Samhengisvalmyndir eins og í Windows 10
 
 Notar samhengisvalmyndir í Windows 10-stíl fyrir skrár og möppur. Krefst Windows 11 x64.
 
@@ -104,9 +112,9 @@ Notar samhengisvalmyndir í Windows 10-stíl fyrir skrár og möppur. Krefst Win
 Felur atriði í Skráasafni sem bera heiti sem byrja á punkti, til dæmis .git. Endurnýjaðu möppuna eftir
 breytingu. Kveiktu á birtingu falinna atriða til að sjá þau.
 
-### Fela titil og tákn í File Explorer
+### Fela titil og tákn Skráasafns
 
-Felur titil og tákn á titilstikum möppuglugga Skráarkönnuðar.
+Felur titil og tákn á titilstikum möppuglugga í Skráasafni.
 
 ## Microsoft Edge
 
@@ -119,6 +127,9 @@ krefjandi grafík geta orðið hægari með þessum valkosti.
 
 ### Fela truflandi eiginleika og nota tóma upphafssíðu
 
+Losar Uppáhalds-hnappinn af verkfærastikunni og heldur honum földum á meðan þessi valkostur er virkur.
+Stjarnan í veffangastikunni er áfram tiltæk.
+
 Notar auðar upphafssíður og nýja flipa. Felur Copilot, Rewards, verslunartillögur og forskoðun flipa og kemur
 í veg fyrir auglýsingaboð og sjálfvirkan innflutning úr öðrum vöfrum. Það slekkur einnig á keyrslu í
 bakgrunni.
@@ -130,7 +141,7 @@ bakgrunni.
 staðgengilsflipanum er lokað.
 
 Lokaðu öllum Edge-gluggum og opnaðu vafrann aftur eftir breytingar. Ef slökkt er á valkosti eða Pilox er lokað
-eru vistaðar stillingar vafrans endurheimtar.
+eru vistaðar reglur vafrans og flýtileiðir endurheimtar.
 
 ## Almennt
 
@@ -175,9 +186,9 @@ Valkostir sem eiga ekki við um kerfið eru gráir og óvirkir.
 
 ## Smíði
 
-Opnaðu Pilox.slnx í Visual Studio með MSVC v145 x86/x64-verkfærunum og Windows SDK 10.0.26100.0 eða notaðu
-skipanirnar hér að neðan. Stöðugt tengt keyrsluumhverfi þarf ekki sérstaka uppsetningu. Úttak:
-`Release\Pilox.exe` / `Debug\Pilox.exe`.
+Opnaðu `Pilox.slnx` í Visual Studio með MSVC v145 x86/x64-verkfærunum og Windows SDK 10.0.26100.0
+(`MakePri.exe`) eða notaðu skipanirnar hér að neðan. Við fyrstu þýðingu gæti þurft að sækja NuGet-pakka. Ekki
+þarf að setja keyrslusafnið upp sérstaklega. Úttak: `Release\Pilox.exe` / `Debug\Pilox.exe`.
 
 [Kröfur fyrir smíði og undirritun](../README.md#build)
 

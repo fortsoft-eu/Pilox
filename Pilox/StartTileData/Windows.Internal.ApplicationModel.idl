@@ -1,10 +1,35 @@
-﻿namespace Windows.Internal.ApplicationModel
-{
+﻿/**
+ * Modifications for Pilox.
+ * Copyright (c) 2026 Petr Červinka - FortSoft <cervinka@fortsoft.eu>
+ * Copyright (c) 2026 ExplorerPatcher Developers
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ **
+ * Last modified for version 1.4.3.0
+ */
+
+namespace Windows.Internal.ApplicationModel {
     [uuid(1223aea2-547b-4d03-9e6c-388a4307a07e)]
-    interface IPinnableSurface
-    {
+    interface IPinnableSurface {
         Boolean CanPinTile(String a2, Windows.UI.StartScreen.SecondaryTile a3);
-        Boolean RequestPinTile(String a2, String a3, Windows.UI.StartScreen.SecondaryTile a4, Windows.Internal.ApplicationModel.WindowManagement.WindowId a5);
+        Boolean RequestPinTile(String a2, String a3, Windows.UI.StartScreen.SecondaryTile a4,
+            Windows.Internal.ApplicationModel.WindowManagement.WindowId a5);
         void PinTile(String a2, Windows.UI.StartScreen.SecondaryTile a3);
         Boolean IsTilePinned(String a2, String a3);
         Boolean CanUnpinTile(String a2, String a3);
@@ -12,16 +37,13 @@
     };
 
     [uuid(f27684e4-e634-4807-be9a-4838381fcbfc)]
-    interface IPinnableSurfaceFactory
-    {
+    interface IPinnableSurfaceFactory {
         IPinnableSurface GetCurrent();
     };
 }
 
-namespace Windows.Internal.ApplicationModel.WindowManagement
-{
-    struct WindowId
-    {
+namespace Windows.Internal.ApplicationModel.WindowManagement {
+    struct WindowId {
         UInt32 Value;
     };
 }

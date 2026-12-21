@@ -1,75 +1,98 @@
-﻿#pragma once
+﻿/**
+ * Modifications for Pilox.
+ * Copyright (c) 2026 Petr Červinka - FortSoft <cervinka@fortsoft.eu>
+ * Copyright (c) 2026 ExplorerPatcher Developers
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ **
+ * Last modified for version 1.4.3.0
+ */
+
+#pragma once
 
 #include "Common.h"
 
-namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections
-{
-interface ICuratedTilePrivate;
+namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections {
 
-MIDL_INTERFACE("6f3e1834-00c0-4e8b-8834-89da30e185e9")
-ICuratedTileGroupPrivate : utctc::ICuratedTileGroup
-{
-    virtual HRESULT STDMETHODCALLTYPE AddTile(ICuratedTilePrivate*) = 0;
-    virtual HRESULT STDMETHODCALLTYPE AddGroup(ICuratedTileGroupPrivate*) = 0;
-    virtual std::shared_ptr<dsct::CuratedGroup> STDMETHODCALLTYPE GetTransformerData() = 0;
-};
+    interface ICuratedTilePrivate;
 
-class CuratedTileGroup final
-    : public Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<Microsoft::WRL::WinRt>
-        , Microsoft::WRL::FtmBase
-        , utctc::ICuratedTileGroup
-        , ICuratedTileGroupPrivate
-    >
-{
-    InspectableClass(L"CuratedTileCollections.CuratedTileGroup", BaseTrust);
+    MIDL_INTERFACE("6f3e1834-00c0-4e8b-8834-89da30e185e9")
+    ICuratedTileGroupPrivate : utctc::ICuratedTileGroup {
+        virtual HRESULT STDMETHODCALLTYPE AddTile(ICuratedTilePrivate*) = 0;
+        virtual HRESULT STDMETHODCALLTYPE AddGroup(ICuratedTileGroupPrivate*) = 0;
+        virtual std::shared_ptr<dsct::CuratedGroup> STDMETHODCALLTYPE GetTransformerData() = 0;
+    };
 
-public:
-    HRESULT RuntimeClassInitialize(
-        std::shared_ptr<dsct::CuratedGroup> transformerGroup, utctc::ICuratedTileCollection* collection);
+    class CuratedTileGroup final
+            : public Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<Microsoft::WRL::WinRt>,
+            Microsoft::WRL::FtmBase, utctc::ICuratedTileGroup, ICuratedTileGroupPrivate> {
 
-    //~ Begin utctc::ICuratedTileGroup Interface
-    STDMETHODIMP get_UniqueId(GUID* value) override;
-    STDMETHODIMP get_DisplayName(HSTRING* value) override;
-    STDMETHODIMP put_DisplayName(HSTRING value) override;
-    STDMETHODIMP get_Attributes(utctc::GroupAttributes* value) override;
-    STDMETHODIMP put_Attributes(utctc::GroupAttributes value) override;
-    STDMETHODIMP get_Location(wf::Point* value) override;
-    STDMETHODIMP put_Location(wf::Point value) override;
-    STDMETHODIMP get_Size(wf::Size* value) override;
-    STDMETHODIMP put_Size(wf::Size value) override;
-    STDMETHODIMP get_LockedForCustomization(boolean* value) override;
-    STDMETHODIMP put_LockedForCustomization(boolean value) override;
-    STDMETHODIMP GetGroups(wfc::IMapView<GUID, ICuratedTileGroup*>** result) override;
-    STDMETHODIMP GetTiles(wfc::IMapView<GUID, utctc::ICuratedTile*>** result) override;
-    STDMETHODIMP CreateNewGroup(ICuratedTileGroup** result) override;
-    STDMETHODIMP GetGroup(GUID groupId, ICuratedTileGroup** result) override;
-    STDMETHODIMP DeleteGroup(GUID groupId) override;
-    STDMETHODIMP RemoveGroup(GUID groupId) override;
-    STDMETHODIMP AddTile(ut::IUnifiedTileIdentifier* identifier, utctc::ICuratedTile** result) override;
-    STDMETHODIMP AddTileWithId(ut::IUnifiedTileIdentifier* identifier, GUID tileId, utctc::ICuratedTile** result) override;
-    STDMETHODIMP GetTile(GUID tileId, utctc::ICuratedTile** result) override;
-    STDMETHODIMP DeleteTile(GUID tileId) override;
-    STDMETHODIMP RemoveTile(GUID tileId) override;
-    STDMETHODIMP GetCustomProperty(HSTRING key, HSTRING* result) override;
-    STDMETHODIMP HasCustomProperty(HSTRING key, boolean* result) override;
-    STDMETHODIMP RemoveCustomProperty(HSTRING key) override;
-    STDMETHODIMP SetCustomProperty(HSTRING key, HSTRING value) override;
-    //~ End utctc::ICuratedTileGroup Interface
+        InspectableClass(L"CuratedTileCollections.CuratedTileGroup", BaseTrust);
 
-    //~ Begin ICuratedTileGroupPrivate Interface
-    STDMETHODIMP AddTile(ICuratedTilePrivate* tile) override;
-    STDMETHODIMP AddGroup(ICuratedTileGroupPrivate* group) override;
-    STDMETHODIMP_(std::shared_ptr<dsct::CuratedGroup>) GetTransformerData() override;
-    //~ End ICuratedTileGroupPrivate Interface
+    public:
+        HRESULT RuntimeClassInitialize(
+            std::shared_ptr<dsct::CuratedGroup> transformerGroup, utctc::ICuratedTileCollection* collection);
 
-private:
-    void PopulateFromTransformerData();
-    HRESULT UnparentTile(const GUID& tileId, UnparentItemOptions options);
-    HRESULT UnparentGroup(const GUID& groupId, UnparentItemOptions options);
+        //~ Begin utctc::ICuratedTileGroup Interface
+        STDMETHODIMP get_UniqueId(GUID* value) override;
+        STDMETHODIMP get_DisplayName(HSTRING* value) override;
+        STDMETHODIMP put_DisplayName(HSTRING value) override;
+        STDMETHODIMP get_Attributes(utctc::GroupAttributes* value) override;
+        STDMETHODIMP put_Attributes(utctc::GroupAttributes value) override;
+        STDMETHODIMP get_Location(wf::Point* value) override;
+        STDMETHODIMP put_Location(wf::Point value) override;
+        STDMETHODIMP get_Size(wf::Size* value) override;
+        STDMETHODIMP put_Size(wf::Size value) override;
+        STDMETHODIMP get_LockedForCustomization(boolean* value) override;
+        STDMETHODIMP put_LockedForCustomization(boolean value) override;
+        STDMETHODIMP GetGroups(wfc::IMapView<GUID, ICuratedTileGroup*>** result) override;
+        STDMETHODIMP GetTiles(wfc::IMapView<GUID, utctc::ICuratedTile*>** result) override;
+        STDMETHODIMP CreateNewGroup(ICuratedTileGroup** result) override;
+        STDMETHODIMP GetGroup(GUID groupId, ICuratedTileGroup** result) override;
+        STDMETHODIMP DeleteGroup(GUID groupId) override;
+        STDMETHODIMP RemoveGroup(GUID groupId) override;
+        STDMETHODIMP AddTile(ut::IUnifiedTileIdentifier* identifier, utctc::ICuratedTile** result) override;
+        STDMETHODIMP AddTileWithId(ut::IUnifiedTileIdentifier* identifier, GUID tileId,
+            utctc::ICuratedTile** result) override;
+        STDMETHODIMP GetTile(GUID tileId, utctc::ICuratedTile** result) override;
+        STDMETHODIMP DeleteTile(GUID tileId) override;
+        STDMETHODIMP RemoveTile(GUID tileId) override;
+        STDMETHODIMP GetCustomProperty(HSTRING key, HSTRING* result) override;
+        STDMETHODIMP HasCustomProperty(HSTRING key, boolean* result) override;
+        STDMETHODIMP RemoveCustomProperty(HSTRING key) override;
+        STDMETHODIMP SetCustomProperty(HSTRING key, HSTRING value) override;
+        //~ End utctc::ICuratedTileGroup Interface
 
-    std::shared_ptr<dsct::CuratedGroup> _transformerGroup;
-    std::unordered_map<GUID, wil::com_ptr<ICuratedTileGroup>, hashGUIDCuratedTileCollections> _groups;
-    std::unordered_map<GUID, wil::com_ptr<utctc::ICuratedTile>, hashGUIDCuratedTileCollections> _tiles;
-    wil::com_ptr<IWeakReference> _collectionWeak;
-};
+        //~ Begin ICuratedTileGroupPrivate Interface
+        STDMETHODIMP AddTile(ICuratedTilePrivate* tile) override;
+        STDMETHODIMP AddGroup(ICuratedTileGroupPrivate* group) override;
+        STDMETHODIMP_(std::shared_ptr<dsct::CuratedGroup>) GetTransformerData() override;
+        //~ End ICuratedTileGroupPrivate Interface
+
+    private:
+        void PopulateFromTransformerData();
+        HRESULT UnparentTile(const GUID& tileId, UnparentItemOptions options);
+        HRESULT UnparentGroup(const GUID& groupId, UnparentItemOptions options);
+
+        std::shared_ptr<dsct::CuratedGroup> _transformerGroup;
+        std::unordered_map<GUID, wil::com_ptr<ICuratedTileGroup>, hashGUIDCuratedTileCollections> _groups;
+        std::unordered_map<GUID, wil::com_ptr<utctc::ICuratedTile>, hashGUIDCuratedTileCollections> _tiles;
+        wil::com_ptr<IWeakReference> _collectionWeak;
+    };
 }

@@ -1,10 +1,7 @@
 ﻿/**
  * Modifications for Pilox.
- **
- * This is open-source software licensed under the terms of the MIT License.
- *
- * Copyright (c) 2026 ExplorerPatcher Developers
  * Copyright (c) 2026 Petr Červinka - FortSoft <cervinka@fortsoft.eu>
+ * Copyright (c) 2026 ExplorerPatcher Developers
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -24,25 +21,26 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #pragma once
 
 #include "ResultUtils.h"
 
+EXTERN_C DECLSPEC_IMPORT DWORD WINAPI SHExpandEnvironmentStringsW(const WCHAR* pszIn, WCHAR* pszOut,
+    DWORD cchOut);
+
 EXTERN_C inline HRESULT SHGetUIObjectFromFullPIDL(PCIDLIST_ABSOLUTE pidl, HWND hwnd, REFIID riid,
         void** ppv) {
     *ppv = nullptr;
-
-    const ITEMID_CHILD* pidlChild;
-    IShellFolder* psf;
+    const ITEMID_CHILD* pidlChild = nullptr;
+    IShellFolder* psf = nullptr;
     HRESULT hr = SHBindToParent(pidl, IID_PPV_ARGS(&psf), &pidlChild);
     if (SUCCEEDED(hr)) {
         hr = psf->GetUIObjectOf(hwnd, 1, &pidlChild, riid, nullptr, ppv);
         psf->Release();
     }
-
     return hr;
 }
 
@@ -50,7 +48,6 @@ static inline WORD g_cfURL_Storage;
 static inline WORD g_cfHIDA_Storage;
 
 inline void _InitClipboardFormats() {
-
     if (!g_cfHIDA_Storage) {
         g_cfURL_Storage = RegisterClipboardFormatW(L"UniformResourceLocator");
         g_cfHIDA_Storage = RegisterClipboardFormatW(L"Shell IDList Array");
@@ -72,7 +69,6 @@ inline void ReleaseStgMediumHGLOBAL(void* pv, STGMEDIUM* pmedium) {
     } else {
         _ASSERTE(0);
     }
-
     ReleaseStgMedium(pmedium);
 }
 
@@ -80,14 +76,7 @@ inline HRESULT SHGetItemArrayFromDataObjEx(IDataObject* pdtobj, CLIPFORMAT cf, S
         CIDA** ppida) {
     *pmedium = {};
     *ppida = nullptr;
-
-    FORMATETC fmte;
-    fmte.cfFormat = cf;
-    fmte.ptd = nullptr;
-    fmte.dwAspect = DVASPECT_CONTENT;
-    fmte.lindex = -1;
-    fmte.tymed = TYMED_HGLOBAL;
-
+    FORMATETC fmte = { cf, nullptr, DVASPECT_CONTENT, -1, TYMED_HGLOBAL };
     HRESULT hr = pdtobj->GetData(&fmte, pmedium);
     if (SUCCEEDED(hr)) {
         *ppida = (CIDA*)GlobalLock(pmedium->hGlobal);
@@ -96,7 +85,6 @@ inline HRESULT SHGetItemArrayFromDataObjEx(IDataObject* pdtobj, CLIPFORMAT cf, S
             hr = ResultFromKnownLastError();
         }
     }
-
     return hr;
 }
 
@@ -117,41 +105,25 @@ inline PIDLIST_ABSOLUTE IDA_ILClone(CIDA* pida, UINT i) {
 
 inline HRESULT DataObj_GetPath(IDataObject* pdtobj, WCHAR* pszPath, UINT cchPath) {
     *pszPath = 0;
-
-    FORMATETC fmte;
-    fmte.cfFormat = CF_HDROP;
-    fmte.ptd = nullptr;
-    fmte.dwAspect = DVASPECT_CONTENT;
-    fmte.lindex = -1;
-    fmte.tymed = TYMED_HGLOBAL;
-
+    FORMATETC fmte = { CF_HDROP, nullptr, DVASPECT_CONTENT, -1, TYMED_HGLOBAL };
     STGMEDIUM medium;
     HRESULT hr = pdtobj->GetData(&fmte, &medium);
     if (SUCCEEDED(hr)) {
         hr = DragQueryFileW((HDROP)medium.hGlobal, 0, pszPath, cchPath) != 0 ? S_OK : E_FAIL;
         ReleaseStgMedium(&medium);
     }
-
     return hr;
 }
 
 inline void* DataObj_GetDataOfType(IDataObject* pdtobj, UINT cfType, STGMEDIUM* pstg) {
     void* pret = nullptr;
-
-    FORMATETC fmte;
-    fmte.cfFormat = (CLIPFORMAT)cfType;
-    fmte.ptd = nullptr;
-    fmte.dwAspect = DVASPECT_CONTENT;
-    fmte.lindex = -1;
-    fmte.tymed = TYMED_HGLOBAL;
-
+    FORMATETC fmte = { static_cast<CLIPFORMAT>(cfType), nullptr, DVASPECT_CONTENT, -1, TYMED_HGLOBAL };
     if (pdtobj->GetData(&fmte, pstg) == S_OK) {
         pret = GlobalLock(pstg->hBitmap);
         if (!pret) {
             ReleaseStgMedium(pstg);
         }
     }
-
     return pret;
 }
 
@@ -159,10 +131,8 @@ inline HRESULT DataObj_GetIDList(IDataObject* pdtObj, DATAOBJ_GET_ITEM_FLAGS dwF
         PIDLIST_ABSOLUTE* ppidlTarget) {
     *ppidlTarget = nullptr;
     HRESULT hr = E_INVALIDARG;
-
     if (pdtObj) {
         _InitClipboardFormats();
-
         STGMEDIUM medium;
         CIDA* pida;
         hr = SHGetItemArrayFromDataObj(pdtObj, &medium, &pida);
@@ -183,7 +153,6 @@ inline HRESULT DataObj_GetIDList(IDataObject* pdtObj, DATAOBJ_GET_ITEM_FLAGS dwF
                     hr = SHParseDisplayName(szPath, nullptr, ppidlTarget, 0, nullptr);
                 }
             }
-
             if (FAILED(hr) && (dwFlags & DOGIF_NO_URL) == 0) {
                 char* pszPath = (char*)DataObj_GetDataOfType(pdtObj, g_cfURL_Storage, &medium);
                 if (pszPath) {
@@ -197,7 +166,6 @@ inline HRESULT DataObj_GetIDList(IDataObject* pdtObj, DATAOBJ_GET_ITEM_FLAGS dwF
                 }
             }
         }
-
         if (SUCCEEDED(hr) && (dwFlags & DOGIF_TRAVERSE_LINK) != 0) {
             IShellLinkW* psl;
             if (SUCCEEDED(SHGetUIObjectFromFullPIDL(*ppidlTarget, nullptr, IID_PPV_ARGS(&psl)))) {
@@ -206,11 +174,9 @@ inline HRESULT DataObj_GetIDList(IDataObject* pdtObj, DATAOBJ_GET_ITEM_FLAGS dwF
                     ILFree(*ppidlTarget);
                     *ppidlTarget = pidlTarget;
                 }
-
                 psl->Release();
             }
         }
     }
-
     return hr;
 }

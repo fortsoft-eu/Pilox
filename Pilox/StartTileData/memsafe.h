@@ -1,10 +1,8 @@
 ﻿/**
  * Modifications for Pilox.
- **
- * This is open-source software licensed under the terms of the MIT License.
- *
- * Copyright (c) 2026 ExplorerPatcher Developers
  * Copyright (c) 2026 Petr Červinka - FortSoft <cervinka@fortsoft.eu>
+ * Copyright (c) 2026 ExplorerPatcher Developers
+ * Copyright (c) Microsoft Corporation. All rights reserved.
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -24,15 +22,9 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.3.0
  */
 
-// Downloaded from:
-// https://github.com/namealt/winsdk10/blob/d1acc505c51b11a6ceafb0f93c9dc584b8b4a9d3/Include/10.0.16299.0/um/m
-// emsafe.h
-//
-//    Copyright (C) Microsoft.  All rights reserved.
-//
 #if (_MSC_VER > 1000)
 #pragma once
 #endif
@@ -42,64 +34,11 @@
 
 #ifdef __cplusplus
 
-//
-//  Various heap allocation functions, featuring
-//    - Fully annotated
-//    - HRESULT return values
-//    - Integer overflow checks via intsafe.h
-//    - Type safety via templates (no typecasting required)
-//    - Zero initialization
-//
-//  CoAllocBytes
-//  CoReallocBytes
-//  CoAllocObject
-//  CoAllocArray
-//  CoReallocArray
-//
-//  CoAllocString
-//  CoAllocStringLen
-//  CoAllocStringDoubleNullTerminate
-//  CoAllocStringOpt
-//
-//  LocalAllocBytes
-//  LocalReallocBytes
-//  LocalAllocObject
-//  LocalAllocArray
-//  LocalReallocArray
-//
-//  LocalAllocString
-//  LocalAllocStringLen
-//  LocalAllocStringDoubleNullTerminate
-//  LocalAllocStringOpt
-//
-//  HeapAllocBytes
-//  HeapReallocBytes
-//  HeapAllocObject
-//  HeapAllocArray
-//  HeapReallocArray
-//
-//  HeapAllocString
-//  HeapAllocStringLen
-//  HeapAllocStringDoubleNullTerminate
-//  HeapAllocStringOpt
-//
-//  GlobalAllocBytes
-//  GlobalReallocBytes
-//  GlobalAllocObject
-//  GlobalAllocArray
-//  GlobalReallocArray
-//
-//  GlobalAllocString
-//  GlobalAllocStringLen
-//  GlobalAllocStringDoubleNullTerminate
-//  GlobalAllocStringOpt
-//
-
 #include <intsafe.h>
 #include <strsafe.h>
 
 // Flag for inhibiting zero-initialization
-#define NO_ZERO_INIT        0x00000000
+inline constexpr DWORD NO_ZERO_INIT = 0x00000000;
 
 // Templates for isolating T* <--> void* conversions and integer arithmetic
 
@@ -156,10 +95,8 @@ inline HRESULT _AllocStringWorker(_In_opt_ HANDLE hHeap, _In_ DWORD dwFlags,
     size_t cchTotal;
     HRESULT hr = SizeTAdd(cch, cchExtra, &cchTotal);
     if (SUCCEEDED(hr)) {
-
         hr = _AllocArray<WCHAR, TAllocPolicy>(hHeap, dwFlags, cchTotal, ppsz);
         if (SUCCEEDED(hr)) {
-
 #pragma warning(suppress : 6387)
             StringCchCopyNExW(*ppsz, cchTotal, pszSource, cch, NULL, NULL,
                 STRSAFE_IGNORE_NULLS | STRSAFE_FILL_BEHIND_NULL);
@@ -172,7 +109,6 @@ template <class TAllocPolicy>
 // pszSource must be valid (non-NULL)
 inline HRESULT _AllocString(_In_opt_ HANDLE hHeap, _In_ DWORD dwFlags, _In_ PCWSTR pszSource,
         _Outptr_result_nullonfailure_ PWSTR* ppsz) {
-
     return _AllocStringWorker<TAllocPolicy>(hHeap, dwFlags, pszSource, wcslen(pszSource), 1, ppsz);
 }
 
@@ -181,7 +117,6 @@ template <class TAllocPolicy>
 inline HRESULT _AllocStringLen(_In_opt_ HANDLE hHeap, _In_ DWORD dwFlags,
         _In_reads_or_z_opt_(cch) PCNZWCH pszSource, _In_ size_t cch,
         _Outptr_result_buffer_(cch + 1) _On_failure_(_Post_satisfies_(*ppsz == 0)) PWSTR* ppsz) {
-
     return _AllocStringWorker<TAllocPolicy>(hHeap, dwFlags, pszSource, cch, 1, ppsz);
 }
 
@@ -190,7 +125,6 @@ template <class TAllocPolicy>
 // pszSource must be valid (non-NULL)
 inline HRESULT _AllocStringDoubleNullTerminate(_In_opt_ HANDLE hHeap, _In_ DWORD dwFlags,
         _In_ PCWSTR pszSource, _Outptr_result_nullonfailure_ PZZWSTR* ppsz) {
-
     return _AllocStringWorker<TAllocPolicy>(hHeap, dwFlags, pszSource, wcslen(pszSource), 2, ppsz);
 }
 
@@ -198,7 +132,6 @@ template <class TAllocPolicy>
 // pszSource is optional (may be NULL)
 inline HRESULT _AllocStringOpt(_In_opt_ HANDLE hHeap, _In_ DWORD dwFlags, _In_opt_ PCWSTR pszSource,
         _Outptr_result_maybenull_ _On_failure_(_Post_satisfies_(*ppsz == 0)) PWSTR* ppsz) {
-
     if (pszSource != NULL) {
         return _AllocString<TAllocPolicy>(hHeap, dwFlags, pszSource, ppsz);
     }
@@ -212,9 +145,10 @@ inline HRESULT _AllocStringOpt(_In_opt_ HANDLE hHeap, _In_ DWORD dwFlags, _In_op
 
 // CoTaskMemAlloc does not zero-initialize by default. Define a flag to enable
 // zero-init behavior.
-#define CO_MEM_ZERO_INIT    0x00000001
+inline constexpr DWORD CO_MEM_ZERO_INIT = 0x00000001;
 
 class CTCoAllocPolicy {
+
 private:
 #if (NTDDI_VERSION < NTDDI_WIN10_RS1) || defined(COM_SUPPORT_MALLOC_SPIES)
     // should never fail (static v-table)
@@ -224,7 +158,6 @@ private:
         size_t cb = 0;
         IMalloc* pMalloc;
         if (SUCCEEDED(CoGetMalloc(1, &pMalloc))) {
-
             cb = pMalloc->GetSize(pv);
             pMalloc->Release();
         }
@@ -244,7 +177,6 @@ public:
         if (*ppv) {
             if (dwFlags & CO_MEM_ZERO_INIT) {
 #ifdef COM_SUPPORT_MALLOC_SPIES
-
                 size_t cbActual = _CoTaskMemSize(*ppv);
                 ZeroMemory(*ppv, cbActual);
 #else
@@ -268,27 +200,19 @@ public:
         UNREFERENCED_PARAMETER(hHeap);
 #if (NTDDI_VERSION < NTDDI_WIN10_RS1)
         size_t cbKeepIntact = 0;
-
         if (pv && (dwFlags & CO_MEM_ZERO_INIT)) {
-
             cbKeepIntact = _CoTaskMemSize(pv);
             if (cb < cbKeepIntact) {
-
                 cbKeepIntact = cb;
             }
         }
 #else
-
         size_t cbKeepIntact = cb;
 #endif
-
-        *ppv = CoTaskMemRealloc(pv, cb);
-
+        * ppv = CoTaskMemRealloc(pv, cb);
         if (*ppv) {
             if (dwFlags & CO_MEM_ZERO_INIT) {
-
 #ifdef COM_SUPPORT_MALLOC_SPIES
-
                 size_t cbActual = _CoTaskMemSize(*ppv);
 #else
                 size_t cbActual = cb;
@@ -392,14 +316,17 @@ inline HRESULT CoAllocStringOpt(_In_opt_ PCWSTR pszSource,
 #ifndef NO_LOCALALLOC_HELPERS
 
 class CTLocalAllocPolicy {
+
 public:
     // ignore flags other than zero-init, assume fixed
     static HRESULT Alloc(_In_opt_ HANDLE hHeap, _In_ DWORD dwFlags, _In_ size_t cb,
             _Outptr_result_bytebuffer_(cb) _On_failure_(_Post_satisfies_(*ppv == 0)) void** ppv) {
         UNREFERENCED_PARAMETER(hHeap);
-
         *ppv = LocalAlloc(LMEM_FIXED | (dwFlags & LMEM_ZEROINIT), cb);
-        return (*ppv) ? S_OK : E_OUTOFMEMORY;
+        if (*ppv) {
+            return S_OK;
+        }
+        return E_OUTOFMEMORY;
     }
 
     // LMEM_MOVEABLE is correct when reallocating LMEM_FIXED buffers
@@ -408,9 +335,11 @@ public:
         if (pv == NULL) {
             return Alloc(hHeap, dwFlags, cb, ppv);
         }
-
         *ppv = LocalReAlloc(pv, cb, LMEM_MOVEABLE | (dwFlags & LMEM_ZEROINIT));
-        return (*ppv) ? S_OK : E_OUTOFMEMORY;
+        if (*ppv) {
+            return S_OK;
+        }
+        return E_OUTOFMEMORY;
     }
 };
 
@@ -508,7 +437,10 @@ public:
     static HRESULT Alloc(_In_ HANDLE hHeap, _In_ DWORD dwFlags, _In_ size_t cb,
             _Outptr_result_bytebuffer_(cb) _On_failure_(_Post_satisfies_(*ppv == 0)) void** ppv) {
         *ppv = HeapAlloc(hHeap, dwFlags, cb);
-        return (*ppv) ? S_OK : E_OUTOFMEMORY;
+        if (*ppv) {
+            return S_OK;
+        }
+        return E_OUTOFMEMORY;
     }
 
     static HRESULT Realloc(_In_ HANDLE hHeap, _In_ DWORD dwFlags, _In_opt_ void* pv, _In_ size_t cb,
@@ -517,7 +449,10 @@ public:
             return Alloc(hHeap, dwFlags, cb, ppv);
         }
         *ppv = HeapReAlloc(hHeap, dwFlags, pv, cb);
-        return (*ppv) ? S_OK : E_OUTOFMEMORY;
+        if (*ppv) {
+            return S_OK;
+        }
+        return E_OUTOFMEMORY;
     }
 };
 
@@ -638,9 +573,11 @@ public:
     static HRESULT Alloc(_In_opt_ HANDLE hHeap, _In_ DWORD dwFlags, _In_ size_t cb,
             _Outptr_result_bytebuffer_(cb) _On_failure_(_Post_satisfies_(*ppv == 0)) void** ppv) {
         UNREFERENCED_PARAMETER(hHeap);
-
         *ppv = GlobalAlloc(GMEM_FIXED | (dwFlags & GMEM_ZEROINIT), cb);
-        return (*ppv) ? S_OK : E_OUTOFMEMORY;
+        if (*ppv) {
+            return S_OK;
+        }
+        return E_OUTOFMEMORY;
     }
 
     // GMEM_MOVEABLE is correct when reallocating GMEM_FIXED buffers
@@ -649,9 +586,11 @@ public:
         if (pv == NULL) {
             return Alloc(hHeap, dwFlags, cb, ppv);
         }
-
         *ppv = GlobalReAlloc(pv, cb, GMEM_MOVEABLE | (dwFlags & GMEM_ZEROINIT));
-        return (*ppv) ? S_OK : E_OUTOFMEMORY;
+        if (*ppv) {
+            return S_OK;
+        }
+        return E_OUTOFMEMORY;
     }
 };
 
@@ -741,7 +680,5 @@ inline HRESULT GlobalAllocStringOpt(_In_opt_ PCWSTR pszSource,
 }
 
 #endif // NO_GLOBALALLOC_HELPERS
-
 #endif // __cplusplus
-
 #endif // __memsafe_h__

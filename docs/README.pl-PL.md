@@ -23,8 +23,9 @@ otworzyć menu.
 Ustawienia · Pomoc · O programie · Zakończ
 
 Główne funkcje domyślnie włączone w Windows 11 x64: Alt+Tab w stylu Windows 10; Ostre narożniki okien;
-Kompaktowy pasek zadań; Kompaktowe menu Start; Immersyjne menu kontekstowe Windows 10; Ukrywaj pliki i foldery
-z nazwą zaczynającą się od kropki. Wygląd okien: Systemowy.
+Kompaktowy pasek zadań; Kompaktowe menu Start; Menu kontekstowe w stylu Windows 10; Ukrywaj pliki i foldery z
+nazwą zaczynającą się od kropki.
+Wygląd okien: Systemowy.
 
 ## Ustawienia
 
@@ -46,7 +47,7 @@ Naciśnij Alt+Tab, aby przełączać okna z podglądem. Wyłączenie przywraca p
 
 ### Ostre narożniki okien
 
-Zmienia zaokrąglone narożniki okien na ostre.
+Zmienia zaokrąglone narożniki okien na ostre. Wymaga Windows 11.
 
 ### Wygląd okien
 
@@ -58,7 +59,16 @@ okien. Okna folderów Eksploratora plików i okna konsoli zachowują swój zwyk�
 Zmniejsza pasek zadań systemu Windows 11. Wyłączenie lub zamknięcie przywraca pierwotny układ. Wymaga Windows
 11 x64.
 
-Przy pierwszym użyciu może być konieczne pobranie plików z Internetu.
+Kompaktowy pasek zadań włącza małe przyciski i ukrywa wyszukiwanie oraz widżety. Jeśli Windows zezwala na
+zmianę zasad widżetów, ich przełącznik pozostaje niedostępny podczas działania kompaktowego paska. W
+przeciwnym razie Pilox ukrywa widżety bezpośrednio na pasku zadań. Wyłączenie przywraca pierwotny układ paska
+i wcześniejszą dostępność widżetów.
+
+Jeśli Eksplorator plików kilka razy nieoczekiwanie zakończy działanie, Pilox wstrzyma modyfikacje paska zadań
+i menu kontekstowych. Kliknij powiadomienie, aby spróbować ponownie. Pozostałe funkcje nadal działają.
+
+Przy pierwszym użyciu kompaktowego paska zadań lub kompaktowego menu Start Pilox może potrzebować połączenia z
+Internetem.
 
 ### Animuj strzałkę ukrytych ikon
 
@@ -68,7 +78,7 @@ Wyłączenie pozostawia strzałkę ukrytych ikon nieruchomą.
 
 Wyświetla ikonę w stylu Windows 10, gdy mikrofon jest używany. Opcja jest domyślnie włączona.
 
-### Używaj regulatora głośności w stylu retro
+### Używaj regulatora głośności z Windows 7
 
 Zaznaczone: oryginalny regulator głośności Windows 7. Niezaznaczone: regulator Windows 10. Wymaga kompaktowego
 paska zadań.
@@ -91,14 +101,14 @@ aby używać ustawienia Windows.
 
 Dodaje polecenie do menu kontekstowego aplikacji, jeśli Pilox może znaleźć jej plik lub folder.
 
-### Ikona Ustawienia
+### Ikona ustawień
 
 Pokazuje oryginalny przycisk Ustawienia w lewej kolumnie kompaktowego menu Start. Otwiera te same ustawienia
 Windows co Win+I.
 
 ## Eksplorator
 
-### Immersyjne menu kontekstowe Windows 10
+### Menu kontekstowe w stylu Windows 10
 
 Używa menu kontekstowych w stylu Windows 10 dla plików i folderów. Wymaga Windows 11 x64.
 
@@ -118,9 +128,12 @@ Te opcje są domyślnie włączone. Pilox utrzymuje wybrane ustawienia przegląd
 ### Treść stron bez zaokrąglonych rogów i marginesów
 
 Usuwa zaokrąglone narożniki i wewnętrzną ramkę stron oraz zmienia wygląd kart i paska adresu. Wymagające
-graficznie aplikacje internetowe mogą działać wolniej przy tej opcji.
+graficznie aplikacje WWW mogą działać wolniej przy tej opcji.
 
 ### Ukryj rozpraszające funkcje i ustaw pustą stronę główną
+
+Odpina przycisk Ulubione z paska narzędzi i utrzymuje go w ukryciu, gdy ta opcja jest włączona. Gwiazdka na
+pasku adresu pozostaje dostępna.
 
 Ustawia puste strony startowe i nowe karty. Ukrywa Copilot, Rewards, sugestie zakupowe i podglądy kart oraz
 wyłącza komunikaty promocyjne i automatyczny import z innych przeglądarek. Wyłącza też działanie w tle.
@@ -132,7 +145,7 @@ nowszego. Nie dotyczy InPrivate ani okien gościa. Po włączeniu pustych nowych
 także po zamknięciu karty zastępczej.
 
 Po zmianie tych opcji zamknij wszystkie okna Edge i uruchom przeglądarkę ponownie. Wyłączenie opcji lub
-zamknięcie Pilox przywraca zapisane ustawienia przeglądarki.
+zamknięcie Pilox przywraca zapisane zasady przeglądarki i skróty.
 
 ## Ogólne
 
@@ -164,7 +177,7 @@ Zamknięcie ustawień z niezapisanymi zmianami wyświetla pytanie o ich zapisani
 Naciśnij F1 w Ustawieniach, aby otworzyć pomoc.
 
 W Pomocy i oknie O programie Ctrl+F otwiera wyszukiwanie, F3 i Shift+F3 szukają następnego i poprzedniego
-dopasowania, a Ctrl+P otwiera drukowanie. Zamknięcie tych formularzy nie zamyka Piloxa.
+dopasowania, a Ctrl+P otwiera drukowanie. Po zamknięciu tych okien Pilox nadal działa.
 
 Przeszukuje tekst w bieżącym oknie Pomocy lub O programie. Można uwzględniać wielkość liter, szukać całych
 słów, ograniczać dopasowania do początku lub końca wiersza, używać wyrażeń regularnych i szukać wstecz.
@@ -176,9 +189,9 @@ Windows 11 x64. Opcje nieodpowiednie dla danego systemu są wyszarzone i niedost
 
 ## Budowanie
 
-Otwórz Pilox.slnx w Visual Studio z narzędziami MSVC v145 x86/x64 i Windows SDK 10.0.26100.0 albo użyj
-poniższych poleceń. Statycznie połączone środowisko wykonawcze nie wymaga osobnej instalacji. Wynik:
-`Release\Pilox.exe` / `Debug\Pilox.exe`.
+Otwórz `Pilox.slnx` w Visual Studio z narzędziami MSVC v145 x86/x64 i Windows SDK 10.0.26100.0 (`MakePri.exe`)
+albo użyj poniższych poleceń. Podczas pierwszej kompilacji mogą zostać pobrane pakiety NuGet. Statycznie
+połączone środowisko wykonawcze nie wymaga osobnej instalacji. Wynik: `Release\Pilox.exe` / `Debug\Pilox.exe`.
 
 [Wymagania kompilacji i podpisywanie](../README.md#build)
 

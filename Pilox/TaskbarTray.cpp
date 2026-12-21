@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.2.0
+ * Last modified for version 1.4.3.0
  */
 
 #include "TaskbarModel.h"
@@ -597,7 +597,10 @@ HRESULT ReadTaskbarTrayHighlightPixels(UINT dpi, int state, const SIZE& size, st
             DeleteDC(dc);
         }
         CloseThemeData(theme);
-        return FAILED(result) ? result : E_OUTOFMEMORY;
+        if (FAILED(result)) {
+            return result;
+        }
+        return E_OUTOFMEMORY;
     }
     size_t bytes = static_cast<size_t>(size.cx) * size.cy * 4;
     std::memset(buffer, 0, bytes);
@@ -636,7 +639,10 @@ static FrameworkElement FindTrayIconPart(const FrameworkElement& root, const wch
 static wchar_t ReadTrayIconGlyph(const FrameworkElement& root) {
     TextBlock text = root.try_as<TextBlock>();
     if (text) {
-        return text.Text().size() == 1 ? text.Text()[0] : 0;
+        if (text.Text().size() == 1) {
+            return text.Text()[0];
+        }
+        return 0;
     }
     int count = VisualTreeHelper::GetChildrenCount(root);
     for (int index = 0; index < count; ++index) {
@@ -1402,7 +1408,7 @@ static void CALLBACK NotificationCenterCallback(PTP_CALLBACK_INSTANCE instance, 
 HRESULT ToggleNativeNotificationCenter() {
     HMODULE module = nullptr;
     if (!GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS,
-        reinterpret_cast<LPCWSTR>(NotificationCenterCallback), &module)) {
+            reinterpret_cast<LPCWSTR>(NotificationCenterCallback), &module)) {
         return HRESULT_FROM_WIN32(GetLastError());
     }
     std::shared_ptr<NativeNotificationCenter> service;
@@ -1696,7 +1702,10 @@ BOOL WINAPI TaskbarPowerNotifyHook(DWORD message, PNOTIFYICONDATAW data) {
     try {
         std::unique_lock<std::mutex> guard(notificationGate);
         if (!feedActive) {
-            return notifyEntry ? notifyEntry(message, data) : FALSE;
+            if (notifyEntry) {
+                return notifyEntry(message, data);
+            }
+            return FALSE;
         }
         result = notifyOriginal ? notifyOriginal(message, data) : FALSE;
         savedError = GetLastError();
@@ -2569,9 +2578,8 @@ void TaskbarTrayLayout::ApplyClock(const FrameworkElement& element) {
 }
 
 /// Records the tray root and the property-change owner used by its layout adjustments.
-TaskbarTrayLayout::TaskbarTrayLayout(TaskbarStyleChanges& suppliedChanges,
-    InstanceHandle suppliedHandle,
-    const FrameworkElement& suppliedFrame)
+TaskbarTrayLayout::TaskbarTrayLayout(TaskbarStyleChanges& suppliedChanges, InstanceHandle suppliedHandle,
+        const FrameworkElement& suppliedFrame)
         : changes(suppliedChanges),
         handle(suppliedHandle),
         frame(suppliedFrame) {
@@ -3734,7 +3742,10 @@ HRESULT ReadTaskbarChevronPixels(UINT dpi, bool light, SIZE& size, std::vector<B
             DeleteDC(dc);
         }
         CloseThemeData(theme);
-        return FAILED(result) ? result : E_OUTOFMEMORY;
+        if (FAILED(result)) {
+            return result;
+        }
+        return E_OUTOFMEMORY;
     }
     size_t bytes = static_cast<size_t>(size.cx) * size.cy * 4;
     std::memset(buffer, 0, bytes);

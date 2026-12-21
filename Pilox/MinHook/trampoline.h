@@ -25,11 +25,10 @@
  * NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
  * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  **
- * Last modified for version 1.2.1.0
+ * Last modified for version 1.4.3.0
  */
 
 #pragma once
-
 #pragma pack(push, 1)
 
 // Structs for writing x86/x64 instructions.

@@ -13,7 +13,7 @@
 [Български](README.bg-BG.md) · [Македонски](README.mk-MK.md) · [Српски](README.sr-Cyrl-RS.md) ·
 [Українська](README.uk-UA.md) · [Русский](README.ru-RU.md)
 
-Innebygd tilpasning av Windows.
+Tilpass Windows med Win32.
 
 ## Bruk
 
@@ -22,8 +22,9 @@ Start Pilox.exe. Pilox kjører i systemstatusfeltet. Høyreklikk på ikonet for 
 Innstillinger · Hjelp · Om · Avslutt
 
 Hovedfunksjoner som er aktivert som standard i Windows 11 x64: Alt+Tab i Windows 10-stil; Firkantede
-vindushjørner; Kompakt oppgavelinje; Kompakt Start-meny; Engasjerende hurtigmenyer fra Windows 10; Skjul filer
-og mapper som begynner med punktum. Vindusutseende: Systemstandard.
+vindushjørner; Kompakt oppgavelinje; Kompakt Start-meny; Hurtigmenyer som i Windows 10; Skjul filer og mapper
+som begynner med punktum.
+Vindusutseende: Systemstandard.
 
 ## Innstillinger
 
@@ -45,7 +46,7 @@ vindusbytteren. Krever Windows 11 x64.
 
 ### Firkantede vindushjørner
 
-Endrer avrundede vindushjørner til firkantede.
+Endrer avrundede vindushjørner til firkantede. Krever Windows 11.
 
 ### Vindusutseende
 
@@ -57,7 +58,16 @@ støttes. Mappevinduer i Filutforsker og konsollvinduer beholder det vanlige uts
 Gjør oppgavelinjen i Windows 11 mer kompakt. Deaktivering eller avslutning gjenoppretter det opprinnelige
 oppsettet. Krever Windows 11 x64.
 
-Ved første bruk kan det være nødvendig å laste ned filer fra internett.
+Den kompakte oppgavelinjen aktiverer små knapper og skjuler Søk og Widgeter. Hvis Windows tillater policyen
+for widgeter, er bryteren for widgeter utilgjengelig mens den kompakte oppgavelinjen er aktiv. Ellers skjuler
+Pilox widgetene direkte på oppgavelinjen. Deaktivering gjenoppretter det opprinnelige oppsettet og den
+tidligere tilgjengeligheten av widgeter.
+
+Hvis Filutforsker avsluttes uventet flere ganger, setter Pilox tilpasningene av oppgavelinjen og hurtigmenyene
+på pause. Klikk på varselet for å prøve igjen. De andre funksjonene virker fortsatt.
+
+Pilox kan trenge en Internettforbindelse første gang du bruker den kompakte oppgavelinjen eller den kompakte
+Start-menyen.
 
 ### Animer pilen for skjulte ikoner
 
@@ -67,7 +77,7 @@ Deaktivering holder pilen for skjulte ikoner i ro.
 
 Viser et ikon i Windows 10-stil når mikrofonen er i bruk. Alternativet er slått på som standard.
 
-### Bruk volumkontrollen i retrostil
+### Bruk volumkontrollen fra Windows 7
 
 Avkrysset: den opprinnelige volumkontrollen fra Windows 7. Ikke avkrysset: kontrollen fra Windows 10. Krever
 den kompakte oppgavelinjen.
@@ -97,7 +107,7 @@ Windows-innstillingene som Win+I.
 
 ## Filutforsker
 
-### Engasjerende hurtigmenyer fra Windows 10
+### Hurtigmenyer som i Windows 10
 
 Bruker hurtigmenyer i Windows 10-stil for filer og mapper. Krever Windows 11 x64.
 
@@ -122,6 +132,9 @@ nettapper kan kjøre langsommere med dette valget.
 
 ### Skjul distraksjoner og bruk en tom startside
 
+Løsner Favoritter-knappen fra verktøylinjen og holder den skjult mens dette alternativet er aktivert. Stjernen
+i adresselinjen er fortsatt tilgjengelig.
+
 Bruker tomme startsider og nye faner. Skjuler Copilot, Rewards, handleforslag og forhåndsvisning av faner og
 undertrykker reklamevarsler og automatisk import fra andre nettlesere. Kjøring i bakgrunnen deaktiveres også.
 
@@ -132,7 +145,7 @@ Gjelder ikke InPrivate eller gjestevinduer. Når tomme nye faner er aktivert, fo
 erstatningsfanen lukkes.
 
 Lukk alle Edge-vinduer og åpne nettleseren på nytt etter endringer. Hvis du slår av et valg eller avslutter
-Pilox, gjenopprettes de lagrede nettleserinnstillingene.
+Pilox, gjenopprettes de lagrede nettleserpolicyene og snarveiene.
 
 ## Generelt
 
@@ -165,7 +178,7 @@ Når innstillinger lukkes med ulagrede endringer, blir du spurt om å lagre dem.
 Trykk F1 i Innstillinger for å åpne hjelpen.
 
 I Hjelp og Om åpner Ctrl+F søk, F3 og Skift+F3 finner neste og forrige treff, og Ctrl+P åpner utskrift. Pilox
-fortsetter å kjøre når disse skjemaene lukkes.
+fortsetter å kjøre når du lukker disse vinduene.
 
 Søker i teksten i det gjeldende Hjelp- eller Om-vinduet. Du kan skille mellom store og små bokstaver, søke
 etter hele ord, begrense treff til begynnelsen eller slutten av en linje, bruke regulære uttrykk og søke
@@ -178,9 +191,10 @@ Alternativer som ikke gjelder for systemet, er nedtonet og utilgjengelige.
 
 ## Bygging
 
-Åpne Pilox.slnx i Visual Studio med MSVC v145-verktøyene for x86/x64 og Windows SDK 10.0.26100.0, eller bruk
-kommandoene nedenfor. Det statisk lenkede kjøremiljøet krever ingen egen installasjon. Resultat:
-`Release\Pilox.exe` / `Debug\Pilox.exe`.
+Åpne `Pilox.slnx` i Visual Studio med MSVC v145-verktøyene for x86/x64 og Windows SDK 10.0.26100.0
+(`MakePri.exe`), eller bruk kommandoene nedenfor. Ved første kompilering kan det bli lastet ned NuGet-pakker.
+Det statisk lenkede kjøremiljøet krever ingen egen installasjon. Resultat: `Release\Pilox.exe` /
+`Debug\Pilox.exe`.
 
 [Byggekrav og signering](../README.md#build)
 

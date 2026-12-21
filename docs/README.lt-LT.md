@@ -13,7 +13,7 @@
 [Македонски](README.mk-MK.md) · [Српски](README.sr-Cyrl-RS.md) · [Українська](README.uk-UA.md) ·
 [Русский](README.ru-RU.md)
 
-Savasis Windows pritaikymas.
+„Windows“ tinkinimas naudojant „Win32“.
 
 ## Naudojimas
 
@@ -23,8 +23,9 @@ piktogramą.
 Parametrai · Žinynas · Apie · Išeiti
 
 Pagrindinės funkcijos, įjungtos pagal numatytąsias nuostatas sistemoje Windows 11 x64: Windows 10 stiliaus
-Alt+Tab; Statūs langų kampai; Kompaktiška užduočių juosta; Kompaktiškas meniu Pradėti; Įtraukieji Windows 10
-kontekstiniai meniu; Slėpti tašku prasidedančius failus ir aplankus. Langų išvaizda: Sistemos.
+Alt+Tab; Statūs langų kampai; Kompaktiška užduočių juosta; Kompaktiškas meniu Pradėti; Windows 10 stiliaus
+kontekstiniai meniu; Slėpti tašku prasidedančius failus ir aplankus.
+Langų išvaizda: Sistemos.
 
 ## Parametrai
 
@@ -46,7 +47,7 @@ Reikia Windows 11 x64.
 
 ### Statūs langų kampai
 
-Pakeičia užapvalintus langų kampus stačiais.
+Pakeičia užapvalintus langų kampus stačiais. Reikia Windows 11.
 
 ### Langų išvaizda
 
@@ -58,7 +59,16 @@ Failų naršyklės aplankų langai ir konsolės langai išlaiko įprastą išvai
 Padaro „Windows 11“ užduočių juostą kompaktiškesnę. Išjungus ar užvėrus atkuriamas pradinis išdėstymas. Reikia
 Windows 11 x64.
 
-Pirmą kartą naudojant gali prireikti atsisiųsti failų iš interneto.
+Kompaktiška užduočių juosta įjungia mažus mygtukus ir paslepia paiešką bei valdiklius. Jei Windows leidžia
+keisti valdiklių strategiją, jų jungiklis nepasiekiamas, kol veikia kompaktiška užduočių juosta. Kitu atveju
+„Pilox“ paslepia valdiklius tiesiogiai užduočių juostoje. Išjungus atkuriamas pradinis juostos išdėstymas ir
+ankstesnis valdiklių pasiekiamumas.
+
+Jei failų naršyklė kelis kartus netikėtai užsidaro, „Pilox“ pristabdo užduočių juostos ir kontekstinių meniu
+tinkinimą. Jei norite bandyti dar kartą, spustelėkite pranešimą. Kitos funkcijos veikia toliau.
+
+Pirmą kartą naudojant kompaktišką užduočių juostą arba kompaktišką Pradžios meniu, Pilox gali reikėti
+Interneto ryšio.
 
 ### Animuoti paslėptų piktogramų rodyklę
 
@@ -69,7 +79,7 @@ Išjungus paslėptų piktogramų rodyklė lieka nejudanti.
 Kai mikrofonas naudojamas, rodoma „Windows 10“ stiliaus piktograma. Parinktis įjungta pagal numatytuosius
 parametrus.
 
-### Naudoti retro stiliaus garsumo valdiklį
+### Naudoti „Windows 7“ garsumo valdiklį
 
 Pažymėta: originalus Windows 7 garsumo valdiklis. Nepažymėta: Windows 10 valdiklis. Reikalinga kompaktiška
 užduočių juosta.
@@ -99,7 +109,7 @@ Windows parametrus kaip Win+I.
 
 ## Failų naršyklė
 
-### Įtraukieji Windows 10 kontekstiniai meniu
+### Windows 10 stiliaus kontekstiniai meniu
 
 Failams ir aplankams naudoja Windows 10 stiliaus kontekstinius meniu. Reikia Windows 11 x64.
 
@@ -108,7 +118,7 @@ Failams ir aplankams naudoja Windows 10 stiliaus kontekstinius meniu. Reikia Win
 Failų naršyklėje paslepia elementus, kurių pavadinimas prasideda tašku, pavyzdžiui, .git. Pakeitę nuostatą
 atnaujinkite aplanko rodinį. Norėdami matyti šiuos elementus, įjunkite paslėptų elementų rodymą.
 
-### Slėpti naršyklės pavadinimą ir piktogramą
+### Slėpti failų naršyklės pavadinimą ir piktogramą
 
 Paslepia pavadinimą ir piktogramą Failų naršyklės aplankų langų pavadinimų juostose.
 
@@ -124,6 +134,9 @@ grafikos naudojančios žiniatinklio programos su šia parinktimi gali veikti l�
 
 ### Slėpti dėmesį blaškančias funkcijas ir naudoti tuščią pradžios puslapį
 
+Atsega parankinių mygtuką nuo įrankių juostos ir išlaiko jį paslėptą, kol ši parinktis įjungta. Žvaigždutė
+adreso juostoje lieka pasiekiama.
+
 Naudoja tuščius pradžios puslapius ir naujas korteles. Paslepia Copilot, Rewards, apsipirkimo pasiūlymus ir
 kortelių peržiūras, slopina reklaminius pranešimus ir automatinį importavimą iš kitų naršyklių. Taip pat
 išjungiamas veikimas fone.
@@ -135,7 +148,7 @@ naujesnės versijos. Netaikoma InPrivate ar svečio langams. Įjungus tuščias 
 atvertas ir uždarius pakaitinę kortelę.
 
 Pakeitę šias parinktis, uždarykite visus Edge langus ir vėl atidarykite naršyklę. Išjungus parinktį arba
-uždarius Pilox, atkuriami išsaugoti naršyklės nustatymai.
+uždarius Pilox, atkuriamos išsaugotos naršyklės strategijos ir nuorodos.
 
 ## Bendrosios
 
@@ -180,9 +193,10 @@ ir ieškoti atgal.
 
 ## Kompiliavimas
 
-Atverkite Pilox.slnx programoje Visual Studio su MSVC v145 x86/x64 įrankiais ir Windows SDK 10.0.26100.0 arba
-naudokite toliau pateiktas komandas. Statiškai susietai vykdymo aplinkai nereikia atskiro diegimo. Rezultatas:
-`Release\Pilox.exe` / `Debug\Pilox.exe`.
+Atverkite `Pilox.slnx` programoje Visual Studio su MSVC v145 x86/x64 įrankiais ir Windows SDK 10.0.26100.0
+(`MakePri.exe`) arba naudokite toliau pateiktas komandas. Pirmą kartą kompiliuojant gali būti atsisiųsti
+„NuGet“ paketai. Statiškai susietai vykdymo aplinkai nereikia atskiro diegimo. Rezultatas: `Release\Pilox.exe`
+/ `Debug\Pilox.exe`.
 
 [Kompiliavimo reikalavimai ir pasirašymas](../README.md#build)
 

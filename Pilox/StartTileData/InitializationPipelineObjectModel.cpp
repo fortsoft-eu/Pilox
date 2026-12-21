@@ -1,10 +1,7 @@
 ﻿/**
  * Modifications for Pilox.
- **
- * This is open-source software licensed under the terms of the MIT License.
- *
- * Copyright (c) 2026 ExplorerPatcher Developers
  * Copyright (c) 2026 Petr Červinka - FortSoft <cervinka@fortsoft.eu>
+ * Copyright (c) 2026 ExplorerPatcher Developers
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -24,54 +21,44 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #include "pch.h"
-
 #include "InitializationPipelineObjectModel.h"
-
 #include <appmodel.h>
-
-#if !NUKE_SHAREDSTARTLAYOUT
 #include "GenericTraversalOrder.h"
 #include "ItemLayoutResolver.h"
-#include "SharedModelCommon.h"
-#endif
+#include "SharedStartModel.h"
 
 using ABI::WindowsInternal::Shell::UnifiedTile::IPackagedUnifiedTileIdentifier;
 
 namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections {
+
     bool IsPrimaryTile(IPackagedUnifiedTileIdentifier* packagedTileIdentifier) {
         using namespace Microsoft::WRL::Wrappers;
-
         wil::unique_hstring appUserModelId;
         packagedTileIdentifier->get_AppUserModelId(&appUserModelId);
-
         wil::unique_hstring tileId;
         packagedTileIdentifier->get_TileId(&tileId);
-
         WCHAR packageFamilyName[65];
         UINT32 packageFamilyNameLength = ARRAYSIZE(packageFamilyName);
         WCHAR packageRelativeApplicationId[66];
         UINT32 packageRelativeApplicationIdLength = ARRAYSIZE(packageRelativeApplicationId);
-        THROW_HR_IF(E_INVALIDARG,
-            ParseApplicationUserModelId(WindowsGetStringRawBuffer(appUserModelId.get(), nullptr),
-                &packageFamilyNameLength, packageFamilyName, &packageRelativeApplicationIdLength,
-                packageRelativeApplicationId)
-                != ERROR_SUCCESS);
-
+        THROW_HR_IF(E_INVALIDARG, ParseApplicationUserModelId(WindowsGetStringRawBuffer(appUserModelId.get(),
+            nullptr), &packageFamilyNameLength, packageFamilyName, &packageRelativeApplicationIdLength,
+            packageRelativeApplicationId) != ERROR_SUCCESS);
         INT32 compareTileIdIsNull;
         INT32 compareTileIdIsRelativeApplicationId;
         THROW_IF_FAILED(WindowsCompareStringOrdinal(tileId.get(), nullptr, &compareTileIdIsNull));
         THROW_IF_FAILED(WindowsCompareStringOrdinal(tileId.get(),
             HStringReference(packageRelativeApplicationId).Get(), &compareTileIdIsRelativeApplicationId));
-
         return compareTileIdIsNull == 0 || compareTileIdIsRelativeApplicationId == 0;
     }
 }
 
 namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal {
+
     LayoutTile::LayoutTile() {
         THROW_IF_FAILED(CoCreateGuid(&_uniqueId));
     }
@@ -84,8 +71,7 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal 
     }
 
     LayoutTile::LayoutTile(ABI::WindowsInternal::Shell::UnifiedTile::IUnifiedTileIdentifier* tileIdentifier,
-            LayoutTileType type)
-        : _type(type) {
+            LayoutTileType type) : _type(type) {
         THROW_IF_FAILED(CoCreateGuid(&_uniqueId));
     }
 
@@ -116,67 +102,55 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal 
     POINT LayoutTile::GetLocation() const {
         if (_transformerTile != nullptr) {
             return _transformerTile->GetLocation();
-        } else {
-            return _location;
         }
+        return _location;
     }
 
     SIZE LayoutTile::GetSize() const {
         if (_transformerTile != nullptr) {
             return _transformerTile->GetSize();
-        } else {
-            return _size;
         }
+        return _size;
     }
 
     wil::com_ptr<ABI::WindowsInternal::Shell::UnifiedTile::IUnifiedTileIdentifier>
-    LayoutTile::GetTileIdentifier() const {
+            LayoutTile::GetTileIdentifier() const {
         if (_transformerTile != nullptr) {
             return _transformerTile->GetTileIdentifier();
-        } else {
-            return _tileIdentifier;
         }
+        return _tileIdentifier;
     }
 
-    const LayoutTileType LayoutTile::GetTileType() {
+    const LayoutTileType LayoutTile::GetTileType() const {
         using namespace ABI::WindowsInternal::Shell::UnifiedTile;
-
         LayoutTileType type;
-
         if (_transformerTile != nullptr) {
             UnifiedTileIdentifierKind kind;
             THROW_IF_FAILED(GetTileIdentifier()->get_Kind(&kind));
             switch (kind) {
-            case UnifiedTileIdentifierKind_Packaged: {
-                auto packagedTileIdentifier = GetTileIdentifier().query<IPackagedUnifiedTileIdentifier>();
-                type = IsPrimaryTile(packagedTileIdentifier.get()) ? LayoutTileType_0 : LayoutTileType_2;
-                break;
-            }
-            case UnifiedTileIdentifierKind_Win32: {
-                type = LayoutTileType_1;
-                break;
-            }
-            case UnifiedTileIdentifierKind_TargetedContent: {
-                type = LayoutTileType_3;
-                break;
-            }
-            default: {
-                THROW_HR(E_UNEXPECTED);
-            }
+                case UnifiedTileIdentifierKind_Packaged:
+                    type = GetPackagedTileType();
+                    break;
+                case UnifiedTileIdentifierKind_Win32:
+                    type = LayoutTileType_1;
+                    break;
+                case UnifiedTileIdentifierKind_TargetedContent:
+                    type = LayoutTileType_3;
+                    break;
+                default:
+                    THROW_HR(E_UNEXPECTED);
             }
         } else {
             type = _type;
         }
-
         return type;
     }
 
     GUID LayoutTile::GetUniqueId() {
         if (_transformerTile != nullptr) {
             return _transformerTile->GetLayoutId();
-        } else {
-            return _uniqueId;
         }
+        return _uniqueId;
     }
 
     bool LayoutTile::IsBackedByLayoutTransformer() const {
@@ -243,16 +217,13 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal 
         _wide310x150LogoUri = std::make_shared<std::wstring>(wide310x150LogoUri);
     }
 
-    std::wstring LayoutTile::ToLoggingString() {
+    std::wstring LayoutTile::ToLoggingString() const {
         using namespace ABI::WindowsInternal::Shell::UnifiedTile;
-
         std::wstring str(L"Tile:\n");
-
         str.append(L"Identifier: ");
         wil::unique_hstring string;
         THROW_IF_FAILED(GetTileIdentifier()->get_SerializedIdentifier(&string));
         str.append(WindowsGetStringRawBuffer(string.get(), nullptr));
-
         str.append(L"\n");
         return str;
     }
@@ -261,33 +232,35 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal 
             ABI::WindowsInternal::Shell::UnifiedTile::IUnifiedTileIdentifier* tileIdentifier) {
         THROW_HR_IF_MSG(E_INVALIDARG, _transformerTile != nullptr,
             "It's not possible to update the identifier on a tile backe by the layout transformer.");
-
         _tileIdentifier = tileIdentifier;
         EnsurePackageFamilyName(_tileIdentifier.get());
+    }
+
+    LayoutTileType LayoutTile::GetPackagedTileType() const {
+        wil::com_ptr<IPackagedUnifiedTileIdentifier> packagedTileIdentifier =
+            GetTileIdentifier().query<IPackagedUnifiedTileIdentifier>();
+        if (IsPrimaryTile(packagedTileIdentifier.get())) {
+            return LayoutTileType_0;
+        }
+        return LayoutTileType_2;
     }
 
     void LayoutTile::EnsurePackageFamilyName(
             ABI::WindowsInternal::Shell::UnifiedTile::IUnifiedTileIdentifier* tileIdentifier) {
         using namespace ABI::WindowsInternal::Shell::UnifiedTile;
-
         UnifiedTileIdentifierKind kind;
         THROW_IF_FAILED(tileIdentifier->get_Kind(&kind));
         if (kind == UnifiedTileIdentifierKind_Packaged) {
             auto packagedTileIdentifier = GetTileIdentifier().query<IPackagedUnifiedTileIdentifier>();
-
             wil::unique_hstring string;
             THROW_IF_FAILED(packagedTileIdentifier->get_AppUserModelId(&string));
-
             WCHAR packageFamilyName[65];
             UINT32 packageFamilyNameLength = ARRAYSIZE(packageFamilyName);
             WCHAR packageRelativeApplicationId[66];
             UINT32 packageRelativeApplicationIdLength = ARRAYSIZE(packageRelativeApplicationId);
-            THROW_HR_IF(E_INVALIDARG,
-                ParseApplicationUserModelId(WindowsGetStringRawBuffer(string.get(), nullptr),
-                    &packageFamilyNameLength, packageFamilyName, &packageRelativeApplicationIdLength,
-                    packageRelativeApplicationId)
-                    != ERROR_SUCCESS);
-
+            THROW_HR_IF(E_INVALIDARG, ParseApplicationUserModelId(WindowsGetStringRawBuffer(string.get(),
+                nullptr), &packageFamilyNameLength, packageFamilyName, &packageRelativeApplicationIdLength,
+                packageRelativeApplicationId) != ERROR_SUCCESS);
             _packageFamilyName = std::make_shared<std::wstring>(packageFamilyName);
         }
     }
@@ -295,30 +268,27 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal 
     LayoutTileInternal::LayoutTileInternal(
             std::shared_ptr<DataStoreCache::CuratedTileCollectionTransformer::CuratedTile> transformerTile,
             std::shared_ptr<DataStoreCache::PlaceholderTileTransformer::PlaceholderTile> placeholderTile)
-        : LayoutTile(transformerTile, placeholderTile) {
-    }
+            : LayoutTile(transformerTile, placeholderTile) {}
 
     LayoutTileInternal::LayoutTileInternal(
             ABI::WindowsInternal::Shell::UnifiedTile::IUnifiedTileIdentifier* tileIdentifier,
             LayoutTileType type)
-        : LayoutTile(tileIdentifier, type) {
-    }
+            : LayoutTile(tileIdentifier, type) {}
 
     LayoutFolder::LayoutFolder(const std::shared_ptr<CollectionContext>& context) : _context(context) {
         THROW_IF_FAILED(CoCreateGuid(&_uniqueId));
-        _tiles =
-            std::make_shared<std::unordered_map<GUID, std::shared_ptr<LayoutTile>, hashGUIDStartLayout>>();
+        _tiles = std::make_shared<std::unordered_map<GUID, std::shared_ptr<LayoutTile>,
+            hashGUIDStartLayout>>();
     }
 
     LayoutFolder::LayoutFolder(const std::shared_ptr<CollectionContext>& context,
-            std::shared_ptr<DataStoreCache::CuratedTileCollectionTransformer::CuratedGroup> transformerGroup)
-        : _context(context) {
+        std::shared_ptr<DataStoreCache::CuratedTileCollectionTransformer::CuratedGroup> transformerGroup)
+            : _context(context) {
         using namespace DataStoreCache::CuratedTileCollectionTransformer;
 
-        _tiles =
-            std::make_shared<std::unordered_map<GUID, std::shared_ptr<LayoutTile>, hashGUIDStartLayout>>();
+        _tiles = std::make_shared<std::unordered_map<GUID, std::shared_ptr<LayoutTile>,
+            hashGUIDStartLayout>>();
         _transformerGroup = transformerGroup;
-
         for (std::pair<const GUID, std::shared_ptr<CuratedTile>> tilePair : transformerGroup->GetTiles()) {
             std::shared_ptr<LayoutTile> tile = std::make_shared<LayoutTileInternal>(tilePair.second, nullptr);
             _tiles->emplace(std::make_pair(tile->GetUniqueId(), tile));
@@ -327,7 +297,6 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal 
 
     void LayoutFolder::AddLayoutInitializationTile(std::shared_ptr<LayoutTile> tile) {
         THROW_HR_IF(E_INVALIDARG, tile != nullptr && tile->IsBackedByLayoutTransformer());
-
         tile->SetGroupId(_uniqueId);
         _tiles->emplace(std::make_pair(tile->GetUniqueId(), tile));
     }
@@ -337,12 +306,11 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal 
             LayoutTileType type) {
         std::shared_ptr<LayoutTile> tile;
         if (_transformerGroup != nullptr) {
-            tile =
-                std::make_shared<LayoutTileInternal>(_transformerGroup->CreateTile(tileIdentifier), nullptr);
+            tile = std::make_shared<LayoutTileInternal>(_transformerGroup->CreateTile(tileIdentifier),
+                nullptr);
         } else {
             tile = std::make_shared<LayoutTileInternal>(tileIdentifier, type);
         }
-
         _tiles->emplace(std::make_pair(tile->GetUniqueId(), tile));
         return tile;
     }
@@ -363,46 +331,41 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal 
     std::shared_ptr<const std::wstring> LayoutFolder::GetDisplayName() {
         if (_transformerGroup != nullptr) {
             return _transformerGroup->GetDisplayName();
-        } else {
-            return _displayName;
         }
+        return _displayName;
     }
 
     std::shared_ptr<const std::wstring> LayoutFolder::GetLocalizedNameTag() const {
         if (_transformerGroup != nullptr) {
             return _transformerGroup->GetLocalizedDisplayNameResource();
-        } else {
-            return _localizedNameTag;
         }
+        return _localizedNameTag;
     }
 
     POINT LayoutFolder::GetLocation() const {
         if (_transformerGroup != nullptr) {
             return _transformerGroup->GetLocation();
-        } else {
-            return _location;
         }
+        return _location;
     }
 
     SIZE LayoutFolder::GetSize() const {
         if (_transformerGroup != nullptr) {
             return _transformerGroup->GetSize();
-        } else {
-            return _size;
         }
+        return _size;
     }
 
     std::shared_ptr<const std::unordered_map<GUID, std::shared_ptr<LayoutTile>, hashGUIDStartLayout>>
-    LayoutFolder::GetTiles() {
+            LayoutFolder::GetTiles() {
         return _tiles;
     }
 
     GUID LayoutFolder::GetUniqueId() {
         if (_transformerGroup != nullptr) {
             return _transformerGroup->GetLayoutId();
-        } else {
-            return _uniqueId;
         }
+        return _uniqueId;
     }
 
     void LayoutFolder::RemoveTile(const GUID& tileId) {
@@ -425,13 +388,11 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal 
     }
 
     LayoutFolderInternal::LayoutFolderInternal(const std::shared_ptr<CollectionContext>& context)
-        : LayoutFolder(context) {
-    }
+            : LayoutFolder(context) {}
 
     LayoutFolderInternal::LayoutFolderInternal(const std::shared_ptr<CollectionContext>& context,
-            std::shared_ptr<DataStoreCache::CuratedTileCollectionTransformer::CuratedGroup> transformerGroup)
-        : LayoutFolder(context, transformerGroup) {
-    }
+        std::shared_ptr<DataStoreCache::CuratedTileCollectionTransformer::CuratedGroup> transformerGroup)
+            : LayoutFolder(context, transformerGroup) {}
 
     std::shared_ptr<LayoutGroup> LayoutGroup::CreateLayoutInitializationGroup(
             const std::shared_ptr<CollectionContext>& context) {
@@ -440,29 +401,25 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal 
 
     LayoutGroup::LayoutGroup(const std::shared_ptr<CollectionContext>& context) : _context(context) {
         THROW_IF_FAILED(CoCreateGuid(&_uniqueId));
-        _tiles =
-            std::make_shared<std::unordered_map<GUID, std::shared_ptr<LayoutTile>, hashGUIDStartLayout>>();
-        _folders =
-            std::make_shared<std::unordered_map<GUID, std::shared_ptr<LayoutFolder>, hashGUIDStartLayout>>();
+        _tiles = std::make_shared<std::unordered_map<GUID, std::shared_ptr<LayoutTile>,
+            hashGUIDStartLayout>>();
+        _folders = std::make_shared<std::unordered_map<GUID, std::shared_ptr<LayoutFolder>,
+            hashGUIDStartLayout>>();
     }
 
     LayoutGroup::LayoutGroup(const std::shared_ptr<CollectionContext>& context,
-            std::shared_ptr<DataStoreCache::CuratedTileCollectionTransformer::CuratedGroup> transformerGroup)
-        : _context(context) {
+        std::shared_ptr<DataStoreCache::CuratedTileCollectionTransformer::CuratedGroup> transformerGroup)
+            : _context(context) {
         using namespace DataStoreCache::CuratedTileCollectionTransformer;
-
-        _tiles =
-            std::make_shared<std::unordered_map<GUID, std::shared_ptr<LayoutTile>, hashGUIDStartLayout>>();
-        _folders =
-            std::make_shared<std::unordered_map<GUID, std::shared_ptr<LayoutFolder>, hashGUIDStartLayout>>();
-
+        _tiles = std::make_shared<std::unordered_map<GUID, std::shared_ptr<LayoutTile>,
+            hashGUIDStartLayout>>();
+        _folders = std::make_shared<std::unordered_map<GUID, std::shared_ptr<LayoutFolder>,
+            hashGUIDStartLayout>>();
         _transformerGroup = transformerGroup;
-
         for (std::pair<const GUID, std::shared_ptr<CuratedTile>> tilePair : transformerGroup->GetTiles()) {
             std::shared_ptr<LayoutTile> tile = std::make_shared<LayoutTileInternal>(tilePair.second, nullptr);
             _tiles->emplace(std::make_pair(tile->GetUniqueId(), tile));
         }
-
         for (std::pair<const GUID, std::shared_ptr<CuratedGroup>> groupPair : transformerGroup->GetGroups()) {
             std::shared_ptr<LayoutFolderInternal> folder =
                 std::make_shared<LayoutFolderInternal>(_context, groupPair.second);
@@ -475,14 +432,12 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal 
         if (_transformerGroup == nullptr) {
             folder = std::make_shared<LayoutFolderInternal>(_context);
         }
-
         _folders->emplace(std::make_pair(folder->GetUniqueId(), folder));
         return folder;
     }
 
     void LayoutGroup::AddLayoutInitializationTile(std::shared_ptr<LayoutTile> tile) {
         THROW_HR_IF(E_INVALIDARG, tile != nullptr && tile->IsBackedByLayoutTransformer());
-
         tile->SetGroupId(_uniqueId);
         _tiles->emplace(std::make_pair(tile->GetUniqueId(), tile));
     }
@@ -491,7 +446,6 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal 
             ABI::WindowsInternal::Shell::UnifiedTile::IUnifiedTileIdentifier* tileIdentifier,
             LayoutTileType type) {
         using namespace DataStoreCache::CuratedTileCollectionTransformer;
-
         std::shared_ptr<LayoutTile> tile;
         if (_transformerGroup != nullptr) {
             std::shared_ptr<CuratedTile> transformerTile = _transformerGroup->CreateTile(tileIdentifier);
@@ -499,7 +453,6 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal 
         } else {
             tile = std::make_shared<LayoutTileInternal>(tileIdentifier, type);
         }
-
         tile->SetGroupId(_uniqueId);
         _tiles->emplace(std::make_pair(tile->GetUniqueId(), tile));
         return tile;
@@ -510,7 +463,6 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal 
         for (const std::pair<const GUID, std::shared_ptr<LayoutFolder>>& pair : *_folders) {
             pair.second->GetAllTilesRecursive(tiles, shouldInclude);
         }
-
         for (const std::pair<const GUID, std::shared_ptr<LayoutTile>>& pair : *_tiles) {
             if (!shouldInclude || shouldInclude(pair.second)) {
                 tiles.emplace_back(pair.second);
@@ -525,51 +477,46 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal 
     std::shared_ptr<const std::wstring> LayoutGroup::GetDisplayName() const {
         if (_transformerGroup != nullptr) {
             return _transformerGroup->GetDisplayName();
-        } else {
-            return _displayName;
         }
+        return _displayName;
     }
 
     std::shared_ptr<const std::unordered_map<GUID, std::shared_ptr<LayoutFolder>, hashGUIDStartLayout>>
-    LayoutGroup::GetFolders() {
+            LayoutGroup::GetFolders() {
         return _folders;
     }
 
     bool LayoutGroup::GetIsCustomizationLocked() const {
         if (_transformerGroup != nullptr) {
             return _transformerGroup->GetIsLockedForCustomization();
-        } else {
-            return _bIsCustomizationLocked;
         }
+        return _bIsCustomizationLocked;
     }
 
     std::shared_ptr<const std::wstring> LayoutGroup::GetLocalizedNameTag() const {
         if (_transformerGroup != nullptr) {
             return _transformerGroup->GetLocalizedDisplayNameResource();
-        } else {
-            return _localizedNameTag;
         }
+        return _localizedNameTag;
     }
 
     POINT LayoutGroup::GetLocation() const {
         if (_transformerGroup != nullptr && !field_89) {
             return _transformerGroup->GetLocation();
-        } else {
-            return _location;
         }
+        return _location;
     }
 
     std::shared_ptr<const std::unordered_map<GUID, std::shared_ptr<LayoutTile>, hashGUIDStartLayout>>
-    LayoutGroup::GetTiles() {
+            LayoutGroup::GetTiles() {
         return _tiles;
     }
 
     GUID LayoutGroup::GetUniqueId() {
         if (_transformerGroup != nullptr) {
             return _transformerGroup->GetLayoutId();
-        } else {
-            return _uniqueId;
         }
+        return _uniqueId;
     }
 
     void LayoutGroup::RemoveTile(const GUID& tileId) {
@@ -589,43 +536,38 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal 
 
     std::wstring LayoutGroup::ToLoggingString() {
         std::wstring str(L"Group:\n");
-
         str.append(L"Name: ");
         if (_displayName != nullptr) {
             str.append(_displayName->c_str());
         }
         str.append(L"\n");
-
         OLECHAR szGuid[39];
         if (StringFromGUID2(_uniqueId, szGuid, ARRAYSIZE(szGuid)) > 0) {
             str.append(L"Collection Id: ");
             str.append(szGuid, wcslen(szGuid));
             str.append(L"\n");
         }
-
         return str;
     }
 
     LayoutGroupInternal::LayoutGroupInternal(const std::shared_ptr<CollectionContext>& context)
-        : LayoutGroup(context) {
-    }
+            : LayoutGroup(context) {}
 
     LayoutGroupInternal::LayoutGroupInternal(const std::shared_ptr<CollectionContext>& context,
-            std::shared_ptr<DataStoreCache::CuratedTileCollectionTransformer::CuratedGroup> group)
-        : LayoutGroup(context, group) {
-    }
+        std::shared_ptr<DataStoreCache::CuratedTileCollectionTransformer::CuratedGroup> group)
+            : LayoutGroup(context, group) {}
 
     LayoutRoot::LayoutRoot(const std::shared_ptr<CollectionContext>& context) {
         _context = context;
-        _groups =
-            std::make_shared<std::unordered_map<GUID, std::shared_ptr<LayoutGroup>, hashGUIDStartLayout>>();
+        _groups = std::make_shared<std::unordered_map<GUID, std::shared_ptr<LayoutGroup>,
+            hashGUIDStartLayout>>();
     }
 
     LayoutRoot::LayoutRoot(const std::shared_ptr<CollectionContext>& context,
             std::shared_ptr<DataStoreCache::CuratedTileCollectionTransformer::CuratedRoot> transformerRoot) {
         _context = context;
-        _groups =
-            std::make_shared<std::unordered_map<GUID, std::shared_ptr<LayoutGroup>, hashGUIDStartLayout>>();
+        _groups = std::make_shared<std::unordered_map<GUID, std::shared_ptr<LayoutGroup>,
+            hashGUIDStartLayout>>();
         _transformerRoot = transformerRoot;
     }
 
@@ -646,46 +588,40 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal 
     }
 
     DataStoreCache::CuratedTileCollectionTransformer::LayoutCustomizationRestrictionType
-    LayoutRoot::GetCustomizationRestriction() const {
+            LayoutRoot::GetCustomizationRestriction() const {
         if (_transformerRoot != nullptr) {
             return _transformerRoot->GetLayoutCustomizationRestriction();
-        } else {
-            return _customizationRestriction;
         }
+        return _customizationRestriction;
     }
 
     int LayoutRoot::GetGroupCellWidth() const {
         if (_transformerRoot != nullptr) {
             return _transformerRoot->GetGroupCellWidth();
-        } else {
-            return _groupCellWidth;
         }
+        return _groupCellWidth;
     }
 
     int LayoutRoot::GetGroupColumnCount() const {
         if (_transformerRoot != nullptr) {
             return _transformerRoot->GetGroupColumnCount();
-        } else {
-            return _groupColumnCount;
         }
+        return _groupColumnCount;
     }
 
     std::vector<std::shared_ptr<LayoutGroup>> LayoutRoot::GetGroupsInLayoutOrder() const {
         std::vector<std::shared_ptr<LayoutGroup>> groups;
-
         for (const GUID& groupId : _layoutInitializationGroupIds) {
             groups.emplace_back(_groups->at(groupId));
         }
-
         return groups;
     }
 
     int LayoutRoot::GetPreferredGroupColumnCount() const {
         if (_transformerRoot != nullptr) {
             return _transformerRoot->GetPreferredColumnCount();
-        } else {
-            return _preferredGroupColumnCount;
         }
+        return _preferredGroupColumnCount;
     }
 
     void LayoutRoot::SetGroupCellWidth(int groupCellWidth) {
@@ -716,19 +652,16 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal 
     void LayoutRoot::SwapTile(std::shared_ptr<LayoutTile> tileFrom, std::shared_ptr<LayoutTile> tileTo) {
         bool bNotFound = true;
         GUID groupId = tileFrom->GetGroupId();
-
         auto copyLocationAndSize = [&]() -> void {
             tileTo->SetLocation(tileFrom->GetLocation());
             tileTo->SetSize(tileFrom->GetSize());
         };
-
         std::unordered_map<GUID, std::shared_ptr<LayoutGroup>, hashGUIDStartLayout>::iterator itGroup =
             _groups->find(groupId);
         if (itGroup != _groups->end()) {
             copyLocationAndSize();
             itGroup->second->RemoveTile(tileFrom->GetUniqueId());
             itGroup->second->AddLayoutInitializationTile(tileTo);
-
             bNotFound = false;
         } else {
             for (const std::pair<const GUID, std::shared_ptr<LayoutGroup>>& groupPair : *_groups) {
@@ -736,29 +669,26 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal 
                 if (*itFolder == *groupPair.second->GetFolders()->end()) {
                     continue;
                 }
-
                 copyLocationAndSize();
                 itFolder->second->RemoveTile(tileFrom->GetUniqueId());
                 itFolder->second->AddLayoutInitializationTile(tileTo);
-
                 bNotFound = false;
                 break;
             }
         }
-
         THROW_HR_IF(E_UNEXPECTED, bNotFound);
     }
 
     LayoutRootInternal::LayoutRootInternal(const std::shared_ptr<CollectionContext>& context)
-        : LayoutRoot(context), _context(context) {
-    }
+            : LayoutRoot(context),
+            _context(context) {}
 
     LayoutRootInternal::LayoutRootInternal(const std::shared_ptr<CollectionContext>& context,
-            std::shared_ptr<DataStoreCache::CuratedTileCollectionTransformer::CuratedRoot> transformerRoot)
-        : LayoutRoot(context, transformerRoot), _context(context) {
+        std::shared_ptr<DataStoreCache::CuratedTileCollectionTransformer::CuratedRoot> transformerRoot)
+            : LayoutRoot(context, transformerRoot),
+            _context(context) {
         if (CompareStringOrdinal(transformerRoot->GetLayoutName()->c_str(), -1,
-                CollectionConstants::c_startTileGridCollectionId, -1, TRUE)
-                == CSTR_EQUAL) {
+                CollectionConstants::c_startTileGridCollectionId, -1, TRUE) == CSTR_EQUAL) {
             InitializeStart();
         } else {
             InitializeGenericCollection();
@@ -767,68 +697,39 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal 
 
     void LayoutRootInternal::InitializeStart() {
         using namespace DataStoreCache::CuratedTileCollectionTransformer;
-
-#if !NUKE_SHAREDSTARTLAYOUT
         wil::com_ptr<IItemLayoutResolver> groupsLayoutResolver;
         THROW_IF_FAILED(SharedStartLayout_CreateGroupsLayoutResolver(&groupsLayoutResolver));
-
         THROW_IF_FAILED(groupsLayoutResolver->SetMaxCellBounds(
             _transformerRoot->GetPreferredColumnCount() != 0
                 ? _transformerRoot->GetPreferredColumnCount()
                 : 1,
             -1));
-#endif
-
         for (std::pair<const GUID, std::shared_ptr<CuratedGroup>> groupIt : _transformerRoot->GetGroups()) {
             std::shared_ptr<LayoutGroup> layoutGroup =
                 std::make_shared<LayoutGroupInternal>(_context, groupIt.second);
             _groups->emplace(std::make_pair(layoutGroup->GetUniqueId(), layoutGroup));
-
-#if !NUKE_SHAREDSTARTLAYOUT
             wil::com_ptr<IItemLayoutResolver> portraitLayoutResolver;
             THROW_IF_FAILED(SharedStartLayout_CreatePortraitLayoutResolver(&portraitLayoutResolver));
-            THROW_IF_FAILED(
-                portraitLayoutResolver->SetMaxCellBounds(_transformerRoot->GetGroupCellWidth(), -1));
+            THROW_IF_FAILED(portraitLayoutResolver->SetMaxCellBounds(_transformerRoot->GetGroupCellWidth(),
+                -1));
             THROW_IF_FAILED(groupsLayoutResolver->InsertContainerUncommitted(layoutGroup->GetUniqueId(),
                 portraitLayoutResolver.get(), layoutGroup->GetLocation()));
-
             for (const std::pair<const GUID, std::shared_ptr<CuratedTile>>& tileIt :
                     groupIt.second->GetTiles()) {
-                THROW_IF_FAILED(
-                    portraitLayoutResolver->AddItem(tileIt.first, tileIt.second->GetLayoutRect()));
+                THROW_IF_FAILED(portraitLayoutResolver->AddItem(tileIt.first,
+                    tileIt.second->GetLayoutRect()));
             }
-#endif
         }
-
-#if NUKE_SHAREDSTARTLAYOUT
-        std::vector<std::pair<GUID, POINT>> tileIdsAndLocations;
-        for (const std::pair<const GUID, std::shared_ptr<LayoutGroup>>& pair : *_groups) {
-            tileIdsAndLocations.emplace_back(std::make_pair(pair.first, pair.second->GetLocation()));
-        }
-        std::sort(tileIdsAndLocations.begin(), tileIdsAndLocations.end(), [](const auto& a, const auto& b) {
-            if (a.second.y != b.second.y) {
-                return a.second.y < b.second.y;
-            }
-            return a.second.x < b.second.x;
-        });
-
-        for (const std::pair<GUID, POINT>& pair : tileIdsAndLocations) {
-            _layoutInitializationGroupIds.emplace_back(pair.first);
-        }
-#else
         THROW_IF_FAILED(groupsLayoutResolver->CommitChanges());
-
         wil::com_ptr<ILayoutTraversalOrder> layoutTraversalOrder;
         THROW_IF_FAILED(SharedStartLayout_CreateLayoutTraversalOrder(groupsLayoutResolver.get(),
             _transformerRoot->GetGroupCellWidth(), LayoutOrder_Linear, &layoutTraversalOrder));
-
         POINT endingCell;
         GUID itemID;
         HRESULT hr = layoutTraversalOrder->GetFirst(&endingCell, &itemID);
         THROW_HR_IF(hr, FAILED(hr) && hr != TYPE_E_ELEMENTNOTFOUND);
         if (itemID != GUID_NULL) {
             _layoutInitializationGroupIds.emplace_back(itemID);
-
             POINT nextEndingCell;
             while (SUCCEEDED(layoutTraversalOrder->GetAdjacent(LayoutNavigationDirection_Right, endingCell,
                     &nextEndingCell, &itemID))) {
@@ -836,12 +737,10 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal 
                 endingCell = nextEndingCell;
             }
         }
-#endif
     }
 
     void LayoutRootInternal::InitializeGenericCollection() {
         using namespace DataStoreCache::CuratedTileCollectionTransformer;
-
         for (std::pair<const GUID, std::shared_ptr<CuratedGroup>> groupIt : _transformerRoot->GetGroups()) {
             std::shared_ptr<LayoutGroupInternal> layoutGroup =
                 std::make_shared<LayoutGroupInternal>(_context, groupIt.second);
@@ -855,15 +754,14 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal 
     }
 
     // Verify the mangled name
-    __pragma(comment(linker,
-        "/INCLUDE:?CreateLayoutInitializationLayoutRoot@LayoutRoot@Internal@CuratedTileCollections@UnifiedTil"
-            "e@Shell@WindowsInternal@@SA?AV?$shared_ptr@ULayoutRoot@Internal@CuratedTileCollections@UnifiedTi"
-            "le@Shell@WindowsInternal@@@std@@AEBV?$shared_ptr@UCollectionContext@CuratedTileCollections@Unifi"
-            "edTile@Shell@WindowsInternal@@@8@@Z"))
+#pragma comment(linker, "/INCLUDE:?CreateLayoutInitializationLayoutRoot@LayoutRoot@Internal@CuratedTileColl" \
+    "ections@UnifiedTile@Shell@WindowsInternal@@SA?AV?$shared_ptr@ULayoutRoot@Internal@CuratedTileCollectio" \
+    "ns@UnifiedTile@Shell@WindowsInternal@@@std@@AEBV?$shared_ptr@UCollectionContext@CuratedTileCollections" \
+    "@UnifiedTile@Shell@WindowsInternal@@@8@@Z")
 }
 
-template std::shared_ptr<WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal::
-        LayoutRootInternal> __declspec(dllexport)
+template std::shared_ptr<WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal
+    ::LayoutRootInternal> __declspec(dllexport)
 std::make_shared<WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal::LayoutRootInternal,
     std::shared_ptr<WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::CollectionContext>&,
     std::shared_ptr<DataStoreCache::CuratedTileCollectionTransformer::CuratedRoot>>(
@@ -871,21 +769,16 @@ std::make_shared<WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::In
     std::shared_ptr<DataStoreCache::CuratedTileCollectionTransformer::CuratedRoot>&&);
 
 // Verify the mangled name
-__pragma(comment(linker,
-    "/INCLUDE:??$make_shared@VLayoutRootInternal@Internal@CuratedTileCollections@UnifiedTile@Shell@WindowsInt"
-        "ernal@@AEAV?$shared_ptr@UCollectionContext@CuratedTileCollections@UnifiedTile@Shell@WindowsInternal@"
-        "@@std@@V?$shared_ptr@VCuratedRoot@CuratedTileCollectionTransformer@DataStoreCache@@@8@@std@@YA?AV?$s"
-        "hared_ptr@VLayoutRootInternal@Internal@CuratedTileCollections@UnifiedTile@Shell@WindowsInternal@@@0@"
-        "AEAV?$shared_ptr@UCollectionContext@CuratedTileCollections@UnifiedTile@Shell@WindowsInternal@@@0@$$Q"
-        "EAV?$shared_ptr@VCuratedRoot@CuratedTileCollectionTransformer@DataStoreCache@@@0@@Z"))
+#pragma comment(linker, "/INCLUDE:??$make_shared@VLayoutRootInternal@Internal@CuratedTileCollections@Unifie" \
+    "dTile@Shell@WindowsInternal@@AEAV?$shared_ptr@UCollectionContext@CuratedTileCollections@UnifiedTile@Sh" \
+    "ell@WindowsInternal@@@std@@V?$shared_ptr@VCuratedRoot@CuratedTileCollectionTransformer@DataStoreCache@" \
+    "@@8@@std@@YA?AV?$shared_ptr@VLayoutRootInternal@Internal@CuratedTileCollections@UnifiedTile@Shell@Wind" \
+    "owsInternal@@@0@AEAV?$shared_ptr@UCollectionContext@CuratedTileCollections@UnifiedTile@Shell@WindowsIn" \
+    "ternal@@@0@$$QEAV?$shared_ptr@VCuratedRoot@CuratedTileCollectionTransformer@DataStoreCache@@@0@@Z")
 
-    // For hooking inlined std::make_shared<LayoutRootInternal>(context, transformerRoot)
-    __pragma(
-        comment(linker,
-            "/EXPORT:??_7?$_Ref_count_obj2@VLayoutRootInternal@Internal@CuratedTileCollections@UnifiedTile@"
-            "Shell@" "WindowsInternal@@@std@@6B@"))
-        __pragma(comment(linker,
-            "/EXPORT:??0LayoutRootInternal@Internal@CuratedTileCollections@UnifiedTile@Shell@WindowsInternal@"
-            "@" "QEAA@AEBV?$shared_ptr@UCollectionContext@CuratedTileCollections@UnifiedTile@Shell@"
-                "WindowsInternal@@@" "std@@V?$shared_ptr@VCuratedRoot@CuratedTileCollectionTransformer@"
-                                     "DataStoreCache@@@7@@Z"))
+// For hooking inlined std::make_shared<LayoutRootInternal>(context, transformerRoot)
+#pragma comment(linker, "/EXPORT:??_7?$_Ref_count_obj2@VLayoutRootInternal@Internal@CuratedTileCollections@" \
+    "UnifiedTile@Shell@WindowsInternal@@@std@@6B@")
+#pragma comment(linker, "/EXPORT:??0LayoutRootInternal@Internal@CuratedTileCollections@UnifiedTile@Shell@Wi" \
+    "ndowsInternal@@QEAA@AEBV?$shared_ptr@UCollectionContext@CuratedTileCollections@UnifiedTile@Shell@Windo" \
+    "wsInternal@@@std@@V?$shared_ptr@VCuratedRoot@CuratedTileCollectionTransformer@DataStoreCache@@@7@@Z")

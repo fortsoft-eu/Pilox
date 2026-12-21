@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #include "TaskbarModel.h"
@@ -218,7 +218,7 @@ static HICON ReadSmallWindowIcon(HWND window, UINT pixels) {
     for (WPARAM request : requests) {
         DWORD_PTR reply = 0;
         if (SendMessageTimeoutW(window, WM_GETICON, request, GetDpiForWindow(window),
-            SMTO_ABORTIFHUNG | SMTO_ERRORONEXIT, 50, &reply)) {
+                SMTO_ABORTIFHUNG | SMTO_ERRORONEXIT, 50, &reply)) {
             HICON icon = CopyExactIcon(reinterpret_cast<HICON>(reply), pixels);
             if (icon) {
                 return icon;

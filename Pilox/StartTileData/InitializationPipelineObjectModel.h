@@ -1,10 +1,7 @@
 ﻿/**
  * Modifications for Pilox.
- **
- * This is open-source software licensed under the terms of the MIT License.
- *
- * Copyright (c) 2026 ExplorerPatcher Developers
  * Copyright (c) 2026 Petr Červinka - FortSoft <cervinka@fortsoft.eu>
+ * Copyright (c) 2026 ExplorerPatcher Developers
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -24,14 +21,15 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #pragma once
 
-#include "DataStoreCache_MoveMe.h"
+#include "DataStoreCache.h"
 
 namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections {
+
     struct CollectionConstants {
         static constexpr WCHAR c_startTileGridCollectionId[] = L"Start.TileGrid";
     };
@@ -46,11 +44,9 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections {
         wil::com_ptr<IUnknown> field_30; ///< wil::com_ptr<???>
     };
 
-    enum CollectionSKU {
-    };
+    enum CollectionSKU {};
 
-    enum CollectionOfficeSKU {
-    };
+    enum CollectionOfficeSKU {};
 
     struct SelectionData {
         bool _bRegionCodesSet = false;
@@ -75,6 +71,7 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections {
 }
 
 namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal {
+
     struct hashGUIDStartLayout {
         size_t operator()(const GUID& guid) const noexcept {
             const uint64_t* p = reinterpret_cast<const uint64_t*>(&guid);
@@ -90,6 +87,7 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal 
     };
 
     class LayoutTile {
+
     public:
         LayoutTile();
         LayoutTile(
@@ -105,8 +103,8 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal 
         POINT GetLocation() const;
         SIZE GetSize() const;
         wil::com_ptr<ABI::WindowsInternal::Shell::UnifiedTile::IUnifiedTileIdentifier>
-        GetTileIdentifier() const;
-        const LayoutTileType GetTileType();
+            GetTileIdentifier() const;
+        const LayoutTileType GetTileType() const;
         GUID GetUniqueId();
         bool IsBackedByLayoutTransformer() const; // Assumed name and signature
         void SetArguments(const std::wstring& arguments);
@@ -120,11 +118,12 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal 
         void SetSquare310x310LogoUri(const std::wstring& square310x310LogoUri);
         void SetSquare71x71LogoUri(const std::wstring& square71x71LogoUri);
         void SetWide310x150LogoUri(const std::wstring& wide310x150LogoUri);
-        std::wstring ToLoggingString();
+        std::wstring ToLoggingString() const;
         void UpdateTileIdentifier(
             ABI::WindowsInternal::Shell::UnifiedTile::IUnifiedTileIdentifier* tileIdentifier);
 
     private:
+        LayoutTileType GetPackagedTileType() const;
         void EnsurePackageFamilyName(
             ABI::WindowsInternal::Shell::UnifiedTile::IUnifiedTileIdentifier* tileIdentifier);
 
@@ -143,7 +142,7 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal 
         std::shared_ptr<std::wstring> _wide310x150LogoUri;
         std::shared_ptr<std::wstring> field_C8;
         std::shared_ptr<std::wstring> field_D8;
-        POINT _location = {-1, -1};
+        POINT _location = { -1, -1 };
         SIZE _size{};
         GUID _uniqueId = GUID_NULL;
         GUID _groupId = GUID_NULL;
@@ -155,8 +154,8 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal 
         LayoutTileType _type = LayoutTileType_0;
     };
 
-    class LayoutTileInternal
-            : public LayoutTile {
+    class LayoutTileInternal : public LayoutTile {
+
     public:
         LayoutTileInternal(
             std::shared_ptr<DataStoreCache::CuratedTileCollectionTransformer::CuratedTile> transformerTile,
@@ -166,6 +165,7 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal 
     };
 
     class LayoutFolder {
+
     public:
         LayoutFolder(const std::shared_ptr<CollectionContext>& context);
         LayoutFolder(const std::shared_ptr<CollectionContext>& context,
@@ -183,7 +183,7 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal 
         POINT GetLocation() const;
         SIZE GetSize() const;
         std::shared_ptr<const std::unordered_map<GUID, std::shared_ptr<LayoutTile>, hashGUIDStartLayout>>
-        GetTiles(); // Assumed name and signature
+            GetTiles(); // Assumed name and signature
         GUID GetUniqueId();
         void RemoveTile(const GUID& tileId);
         void SetDisplayName(const std::wstring& displayName);
@@ -196,13 +196,13 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal 
         std::shared_ptr<std::unordered_map<GUID, std::shared_ptr<LayoutTile>, hashGUIDStartLayout>> _tiles;
         std::shared_ptr<std::wstring> _displayName;
         std::shared_ptr<std::wstring> _localizedNameTag;
-        POINT _location = {-1, -1};
+        POINT _location = { -1, -1 };
         SIZE _size{};
         GUID _uniqueId{};
     };
 
-    class LayoutFolderInternal
-            : public LayoutFolder {
+    class LayoutFolderInternal : public LayoutFolder {
+
     public:
         LayoutFolderInternal(const std::shared_ptr<CollectionContext>& context);
         LayoutFolderInternal(const std::shared_ptr<CollectionContext>& context,
@@ -210,6 +210,7 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal 
     };
 
     class LayoutGroup {
+
     public:
         static std::shared_ptr<LayoutGroup> CreateLayoutInitializationGroup(
             const std::shared_ptr<CollectionContext>& context);
@@ -228,12 +229,12 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal 
         std::map<std::wstring, std::wstring> GetCustomProperties(); // Assumed name and signature
         std::shared_ptr<const std::wstring> GetDisplayName() const;
         std::shared_ptr<const std::unordered_map<GUID, std::shared_ptr<LayoutFolder>, hashGUIDStartLayout>>
-        GetFolders(); // Assumed name and signature
+            GetFolders(); // Assumed name and signature
         bool GetIsCustomizationLocked() const;
         std::shared_ptr<const std::wstring> GetLocalizedNameTag() const;
         POINT GetLocation() const;
         std::shared_ptr<const std::unordered_map<GUID, std::shared_ptr<LayoutTile>, hashGUIDStartLayout>>
-        GetTiles(); // Assumed name and signature
+            GetTiles(); // Assumed name and signature
         GUID GetUniqueId();
         void RemoveTile(const GUID& tileId);
         void SetDisplayName(const std::wstring& displayName);
@@ -243,7 +244,7 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal 
     private:
         std::map<std::wstring, std::wstring> _customProperties;
         std::shared_ptr<DataStoreCache::CuratedTileCollectionTransformer::CuratedGroup> _transformerGroup;
-        POINT _location = {-1, -1};
+        POINT _location = { -1, -1 };
         std::shared_ptr<CollectionContext> _context;
         std::shared_ptr<std::wstring> _displayName;
         std::shared_ptr<std::wstring> _localizedNameTag;
@@ -256,7 +257,7 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal 
     };
 
     class LayoutGroupInternal
-            : public LayoutGroup {
+        : public LayoutGroup {
     public:
         LayoutGroupInternal(const std::shared_ptr<CollectionContext>& context);
         LayoutGroupInternal(const std::shared_ptr<CollectionContext>& context,
@@ -276,7 +277,7 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal 
             const std::function<bool(const std::shared_ptr<LayoutTile>&)>& shouldInclude);
         std::map<std::wstring, std::wstring> GetCustomProperties(); // Assumed name and signature
         DataStoreCache::CuratedTileCollectionTransformer::LayoutCustomizationRestrictionType
-        GetCustomizationRestriction() const;
+            GetCustomizationRestriction() const;
         int GetGroupCellWidth() const;
         int GetGroupColumnCount() const;
         std::vector<std::shared_ptr<LayoutGroup>> GetGroupsInLayoutOrder() const;
@@ -303,12 +304,12 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Internal 
         std::shared_ptr<CollectionContext> _context;
         DataStoreCache::CuratedTileCollectionTransformer::LayoutCustomizationRestrictionType
             _customizationRestriction =
-                DataStoreCache::CuratedTileCollectionTransformer::LayoutCustomizationRestrictionType_None;
+            DataStoreCache::CuratedTileCollectionTransformer::LayoutCustomizationRestrictionType_None;
     };
 
     // Hook 3 creation points
-    class LayoutRootInternal
-            : public LayoutRoot {
+    class LayoutRootInternal : public LayoutRoot {
+
     public:
         // Called by LayoutRoot::CreateLayoutInitializationLayoutRoot()
         // - Called by LayoutRoot::CreateLayoutInitializationLayoutRoot()

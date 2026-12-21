@@ -105,11 +105,18 @@
     <None Include="MinHook\LICENSE.txt">
       <Filter>Resource Files</Filter>
     </None>
-    <None Include="MinHook\MinHook.def">
-      <Filter>Source Files</Filter>
-    </None>
     <None Include="Resources\RefreshedStyles.xbf">
       <Filter>Resource Files</Filter>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="TaskbarConnection.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="StartSymbols.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.2.0
+ * Last modified for version 1.4.3.0
  */
 
 #include "TaskbarConnection.h"
@@ -90,10 +90,8 @@ constexpr char PowerSymbol[] = "?OnIconClicked@?$produce@UPowerSystemTrayIconDat
 constexpr char VolumeSymbol[] = "?OnIconClicked@?$produce@UVolumeSystemTrayIconDataModel@";
 
 /// Taskbar and notification-area symbol caching and resolution.
-HRESULT ResolveTaskbarSymbols(const TaskbarModuleIdentity& identity, const wchar_t* pdb,
-    void* targets);
-HRESULT ResolveSystemTraySymbols(const TaskbarModuleIdentity& identity, const wchar_t* pdb,
-    void* targets);
+HRESULT ResolveTaskbarSymbols(const TaskbarModuleIdentity& identity, const wchar_t* pdb, void* targets);
+HRESULT ResolveSystemTraySymbols(const TaskbarModuleIdentity& identity, const wchar_t* pdb, void* targets);
 
 /// Reuses matching cached files and downloads only missing or mismatched native symbols.
 static HRESULT CacheTaskbarSymbols(const TaskbarModuleIdentity& identity,

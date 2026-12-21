@@ -25,7 +25,7 @@
  * NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
  * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  **
- * Last modified for version 1.2.1.0
+ * Last modified for version 1.4.3.0
  *
  **
  * Hacker Disassembler Engine 32 C
@@ -45,37 +45,37 @@ unsigned int hde32_disasm(const void* code, hde32s* hs) {
     memset(hs, 0, sizeof(hde32s));
     for (x = 16; x; x--) {
         switch (c = *p++) {
-        case 0xF3:
-            hs->p_rep = c;
-            pref |= PRE_F3;
-            break;
-        case 0xF2:
-            hs->p_rep = c;
-            pref |= PRE_F2;
-            break;
-        case 0xF0:
-            hs->p_lock = c;
-            pref |= PRE_LOCK;
-            break;
-        case 0x26:
-        case 0x2E:
-        case 0x36:
-        case 0x3E:
-        case 0x64:
-        case 0x65:
-            hs->p_seg = c;
-            pref |= PRE_SEG;
-            break;
-        case 0x66:
-            hs->p_66 = c;
-            pref |= PRE_66;
-            break;
-        case 0x67:
-            hs->p_67 = c;
-            pref |= PRE_67;
-            break;
-        default:
-            goto pref_done;
+            case 0xF3:
+                hs->p_rep = c;
+                pref |= PRE_F3;
+                break;
+            case 0xF2:
+                hs->p_rep = c;
+                pref |= PRE_F2;
+                break;
+            case 0xF0:
+                hs->p_lock = c;
+                pref |= PRE_LOCK;
+                break;
+            case 0x26:
+            case 0x2E:
+            case 0x36:
+            case 0x3E:
+            case 0x64:
+            case 0x65:
+                hs->p_seg = c;
+                pref |= PRE_SEG;
+                break;
+            case 0x66:
+                hs->p_66 = c;
+                pref |= PRE_66;
+                break;
+            case 0x67:
+                hs->p_67 = c;
+                pref |= PRE_67;
+                break;
+            default:
+                goto pref_done;
         }
     }
 pref_done:
@@ -165,37 +165,37 @@ pref_done:
         }
         if (hs->opcode2) {
             switch (opcode) {
-            case 0x20:
-            case 0x22:
-                m_mod = 3;
-                if (m_reg > 4 || m_reg == 1) {
-                    goto error_operand;
-                } else {
-                    goto no_error_operand;
-                }
-            case 0x21:
-            case 0x23:
-                m_mod = 3;
-                if (m_reg == 4 || m_reg == 5) {
-                    goto error_operand;
-                } else {
-                    goto no_error_operand;
-                }
+                case 0x20:
+                case 0x22:
+                    m_mod = 3;
+                    if (m_reg > 4 || m_reg == 1) {
+                        goto error_operand;
+                    } else {
+                        goto no_error_operand;
+                    }
+                case 0x21:
+                case 0x23:
+                    m_mod = 3;
+                    if (m_reg == 4 || m_reg == 5) {
+                        goto error_operand;
+                    } else {
+                        goto no_error_operand;
+                    }
             }
         } else {
             switch (opcode) {
-            case 0x8C:
-                if (m_reg > 5) {
-                    goto error_operand;
-                } else {
-                    goto no_error_operand;
-                }
-            case 0x8E:
-                if (m_reg == 1 || m_reg > 5) {
-                    goto error_operand;
-                } else {
-                    goto no_error_operand;
-                }
+                case 0x8C:
+                    if (m_reg > 5) {
+                        goto error_operand;
+                    } else {
+                        goto no_error_operand;
+                    }
+                case 0x8E:
+                    if (m_reg == 1 || m_reg > 5) {
+                        goto error_operand;
+                    } else {
+                        goto no_error_operand;
+                    }
             }
         }
         if (m_mod == 3) {
@@ -219,20 +219,20 @@ pref_done:
             goto no_error_operand;
         } else if (hs->opcode2) {
             switch (opcode) {
-            case 0x50:
-            case 0xD7:
-            case 0xF7:
-                if (pref & (PRE_NONE | PRE_66)) {
+                case 0x50:
+                case 0xD7:
+                case 0xF7:
+                    if (pref & (PRE_NONE | PRE_66)) {
+                        goto error_operand;
+                    }
+                    break;
+                case 0xD6:
+                    if (pref & (PRE_F2 | PRE_F3)) {
+                        goto error_operand;
+                    }
+                    break;
+                case 0xC5:
                     goto error_operand;
-                }
-                break;
-            case 0xD6:
-                if (pref & (PRE_F2 | PRE_F3)) {
-                    goto error_operand;
-                }
-                break;
-            case 0xC5:
-                goto error_operand;
             }
             goto no_error_operand;
         } else {
@@ -250,26 +250,26 @@ pref_done:
             }
         }
         switch (m_mod) {
-        case 0:
-            if (pref & PRE_67) {
-                if (m_rm == 6) {
-                    disp_size = 2;
+            case 0:
+                if (pref & PRE_67) {
+                    if (m_rm == 6) {
+                        disp_size = 2;
+                    }
+                } else {
+                    if (m_rm == 5) {
+                        disp_size = 4;
+                    }
                 }
-            } else {
-                if (m_rm == 5) {
-                    disp_size = 4;
+                break;
+            case 1:
+                disp_size = 1;
+                break;
+            case 2:
+                disp_size = 2;
+                if (!(pref & PRE_67)) {
+                    disp_size <<= 1;
                 }
-            }
-            break;
-        case 1:
-            disp_size = 1;
-            break;
-        case 2:
-            disp_size = 2;
-            if (!(pref & PRE_67)) {
-                disp_size <<= 1;
-            }
-            break;
+                break;
         }
         if (m_mod != 3 && m_rm == 4 && !(pref & PRE_67)) {
             hs->flags |= F_SIB;
@@ -283,18 +283,18 @@ pref_done:
         }
         p--;
         switch (disp_size) {
-        case 1:
-            hs->flags |= F_DISP8;
-            hs->disp.disp8 = *p;
-            break;
-        case 2:
-            hs->flags |= F_DISP16;
-            hs->disp.disp16 = *(uint16_t*)p;
-            break;
-        case 4:
-            hs->flags |= F_DISP32;
-            hs->disp.disp32 = *(uint32_t*)p;
-            break;
+            case 1:
+                hs->flags |= F_DISP8;
+                hs->disp.disp8 = *p;
+                break;
+            case 2:
+                hs->flags |= F_DISP16;
+                hs->disp.disp16 = *(uint16_t*)p;
+                break;
+            case 4:
+                hs->flags |= F_DISP32;
+                hs->disp.disp32 = *(uint32_t*)p;
+                break;
         }
         p += disp_size;
     } else if (pref & PRE_LOCK) {

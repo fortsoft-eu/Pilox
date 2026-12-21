@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #pragma once
@@ -38,12 +38,12 @@ using TrayClickFunction = HRESULT(STDMETHODCALLTYPE*)(void* instance, IInspectab
 
 /// Native clock, input-switcher and tray-click argument interfaces.
 MIDL_INTERFACE("7A5FCA8A-76B1-44C8-A97C-E7173CCA5F4F")
-ILegacyWin32Clock : public IUnknown{
+ILegacyWin32Clock : public IUnknown {
     virtual HRESULT STDMETHODCALLTYPE Show(HWND owner, RECT * anchor) = 0;
 };
 
 MIDL_INTERFACE("B9BC2A50-43C3-41AA-A082-5DB14E184BAE")
-ILegacyInputSwitchControl : IUnknown{
+ILegacyInputSwitchControl : IUnknown {
     virtual HRESULT STDMETHODCALLTYPE Init(int client) = 0;
     virtual HRESULT STDMETHODCALLTYPE SetCallback(IUnknown* callback) = 0;
     virtual HRESULT STDMETHODCALLTYPE ShowInputSwitch(const RECT* anchor) = 0;
@@ -51,7 +51,7 @@ ILegacyInputSwitchControl : IUnknown{
 };
 
 MIDL_INTERFACE("AB1F0C61-8B8C-55C9-BE13-14BDD174BF25")
-ITrayIconClickArguments : public IInspectable{
+ITrayIconClickArguments : public IInspectable {
     virtual HRESULT STDMETHODCALLTYPE get_IconId(GUID * value) = 0;
     virtual HRESULT STDMETHODCALLTYPE put_IconId(GUID value) = 0;
     virtual HRESULT STDMETHODCALLTYPE get_ClickLocation(ABI::Windows::Foundation::Point* value) = 0;

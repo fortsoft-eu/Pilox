@@ -23,8 +23,9 @@ openen.
 Instellingen · Help · Info · Afsluiten
 
 Belangrijkste functies die standaard zijn ingeschakeld in Windows 11 x64: Alt+Tab in Windows 10-stijl; Rechte
-vensterhoeken; Compacte taakbalk; Compact startmenu; Immersieve contextmenu’s van Windows 10; Bestanden en
-mappen die met een punt beginnen verbergen. Vensterweergave: Systeemstandaard.
+vensterhoeken; Compacte taakbalk; Compact startmenu; Contextmenu’s in de stijl van Windows 10; Bestanden en
+mappen die met een punt beginnen verbergen.
+Vensterweergave: Systeemstandaard.
 
 ## Instellingen
 
@@ -47,7 +48,7 @@ vensterwisselaar. Vereist Windows 11 x64.
 
 ### Rechte vensterhoeken
 
-Vervangt afgeronde vensterhoeken door rechte hoeken.
+Vervangt afgeronde vensterhoeken door rechte hoeken. Vereist Windows 11.
 
 ### Vensterweergave
 
@@ -59,7 +60,16 @@ ondersteunde vensters. Mapvensters in Verkenner en consolevensters behouden hun 
 Maakt de taakbalk van Windows 11 compacter. Uitschakelen of afsluiten herstelt de oorspronkelijke indeling.
 Vereist Windows 11 x64.
 
-Bij het eerste gebruik moeten mogelijk bestanden van internet worden gedownload.
+De compacte taakbalk schakelt kleine knoppen in en verbergt Zoeken en Widgets. Als Windows het widgetbeleid
+toestaat, blijft de schakelaar voor widgets onbeschikbaar zolang de compacte taakbalk actief is. Anders
+verbergt Pilox de widgets rechtstreeks op de taakbalk. Uitschakelen herstelt de oorspronkelijke indeling en de
+eerdere beschikbaarheid van widgets.
+
+Als Verkenner meerdere keren onverwacht wordt afgesloten, onderbreekt Pilox de aanpassingen aan de taakbalk en
+de contextmenu’s. Klik op de melding om het opnieuw te proberen. De overige functies blijven werken.
+
+Pilox heeft mogelijk een Internetverbinding nodig wanneer u de compacte taakbalk of het compacte Startmenu
+voor het eerst gebruikt.
 
 ### Pijl voor verborgen pictogrammen animeren
 
@@ -69,7 +79,7 @@ Bij uitschakeling blijft het pijltje voor verborgen pictogrammen stilstaan.
 
 Toont een pictogram in Windows 10-stijl wanneer de microfoon in gebruik is. Deze optie staat standaard aan.
 
-### De volumeregeling in retrostijl gebruiken
+### De volumeregeling van Windows 7 gebruiken
 
 Aangevinkt: de oorspronkelijke volumeregeling van Windows 7. Niet aangevinkt: de regeling van Windows 10.
 Vereist de compacte taakbalk.
@@ -99,7 +109,7 @@ Windows-instellingen als Win+I.
 
 ## Verkenner
 
-### Immersieve contextmenu’s van Windows 10
+### Contextmenu’s in de stijl van Windows 10
 
 Gebruikt contextmenu’s in Windows 10-stijl voor bestanden en mappen. Vereist Windows 11 x64.
 
@@ -124,6 +134,9 @@ veeleisende webapps kunnen met deze optie trager werken.
 
 ### Afleidingen verbergen en een lege startpagina gebruiken
 
+Maakt de knop Favorieten los van de werkbalk en houdt deze verborgen zolang deze optie is ingeschakeld. De
+ster in de adresbalk blijft beschikbaar.
+
 Gebruikt lege startpagina’s en nieuwe tabbladen. Verbergt Copilot, Rewards, winkeltips en tabbladvoorbeelden
 en onderdrukt reclameberichten en automatische imports uit andere browsers. Ook wordt uitvoering op de
 achtergrond uitgeschakeld.
@@ -135,7 +148,7 @@ Edge 159 of nieuwer. Geldt niet voor InPrivate of gastvensters. Met lege nieuwe 
 het venster ook open als het vervangende tabblad wordt gesloten.
 
 Sluit na wijzigingen alle Edge-vensters en open de browser opnieuw. Als u een optie uitschakelt of Pilox
-afsluit, worden de opgeslagen browserinstellingen hersteld.
+afsluit, worden het opgeslagen browserbeleid en de snelkoppelingen hersteld.
 
 ## Algemeen
 
@@ -169,7 +182,7 @@ Bij het sluiten van Instellingen met niet-opgeslagen wijzigingen wordt gevraagd 
 Druk in Instellingen op F1 om Help te openen.
 
 In Help en Over opent Ctrl+F de zoekfunctie, zoeken F3 en Shift+F3 de volgende en vorige overeenkomst en opent
-Ctrl+P het afdrukken. Na het sluiten van deze formulieren blijft Pilox actief.
+Ctrl+P het afdrukken. Na het sluiten van deze vensters blijft Pilox actief.
 
 Doorzoekt de tekst in het huidige Help- of Over-venster. U kunt hoofdletters onderscheiden, hele woorden
 zoeken, overeenkomsten tot het begin of einde van een regel beperken, reguliere expressies gebruiken en
@@ -182,9 +195,10 @@ Opties die niet van toepassing zijn op het systeem, zijn grijs en niet beschikba
 
 ## Bouwen
 
-Open Pilox.slnx in Visual Studio met MSVC v145-hulpmiddelen voor x86/x64 en Windows SDK 10.0.26100.0, of
-gebruik onderstaande opdrachten. De statisch gekoppelde runtime vereist geen aparte installatie. Uitvoer:
-`Release\Pilox.exe` / `Debug\Pilox.exe`.
+Open `Pilox.slnx` in Visual Studio met MSVC v145-hulpmiddelen voor x86/x64 en Windows SDK 10.0.26100.0
+(`MakePri.exe`), of gebruik onderstaande opdrachten. Bij de eerste compilatie worden mogelijk NuGet-pakketten
+gedownload. De statisch gekoppelde runtime vereist geen aparte installatie. Uitvoer: `Release\Pilox.exe` /
+`Debug\Pilox.exe`.
 
 [Bouwvereisten en ondertekening](../README.md#build)
 

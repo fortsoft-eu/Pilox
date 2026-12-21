@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #include "WindowAppearance.h"
@@ -550,9 +550,10 @@ void BasicThemeController::RecordWindowFailure(HRESULT result) {
 /// Stops hook hosts and releases the visual-style controller's resources.
 VisualStylesController::~VisualStylesController() {
     Release();
-    for (HANDLE host : hosts) {
-        if (host) {
-            CloseHandle(host);
+    for (size_t index = 0; index < hosts.size(); ++index) {
+        ReleaseHostStartup(index);
+        if (hosts[index]) {
+            CloseHandle(hosts[index]);
         }
     }
 }
@@ -600,7 +601,7 @@ HRESULT VisualStylesController::EnsureHosts(HWND owner) {
             return result;
         }
     }
-    return lastError;
+    return RefreshHosts();
 }
 
 /// Applies or restores the caption-font and caption-palette state for the selected mode.
@@ -770,8 +771,10 @@ void VisualStylesController::StopHosts() {
         RemovePropW(controllerWindow, VisualStylesHostProperty);
     }
     bool stopped = true;
-    for (HANDLE& host : hosts) {
+    for (size_t index = 0; index < hosts.size(); ++index) {
+        HANDLE& host = hosts[index];
         if (!host) {
+            ReleaseHostStartup(index);
             continue;
         }
         DWORD waitResult = WaitForModuleProcess(host, 5000);
@@ -781,7 +784,11 @@ void VisualStylesController::StopHosts() {
             waitResult = WaitForModuleProcess(host, terminated ? 5000 : 0);
             if (waitResult != WAIT_OBJECT_0 && SUCCEEDED(lastError)) {
                 if (terminated) {
-                    error = waitResult == WAIT_TIMEOUT ? ERROR_TIMEOUT : ::GetLastError();
+                    if (waitResult == WAIT_TIMEOUT) {
+                        error = ERROR_TIMEOUT;
+                    } else {
+                        error = ::GetLastError();
+                    }
                 }
                 lastError = HRESULT_FROM_WIN32(error);
             }
@@ -803,8 +810,12 @@ void VisualStylesController::StopHosts() {
                 }
             }
         }
+        ReleaseHostStartup(index);
         CloseHandle(host);
         host = nullptr;
+    }
+    if (stopped) {
+        hostStatus = S_OK;
     }
     if (stopped && !runtimeDirectory.empty()) {
         PostMessageW(HWND_BROADCAST, WM_NULL, 0, 0);
@@ -857,7 +868,7 @@ HRESULT VisualStylesController::SetHeaderStyle(HWND owner, WindowHeaderStyle sty
     }
     if (SUCCEEDED(result) && style != WindowHeaderStyle::System) {
         if (!SetPropW(owner, WindowHeaderStyleProperty,
-            reinterpret_cast<HANDLE>(static_cast<ULONG_PTR>(style)))) {
+                reinterpret_cast<HANDLE>(static_cast<ULONG_PTR>(style)))) {
             result = HRESULT_FROM_WIN32(::GetLastError());
         }
     } else if (SUCCEEDED(result) && controllerWindow) {
@@ -909,6 +920,9 @@ WindowHeaderStyle VisualStylesController::GetHeaderStyle() const {
 
 /// Returns the header error published by the hook through the controller window.
 HRESULT VisualStylesController::GetHeaderError() const {
+    if (headerStyle != WindowHeaderStyle::System && hostStatus != S_OK) {
+        return hostStatus;
+    }
     if (!controllerWindow) {
         return S_OK;
     }
@@ -962,13 +976,17 @@ HRESULT VisualStylesController::SetDotFilesHidden(HWND owner, bool enabled, bool
 }
 
 /// Publishes browser behavior to the existing native hook hosts and refreshes running windows.
-HRESULT VisualStylesController::SetEdgeOptions(HWND owner, bool blankPage, bool keepWindowOpen) {
+HRESULT VisualStylesController::SetEdgeOptions(HWND owner, bool blankPage, bool keepWindowOpen,
+        bool squareContent) {
     ULONG_PTR options = 0;
     if (blankPage) {
         options |= EdgeBlankPageFlag;
     }
     if (keepWindowOpen) {
         options |= EdgeKeepWindowFlag;
+    }
+    if (squareContent) {
+        options |= EdgeSquareContentFlag;
     }
     if (options) {
         HRESULT result = EnsureHosts(owner);
@@ -998,6 +1016,9 @@ HRESULT VisualStylesController::SetEdgeOptions(HWND owner, bool blankPage, bool 
 
 /// Returns browser hook failures reported by the running browser process.
 HRESULT VisualStylesController::GetEdgeError() const {
+    if (edgeHooksEnabled && hostStatus != S_OK) {
+        return hostStatus;
+    }
     HANDLE error = GetPropW(controllerWindow, EdgeHookErrorProperty);
     return static_cast<HRESULT>(reinterpret_cast<ULONG_PTR>(error));
 }
@@ -1045,6 +1066,9 @@ HRESULT VisualStylesController::SetExplorerMenus(HWND owner, bool enabled, bool 
 
 /// Returns the Explorer-menu error published through the controller window.
 HRESULT VisualStylesController::GetExplorerMenusError() const {
+    if (explorerMenusEnabled && hostStatus != S_OK) {
+        return hostStatus;
+    }
     if (!controllerWindow) {
         return S_OK;
     }
@@ -1067,6 +1091,9 @@ bool VisualStylesController::AreDotFilesHidden() const {
 
 /// Returns the dot-file hook error published through the controller window.
 HRESULT VisualStylesController::GetDotFilesError() const {
+    if (dotFilesHidden && hostStatus != S_OK) {
+        return hostStatus;
+    }
     if (!controllerWindow) {
         return S_OK;
     }
@@ -1077,6 +1104,68 @@ HRESULT VisualStylesController::GetDotFilesError() const {
 /// Notifies an enumerated window that dot-file filtering changed.
 BOOL CALLBACK VisualStylesController::NotifyDotFilesWindow(HWND window, LPARAM parameter) {
     return RefreshWindow(window, parameter);
+}
+
+/// Releases the readiness event and image pin once host startup has completed or stopped.
+void VisualStylesController::ReleaseHostStartup(size_t index) {
+    if (hostReady[index]) {
+        CloseHandle(hostReady[index]);
+        hostReady[index] = nullptr;
+    }
+    if (hostImages[index]) {
+        CloseHandle(hostImages[index]);
+        hostImages[index] = nullptr;
+    }
+}
+
+/// Polls pending host startup without treating a slow live process as a failed hook.
+HRESULT VisualStylesController::RefreshHosts() {
+    HRESULT result = S_OK;
+    bool completed = false;
+    for (size_t index = 0; index < hosts.size(); ++index) {
+        if (!hosts[index]) {
+            continue;
+        }
+        HANDLE handles[]{ hosts[index], hostReady[index] };
+        DWORD count = hostReady[index] ? 2 : 1;
+        DWORD waited = WaitForMultipleObjects(count, handles, FALSE, 0);
+        if (waited == WAIT_TIMEOUT) {
+            if (hostReady[index]) {
+                result = S_FALSE;
+            }
+            continue;
+        }
+        HRESULT status = S_OK;
+        if (waited == WAIT_FAILED) {
+            status = HRESULT_FROM_WIN32(::GetLastError());
+        } else {
+            DWORD error = static_cast<DWORD>(reinterpret_cast<ULONG_PTR>(GetPropW(controllerWindow,
+                VisualStylesErrorProperty)));
+            if (!error && waited == WAIT_OBJECT_0) {
+                DWORD exitCode = 0;
+                if (!GetExitCodeProcess(hosts[index], &exitCode)) {
+                    error = ::GetLastError();
+                } else if (exitCode) {
+                    error = exitCode;
+                } else {
+                    error = ERROR_DLL_INIT_FAILED;
+                }
+            }
+            status = HRESULT_FROM_WIN32(error);
+        }
+        ReleaseHostStartup(index);
+        if (FAILED(status)) {
+            hostStatus = status;
+            return status;
+        }
+        completed = true;
+    }
+    hostStatus = result;
+    if (completed && result == S_OK) {
+        EnumWindows(NotifyWindowTree, reinterpret_cast<LPARAM>(this));
+        Refresh();
+    }
+    return result;
 }
 
 /// Refreshes the active hook features while preventing recursive refresh dispatch.
@@ -1119,6 +1208,9 @@ size_t VisualStylesController::GetWindowCount() const {
 
 /// Returns the latest controller-level visual-style error.
 HRESULT VisualStylesController::GetLastError() const {
+    if (SUCCEEDED(lastError) && running && hostStatus != S_OK) {
+        return hostStatus;
+    }
     return lastError;
 }
 
@@ -1194,12 +1286,16 @@ HRESULT VisualStylesController::StartHost(size_t index, int resourceId, const wc
     HRESULT result = ExtractVisualStylesHook(resourceId, runtimeDirectory, name, path, imageFile);
     if (SUCCEEDED(result)) {
         result = LaunchHost(index, path, nativeHost);
-        CloseHandle(imageFile);
+        if (result == S_FALSE) {
+            hostImages[index] = imageFile;
+        } else {
+            CloseHandle(imageFile);
+        }
     }
     return result;
 }
 
-/// Starts an architecture-specific hook host and waits for its initialization result.
+/// Starts a hook host and retains slow initialization for nonblocking readiness checks.
 HRESULT VisualStylesController::LaunchHost(size_t index, const std::wstring& path, bool nativeHost) {
     wchar_t windowsDirectory[MAX_PATH]{};
     wchar_t desktopName[256]{};
@@ -1243,13 +1339,15 @@ HRESULT VisualStylesController::LaunchHost(size_t index, const std::wstring& pat
             if (waitResult == WAIT_FAILED) {
                 result = HRESULT_FROM_WIN32(::GetLastError());
             } else if (waitResult == WAIT_TIMEOUT) {
-                result = HRESULT_FROM_WIN32(ERROR_TIMEOUT);
+                hostReady[index] = readyEvent;
+                OutputDebugStringW(L"Pilox hook host is still starting; awaiting readiness.\n");
+                return S_FALSE;
             } else {
                 result = HRESULT_FROM_WIN32(ERROR_DLL_INIT_FAILED);
             }
         } else {
-            DWORD error = static_cast<DWORD>(
-                reinterpret_cast<ULONG_PTR>(RemovePropW(controllerWindow, VisualStylesErrorProperty)));
+            DWORD error = static_cast<DWORD>(reinterpret_cast<ULONG_PTR>(RemovePropW(controllerWindow,
+                VisualStylesErrorProperty)));
             result = HRESULT_FROM_WIN32(error);
         }
     } else {
@@ -1381,9 +1479,10 @@ HRESULT ClassicCaptionFonts::Start(bool classic) {
         appliedFonts[index] = font;
         different = different || memcmp(&font, &previousFonts[index], sizeof(font)) != 0;
     }
-    if (different
-            && !SystemParametersInfoW(SPI_SETNONCLIENTMETRICS, sizeof(metrics), &metrics, SPIF_SENDCHANGE)) {
-        return HRESULT_FROM_WIN32(GetLastError());
+    if (different) {
+        if (!SystemParametersInfoW(SPI_SETNONCLIENTMETRICS, sizeof(metrics), &metrics, SPIF_SENDCHANGE)) {
+            return HRESULT_FROM_WIN32(GetLastError());
+        }
     }
     changed = different;
     windowsClassic = classic;
@@ -1405,16 +1504,17 @@ HRESULT ClassicCaptionFonts::Stop() {
         bool restore = false;
         for (size_t index = 0; index < previousFonts.size(); ++index) {
             LOGFONTW& font = metrics.*CaptionFontMembers[index];
-            if (memcmp(&font, &appliedFonts[index], sizeof(font)) == 0
-                    && memcmp(&font, &previousFonts[index], sizeof(font)) != 0) {
-                font = previousFonts[index];
-                restore = true;
+            if (memcmp(&font, &appliedFonts[index], sizeof(font)) == 0) {
+                if (memcmp(&font, &previousFonts[index], sizeof(font)) != 0) {
+                    font = previousFonts[index];
+                    restore = true;
+                }
             }
         }
-        if (restore
-            && !SystemParametersInfoW(SPI_SETNONCLIENTMETRICS, sizeof(metrics), &metrics,
-                SPIF_SENDCHANGE)) {
-            return HRESULT_FROM_WIN32(GetLastError());
+        if (restore) {
+            if (!SystemParametersInfoW(SPI_SETNONCLIENTMETRICS, sizeof(metrics), &metrics, SPIF_SENDCHANGE)) {
+                return HRESULT_FROM_WIN32(GetLastError());
+            }
         }
     }
     running = false;

@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.2.0
+ * Last modified for version 1.4.3.0
  */
 
 #include "StartFileLocationVerb.h"
@@ -83,7 +83,10 @@ HRESULT ResolveStartFileLocation(IInspectable* identifier, StartFileLocationTarg
             target.path = memory.get();
         }
         winrt::check_hresult(status);
-        return target.path.empty() ? HRESULT_FROM_WIN32(ERROR_PATH_NOT_FOUND) : S_OK;
+        if (target.path.empty()) {
+            return HRESULT_FROM_WIN32(ERROR_PATH_NOT_FOUND);
+        }
+        return S_OK;
     } catch (...) {
         return winrt::to_hresult();
     }

@@ -22,8 +22,9 @@ Rith Pilox.exe. Ritheann Pilox sa limistéar fógraí. Deaschliceáil ar a dheil
 Socruithe · Cabhair · Maidir leis · Scoir
 
 Príomhghnéithe atá cumasaithe de réir réamhshocraithe ar Windows 11 x64: Alt+Tab i stíl Windows 10; Cúinní
-cearnacha fuinneog; Tascbharra dlúth; Roghchlár Tosaigh dlúth; Roghchláir chomhthéacs tumthacha Windows 10;
-Folaigh comhaid agus fillteáin a thosaíonn le ponc. Cuma na bhfuinneog: Réamhshocrú córais.
+cearnacha fuinneog; Tascbharra dlúth; Roghchlár Tosaigh dlúth; Roghchláir chomhthéacs i stíl Windows 10;
+Folaigh comhaid agus fillteáin a thosaíonn le ponc.
+Cuma na bhfuinneog: Réamhshocrú córais.
 
 ## Socruithe
 
@@ -47,7 +48,7 @@ dhíchumasaítear é. Teastaíonn Windows 11 x64.
 
 ### Cúinní cearnacha fuinneog
 
-Athraíonn sé coirnéil chruinne fuinneog go coirnéil chearnacha.
+Athraíonn sé coirnéil chruinne fuinneog go coirnéil chearnacha. Teastaíonn Windows 11.
 
 ### Cuma na bhfuinneog
 
@@ -60,7 +61,17 @@ ngnáthchuma.
 Déanann sé tascbharra Windows 11 níos dlúithe. Athchóirítear an leagan amach bunaidh nuair a dhíchumasaítear é
 nó nuair a scoirtear. Teastaíonn Windows 11 x64.
 
-Ar an gcéad úsáid, d’fhéadfadh go mbeadh gá comhaid a íoslódáil ón idirlíon.
+Cumasaíonn an tascbharra dlúth cnaipí beaga agus folaíonn sé Cuardach agus Giuirléidí. Má cheadaíonn Windows
+an polasaí do ghiuirléidí, ní bhíonn a lasc ar fáil fad a bhíonn an tascbharra dlúth ag rith. Mura gceadaíonn,
+folaíonn Pilox na giuirléidí go díreach ar an tascbharra. Má dhíchumasaítear é, athchóirítear leagan amach
+bunaidh an tascbharra agus infhaighteacht na ngiuirléidí mar a bhí roimhe.
+
+Má dhúnann Taiscéalaí Comhad gan choinne arís agus arís eile, cuireann Pilox saincheapadh an tascbharra agus
+na roghchlár comhthéacs ar sos. Cliceáil ar an bhfógra chun triail eile a bhaint as. Leanann na gnéithe eile
+ag obair.
+
+D’fhéadfadh go mbeadh nasc leis an Idirlíon de dhíth ar Pilox an chéad uair a úsáideann tú an tascbharra dlúth
+nó an roghchlár Tosaigh dlúth.
 
 ### Beoigh saighead na ndeilbhíní folaithe
 
@@ -71,7 +82,7 @@ Fágann díchumasú an tsaighead deilbhíní folaithe ina stad.
 Taispeánann sé deilbhín i stíl Windows 10 nuair a bhíonn an micreafón in úsáid. Bíonn an rogha seo ar siúl de
 réir réamhshocraithe.
 
-### Úsáid an rialtán fuaime i stíl retró
+### Úsáid rialtán airde fuaime Windows 7
 
 Ticeáilte: bunrialtán airde fuaime Windows 7. Gan tic: rialtán Windows 10. Teastaíonn an tascbharra dlúth.
 
@@ -101,7 +112,7 @@ céanna le Win+I.
 
 ## Taiscéalaí
 
-### Roghchláir chomhthéacs tumthacha Windows 10
+### Roghchláir chomhthéacs i stíl Windows 10
 
 Úsáideann sé roghchláir chomhthéacs i stíl Windows 10 do chomhaid agus fillteáin. Teastaíonn Windows 11 x64.
 
@@ -110,7 +121,7 @@ céanna le Win+I.
 Folaíonn sé míreanna sa Taiscéalaí a dtosaíonn a n-ainm le ponc, mar shampla .git. Athnuaigh an fillteán tar
 éis an socrú a athrú. Cas air taispeáint na míreanna folaithe chun iad a fheiceáil.
 
-### Folaigh teideal agus deilbhín Explorer
+### Folaigh teideal agus deilbhín an Taiscéalaí
 
 Folaíonn sé an teideal agus an deilbhín i mbarraí teidil fhuinneoga fillteán an Taiscéalaí.
 
@@ -126,6 +137,9 @@ agus an barra seoltaí. D’fhéadfadh aipeanna gréasáin le grafaicí troma a 
 
 ### Folaigh seachráin agus úsáid leathanach baile bán
 
+Díphionnálann sé an cnaipe Ceanáin ón mbarra uirlisí agus coinníonn sé folaithe é fad a bhíonn an rogha seo
+cumasaithe. Bíonn an réalta sa bharra seoltaí ar fáil i gcónaí.
+
 Úsáideann sé leathanaigh tosaigh agus cluaisíní nua bána. Folaíonn sé Copilot, Rewards, moltaí siopadóireachta
 agus réamhamhairc cluaisíní, agus cuireann sé cosc ar theachtaireachtaí fógraíochta agus ar iompórtáil
 uathoibríoch ó bhrabhsálaithe eile. Díchumasaíonn sé rith sa chúlra freisin.
@@ -137,7 +151,7 @@ Teastaíonn Edge 159 nó níos nuaí. Ní bhaineann sé le InPrivate ná le fuin
 cumasaithe, fanann an fhuinneog ar oscailt freisin nuair a dhúntar an cluaisín ionaid.
 
 Tar éis na roghanna seo a athrú, dún gach fuinneog Edge agus oscail an brabhsálaí arís. Má mhúchann tú rogha
-nó má scoireann tú de Pilox, athchóirítear na socruithe brabhsálaí sábháilte.
+nó má scoireann tú de Pilox, athchóirítear na polasaithe brabhsálaí agus na haicearraí a sábháladh.
 
 ## Ginearálta
 
@@ -173,7 +187,7 @@ Brúigh F1 sna Socruithe chun Cabhair a oscailt.
 
 In Cabhair agus Maidir leis, osclaíonn Ctrl+F an cuardach, aimsíonn F3 agus Shift+F3 an chéad mheaitseáil eile
 agus an mheaitseáil roimhe, agus osclaíonn Ctrl+P priontáil. Leanann Pilox ag rith nuair a dhúntar na
-foirmeacha seo.
+fuinneoga seo.
 
 Cuardaíonn sé téacs san fhuinneog reatha Cabhair nó Maidir leis. Is féidir cás litreacha nó focail iomlána a
 mheaitseáil, torthaí a theorannú do thús nó deireadh líne, slonn rialta a úsáid agus cuardach siar.
@@ -185,8 +199,9 @@ roinnt gnéithe. Bíonn roghanna nach mbaineann leis an gcóras liath agus dích
 
 ## Tiomsú
 
-Oscail Pilox.slnx in Visual Studio leis na huirlisí MSVC v145 x86/x64 agus Windows SDK 10.0.26100.0, nó úsáid
-na horduithe thíos. Ní gá suiteáil ar leith don am rite atá nasctha go statach. Aschur: `Release\Pilox.exe` /
+Oscail `Pilox.slnx` in Visual Studio leis na huirlisí MSVC v145 x86/x64 agus Windows SDK 10.0.26100.0
+(`MakePri.exe`), nó úsáid na horduithe thíos. Seans go n-íoslódálfar pacáistí NuGet le linn na chéad
+tiomsaithe. Ní gá suiteáil ar leith don am rite atá nasctha go statach. Aschur: `Release\Pilox.exe` /
 `Debug\Pilox.exe`.
 
 [Riachtanais tiomsaithe agus síniú](../README.md#build)

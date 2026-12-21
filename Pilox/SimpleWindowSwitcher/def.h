@@ -15,7 +15,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. See license.txt.
  **
- * Last modified for version 1.3.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #ifndef _H_SWS_DEF_H_
@@ -238,14 +238,11 @@ typedef interface sws_IInputSwitchCallback sws_IInputSwitchCallback;
 
 typedef struct sws_IInputSwitchControlVtbl {
     BEGIN_INTERFACE
-    HRESULT(STDMETHODCALLTYPE* QueryInterface)(sws_IInputSwitchControl* This,
-        /* [in] */ REFIID riid,
-        /* [annotation][iid_is][out] */
-        _COM_Outptr_ void** ppvObject);
+    HRESULT(STDMETHODCALLTYPE* QueryInterface)(sws_IInputSwitchControl* This, /* [in] */ REFIID riid,
+        /* [annotation][iid_is][out] */ _COM_Outptr_ void** ppvObject);
     ULONG(STDMETHODCALLTYPE* AddRef)(sws_IInputSwitchControl* This);
     ULONG(STDMETHODCALLTYPE* Release)(sws_IInputSwitchControl* This);
-    HRESULT(STDMETHODCALLTYPE* Init)(sws_IInputSwitchControl* This,
-        /* [in] */ unsigned int clientType);
+    HRESULT(STDMETHODCALLTYPE* Init)(sws_IInputSwitchControl* This, /* [in] */ unsigned int clientType);
     HRESULT(STDMETHODCALLTYPE* SetCallback)(sws_IInputSwitchControl* This,
         /* [in] */ sws_IInputSwitchCallback* pInputSwitchCallback);
     END_INTERFACE
@@ -257,25 +254,19 @@ interface sws_IInputSwitchControl {
 
 typedef struct sws_IInputSwitchCallbackVtbl {
     BEGIN_INTERFACE
-    HRESULT(STDMETHODCALLTYPE* QueryInterface)(sws_IInputSwitchCallback* This,
-        /* [in] */ REFIID riid,
-        /* [annotation][iid_is][out] */
-        _COM_Outptr_ void** ppvObject);
+    HRESULT(STDMETHODCALLTYPE* QueryInterface)(sws_IInputSwitchCallback* This, /* [in] */ REFIID riid,
+        /* [annotation][iid_is][out] */ _COM_Outptr_ void** ppvObject);
     ULONG(STDMETHODCALLTYPE* AddRef)(sws_IInputSwitchCallback* This);
     ULONG(STDMETHODCALLTYPE* Release)(sws_IInputSwitchCallback* This);
     HRESULT(STDMETHODCALLTYPE* OnUpdateProfile)(sws_IInputSwitchCallback* This,
         /* [in] */ IInputSwitchCallbackUpdateData* ud);
     HRESULT(STDMETHODCALLTYPE* OnUpdateTsfFloatingFlags)(sws_IInputSwitchCallback* This);
-    HRESULT(STDMETHODCALLTYPE* OnProfileCountChange)(sws_IInputSwitchCallback* This,
-        /* [in] */ int a2,
+    HRESULT(STDMETHODCALLTYPE* OnProfileCountChange)(sws_IInputSwitchCallback* This, /* [in] */ int a2,
         /* [in] */ int a3);
-    HRESULT(STDMETHODCALLTYPE* OnShowHide)(sws_IInputSwitchCallback* This,
-        /* [in] */ int dwShowStatus);
-    HRESULT(STDMETHODCALLTYPE* OnImeModeItemUpdate)(sws_IInputSwitchCallback* This,
-        /* [in] */ void* ime);
+    HRESULT(STDMETHODCALLTYPE* OnShowHide)(sws_IInputSwitchCallback* This, /* [in] */ int dwShowStatus);
+    HRESULT(STDMETHODCALLTYPE* OnImeModeItemUpdate)(sws_IInputSwitchCallback* This, /* [in] */ void* ime);
     HRESULT(STDMETHODCALLTYPE* OnModalitySelected)(sws_IInputSwitchCallback* This);
-    HRESULT(STDMETHODCALLTYPE* OnContextFlagsChange)(sws_IInputSwitchCallback* This,
-        /* [in] */ char flags);
+    HRESULT(STDMETHODCALLTYPE* OnContextFlagsChange)(sws_IInputSwitchCallback* This, /* [in] */ char flags);
     HRESULT(STDMETHODCALLTYPE* OnTouchKeyboardManualInvoke)(sws_IInputSwitchCallback* This);
     END_INTERFACE
 } sws_IInputSwitchCallbackVtbl;

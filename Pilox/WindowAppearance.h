@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #pragma once
@@ -215,8 +215,9 @@ public:
     WindowHeaderStyle GetHeaderStyle() const;
     HRESULT GetHeaderError() const;
     size_t GetHeaderWindowCount() const;
-    HRESULT SetEdgeOptions(HWND owner, bool blankPage, bool keepWindowOpen);
+    HRESULT SetEdgeOptions(HWND owner, bool blankPage, bool keepWindowOpen, bool squareContent);
     HRESULT GetEdgeError() const;
+    HRESULT RefreshHosts();
     HRESULT SetExplorerMenus(HWND owner, bool enabled, bool applyExisting = true);
     HRESULT GetExplorerMenusError() const;
     bool AreDotFilesHidden() const;
@@ -232,6 +233,8 @@ public:
 private:
     HWND controllerWindow = nullptr;
     std::array<HANDLE, 2> hosts{};
+    std::array<HANDLE, 2> hostReady{};
+    std::array<HANDLE, 2> hostImages{};
     UINT refreshMessage = 0;
     bool running = false;
     bool refreshing = false;
@@ -244,6 +247,7 @@ private:
     size_t headerWindowCount = 0;
     size_t windowCount = 0;
     HRESULT lastError = S_OK;
+    HRESULT hostStatus = S_OK;
     ClassicCaptionFonts captionFonts;
     ClassicCaptionColors captionColors;
     ClassicFrameColors frameColors;
@@ -259,6 +263,7 @@ private:
     HRESULT EnsureHosts(HWND owner);
     HRESULT SetCaptionStyle(bool enabled, bool classicPalette = false);
     void StopHosts();
+    void ReleaseHostStartup(size_t index);
     HRESULT StartHost(size_t index, int resourceId, const wchar_t* name, bool nativeHost);
     HRESULT LaunchHost(size_t index, const std::wstring& path, bool nativeHost);
     void Release();

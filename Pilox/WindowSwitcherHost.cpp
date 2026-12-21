@@ -21,13 +21,12 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.3.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #include <windows.h>
 #include <cstdio>
 #include <cwchar>
-
 #include "WindowSwitcherBridge.h"
 
 /// Prefix of the window-switcher host synchronization objects.
@@ -57,12 +56,12 @@ static HRESULT WaitForSwitcher(HANDLE owner, HANDLE stop) {
 }
 
 /// Runs the switcher host using the owner connection supplied through shared startup state.
-int WINAPI wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE previousInstance, _In_ wchar_t* arguments,
+int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE previousInstance, _In_ LPWSTR commandLine,
         _In_ int showCommand) {
     UNREFERENCED_PARAMETER(instance);
     UNREFERENCED_PARAMETER(previousInstance);
     UNREFERENCED_PARAMETER(showCommand);
-    if (*arguments) {
+    if (*commandLine) {
         return ERROR_INVALID_PARAMETER;
     }
     wchar_t name[96]{};

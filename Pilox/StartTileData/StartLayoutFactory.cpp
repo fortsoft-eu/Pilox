@@ -1,10 +1,7 @@
 ﻿/**
  * Modifications for Pilox.
- **
- * This is open-source software licensed under the terms of the MIT License.
- *
- * Copyright (c) 2026 ExplorerPatcher Developers
  * Copyright (c) 2026 Petr Červinka - FortSoft <cervinka@fortsoft.eu>
+ * Copyright (c) 2026 ExplorerPatcher Developers
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -24,20 +21,20 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #include "pch.h"
-
-#include "SharedModelCommon.h"
+#include "SharedStartModel.h"
 
 using namespace Microsoft::WRL;
 
 class DECLSPEC_UUID("7bd7ab1c-f2c5-60c2-8d00-c2e50336a954") StartLayoutFactory final
         : public RuntimeClass<RuntimeClassFlags<ClassicCom>, FtmBase, IStartLayoutFactory> {
+
 public:
     //~ Begin IStartLayoutFactory Interface
-    STDMETHODIMP CreatePortraitLayoutResolver(IItemLayoutResolver** ppLayoutResolver) override;
+    STDMETHODIMP CreatePortraitLayoutResolver(IItemLayoutResolver * *ppLayoutResolver) override;
     STDMETHODIMP CreateDesktopPortraitLayoutResolver(IItemLayoutResolver** ppLayoutResolver) override;
     STDMETHODIMP CreateGroupsLayoutResolver(IItemLayoutResolver** ppLayoutResolver) override;
     STDMETHODIMP CreateLayoutTraversalOrder(IItemLayoutResolver* layoutResolver, int maxGroupWidth,

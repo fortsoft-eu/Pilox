@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.2.0
+ * Last modified for version 1.4.3.0
  */
 
 #pragma once
@@ -180,12 +180,12 @@ private:
 
 /// Native notification status and visibility interfaces.
 MIDL_INTERFACE("ED06FB14-DEAD-4395-BEEF-8041900A9B1D")
-INativeNotificationStatusChanged : public IUnknown{
+INativeNotificationStatusChanged : public IUnknown {
     virtual HRESULT STDMETHODCALLTYPE OnStatusChanged(int messages, int state, ULONGLONG count) = 0;
 };
 
 MIDL_INTERFACE("D1030845-4F26-487A-BCC1-F529D0B5F0FB")
-INativeNotificationStatus : public IUnknown{
+INativeNotificationStatus : public IUnknown {
     virtual HRESULT STDMETHODCALLTYPE Initialize(INativeNotificationStatusChanged * listener) = 0;
 };
 

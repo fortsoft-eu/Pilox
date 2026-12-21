@@ -23,8 +23,9 @@ uz tā ikonas.
 Iestatījumi · Palīdzība · Par programmu · Iziet
 
 Galvenās funkcijas, kas sistēmā Windows 11 x64 ir iespējotas pēc noklusējuma: Alt+Tab Windows 10 stilā; Taisni
-logu stūri; Kompakta uzdevumjosla; Kompakta sākuma izvēlne; Ieskaujošās Windows 10 kontekstizvēlnes; Slēpt
-failus un mapes, kuru nosaukums sākas ar punktu. Logu izskats: Sistēmas.
+logu stūri; Kompakta uzdevumjosla; Kompakta sākuma izvēlne; Kontekstizvēlnes Windows 10 stilā; Slēpt failus un
+mapes, kuru nosaukums sākas ar punktu.
+Logu izskats: Sistēmas.
 
 ## Iestatījumi
 
@@ -46,7 +47,7 @@ pārslēdzēju. Nepieciešama Windows 11 x64.
 
 ### Taisni logu stūri
 
-Maina noapaļotus logu stūrus uz taisniem.
+Maina noapaļotus logu stūrus uz taisniem. Nepieciešama Windows 11.
 
 ### Logu izskats
 
@@ -58,7 +59,15 @@ pārlūka mapju logi un konsoles logi saglabā ierasto izskatu.
 Padara Windows 11 uzdevumjoslu kompaktāku. Izslēgšana vai aizvēršana atjauno sākotnējo izkārtojumu.
 Nepieciešama Windows 11 x64.
 
-Pirmajā lietošanas reizē var būt nepieciešams lejupielādēt failus no interneta.
+Kompaktā uzdevumjosla ieslēdz mazās pogas un paslēpj meklēšanu un logrīkus. Ja Windows atļauj mainīt logrīku
+politiku, to slēdzis nav pieejams, kamēr darbojas kompaktā uzdevumjosla. Pretējā gadījumā Pilox paslēpj
+logrīkus tieši uzdevumjoslā. Izslēgšana atjauno sākotnējo izkārtojumu un logrīku iepriekšējo pieejamību.
+
+Ja failu pārlūks vairākas reizes negaidīti aizveras, Pilox aptur uzdevumjoslas un kontekstizvēļņu pielāgošanu.
+Lai mēģinātu vēlreiz, noklikšķiniet uz paziņojuma. Pārējās funkcijas turpina darboties.
+
+Pirmo reizi izmantojot kompakto uzdevumjoslu vai kompakto sākuma izvēlni, Pilox var būt nepieciešams Interneta
+savienojums.
 
 ### Animēt slēpto ikonu bultiņu
 
@@ -68,7 +77,7 @@ Izslēdzot šo opciju, paslēpto ikonu bultiņa paliek nekustīga.
 
 Rāda Windows 10 stila ikonu, kad mikrofons tiek lietots. Šī opcija ir ieslēgta pēc noklusējuma.
 
-### Lietot retro stila skaļuma vadību
+### Izmantot Windows 7 skaļuma vadīklu
 
 Atzīmēts: sākotnējā Windows 7 skaļuma vadīkla. Nav atzīmēts: Windows 10 vadīkla. Nepieciešama kompaktā
 uzdevumjosla.
@@ -98,7 +107,7 @@ iestatījumus kā Win+I.
 
 ## Failu pārlūks
 
-### Ieskaujošās Windows 10 kontekstizvēlnes
+### Kontekstizvēlnes Windows 10 stilā
 
 Failiem un mapēm izmanto Windows 10 stila kontekstizvēlnes. Nepieciešama Windows 11 x64.
 
@@ -107,7 +116,7 @@ Failiem un mapēm izmanto Windows 10 stila kontekstizvēlnes. Nepieciešama Wind
 Paslēpj Failu pārlūkā vienumus, kuru nosaukums sākas ar punktu, piemēram, .git. Pēc iestatījuma maiņas
 atsvaidziniet mapi. Lai šos vienumus redzētu, ieslēdziet paslēpto vienumu rādīšanu.
 
-### Paslēpt Explorer virsrakstu un ikonu
+### Paslēpt failu pārlūka virsrakstu un ikonu
 
 Paslēpj virsrakstu un ikonu Failu pārlūka mapju logu virsrakstjoslās.
 
@@ -122,6 +131,9 @@ tīmekļa lietotnes ar šo opciju var darboties lēnāk.
 
 ### Paslēpt traucējošās iespējas un izmantot tukšu sākumlapu
 
+Atsprauž izlases pogu no rīkjoslas un saglabā to paslēptu, kamēr šī opcija ir ieslēgta. Zvaigznīte adreses
+joslā joprojām ir pieejama.
+
 Izmanto tukšas sākumlapas un jaunas cilnes. Paslēpj Copilot, Rewards, iepirkšanās ieteikumus un ciļņu
 priekšskatījumus, kā arī novērš reklāmas paziņojumus un automātisku importēšanu no citiem pārlūkiem. Tiek
 izslēgta arī darbība fonā.
@@ -133,7 +145,7 @@ jaunāks. Neattiecas uz InPrivate vai viesa logiem. Ja ir ieslēgtas tukšas jau
 arī pēc aizstājošās cilnes aizvēršanas.
 
 Pēc šo opciju maiņas aizveriet visus Edge logus un atveriet pārlūku vēlreiz. Izslēdzot opciju vai aizverot
-Pilox, tiek atjaunoti saglabātie pārlūka iestatījumi.
+Pilox, tiek atjaunotas saglabātās pārlūka politikas un saīsnes.
 
 ## Vispārīgi
 
@@ -178,9 +190,10 @@ Pilox ir paredzēts Windows 8, Windows Server 2012 un jaunākām versijām. Daž
 
 ## Kompilēšana
 
-Atveriet Pilox.slnx programmā Visual Studio ar MSVC v145 x86/x64 rīkiem un Windows SDK 10.0.26100.0 vai
-izmantojiet tālāk norādītās komandas. Statiski saistītajai izpildlaika videi nav nepieciešama atsevišķa
-instalēšana. Rezultāts: `Release\Pilox.exe` / `Debug\Pilox.exe`.
+Atveriet `Pilox.slnx` programmā Visual Studio ar MSVC v145 x86/x64 rīkiem un Windows SDK 10.0.26100.0
+(`MakePri.exe`) vai izmantojiet tālāk norādītās komandas. Pirmajā kompilēšanas reizē var tikt lejupielādētas
+NuGet pakotnes. Statiski saistītajai izpildlaika videi nav nepieciešama atsevišķa instalēšana. Rezultāts:
+`Release\Pilox.exe` / `Debug\Pilox.exe`.
 
 [Būvēšanas prasības un parakstīšana](../README.md#build)
 

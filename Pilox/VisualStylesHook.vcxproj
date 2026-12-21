@@ -59,7 +59,8 @@
             <SubSystem>Windows</SubSystem>
             <MinimumRequiredVersion>6.00</MinimumRequiredVersion>
             <AdditionalOptions>/EXPORT:RunVisualStylesHookW %(AdditionalOptions)</AdditionalOptions>
-            <AdditionalDependencies>user32.lib;ole32.lib;shlwapi.lib;uxtheme.lib;shell32.lib;dwmapi.lib;comctl32.lib;gdi32.lib;msimg32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+            <AdditionalDependencies>user32.lib;ole32.lib;shlwapi.lib;uxtheme.lib;shell32.lib;dwmapi.lib;comctl32.lib;gdi32.lib;msimg32.lib;dbghelp.lib;winhttp.lib;version.lib;%(AdditionalDependencies)</AdditionalDependencies>
+            <OptimizeReferences Condition="'$(Configuration)' == 'Release'">true</OptimizeReferences>
             <GenerateDebugInformation>true</GenerateDebugInformation>
             <ProgramDatabaseFile>$(IntDir)$(TargetName).pdb</ProgramDatabaseFile>
         </Link>
@@ -69,7 +70,17 @@
         <ClInclude Include="NativePlatform.h" />
         <ClCompile Include="VisualStylesHook.cpp" />
         <ClCompile Include="EdgeHook.cpp" />
+        <ClCompile Include="EdgeSymbols.cpp" />
+        <ClCompile Include="NativeSymbols.cpp" />
+        <ClCompile Include="TaskbarConnection.cpp" />
+        <ClCompile Include="DownloadProgress.cpp" />
+        <ClInclude Include="EdgeSymbols.h" />
+        <ClInclude Include="NativeSymbols.h" />
+        <ClInclude Include="DownloadProgress.h" />
+        <ClInclude Include="TaskbarConnection.h" />
         <ClCompile Include="EdgeToolbarHooks.cpp" />
+        <ClCompile Include="EdgeAppearanceHooks.cpp" />
+        <ClInclude Include="EdgeAppearanceHooks.h" />
         <ClInclude Include="EdgeToolbarHooks.h" />
         <ClInclude Include="EdgeHook.h" />
         <ClCompile Include="WindowHeader.cpp" />
@@ -119,7 +130,6 @@
         </ClCompile>
     </ItemGroup>
     <ItemGroup>
-        <None Include="MinHook\MinHook.def" />
         <None Include="MinHook\LICENSE.txt" />
         <ClInclude Include="MinHook\MinHook.h" />
     </ItemGroup>

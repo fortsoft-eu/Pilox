@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #include "SettingsStorage.h"
@@ -703,7 +703,10 @@ static LSTATUS UpdateXmlSetting(const wchar_t* name, DWORD type, const void* dat
         target->data.clear();
     }
     HRESULT written = WriteXmlSettings(AutomaticXmlSettingsPath(false), values);
-    return SUCCEEDED(written) ? ERROR_SUCCESS : HRESULT_CODE(written);
+    if (SUCCEEDED(written)) {
+        return ERROR_SUCCESS;
+    }
+    return HRESULT_CODE(written);
 }
 
 /// Writes a setting through the selected registry or XML storage backend.

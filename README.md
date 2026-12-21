@@ -23,8 +23,8 @@ Run Pilox.exe. Pilox runs in the notification area. Right-click its icon to open
 Settings · Help · About · Exit
 
 Main features enabled by default on Windows 11 x64: Alt+Tab in the style of Windows 10; Sharp window corners;
-Compact taskbar; Compact Start menu; Windows 10 immersive context menus; Hide files and folders starting with
-a dot.
+Compact taskbar; Compact Start menu; Windows 10-style context menus; Hide files and folders starting with a
+dot.
 Window appearance: System default.
 
 ## Settings
@@ -35,8 +35,8 @@ Window appearance: System default.
 
 **Apply:** Saves and applies the settings and keeps the window open.
 
-If the tabs do not fit, scroll the tab strip with the mouse wheel. Ctrl+Tab switches to the next tab;
-Ctrl+Shift+Tab switches to the previous tab.
+If the tabs do not fit, scroll the tab strip with the mouse wheel. Press Ctrl+Tab to switch to the next tab or
+Ctrl+Shift+Tab to switch to the previous tab.
 
 ## Windows
 
@@ -47,7 +47,7 @@ Windows 11 x64.
 
 ### Sharp window corners
 
-Changes rounded window corners to sharp corners.
+Gives windows square corners. Requires Windows 11.
 
 ### Window appearance
 
@@ -56,35 +56,36 @@ windows. File Explorer folders and console windows keep their usual appearance.
 
 ## Taskbar
 
-Makes the Windows 11 taskbar more compact. Disabling or exiting restores the original layout. Requires Windows
-11 x64.
+Makes the Windows 11 taskbar more compact. Turning off this option or exiting Pilox restores the original
+layout. Requires Windows 11 x64.
 
-Compact taskbar enables small buttons and hides Search and Widgets. Where Windows permits the Widgets policy,
-the Widgets switch stays unavailable while Compact taskbar runs. Otherwise, the taskbar hook hides Widgets.
-Disabling restores the original taskbar layout and previous Widgets availability.
+The compact taskbar uses small buttons and hides Search and Widgets. If Windows allows Pilox to change the
+Widgets policy, the Widgets switch in Windows Settings is unavailable while the compact taskbar is active.
+Otherwise, Pilox hides Widgets directly on the taskbar. Turning off the compact taskbar restores the previous
+Widgets setting.
 
-If Explorer repeatedly exits unexpectedly, Pilox pauses the shell hook and offers a manual retry through its
-notification. Other independent features continue to run.
+If File Explorer repeatedly closes unexpectedly, Pilox pauses its taskbar and context menu changes. Click the
+notification to try again. Other features keep working.
 
-Pilox may need an Internet connection the first time you use the compact taskbar or Compact Start.
+Pilox may need an Internet connection the first time you use the compact taskbar or the compact Start menu.
 
 ### Animate the hidden icons arrow
 
-Disabling this leaves the hidden icons arrow stationary.
+Turn off this option to stop the arrow from moving.
 
 ### Windows 10-style microphone icon
 
 Shows a Windows 10-style icon when the microphone is in use. This option is on by default.
 
-### Use the old-school volume control
+### Use the Windows 7 volume control
 
-Checked: the original Windows 7 volume control. Unchecked: the Windows 10 control. Requires the compact
-taskbar.
+Turn on this option to use the Windows 7 volume control. Turn it off to use the Windows 10 volume control.
+Requires the compact taskbar.
 
 ## Start menu
 
-Shows a Windows 10-style Start menu with tiles. It works with either taskbar layout. Disabling it or exiting
-restores the previous mode. Requires Windows 11 x64.
+Shows a Windows 10-style Start menu with tiles. It works with either taskbar layout. Turning off this option
+or exiting Pilox restores the previous Start menu. Requires Windows 11 x64.
 
 ### Disable smooth scrolling
 
@@ -92,8 +93,8 @@ The mouse wheel scrolls in steps without animation.
 
 ### Always show scrollbars
 
-Scrollbars for scrollable content stay visible in Compact Start without hovering. Turn this off to follow the
-Windows setting.
+Keeps scrollbars visible in the compact Start menu even when the pointer is elsewhere. Turn this option off to
+follow the Windows setting.
 
 ### Always offer Open file location
 
@@ -101,12 +102,12 @@ Adds the command to an app’s right-click menu when Pilox can find its file or 
 
 ### Settings icon
 
-Shows the native Settings button in the left rail of Compact Start. It opens the same Windows Settings as
+Shows the Settings button on the left side of the compact Start menu. It opens Windows Settings, just like
 Win+I.
 
 ## Explorer
 
-### Windows 10 immersive context menus
+### Windows 10-style context menus
 
 Uses Windows 10-style context menus for files and folders. Requires Windows 11 x64.
 
@@ -138,9 +139,9 @@ suppresses promotional prompts and automatic imports from other browsers. It als
 
 ### Keep the window open when the last tab closes
 
-Closing the last webpage tab leaves a regular window open with a new tab. Requires Edge 159 or later. This
-excludes InPrivate and guest windows. With blank new tabs enabled, closing the replacement tab also keeps the
-window open.
+When you close the last web page tab, Edge opens a new tab in the same window. If new tabs are set to open
+blank, closing that tab also leaves the window open. Requires Edge 159 or later. This option does not apply to
+InPrivate or guest windows.
 
 After changing these options, close all Edge windows and reopen the browser. Disabling an option or exiting
 Pilox restores the saved browser policies and shortcuts.
@@ -168,14 +169,14 @@ automatic startup again.
 
 ### Warn about unsaved changes
 
-Closing Settings with unsaved changes asks whether to save them.
+If you close Settings with unsaved changes, Pilox asks whether to save them.
 
 ## Help
 
 Press F1 in Settings to open Help.
 
 In Help and About, press Ctrl+F to open Find or Ctrl+P to print. Press F3 for the next match or Shift+F3 for
-the previous one.
+the previous one. Pilox keeps running when you close these windows.
 
 Find searches the text in the current Help or About window. You can match case or whole words, limit matches
 to the beginning or end of a line, use a regular expression, and search backward.
@@ -187,9 +188,9 @@ that do not apply to the current system are grayed out and unavailable.
 
 ## Build
 
-Open `Pilox.slnx` in Visual Studio with the MSVC v145 x86/x64 tools and Windows SDK 10.0.26100.0 with MakePri,
-or use the commands below. The first build may download NuGet packages. The default executable is
-`Release\Pilox.exe` or `Debug\Pilox.exe`.
+Open `Pilox.slnx` in Visual Studio or use the commands below. Building Pilox requires the MSVC v145 x86/x64
+tools and Windows SDK 10.0.26100.0 with `MakePri.exe`. The first build may download NuGet packages. The
+default executable is `Release\Pilox.exe` or `Debug\Pilox.exe`.
 
 Signing is enabled by default. In the Pilox project's Signing properties, choose the signer name or
 certificate thumbprint and an RFC 3161 timestamp server. You can also configure `BUILD_SIGNER_NAME`,

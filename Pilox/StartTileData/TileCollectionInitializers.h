@@ -1,10 +1,7 @@
 ﻿/**
  * Modifications for Pilox.
- **
- * This is open-source software licensed under the terms of the MIT License.
- *
- * Copyright (c) 2026 ExplorerPatcher Developers
  * Copyright (c) 2026 Petr Červinka - FortSoft <cervinka@fortsoft.eu>
+ * Copyright (c) 2026 ExplorerPatcher Developers
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -24,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #pragma once
@@ -54,13 +51,12 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections {
     };
 
     class BaseTileCollectionInitializer {
-    public:
-        BaseTileCollectionInitializer(ABI::Windows::System::IUser* user);
 
-        virtual void InitializeCollection(const std::wstring& a2, bool* a3);
-        virtual void CheckForUpdate(const std::wstring& a2, bool* outResult);
+    public:
+        virtual void InitializeCollection(const std::wstring& a2, bool* a3) = 0;
+        virtual void CheckForUpdate(const std::wstring& a2, bool* outResult) = 0;
         virtual void ReinitializeCollection(const std::wstring& a2,
-            ABI::Windows::Foundation::IAsyncAction** outAction);
+            ABI::Windows::Foundation::IAsyncAction** outAction) = 0;
 
     private:
         wil::com_ptr<ABI::Windows::System::IUser> _user;

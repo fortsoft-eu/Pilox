@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.2.0
+ * Last modified for version 1.4.3.0
  */
 
 #include "SettingsStorage.h"
@@ -677,7 +677,8 @@ static void ApplyEdgePreferences(const AppearanceSettings& requested, bool insta
     bool keepOpen = installed && requested.keepEdgeWindowOpen;
     edgeError = edgeSettingsController.SetEnabled(square, simplify, keepOpen);
     if (!installed || SUCCEEDED(edgeError)) {
-        HRESULT hookResult = visualStylesController.SetEdgeOptions(controllerWindow, simplify, keepOpen);
+        HRESULT hookResult = visualStylesController.SetEdgeOptions(controllerWindow, simplify, keepOpen,
+            square);
         if (SUCCEEDED(edgeError)) {
             edgeError = hookResult;
         }
@@ -909,6 +910,7 @@ static bool IsAppearanceCommandSupported(WPARAM command) {
 /// Refreshes feature controllers, reports a newly observed failure and updates the tray icon.
 static void RefreshAppearance(UINT message) {
     OperationError previousError = GetOperationError();
+    visualStylesController.RefreshHosts();
     startError = startMenuController.Refresh(message == WM_TIMER);
     switcherError = windowSwitcherController.Refresh();
     bool installed = EdgeSettingsController::IsInstalled();
@@ -1658,7 +1660,10 @@ int CALLBACK InformationWordBreakProc(wchar_t* text, int position, int length, i
             if (code == WB_ISDELIMITER) {
                 return position < length && IsUnicodeWhitespace(text[position]);
             }
-            return code == WB_LEFT ? 0 : length;
+            if (code == WB_LEFT) {
+                return 0;
+            }
+            return length;
         }
     }
     const SCRIPT_LOGATTR* attributes = ScriptString_pLogAttr(informationWordBreakState.analysis);
@@ -1928,7 +1933,7 @@ static LONG GetSettingsButtonTextTop(HWND button, const WINDOWINFO& information,
         if (type == BS_PUSHBUTTON || type == BS_DEFPUSHBUTTON) {
             RECT themedContent = {};
             if (SUCCEEDED(GetThemeBackgroundContentRect(theme, nullptr, BP_PUSHBUTTON, PBS_NORMAL, &content,
-                &themedContent))) {
+                    &themedContent))) {
                 content = themedContent;
             }
         } else if (type == BS_CHECKBOX
@@ -2599,7 +2604,10 @@ HWND InformationProcess::Controller() const {
     HWND window = FindWindowExW(HWND_MESSAGE, nullptr, InformationClass, title.c_str());
     DWORD identifier = 0;
     GetWindowThreadProcessId(window, &identifier);
-    return identifier == GetProcessId(process) ? window : nullptr;
+    if (identifier == GetProcessId(process)) {
+        return window;
+    }
+    return nullptr;
 }
 
 /// Checks that the desktop user can open the switcher's owner-only IPC objects.
@@ -2949,7 +2957,10 @@ DWORD ElevateApplication(const wchar_t* commandLine) {
     execute.lpFile = application.c_str();
     execute.lpParameters = commandLine;
     execute.nShow = SW_HIDE;
-    return ShellExecuteExW(&execute) ? ERROR_SUCCESS : GetLastError();
+    if (ShellExecuteExW(&execute)) {
+        return ERROR_SUCCESS;
+    }
+    return GetLastError();
 }
 
 /// Calculates the checksum used to compare an embedded payload with its cached file.
@@ -3205,7 +3216,7 @@ static HRESULT WritePayloadBytes(const wchar_t* path, const std::vector<BYTE>& b
     return result;
 }
 
-/// Reads the embedded length and checksum shared by cache validation and hook image selection.
+/// Reads the embedded length and checksum for validating cached payloads.
 static HRESULT ReadPayloadIdentity(int identifier, DWORD& size, DWORD& checksum) {
     HINSTANCE instance = GetModuleHandleW(nullptr);
     HRSRC resource = FindResourceW(instance, MAKEINTRESOURCEW(identifier), RT_RCDATA);
@@ -3284,7 +3295,10 @@ static HRESULT PublishCachedPayload(int identifier, const std::wstring& path, DW
         swprintf_s(message, L"Pilox could not remove its temporary payload: 0x%08lX\n", GetLastError());
         OutputDebugStringW(message);
     }
-    return FAILED(result) ? result : S_OK;
+    if (FAILED(result)) {
+        return result;
+    }
+    return S_OK;
 }
 
 /// Reuses a matching cached payload or extracts the embedded resource to the fixed path.
@@ -3292,10 +3306,13 @@ HRESULT ExtractPayloadResource(int identifier, const std::wstring& path) {
     DWORD size = 0;
     DWORD checksum = 0;
     HRESULT result = ReadPayloadIdentity(identifier, size, checksum);
-    return FAILED(result) ? result : PublishCachedPayload(identifier, path, size, checksum);
+    if (FAILED(result)) {
+        return result;
+    }
+    return PublishCachedPayload(identifier, path, size, checksum);
 }
 
-/// Keeps the selected hook image available through host startup without replacing an older mapped image.
+/// Extracts the hook to its fixed filename and keeps it available through host startup.
 HRESULT ExtractVisualStylesHook(int identifier, const std::wstring& directory, const wchar_t* name,
         std::wstring& path, HANDLE& imageFile) {
     imageFile = INVALID_HANDLE_VALUE;
@@ -3305,9 +3322,7 @@ HRESULT ExtractVisualStylesHook(int identifier, const std::wstring& directory, c
     if (FAILED(result)) {
         return result;
     }
-    wchar_t fileName[96]{};
-    swprintf_s(fileName, L"%s.%08lX.dll", name, checksum);
-    path = directory + L"\\" + fileName;
+    path = directory + L"\\" + name + L".dll";
     result = PublishCachedPayload(identifier, path, size, checksum);
     if (FAILED(result)) {
         return result;
@@ -3351,7 +3366,7 @@ static bool PrintReportPages(PrintJob* job) {
     PrintLayout layout;
     RECT area = PrintContentRect(job->printer, job->margins);
     if (!layout.Initialize(*job, job->printer, area, GetDeviceCaps(job->printer, LOGPIXELSX),
-        GetDeviceCaps(job->printer, LOGPIXELSY))) {
+            GetDeviceCaps(job->printer, LOGPIXELSY))) {
         return false;
     }
     DOCINFOW document = DOCINFOW{};
@@ -3556,8 +3571,8 @@ DLGTEMPLATE* LoadHelpFormTemplate(HINSTANCE instance, HWND owner) {
 }
 
 /// Handles application-specific Help messages without changing the shared form's lifetime.
-INT_PTR HandleHelpFormMessage(HWND, HWND owner, PersistWindowState& placement, UINT message,
-        WPARAM wParam, LPARAM) {
+INT_PTR HandleHelpFormMessage(HWND, HWND owner, PersistWindowState& placement, UINT message, WPARAM wParam,
+        LPARAM) {
     if (message == WM_HELP) {
         SendMessageW(owner, WM_COMMAND, ID_HELP_CONTENTS, 0);
         return TRUE;
@@ -3618,7 +3633,7 @@ bool InitializeHelpForm(HWND window, HWND owner, PersistWindowState& placement) 
 }
 
 /// Parses approved startup options, enforces single-instance startup and runs the controller.
-int WINAPI wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE previousInstance, _In_ PWSTR commandLine,
+int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE previousInstance, _In_ LPWSTR commandLine,
         _In_ int showCommand) {
     UNREFERENCED_PARAMETER(previousInstance);
     UNREFERENCED_PARAMETER(showCommand);

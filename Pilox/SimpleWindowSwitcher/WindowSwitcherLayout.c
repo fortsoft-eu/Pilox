@@ -15,7 +15,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. See license.txt.
  **
- * Last modified for version 1.3.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #include "WindowSwitcherLayout.h"
@@ -783,18 +783,13 @@ static sws_error_t _sws_WindowSwitcherLayout_CreateFonts(sws_WindowSwitcherLayou
 }
 
 /// Initializes window selection, metrics, icons and fonts for the layout.
-sws_error_t sws_WindowSwitcherLayout_Initialize(sws_WindowSwitcherLayout* _this, HMONITOR hMonitor,
-        HWND hWnd, DWORD* settings, sws_vector* pHWNDList, HWND hWndTarget, HWND hWndWallpaper) {
-    sws_error_t rv = SWS_ERROR_SUCCESS;
-    if (!rv) {
-        if (!_this) {
-            rv = sws_error_Report(sws_error_GetFromInternalError(SWS_ERROR_NO_MEMORY), NULL);
-        }
-        memset(_this, 0, sizeof(sws_WindowSwitcherLayout));
+sws_error_t sws_WindowSwitcherLayout_Initialize(sws_WindowSwitcherLayout* _this, HMONITOR hMonitor, HWND hWnd,
+        DWORD* settings, sws_vector* pHWNDList, HWND hWndTarget, HWND hWndWallpaper) {
+    if (!_this) {
+        return sws_error_Report(sws_error_GetFromInternalError(SWS_ERROR_NO_MEMORY), NULL);
     }
-    if (!rv) {
-        rv = sws_WindowHelpers_Initialize();
-    }
+    memset(_this, 0, sizeof(sws_WindowSwitcherLayout));
+    sws_error_t rv = sws_WindowHelpers_Initialize();
     if (!rv) {
         rv = sws_vector_Initialize(&_this->pWindowList, sizeof(sws_WindowSwitcherLayoutWindow));
     }

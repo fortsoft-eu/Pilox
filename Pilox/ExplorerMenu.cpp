@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #include "ExplorerMenu.h"
@@ -77,7 +77,7 @@ static std::atomic<HWND> contextController{ nullptr };
 static ExplorerMenu* contextOwner = nullptr;
 
 /// Records process termination before C++ teardown without waiting for already terminated threads.
-extern "C" BOOL WINAPI DllMain(HINSTANCE instance, DWORD reason, void* reserved) {
+extern "C" BOOL APIENTRY DllMain(HINSTANCE instance, DWORD reason, void* reserved) {
     UNREFERENCED_PARAMETER(instance);
     if (reason == DLL_PROCESS_DETACH && reserved != nullptr) {
         processTerminating = true;

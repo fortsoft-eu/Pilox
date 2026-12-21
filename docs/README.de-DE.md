@@ -13,7 +13,7 @@
 [Български](README.bg-BG.md) · [Македонски](README.mk-MK.md) · [Српски](README.sr-Cyrl-RS.md) ·
 [Українська](README.uk-UA.md) · [Русский](README.ru-RU.md)
 
-Native Anpassung von Windows.
+Windows mit Win32 anpassen.
 
 ## Verwendung
 
@@ -21,9 +21,10 @@ Starten Sie Pilox.exe. Pilox läuft im Infobereich. Ein Rechtsklick auf das Symb
 
 Einstellungen · Hilfe · Info · Beenden
 
-Unter Windows 11 x64 standardmäßig aktivierte Hauptfunktionen: Alt+Tab im Stil von Windows 10; Eckige Fenster;
-Kompakte Taskleiste; Kompaktes Startmenü; Immersive Windows-10-Kontextmenüs; Dateien und Ordner mit führendem
-Punkt ausblenden. Fensterdarstellung: Systemstandard.
+Unter Windows 11 x64 standardmäßig aktivierte Hauptfunktionen: Alt+Tab im Stil von Windows 10; Fenster ohne
+abgerundete Ecken; Kompakte Taskleiste; Kompaktes Startmenü; Kontextmenüs im Stil von Windows 10; Dateien und
+Ordner mit führendem Punkt ausblenden.
+Fensterdarstellung: Systemstandard.
 
 ## Einstellungen
 
@@ -34,8 +35,8 @@ verwerfen.
 
 **Übernehmen:** Speichert und übernimmt die Einstellungen und lässt das Fenster geöffnet.
 
-Wenn nicht alle Registerkarten Platz haben, blättern Sie mit dem Mausrad durch die Reiter. Strg+Tab wechselt
-zum nächsten Tab; Strg+Umschalt+Tab wechselt zum vorherigen Tab.
+Wenn nicht alle Registerkarten Platz haben, können Sie die Registerleiste mit dem Mausrad verschieben. Mit
+Strg+Tab wechseln Sie zur nächsten Registerkarte und mit Strg+Umschalt+Tab zur vorherigen.
 
 ## Fenster
 
@@ -44,9 +45,9 @@ zum nächsten Tab; Strg+Umschalt+Tab wechselt zum vorherigen Tab.
 Mit Alt+Tab wechseln Sie zwischen Fenstern mit Vorschau. Ausschalten stellt den vorherigen Fensterwechsler
 wieder her. Erfordert Windows 11 x64.
 
-### Eckige Fenster
+### Fenster ohne abgerundete Ecken
 
-Ersetzt abgerundete Fensterecken durch eckige.
+Ersetzt abgerundete Fensterecken durch eckige. Erfordert Windows 11.
 
 ### Fensterdarstellung
 
@@ -58,7 +59,17 @@ unterstützter Fenster. Ordnerfenster im Explorer und Konsolenfenster behalten i
 Macht die Taskleiste von Windows 11 kompakter. Ausschalten oder Beenden stellt das ursprüngliche Layout wieder
 her. Erfordert Windows 11 x64.
 
-Bei der ersten Verwendung müssen gegebenenfalls benötigte Dateien aus dem Internet heruntergeladen werden.
+Die kompakte Taskleiste aktiviert kleine Schaltflächen und blendet Suche und Widgets aus. Wenn Windows die
+Widgets-Richtlinie zulässt, bleibt der Widgets-Schalter während der Nutzung der kompakten Taskleiste gesperrt.
+Andernfalls blendet Pilox die Widgets direkt auf der Taskleiste aus. Das Deaktivieren stellt das ursprüngliche
+Taskleistenlayout und die vorherige Verfügbarkeit der Widgets wieder her.
+
+Wenn der Explorer mehrmals unerwartet beendet wird, setzt Pilox die Anpassungen der Taskleiste und der
+Kontextmenüs aus. Klicken Sie auf die Benachrichtigung, um es erneut zu versuchen. Die übrigen Funktionen
+bleiben aktiv.
+
+Pilox benötigt möglicherweise eine Internetverbindung, wenn Sie die kompakte Taskleiste oder das kompakte
+Startmenü zum ersten Mal verwenden.
 
 ### Pfeil für ausgeblendete Symbole animieren
 
@@ -68,7 +79,7 @@ Ohne diese Option bleibt der Pfeil für ausgeblendete Symbole unbewegt.
 
 Zeigt bei Verwendung des Mikrofons ein Symbol im Stil von Windows 10. Die Option ist standardmäßig aktiviert.
 
-### Retro-Lautstärkeregelung verwenden
+### Lautstärkeregler von Windows 7 verwenden
 
 Aktiviert: ursprünglicher Lautstärkeregler von Windows 7. Deaktiviert: Regler von Windows 10. Erfordert die
 kompakte Taskleiste.
@@ -87,7 +98,7 @@ Das Mausrad scrollt schrittweise ohne Animation.
 Die Bildlaufleisten bleiben sichtbar, auch wenn der Mauszeiger woanders steht. Ausgeschaltet gilt die
 Windows-Einstellung.
 
-### Dateispeicherort öffnen immer anbieten
+### „Dateispeicherort öffnen“ immer anbieten
 
 Fügt den Befehl zum Kontextmenü einer App hinzu, wenn Pilox ihre Datei oder ihren Ordner finden kann.
 
@@ -98,7 +109,7 @@ dieselben Windows-Einstellungen wie Win+I.
 
 ## Explorer
 
-### Immersive Windows-10-Kontextmenüs
+### Kontextmenüs im Stil von Windows 10
 
 Verwendet Kontextmenüs im Stil von Windows 10 für Dateien und Ordner. Erfordert Windows 11 x64.
 
@@ -123,6 +134,9 @@ Grafikintensive Webanwendungen können mit dieser Option langsamer laufen.
 
 ### Ablenkungen ausblenden und leere Startseite verwenden
 
+Löst die Favoriten-Schaltfläche von der Symbolleiste und hält sie ausgeblendet, solange diese Option aktiviert
+ist. Der Stern in der Adressleiste bleibt verfügbar.
+
 Verwendet leere Startseiten und neue Tabs. Blendet Copilot, Rewards, Einkaufsempfehlungen und Tabvorschauen
 aus und unterdrückt Werbehinweise und automatische Importe aus anderen Browsern. Auch die Ausführung im
 Hintergrund wird deaktiviert.
@@ -134,7 +148,7 @@ Edge 159 oder neuer. Gilt nicht für InPrivate oder Gastfenster. Bei aktivierten
 Fenster auch beim Schließen des Ersatztabs offen.
 
 Schließen Sie nach Änderungen alle Edge-Fenster und starten Sie den Browser erneut. Das Deaktivieren einer
-Option oder Beenden von Pilox stellt die gespeicherten Browsereinstellungen wieder her.
+Option oder Beenden von Pilox stellt die gespeicherten Browserrichtlinien und Verknüpfungen wieder her.
 
 ## Allgemein
 
@@ -181,9 +195,10 @@ Auf dem jeweiligen System nicht anwendbare Optionen sind ausgegraut und nicht ve
 
 ## Erstellen
 
-Öffnen Sie Pilox.slnx in Visual Studio mit den MSVC-v145-Werkzeugen für x86/x64 und Windows SDK 10.0.26100.0
-oder verwenden Sie die folgenden Befehle. Die statisch eingebundene Laufzeit benötigt keine separate
-Installation. Ausgabe: `Release\Pilox.exe` / `Debug\Pilox.exe`.
+Öffnen Sie `Pilox.slnx` in Visual Studio mit den MSVC-v145-Werkzeugen für x86/x64 und Windows SDK 10.0.26100.0
+(`MakePri.exe`) oder verwenden Sie die folgenden Befehle. Beim ersten Build werden möglicherweise NuGet-Pakete
+heruntergeladen. Die statisch eingebundene Laufzeitbibliothek benötigt keine separate Installation. Ausgabe:
+`Release\Pilox.exe` / `Debug\Pilox.exe`.
 
 [Voraussetzungen und Signierung](../README.md#build)
 

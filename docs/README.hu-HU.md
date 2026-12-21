@@ -23,8 +23,9 @@ gombbal az ikonjára.
 Beállítások · Súgó · Névjegy · Kilépés
 
 A Windows 11 x64 rendszeren alapértelmezés szerint engedélyezett fő funkciók: Alt+Tab a Windows 10 stílusában;
-Szögletes ablaksarkok; Kompakt tálca; Kompakt Start menü; A Windows 10 immerzív helyi menüi; Ponttal kezdődő
-fájlok és mappák elrejtése. Ablakok megjelenése: Rendszer szerinti.
+Szögletes ablaksarkok; Kompakt tálca; Kompakt Start menü; Windows 10 stílusú helyi menük; Ponttal kezdődő
+fájlok és mappák elrejtése.
+Ablakok megjelenése: Rendszer szerinti.
 
 ## Beállítások
 
@@ -46,7 +47,7 @@ előző ablakváltót. Windows 11 x64 szükséges.
 
 ### Szögletes ablaksarkok
 
-A lekerekített ablaksarkokat szögletesre változtatja.
+A lekerekített ablaksarkokat szögletesre változtatja. Windows 11 szükséges.
 
 ### Ablakok megjelenése
 
@@ -58,7 +59,15 @@ A „Rendszer szerinti” visszaállítja a rendszer ablakkeretét. A többi be�
 Kompaktabbá teszi a Windows 11 tálcáját. Kikapcsoláskor vagy kilépéskor visszaáll az eredeti elrendezés.
 Windows 11 x64 szükséges.
 
-Első használatkor szükség lehet fájlok letöltésére az internetről.
+A kompakt tálca bekapcsolja a kis gombokat, és elrejti a keresést és a minialkalmazásokat. Ha a Windows
+engedélyezi a minialkalmazások házirendjének módosítását, a kapcsolójuk nem érhető el, amíg a kompakt tálca
+működik. Ellenkező esetben a Pilox közvetlenül a tálcán rejti el a minialkalmazásokat. A kikapcsolás
+visszaállítja a tálca eredeti elrendezését és a minialkalmazások korábbi elérhetőségét.
+
+Ha a Fájlkezelő többször váratlanul leáll, a Pilox szünetelteti a tálca és a helyi menük testreszabását. Az
+újrapróbálkozáshoz kattintson az értesítésre. A többi funkció továbbra is működik.
+
+A kompakt tálca vagy a kompakt Start menü első használatakor a Piloxnak Internetkapcsolatra lehet szüksége.
 
 ### Rejtett ikonok nyilának animálása
 
@@ -69,7 +78,7 @@ Kikapcsolva a rejtett ikonok nyila mozdulatlan marad.
 A mikrofon használatakor Windows 10 stílusú ikont jelenít meg. A beállítás alapértelmezés szerint be van
 kapcsolva.
 
-### A retró hangerőszabályzó használata
+### A Windows 7 hangerőszabályzójának használata
 
 Bejelölve: az eredeti Windows 7-es hangerőszabályzó. Nincs bejelölve: a Windows 10-es szabályzó. Kompakt
 tálcát igényel.
@@ -99,7 +108,7 @@ nyitja meg, mint a Win+I.
 
 ## Fájlkezelő
 
-### A Windows 10 immerzív helyi menüi
+### Windows 10 stílusú helyi menük
 
 A fájlokhoz és mappákhoz Windows 10 stílusú helyi menüket használ. Windows 11 x64 szükséges.
 
@@ -108,7 +117,7 @@ A fájlokhoz és mappákhoz Windows 10 stílusú helyi menüket használ. Window
 A Fájlkezelőben elrejti a ponttal kezdődő nevű elemeket, például a .git mappát. A módosítás után frissítse a
 mappát. Az elemek megtekintéséhez kapcsolja be a rejtett elemek megjelenítését.
 
-### Intéző címének és ikonjának elrejtése
+### A Fájlkezelő címének és ikonjának elrejtése
 
 Elrejti a címet és az ikont a Fájlkezelő mappaablakainak címsorában.
 
@@ -124,18 +133,21 @@ A nagy grafikai igényű webalkalmazások ezzel a beállítással lassabbak lehe
 
 ### Zavaró funkciók elrejtése és üres kezdőlap használata
 
+Eltávolítja a Kedvencek gomb rögzítését az eszköztárról, és rejtve tartja, amíg ez a beállítás be van
+kapcsolva. A címsorban lévő csillag továbbra is elérhető.
+
 Üres kezdőoldalakat és új lapokat használ. Elrejti a Copilotot, a Rewardsot, a vásárlási javaslatokat és a
 lapok előnézetét, valamint letiltja a reklámüzeneteket és az automatikus importálást más böngészőkből. A
 háttérben futást is kikapcsolja.
 
 ### Az ablak maradjon nyitva az utolsó lap bezárásakor
 
-Az utolsó weboldallap bezárásakor a normál ablak nyitva marad egy új lappal. Edge 159 vagy újabb verzió
+Ha bezárja az utolsó weblapot, a normál ablak nyitva marad egy új lappal. Edge 159 vagy újabb verzió
 szükséges. Nem vonatkozik az InPrivate és vendégablakokra. Ha az üres új lapok engedélyezettek, az ablak a
 helyettesítő lap bezárásakor is nyitva marad.
 
 A beállítások módosítása után zárja be az Edge összes ablakát, majd nyissa meg újra a böngészőt. Egy beállítás
-kikapcsolása vagy a Pilox bezárása visszaállítja a mentett böngészőbeállításokat.
+kikapcsolása vagy a Pilox bezárása visszaállítja a mentett böngészőházirendeket és parancsikonokat.
 
 ## Általános
 
@@ -181,9 +193,10 @@ szükséges. Az adott rendszeren nem használható beállítások szürkék és 
 
 ## Fordítás
 
-Nyissa meg a Pilox.slnx fájlt a Visual Studióban az MSVC v145 x86/x64 eszközökkel és a Windows SDK
-10.0.26100.0 csomaggal, vagy használja az alábbi parancsokat. A statikusan csatolt futtatókörnyezet nem
-igényel külön telepítést. Kimenet: `Release\Pilox.exe` / `Debug\Pilox.exe`.
+Nyissa meg a `Pilox.slnx` fájlt a Visual Studióban az MSVC v145 x86/x64 eszközökkel és a Windows SDK
+10.0.26100.0 (`MakePri.exe`) csomaggal, vagy használja az alábbi parancsokat. Az első fordításkor szükség
+lehet NuGet-csomagok letöltésére. A statikusan csatolt futtatókörnyezet nem igényel külön telepítést. Kimenet:
+`Release\Pilox.exe` / `Debug\Pilox.exe`.
 
 [Fordítási követelmények és aláírás](../README.md#build)
 

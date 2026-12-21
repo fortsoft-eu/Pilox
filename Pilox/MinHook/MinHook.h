@@ -25,7 +25,7 @@
  * NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
  * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  **
- * Last modified for version 1.2.1.0
+ * Last modified for version 1.4.3.0
  */
 
 #pragma once
@@ -139,8 +139,8 @@ extern "C" {
     //   ppTarget    [out] A pointer to the target function, which will be used
     //                     with other functions.
     //                     This parameter can be NULL.
-    MH_STATUS WINAPI MH_CreateHookApiEx(
-        LPCWSTR pszModule, LPCSTR pszProcName, LPVOID pDetour, LPVOID* ppOriginal, LPVOID* ppTarget);
+    MH_STATUS WINAPI MH_CreateHookApiEx(LPCWSTR pszModule, LPCSTR pszProcName, LPVOID pDetour,
+        LPVOID* ppOriginal, LPVOID* ppTarget);
 
     // Removes an already created hook.
     // Parameters:

@@ -22,8 +22,9 @@ Pokrenite Pilox.exe. Pilox radi u području obavijesti. Desnim klikom na njegovu
 Postavke · Pomoć · O programu · Izlaz
 
 Glavne funkcije uključene po zadanim postavkama u Windowsu 11 x64: Alt+Tab u stilu Windowsa 10; Oštri uglovi
-prozora; Kompaktna traka zadataka; Kompaktni meni Start; Imerzivni kontekstni meniji Windowsa 10; Sakrij
-datoteke i mape čiji naziv počinje tačkom. Izgled prozora: Sistemski.
+prozora; Kompaktna traka zadataka; Kompaktni meni Start; Kontekstni meniji u stilu Windowsa 10; Sakrij
+datoteke i mape čiji naziv počinje tačkom.
+Izgled prozora: Sistemski.
 
 ## Postavke
 
@@ -45,7 +46,7 @@ prebacivač. Zahtijeva Windows 11 x64.
 
 ### Oštri uglovi prozora
 
-Mijenja zaobljene uglove prozora u oštre.
+Mijenja zaobljene uglove prozora u oštre. Zahtijeva Windows 11.
 
 ### Izgled prozora
 
@@ -57,7 +58,14 @@ mapa u Istraživaču i prozori konzole zadržavaju uobičajeni izgled.
 Smanjuje traku zadataka u Windowsu 11. Isključivanje ili izlazak vraća izvorni raspored. Zahtijeva Windows 11
 x64.
 
-Pri prvoj upotrebi možda će biti potrebno preuzeti datoteke s interneta.
+Kompaktna traka zadataka uključuje malu dugmad i skriva pretragu i widgete. Ako Windows dopušta pravilo za
+widgete, njihov prekidač nije dostupan dok radi kompaktna traka. U suprotnom ih Pilox skriva direktno na traci
+zadataka. Isključivanje vraća izvorni raspored trake i prethodnu dostupnost widgeta.
+
+Ako se Istraživač više puta neočekivano zatvori, Pilox privremeno obustavlja izmjene trake zadataka i
+kontekstnih menija. Kliknite na obavijest da pokušate ponovo. Ostale funkcije i dalje rade.
+
+Pilox može trebati vezu s Internetom pri prvoj upotrebi kompaktne trake zadataka ili kompaktnog menija Start.
 
 ### Animiraj strelicu skrivenih ikona
 
@@ -67,7 +75,7 @@ Isključivanje ostavlja strelicu skrivenih ikona nepomičnom.
 
 Prikazuje ikonu u stilu Windowsa 10 dok se mikrofon koristi. Opcija je uključena prema zadanim postavkama.
 
-### Koristi retro kontrolu jačine zvuka
+### Koristi kontrolu glasnoće iz Windowsa 7
 
 Označeno: izvorna kontrola glasnoće iz Windowsa 7. Neoznačeno: kontrola iz Windowsa 10. Zahtijeva kompaktnu
 traku zadataka.
@@ -96,18 +104,18 @@ Prikazuje izvorno dugme postavki u lijevoj koloni kompaktnog Starta. Otvara iste
 
 ## Istraživač
 
-### Imerzivni kontekstni meniji Windowsa 10
+### Kontekstni meniji u stilu Windowsa 10
 
-Koristi kontekstne menije u stilu Windowsa 10 za datoteke i fascikle. Zahtijeva Windows 11 x64.
+Koristi kontekstne menije u stilu Windowsa 10 za datoteke i mape. Zahtijeva Windows 11 x64.
 
 ### Sakrij datoteke i mape čiji naziv počinje tačkom
 
 Skriva u Istraživaču stavke čiji naziv počinje tačkom, kao što je .git. Osvježite mapu nakon promjene
 postavke. Uključite prikaz skrivenih stavki da biste ih vidjeli.
 
-### Sakrij naslov i ikonu Explorera
+### Sakrij naslov i ikonu Istraživača
 
-Skriva naslov i ikonu u naslovnim trakama prozora fascikli Explorera.
+Skriva naslov i ikonu na naslovnoj traci prozora mapa u Istraživaču.
 
 ## Microsoft Edge
 
@@ -120,17 +128,20 @@ zahtjevne web-aplikacije mogu raditi sporije uz ovu opciju.
 
 ### Sakrij ometajuće funkcije i koristi praznu početnu stranicu
 
+Otkači dugme Favoriti s alatne trake i drži ga skrivenim dok je ova opcija uključena. Zvjezdica u adresnoj
+traci ostaje dostupna.
+
 Koristi prazne početne stranice i nove kartice. Skriva Copilot, Rewards, prijedloge za kupovinu i preglede
 kartica te potiskuje promotivne poruke i automatski uvoz iz drugih preglednika. Isključuje i rad u pozadini.
 
-### Ne zatvaraj prozor zatvaranjem posljednje kartice
+### Ostavi prozor otvoren nakon zatvaranja posljednje kartice
 
 Zatvaranje posljednje kartice s web-stranicom ostavlja običan prozor otvoren s novom karticom. Zahtijeva Edge
 159 ili noviji. Ne odnosi se na InPrivate ili prozore gosta. Kada su uključene prazne nove kartice, prozor
 ostaje otvoren i nakon zatvaranja zamjenske kartice.
 
 Nakon promjene ovih opcija zatvorite sve prozore Edgea i ponovo otvorite preglednik. Isključivanje opcije ili
-zatvaranje Piloxa vraća sačuvane postavke preglednika.
+zatvaranje Piloxa vraća sačuvana pravila preglednika i prečice.
 
 ## Općenito
 
@@ -162,7 +173,7 @@ Pri zatvaranju postavki s nesačuvanim promjenama postavlja se pitanje o čuvanj
 Pritisnite F1 u Postavkama da otvorite pomoć.
 
 U Pomoći i O programu Ctrl+F otvara pretragu, F3 i Shift+F3 pronalaze sljedeće i prethodno podudaranje, a
-Ctrl+P otvara štampanje. Zatvaranje ovih obrazaca ne zatvara Pilox.
+Ctrl+P otvara štampanje. Pilox nastavlja raditi nakon zatvaranja ovih prozora.
 
 Pretražuje tekst u trenutnom prozoru Pomoć ili O programu. Možete razlikovati velika i mala slova, tražiti
 cijele riječi, ograničiti podudaranje na početak ili kraj reda, koristiti regularne izraze i pretraživati
@@ -175,9 +186,10 @@ Opcije koje nisu primjenjive na sistem su sive i nedostupne.
 
 ## Izgradnja
 
-Otvorite Pilox.slnx u Visual Studiju s alatima MSVC v145 za x86/x64 i Windows SDK 10.0.26100.0 ili koristite
-naredbe ispod. Statički povezano izvršno okruženje ne zahtijeva posebnu instalaciju. Izlaz:
-`Release\Pilox.exe` / `Debug\Pilox.exe`.
+Otvorite `Pilox.slnx` u Visual Studiju s alatima MSVC v145 za x86/x64 i Windows SDK 10.0.26100.0
+(`MakePri.exe`) ili koristite naredbe ispod. Prilikom prvog kompajliranja mogu se preuzeti NuGet paketi.
+Statički povezano izvršno okruženje ne zahtijeva posebnu instalaciju. Izlaz: `Release\Pilox.exe` /
+`Debug\Pilox.exe`.
 
 [Zahtjevi za izgradnju i potpisivanje](../README.md#build)
 

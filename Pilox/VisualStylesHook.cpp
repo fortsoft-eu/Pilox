@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #include "VisualStylesHook.h"
@@ -180,7 +180,10 @@ static HRESULT ClaimVisualStylesProcess(VisualStylesLifetime& lifetime) {
     if (!lifetime.ownership) {
         return HRESULT_FROM_WIN32(error);
     }
-    return error == ERROR_ALREADY_EXISTS ? HRESULT_FROM_WIN32(ERROR_BUSY) : S_OK;
+    if (error == ERROR_ALREADY_EXISTS) {
+        return HRESULT_FROM_WIN32(ERROR_BUSY);
+    }
+    return S_OK;
 }
 
 /// Retains an injected module until its hook host exits and process-local cleanup completes.

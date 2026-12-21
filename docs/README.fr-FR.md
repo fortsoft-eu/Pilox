@@ -22,8 +22,9 @@ Lancez Pilox.exe. Pilox s’exécute dans la zone de notification. Un clic droit
 Paramètres · Aide · À propos · Quitter
 
 Principales fonctions activées par défaut sous Windows 11 x64: Alt+Tab dans le style de Windows 10; Coins de
-fenêtre carrés; Barre des tâches compacte; Menu Démarrer compact; Menus contextuels immersifs de Windows 10;
-Masquer les fichiers et dossiers commençant par un point. Apparence des fenêtres: Système.
+fenêtre carrés; Barre des tâches compacte; Menu Démarrer compact; Menus contextuels de style Windows 10;
+Masquer les fichiers et dossiers commençant par un point.
+Apparence des fenêtres: Système.
 
 ## Paramètres
 
@@ -46,7 +47,7 @@ précédent. Nécessite Windows 11 x64.
 
 ### Coins de fenêtre carrés
 
-Remplace les coins arrondis des fenêtres par des coins carrés.
+Remplace les coins arrondis des fenêtres par des coins carrés. Nécessite Windows 11.
 
 ### Apparence des fenêtres
 
@@ -59,7 +60,17 @@ habituelle.
 Rend la barre des tâches de Windows 11 plus compacte. La désactivation ou la fermeture rétablit la disposition
 initiale. Nécessite Windows 11 x64.
 
-Lors de la première utilisation, des fichiers nécessaires peuvent devoir être téléchargés depuis Internet.
+La barre des tâches compacte active les petits boutons et masque Recherche et Widgets. Si Windows autorise la
+stratégie Widgets, le commutateur Widgets reste indisponible tant que la barre des tâches compacte est active.
+Sinon, Pilox masque les widgets directement dans la barre des tâches. La désactivation rétablit la disposition
+initiale et la disponibilité précédente des widgets.
+
+Si l’Explorateur de fichiers se ferme plusieurs fois de façon inattendue, Pilox suspend les modifications de
+la barre des tâches et des menus contextuels. Cliquez sur la notification pour réessayer. Les autres fonctions
+restent actives.
+
+Pilox peut avoir besoin d’une connexion Internet lors de la première utilisation de la barre des tâches
+compacte ou du menu Démarrer compact.
 
 ### Animer la flèche des icônes masquées
 
@@ -69,7 +80,7 @@ La désactivation laisse immobile la flèche des icônes masquées.
 
 Affiche une icône de style Windows 10 lorsque le microphone est utilisé. Cette option est activée par défaut.
 
-### Utiliser le réglage de volume rétro
+### Utiliser le contrôle du volume de Windows 7
 
 Coché : contrôle du volume d’origine de Windows 7. Décoché : contrôle de Windows 10. Nécessite la barre des
 tâches compacte.
@@ -99,7 +110,7 @@ paramètres Windows que Win+I.
 
 ## Explorateur
 
-### Menus contextuels immersifs de Windows 10
+### Menus contextuels de style Windows 10
 
 Utilise des menus contextuels de style Windows 10 pour les fichiers et les dossiers. Nécessite Windows 11 x64.
 
@@ -124,18 +135,21 @@ Les applications web graphiques exigeantes peuvent être plus lentes avec cette 
 
 ### Masquer les distractions et utiliser une page d’accueil vide
 
+Détache le bouton Favoris de la barre d’outils et le maintient masqué tant que cette option est activée.
+L’étoile de la barre d’adresse reste disponible.
+
 Utilise des pages de démarrage et de nouveaux onglets vides. Masque Copilot, Rewards, les conseils d’achat et
 les aperçus d’onglets, et bloque les offres promotionnelles et les imports automatiques depuis d’autres
 navigateurs. Il désactive aussi l’exécution en arrière-plan.
 
-### Garder la fenêtre ouverte après le dernier onglet
+### Garder la fenêtre ouverte à la fermeture du dernier onglet
 
 Fermer le dernier onglet web laisse une fenêtre normale ouverte avec un nouvel onglet. Nécessite Edge 159 ou
 ultérieur. Ne concerne pas InPrivate ni les fenêtres invitées. Si les nouveaux onglets vides sont activés,
 fermer l’onglet de remplacement laisse aussi la fenêtre ouverte.
 
 Après une modification, fermez toutes les fenêtres Edge et relancez le navigateur. Désactiver une option ou
-quitter Pilox rétablit les réglages enregistrés du navigateur.
+quitter Pilox rétablit les stratégies enregistrées du navigateur et les raccourcis.
 
 ## Général
 
@@ -169,7 +183,7 @@ La fermeture des paramètres avec des modifications non enregistrées demande de
 Dans les paramètres, appuyez sur F1 pour ouvrir l’aide.
 
 Dans Aide et À propos, Ctrl+F ouvre la recherche, F3 et Maj+F3 recherchent les occurrences suivante et
-précédente, et Ctrl+P ouvre l’impression. Fermer ces fenêtres laisse Pilox en cours d’exécution.
+précédente, et Ctrl+P ouvre l’impression. Pilox continue de fonctionner lorsque vous fermez ces fenêtres.
 
 Recherche dans le texte de la fenêtre Aide ou À propos active. Vous pouvez respecter la casse, rechercher des
 mots entiers, limiter les résultats au début ou à la fin d’une ligne, utiliser une expression régulière et
@@ -182,9 +196,10 @@ nécessitent Windows 11 x64. Les options inapplicables au système sont grisées
 
 ## Compilation
 
-Ouvrez Pilox.slnx dans Visual Studio avec les outils MSVC v145 x86/x64 et Windows SDK 10.0.26100.0, ou
-utilisez les commandes ci-dessous. Le runtime lié statiquement ne nécessite aucune installation
-supplémentaire. Sortie : `Release\Pilox.exe` / `Debug\Pilox.exe`.
+Ouvrez `Pilox.slnx` dans Visual Studio avec les outils MSVC v145 x86/x64 et Windows SDK 10.0.26100.0
+(`MakePri.exe`), ou utilisez les commandes ci-dessous. La première compilation peut nécessiter le
+téléchargement de packages NuGet. Le runtime lié statiquement ne nécessite aucune installation supplémentaire.
+Sortie : `Release\Pilox.exe` / `Debug\Pilox.exe`.
 
 [Prérequis de compilation et signature](../README.md#build)
 

@@ -1,10 +1,7 @@
 ﻿/**
  * Modifications for Pilox.
- **
- * This is open-source software licensed under the terms of the MIT License.
- *
- * Copyright (c) 2026 ExplorerPatcher Developers
  * Copyright (c) 2026 Petr Červinka - FortSoft <cervinka@fortsoft.eu>
+ * Copyright (c) 2026 ExplorerPatcher Developers
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -24,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #include "pch.h"
@@ -32,7 +29,10 @@
 using namespace Microsoft::WRL;
 
 _Use_decl_annotations_ extern "C" HRESULT WINAPI DllCanUnloadNow() {
-    return Module<InProc>::GetModule().Terminate() ? S_OK : S_FALSE;
+    if (Module<InProc>::GetModule().Terminate()) {
+        return S_OK;
+    }
+    return S_FALSE;
 }
 
 _Use_decl_annotations_ extern "C" HRESULT WINAPI DllGetClassObject(REFCLSID objectClsid,
@@ -42,9 +42,9 @@ _Use_decl_annotations_ extern "C" HRESULT WINAPI DllGetClassObject(REFCLSID obje
 
 BOOL APIENTRY DllMain(HMODULE instance, DWORD reason, LPVOID) {
     switch (reason) {
-    case DLL_PROCESS_ATTACH:
-        DisableThreadLibraryCalls(instance);
-        break;
+        case DLL_PROCESS_ATTACH:
+            DisableThreadLibraryCalls(instance);
+            break;
     }
     return TRUE;
 }

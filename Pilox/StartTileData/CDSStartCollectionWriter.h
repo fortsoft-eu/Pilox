@@ -1,10 +1,7 @@
 ﻿/**
  * Modifications for Pilox.
- **
- * This is open-source software licensed under the terms of the MIT License.
- *
- * Copyright (c) 2026 ExplorerPatcher Developers
  * Copyright (c) 2026 Petr Červinka - FortSoft <cervinka@fortsoft.eu>
+ * Copyright (c) 2026 ExplorerPatcher Developers
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -24,19 +21,21 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #pragma once
 
-#include "DataStoreCache_MoveMe.h"
+#include "DataStoreCache.h"
 #include "InitializationPipelineObjectModel.h"
 #include "ExternalFunctions.h"
 
 interface IItemLayoutResolver;
 
 namespace CommonStartTelemetry {
+
     class LogAllTilesActivity {
+
     public:
         // Native copies retain a shared telemetry context; copying these bytes does not.
         LogAllTilesActivity(const LogAllTilesActivity&) = delete;
@@ -80,8 +79,9 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections {
     // Created by StartTileGridCollectionInitializer::CreateStartCollectionPipeline()
     // -> Hook MakeAndInitialize<CDSStartCollectionWriter> in this function
     class CDSStartCollectionWriter
-        : public Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<Microsoft::WRL::ClassicCom>,
-              ICollectionWriter, IStartCollectionWriter> {
+            : public Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<
+            Microsoft::WRL::ClassicCom>, ICollectionWriter, IStartCollectionWriter> {
+
     public:
         CDSStartCollectionWriter();
 
@@ -93,8 +93,7 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections {
             std::shared_ptr<TileInitializationHandlerManager> tileInitializationHandlerManager,
             CommonStartTelemetry::LogAllTilesActivity activity, wf::IAsyncAction** action) override;
         STDMETHODIMP_(bool) CanInitializeTiles() override;
-        STDMETHODIMP_(void)
-        ClearCollection(std::vector<std::shared_ptr<Internal::LayoutTile>>& removedTiles,
+        STDMETHODIMP_(void) ClearCollection(std::vector<std::shared_ptr<Internal::LayoutTile>>& removedTiles,
             wf::IAsyncAction** action) override;
         STDMETHODIMP_(bool) IsCollectionEmpty() override;
         STDMETHODIMP_(bool) DoesCollectionExist() override;
@@ -107,37 +106,27 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections {
         //~ End WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::ICollectionWriter Interface
 
     private:
-        void ClearCollection(std::vector<std::shared_ptr<Internal::LayoutTile>>& removedTiles);
+        void ClearCollection(std::vector<std::shared_ptr<Internal::LayoutTile>>& removedTiles) const;
         HRESULT WriteCollection(std::shared_ptr<Internal::LayoutRoot> root,
             std::shared_ptr<TileInitializationHandlerManager> tileInitializationHandlerManager);
+        void WriteCollectionBatch(const std::shared_ptr<Internal::LayoutRoot>& root,
+            const std::shared_ptr<DataStoreCache::CuratedTileCollectionTransformer::CuratedRoot>&
+            transformerRoot);
         void WriteStartGroup(const std::shared_ptr<Internal::LayoutGroup>& group,
             const std::shared_ptr<DataStoreCache::CuratedTileCollectionTransformer::CuratedRoot>&
-                transformerRoot);
+            transformerRoot);
         void WriteStartFolder(const std::shared_ptr<Internal::LayoutFolder>& folder,
             const std::shared_ptr<DataStoreCache::CuratedTileCollectionTransformer::CuratedGroup>&
-                transformerGroup
-#if !NUKE_SHAREDSTARTLAYOUT
-            ,
-            IItemLayoutResolver* portraitLayoutResolver
-#endif
-        );
+            transformerGroup, IItemLayoutResolver* portraitLayoutResolver);
         void WriteStartTile(const std::shared_ptr<Internal::LayoutTile>& tile,
             const std::shared_ptr<DataStoreCache::CuratedTileCollectionTransformer::CuratedGroup>&
-                transformerGroup
-#if !NUKE_SHAREDSTARTLAYOUT
-            ,
-            IItemLayoutResolver* portraitLayoutResolver
-#endif
-        );
+            transformerGroup, IItemLayoutResolver* portraitLayoutResolver);
 
-#if !NUKE_SHAREDSTARTLAYOUT
         wil::com_ptr<IItemLayoutResolver> _groupsLayoutResolver;
-#endif
         std::shared_ptr<CollectionContext> _context;
         std::shared_ptr<TileInitializationHandlerManager> _tileInitializationHandlerManager;
         bool _b;
         int _columnCount;
         std::wstring _collectionName;
     };
-
 }

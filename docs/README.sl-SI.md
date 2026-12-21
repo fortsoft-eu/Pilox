@@ -22,8 +22,9 @@ Zaženite Pilox.exe. Pilox deluje v območju za obvestila. Z desnim klikom njego
 Nastavitve · Pomoč · O programu · Izhod
 
 Glavne funkcije, ki so privzeto vklopljene v sistemu Windows 11 x64: Alt+Tab v slogu sistema Windows 10; Ostri
-vogali oken; Kompaktna opravilna vrstica; Strnjen meni Start; Potopni priročni meniji sistema Windows 10;
-Skrij datoteke in mape, katerih ime se začne s piko. Videz oken: Sistemski.
+vogali oken; Kompaktna opravilna vrstica; Strnjen meni Start; Priročni meniji v slogu sistema Windows 10;
+Skrij datoteke in mape, katerih ime se začne s piko.
+Videz oken: Sistemski.
 
 ## Nastavitve
 
@@ -45,7 +46,7 @@ Pritisnite Alt+Tab za preklapljanje med okni s predogledi. Izklop obnovi prejšn
 
 ### Ostri vogali oken
 
-Spremeni zaobljene vogale oken v ostre.
+Spremeni zaobljene vogale oken v ostre. Zahteva Windows 11.
 
 ### Videz oken
 
@@ -57,7 +58,16 @@ oken. Okna map v Raziskovalcu in okna konzole ohranijo običajen videz.
 Zmanjša opravilno vrstico sistema Windows 11. Izklop ali izhod obnovi prvotno postavitev. Zahteva Windows 11
 x64.
 
-Ob prvi uporabi bo morda treba prenesti datoteke iz interneta.
+Kompaktna opravilna vrstica vklopi majhne gumbe ter skrije iskanje in pripomočke. Če Windows dovoli pravilnik
+za pripomočke, njihovo stikalo med delovanjem kompaktne vrstice ni na voljo. Sicer Pilox skrije pripomočke
+neposredno v opravilni vrstici. Izklop obnovi prvotno postavitev vrstice in prejšnjo razpoložljivost
+pripomočkov.
+
+Če se Raziskovalec večkrat nepričakovano zapre, Pilox začasno ustavi prilagajanje opravilne vrstice in
+priročnih menijev. Za ponovni poskus kliknite obvestilo. Druge funkcije delujejo naprej.
+
+Pilox bo ob prvi uporabi kompaktne opravilne vrstice ali strnjenega menija Start morda potreboval povezavo z
+Internetom.
 
 ### Animiraj puščico skritih ikon
 
@@ -67,7 +77,7 @@ Ob prvi uporabi bo morda treba prenesti datoteke iz interneta.
 
 Med uporabo mikrofona prikaže ikono v slogu sistema Windows 10. Možnost je privzeto vklopljena.
 
-### Uporabi retro nadzor glasnosti
+### Uporabi kontrolnik glasnosti iz sistema Windows 7
 
 Označeno: izvirni nadzor glasnosti iz sistema Windows 7. Neoznačeno: nadzor iz sistema Windows 10. Zahteva
 strnjeno opravilno vrstico.
@@ -97,7 +107,7 @@ kot Win+I.
 
 ## Raziskovalec
 
-### Potopni priročni meniji sistema Windows 10
+### Priročni meniji v slogu sistema Windows 10
 
 Za datoteke in mape uporablja priročne menije v slogu sistema Windows 10. Zahteva Windows 11 x64.
 
@@ -121,6 +131,9 @@ Grafično zahtevne spletne aplikacije lahko s to možnostjo delujejo počasneje.
 
 ### Skrij moteče funkcije in uporabi prazno domačo stran
 
+Odpne gumb Priljubljene iz orodne vrstice in ga ohrani skritega, dokler je ta možnost vklopljena. Zvezdica v
+naslovni vrstici ostane na voljo.
+
 Uporablja prazne začetne strani in nove zavihke. Skrije Copilot, Rewards, nakupovalne predloge in predoglede
 zavihkov ter preprečuje promocijska sporočila in samodejni uvoz iz drugih brskalnikov. Izklopi tudi delovanje
 v ozadju.
@@ -132,7 +145,7 @@ ali novejši. Ne velja za InPrivate ali gostujoča okna. Ko so vključeni prazni
 tudi ob zaprtju nadomestnega zavihka.
 
 Po spremembi teh možnosti zaprite vsa okna Edge in ponovno odprite brskalnik. Izklop možnosti ali zaprtje
-Piloxa obnovi shranjene nastavitve brskalnika.
+Piloxa obnovi shranjene pravilnike brskalnika in bližnjice.
 
 ## Splošno
 
@@ -163,7 +176,7 @@ Ob zapiranju nastavitev z neshranjenimi spremembami se pojavi vprašanje o shran
 V Nastavitvah pritisnite F1, da odprete pomoč.
 
 V Pomoči in O programu Ctrl+F odpre iskanje, F3 in Shift+F3 poiščeta naslednje in prejšnje ujemanje, Ctrl+P pa
-odpre tiskanje. Zapiranje teh obrazcev ne zapre Piloxa.
+odpre tiskanje. Ko zaprete ti okni, Pilox še naprej deluje.
 
 Išče po besedilu trenutnega okna Pomoč ali O programu. Lahko razlikujete velike in male črke, iščete cele
 besede, omejite ujemanje na začetek ali konec vrstice, uporabite regularne izraze in iščete nazaj.
@@ -175,9 +188,9 @@ x64. Možnosti, ki ne veljajo za sistem, so sive in niso na voljo.
 
 ## Gradnja
 
-Odprite Pilox.slnx v Visual Studiu z orodji MSVC v145 za x86/x64 in Windows SDK 10.0.26100.0 ali uporabite
-spodnje ukaze. Statično povezano izvajalno okolje ne potrebuje ločene namestitve. Izhod: `Release\Pilox.exe` /
-`Debug\Pilox.exe`.
+Odprite `Pilox.slnx` v Visual Studiu z orodji MSVC v145 za x86/x64 in Windows SDK 10.0.26100.0 (`MakePri.exe`)
+ali uporabite spodnje ukaze. Pri prvem prevajanju se lahko prenesejo paketi NuGet. Statično povezano izvajalno
+okolje ne potrebuje ločene namestitve. Izhod: `Release\Pilox.exe` / `Debug\Pilox.exe`.
 
 [Zahteve za gradnjo in podpisovanje](../README.md#build)
 

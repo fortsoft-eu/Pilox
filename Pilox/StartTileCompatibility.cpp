@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.2.0
+ * Last modified for version 1.4.3.0
  */
 
 #include "StartTileCompatibility.h"
@@ -229,7 +229,10 @@ static HRESULT InstallTileHook(HMODULE replacement, const StartTileHook& hook) {
     }
     void* previous = nullptr;
     MH_STATUS status = MH_CreateHook(hook.target, reinterpret_cast<void*>(function), &previous);
-    return status == MH_OK ? S_OK : HRESULT_FROM_WIN32(ERROR_INVALID_FUNCTION);
+    if (status == MH_OK) {
+        return S_OK;
+    }
+    return HRESULT_FROM_WIN32(ERROR_INVALID_FUNCTION);
 }
 
 /// Connects bundled tile-data callbacks, native hooks and context-command compatibility.

@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.2.0
+ * Last modified for version 1.4.3.0
  */
 
 #include "ShellController.h"
@@ -40,6 +40,7 @@
 #include <tlhelp32.h>
 #include <servprov.h>
 #include <wrl.h>
+#include <winhttp.h>
 
 /// Window-switcher, Start-menu and Explorer registry and host names.
 constexpr wchar_t SwitcherClass[] = L"SimpleWindowSwitcher_{BEA057BB-66C7-4758-A610-FAE6013E9F98}";
@@ -51,6 +52,8 @@ constexpr wchar_t IntegrationSettings[] = L"Software\\FortSoft\\Pilox";
 constexpr wchar_t AdvancedSettings[] = L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced";
 
 constexpr ULONGLONG StartLogonTimeout = 60000;
+constexpr ULONGLONG SymbolPreparationTimeout = 120000;
+constexpr ULONGLONG SymbolDownloadRetryInterval = 15000;
 constexpr ULONGLONG ShellStartupRetryInterval = 5000;
 constexpr unsigned ShellStartupAttempts = 12;
 
@@ -81,6 +84,28 @@ static bool IsTransientShellFailure(HRESULT result) {
         || result == HRESULT_FROM_WIN32(ERROR_RESTART_APPLICATION);
 }
 
+/// Recognizes symbol failures that can recover while Pilox remains running.
+static bool IsSymbolDownloadFailure(HRESULT result) {
+    if (HRESULT_FACILITY(result) == FACILITY_HTTP) {
+        DWORD status = HRESULT_CODE(result);
+        return status == HTTP_STATUS_NOT_FOUND
+            || status == HTTP_STATUS_REQUEST_TIMEOUT
+            || status == 429
+            || status >= 500 && status < 600;
+    }
+    return result == HRESULT_FROM_WIN32(ERROR_WINHTTP_TIMEOUT)
+        || result == HRESULT_FROM_WIN32(ERROR_WINHTTP_NAME_NOT_RESOLVED)
+        || result == HRESULT_FROM_WIN32(ERROR_WINHTTP_CANNOT_CONNECT)
+        || result == HRESULT_FROM_WIN32(ERROR_WINHTTP_CONNECTION_ERROR)
+        || result == HRESULT_FROM_WIN32(ERROR_WINHTTP_RESEND_REQUEST)
+        || result == HRESULT_FROM_WIN32(ERROR_WINHTTP_AUTODETECTION_FAILED)
+        || result == HRESULT_FROM_WIN32(ERROR_WINHTTP_UNABLE_TO_DOWNLOAD_SCRIPT)
+        || result == HRESULT_FROM_WIN32(ERROR_NETWORK_UNREACHABLE)
+        || result == HRESULT_FROM_WIN32(ERROR_HOST_UNREACHABLE)
+        || result == HRESULT_FROM_WIN32(ERROR_NO_NETWORK)
+        || result == HRESULT_FROM_WIN32(ERROR_NOT_CONNECTED);
+}
+
 /// Stops the shell worker and releases the controller's process and IPC resources.
 ShellController::~ShellController() {
     HRESULT result = Stop();
@@ -103,6 +128,7 @@ HRESULT ShellController::SetEnabled(HWND suppliedOwner, UINT suppliedNotificatio
     owner = suppliedOwner;
     notification = suppliedNotification;
     recovery.Reset();
+    symbolFailure = S_OK;
     bool modeChanged = compactTaskbar != value || classicVolume != suppliedClassicVolume;
     bool explorerChanged = explorerMenus != explorer;
     classicVolume = suppliedClassicVolume;
@@ -166,6 +192,13 @@ HRESULT ShellController::StartWhenReady() {
     }
     HRESULT result = Start();
     if (FAILED(result)) {
+        if (IsSymbolDownloadFailure(result)) {
+            symbolFailure = result;
+            startupAttemptsRemaining = ShellStartupAttempts;
+            nextStartupAttempt = GetTickCount64() + SymbolDownloadRetryInterval;
+            return S_FALSE;
+        }
+        symbolFailure = S_OK;
         if (startupAttemptsRemaining > 1 && IsTransientShellFailure(result)) {
             --startupAttemptsRemaining;
             nextStartupAttempt = GetTickCount64() + ShellStartupRetryInterval;
@@ -173,6 +206,8 @@ HRESULT ShellController::StartWhenReady() {
         }
         startupAttemptsRemaining = 0;
         enabled = false;
+    } else if (FAILED(symbolFailure)) {
+        return S_FALSE;
     }
     return result;
 }
@@ -274,7 +309,7 @@ HRESULT ShellController::Start() {
     startup.lpDesktop = desktop;
     PROCESS_INFORMATION child{};
     if (!CreateProcessW(executable.c_str(), arguments.data(), nullptr, nullptr, FALSE,
-        CREATE_SUSPENDED | CREATE_NO_WINDOW, nullptr, payload.Directory().c_str(), &startup, &child)) {
+            CREATE_SUSPENDED | CREATE_NO_WINDOW, nullptr, payload.Directory().c_str(), &startup, &child)) {
         return HRESULT_FROM_WIN32(::GetLastError());
     }
     process = child.hProcess;
@@ -332,8 +367,12 @@ HRESULT ShellController::HandleNotification(WPARAM suppliedGeneration, LPARAM ev
         active = enabled && !restarting && InterlockedCompareExchange(&status->active, 0, 0) != 0;
         if (active) {
             startupAttemptsRemaining = 0;
+            symbolFailure = S_OK;
         }
-        return S_OK;
+        if (active) {
+            return S_OK;
+        }
+        return S_FALSE;
     }
     if (event != 2) {
         return E_INVALIDARG;
@@ -367,6 +406,13 @@ HRESULT ShellController::HandleNotification(WPARAM suppliedGeneration, LPARAM ev
     if (cancelled) {
         return S_OK;
     }
+    if (IsSymbolDownloadFailure(result)) {
+        symbolFailure = result;
+        startupAttemptsRemaining = ShellStartupAttempts;
+        nextStartupAttempt = GetTickCount64() + SymbolDownloadRetryInterval;
+        return S_FALSE;
+    }
+    symbolFailure = S_OK;
     if (startupAttemptsRemaining > 1 && IsTransientShellFailure(result)) {
         --startupAttemptsRemaining;
         const ULONGLONG attempt = static_cast<ULONGLONG>(ShellStartupAttempts) - startupAttemptsRemaining;
@@ -413,6 +459,7 @@ HRESULT ShellController::Retry() {
         return S_FALSE;
     }
     recovery.Reset();
+    symbolFailure = S_OK;
     startupAttemptsRemaining = ShellStartupAttempts;
     nextStartupAttempt = 0;
     return StartWhenReady();
@@ -481,6 +528,7 @@ void ShellController::Release() {
 /// Requests shell-worker shutdown and waits for restoration before releasing its connection.
 HRESULT ShellController::Stop() {
     recovery.Reset();
+    symbolFailure = S_OK;
     startupAttemptsRemaining = 0;
     enabled = false;
     compactTaskbar = false;
@@ -625,8 +673,7 @@ BOOL CALLBACK ExplorerAppearanceController::Visit(HWND window, LPARAM context) {
 void ExplorerAppearanceController::Forget(HWND window) {
     size_t index = windows.size();
     while (index > 0) {
-        --index;
-        if (windows[index].window == window) {
+        if (windows[--index].window == window) {
             windows.erase(windows.begin() + static_cast<ptrdiff_t>(index));
         }
     }
@@ -872,7 +919,10 @@ HRESULT WindowSwitcherController::Refresh() {
     if (FAILED(restored)) {
         return restored;
     }
-    return FAILED(result) ? result : HRESULT_FROM_WIN32(ERROR_PROCESS_ABORTED);
+    if (FAILED(result)) {
+        return result;
+    }
+    return HRESULT_FROM_WIN32(ERROR_PROCESS_ABORTED);
 }
 
 /// Returns whether the switcher is currently requested.
@@ -932,7 +982,10 @@ static HRESULT StopStartProcess(const PROCESSENTRY32W& entry, const std::wstring
         FALSE, entry.th32ProcessID);
     if (!process) {
         DWORD error = GetLastError();
-        return error == ERROR_INVALID_PARAMETER ? S_FALSE : HRESULT_FROM_WIN32(error);
+        if (error == ERROR_INVALID_PARAMETER) {
+            return S_FALSE;
+        }
+        return HRESULT_FROM_WIN32(error);
     }
     std::wstring image(32768, L'\0');
     DWORD size = static_cast<DWORD>(image.size());
@@ -1039,8 +1092,8 @@ HRESULT StartMenuController::Prepare() {
     return S_OK;
 }
 
-/// Resolves native Start entry points in the existing 64-bit helper before changing the Start host.
-static HRESULT PrepareStartSymbolCache() {
+/// Starts native Start symbol preparation in the existing helper without blocking the controller.
+static HRESULT BeginStartSymbolCache(HANDLE& process) {
     ShellPayload payload;
     HRESULT result = payload.Prepare();
     if (FAILED(result)) {
@@ -1058,20 +1111,8 @@ static HRESULT PrepareStartSymbolCache() {
         return HRESULT_FROM_WIN32(GetLastError());
     }
     CloseHandle(child.hThread);
-    DWORD wait = WaitForSingleObject(child.hProcess, 120000);
-    DWORD code = 0;
-    if (wait != WAIT_OBJECT_0) {
-        result = HRESULT_FROM_WIN32(wait == WAIT_TIMEOUT ? ERROR_TIMEOUT : GetLastError());
-        if (!TerminateProcess(child.hProcess, ERROR_CANCELLED)) {
-            OutputDebugStringW(L"Pilox could not cancel its Start symbol preparation helper.\n");
-        }
-    } else if (!GetExitCodeProcess(child.hProcess, &code)) {
-        result = HRESULT_FROM_WIN32(GetLastError());
-    } else {
-        result = static_cast<HRESULT>(code);
-    }
-    CloseHandle(child.hProcess);
-    return result;
+    process = child.hProcess;
+    return S_OK;
 }
 
 /// Records the previous local proxy and enables the bundled Start-menu integration.
@@ -1222,6 +1263,96 @@ HRESULT StartMenuController::Restore() {
     return ReleaseRuntime();
 }
 
+/// Releases an outstanding Start symbol helper when the controller is destroyed.
+StartMenuController::~StartMenuController() {
+    HRESULT result = StopSymbols();
+    if (FAILED(result)) {
+        wchar_t message[128]{};
+        swprintf_s(message, L"Pilox could not stop Start symbol preparation: 0x%08lX\n", result);
+        OutputDebugStringW(message);
+    }
+}
+
+/// Stops only this controller's symbol helper and releases its process handle.
+HRESULT StartMenuController::StopSymbols() {
+    if (!symbolProcess) {
+        return S_OK;
+    }
+    HRESULT result = S_OK;
+    DWORD waited = WaitForSingleObject(symbolProcess, 0);
+    if (waited == WAIT_TIMEOUT) {
+        BOOL stopped = TerminateProcess(symbolProcess, ERROR_CANCELLED);
+        DWORD error = GetLastError();
+        if (!stopped && WaitForSingleObject(symbolProcess, 0) != WAIT_OBJECT_0) {
+            result = HRESULT_FROM_WIN32(error);
+        } else {
+            waited = WaitForSingleObject(symbolProcess, 5000);
+            if (waited != WAIT_OBJECT_0) {
+                result = HRESULT_FROM_WIN32(waited == WAIT_TIMEOUT ? ERROR_TIMEOUT : GetLastError());
+            }
+        }
+    } else if (waited != WAIT_OBJECT_0) {
+        result = HRESULT_FROM_WIN32(GetLastError());
+    }
+    if (!CloseHandle(symbolProcess) && SUCCEEDED(result)) {
+        result = HRESULT_FROM_WIN32(GetLastError());
+    }
+    symbolProcess = nullptr;
+    symbolDeadline = 0;
+    return result;
+}
+
+/// Starts another requested symbol attempt while retaining its last recoverable failure.
+HRESULT StartMenuController::BeginSymbols() {
+    startupDeadline = 0;
+    nextSymbolAttempt = 0;
+    HRESULT result = BeginStartSymbolCache(symbolProcess);
+    if (FAILED(result)) {
+        symbolFailure = result;
+        return result;
+    }
+    symbolDeadline = GetTickCount64() + SymbolPreparationTimeout;
+    return S_FALSE;
+}
+
+/// Completes background symbol preparation or schedules another attempt after a recoverable failure.
+HRESULT StartMenuController::RefreshSymbols() {
+    DWORD waited = WaitForSingleObject(symbolProcess, 0);
+    if (waited == WAIT_TIMEOUT && GetTickCount64() < symbolDeadline) {
+        return S_FALSE;
+    }
+    HRESULT result = S_OK;
+    DWORD code = 0;
+    if (waited == WAIT_OBJECT_0) {
+        if (GetExitCodeProcess(symbolProcess, &code)) {
+            result = static_cast<HRESULT>(code);
+        } else {
+            result = HRESULT_FROM_WIN32(GetLastError());
+        }
+    } else {
+        result = HRESULT_FROM_WIN32(waited == WAIT_TIMEOUT ? ERROR_TIMEOUT : GetLastError());
+    }
+    HRESULT stopped = StopSymbols();
+    if (SUCCEEDED(result) && FAILED(stopped)) {
+        result = stopped;
+    }
+    if (FAILED(result)) {
+        symbolFailure = result;
+        if (IsSymbolDownloadFailure(result) || result == HRESULT_FROM_WIN32(ERROR_TIMEOUT)) {
+            nextSymbolAttempt = GetTickCount64() + SymbolDownloadRetryInterval;
+            return S_FALSE;
+        }
+        return result;
+    }
+    symbolFailure = S_OK;
+    result = Apply(true, false);
+    if (SUCCEEDED(result)) {
+        startupDeadline = GetTickCount64() + StartLogonTimeout;
+        return S_FALSE;
+    }
+    return result;
+}
+
 /// Applies the requested compact Start-menu preference or defers it until the shell starts.
 HRESULT StartMenuController::SetEnabled(bool value, bool atLogon) {
     if (IsEnabled() == value) {
@@ -1229,6 +1360,12 @@ HRESULT StartMenuController::SetEnabled(bool value, bool atLogon) {
     }
     if (!value) {
         startupDeadline = 0;
+        nextSymbolAttempt = 0;
+        symbolFailure = S_OK;
+        HRESULT stopped = StopSymbols();
+        if (FAILED(stopped)) {
+            return stopped;
+        }
         if (enabled) {
             return Apply(false, true);
         } else {
@@ -1239,15 +1376,12 @@ HRESULT StartMenuController::SetEnabled(bool value, bool atLogon) {
         startupDeadline = GetTickCount64() + StartLogonTimeout;
         return S_FALSE;
     }
-    return Apply(true, true);
+    return BeginSymbols();
 }
 
 /// Prepares and applies the requested Start-menu integration.
 HRESULT StartMenuController::Apply(bool value, bool waitForHook) {
     HRESULT status = Prepare();
-    if (SUCCEEDED(status) && value) {
-        status = PrepareStartSymbolCache();
-    }
     if (SUCCEEDED(status)) {
         status = value ? Install(waitForHook) : Restore();
     }
@@ -1276,6 +1410,12 @@ HRESULT StartMenuController::Restart() const {
 /// Stops the compact Start menu and restores the recorded native integration.
 HRESULT StartMenuController::Stop() {
     startupDeadline = 0;
+    nextSymbolAttempt = 0;
+    symbolFailure = S_OK;
+    HRESULT stopped = StopSymbols();
+    if (FAILED(stopped)) {
+        return stopped;
+    }
     if (enabled) {
         return SetEnabled(false);
     }
@@ -1284,11 +1424,23 @@ HRESULT StartMenuController::Stop() {
 
 /// Returns whether compact Start-menu integration is requested.
 bool StartMenuController::IsEnabled() const {
-    return enabled || startupDeadline != 0;
+    return enabled || startupDeadline != 0 || symbolProcess != nullptr || nextSymbolAttempt != 0;
 }
 
 /// Checks the Start-menu integration and advances a pending logon activation on the refresh timer.
 HRESULT StartMenuController::Refresh(bool timer) {
+    if (symbolProcess) {
+        if (timer) {
+            return RefreshSymbols();
+        }
+        return S_FALSE;
+    }
+    if (nextSymbolAttempt) {
+        if (timer && GetTickCount64() >= nextSymbolAttempt) {
+            return BeginSymbols();
+        }
+        return S_FALSE;
+    }
     if (startupDeadline) {
         if (timer) {
             return RefreshAtLogon();
@@ -1313,11 +1465,7 @@ HRESULT StartMenuController::Refresh(bool timer) {
 /// Waits for Explorer at logon and retries prelaunch while the hook is still initializing.
 HRESULT StartMenuController::RefreshAtLogon() {
     if (!enabled && GetShellWindow() && FindWindowW(L"Shell_TrayWnd", nullptr)) {
-        HRESULT installed = Apply(true, false);
-        if (FAILED(installed)) {
-            startupDeadline = 0;
-            return installed;
-        }
+        return BeginSymbols();
     }
     HRESULT status;
     if (enabled) {

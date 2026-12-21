@@ -15,7 +15,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. See license.txt.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #include "WindowHelpers.h"
@@ -109,11 +109,13 @@ sws_error_t sws_WindowHelpers_SetWindowBlur(HWND hWnd, int type, DWORD Color, DW
     policy.nColor = (Opacity << 24) | (Color & 0xFFFFFF);
     policy.nFlags = 0;
     WINCOMPATTRDATA data = { 19, &policy, sizeof(ACCENTPOLICY) };
-    if (_sws_SetWindowCompositionAttribute) {
-        return _sws_SetWindowCompositionAttribute(hWnd, &data) ? SWS_ERROR_SUCCESS : SWS_ERROR_GENERIC_ERROR;
-    } else {
+    if (!_sws_SetWindowCompositionAttribute) {
         return SWS_ERROR_NOT_INITIALIZED;
     }
+    if (_sws_SetWindowCompositionAttribute(hWnd, &data)) {
+        return SWS_ERROR_SUCCESS;
+    }
+    return SWS_ERROR_GENERIC_ERROR;
 }
 
 HWND* _sws_WindowHelpers_Gui_BuildWindowList(NtUserBuildHwndList pNtUserBuildHwndList, HDESK in_hDesk,

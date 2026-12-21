@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.1.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #include "StartupRegistration.h"
@@ -232,7 +232,10 @@ HRESULT StartupRegistration::WriteTask(bool enabled, bool allOptions) const {
         _bstr_t taskName(name.c_str());
         if (!enabled) {
             result = folder->DeleteTask(taskName, 0);
-            return result == HRESULT_FROM_WIN32(ERROR_FILE_NOT_FOUND) ? S_OK : result;
+            if (result == HRESULT_FROM_WIN32(ERROR_FILE_NOT_FOUND)) {
+                return S_OK;
+            }
+            return result;
         }
         ComPtr<ITaskDefinition> definition;
         ComPtr<IPrincipal> principal;

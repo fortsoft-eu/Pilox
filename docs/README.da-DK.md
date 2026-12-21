@@ -22,8 +22,9 @@ Start Pilox.exe. Pilox kører i meddelelsesområdet. Højreklik på ikonet for a
 Indstillinger · Hjælp · Om · Afslut
 
 Vigtigste funktioner, der er slået til som standard i Windows 11 x64: Alt+Tab i Windows 10-stil; Firkantede
-vindueshjørner; Kompakt proceslinje; Kompakt startmenu; Fordybende genvejsmenuer fra Windows 10; Skjul filer
-og mapper, der begynder med et punktum. Vinduers udseende: Systemstandard.
+vindueshjørner; Kompakt proceslinje; Kompakt startmenu; Genvejsmenuer som i Windows 10; Skjul filer og mapper,
+der begynder med et punktum.
+Vinduers udseende: Systemstandard.
 
 ## Indstillinger
 
@@ -45,7 +46,7 @@ vinduesskifter. Kræver Windows 11 x64.
 
 ### Firkantede vindueshjørner
 
-Ændrer afrundede vindueshjørner til firkantede.
+Ændrer afrundede vindueshjørner til firkantede. Kræver Windows 11.
 
 ### Vinduers udseende
 
@@ -57,7 +58,16 @@ vinduer. Mappevinduer i Stifinder og konsolvinduer beholder deres sædvanlige ud
 Gør proceslinjen i Windows 11 mere kompakt. Deaktivering eller afslutning gendanner det oprindelige layout.
 Kræver Windows 11 x64.
 
-Ved første brug kan det være nødvendigt at hente filer fra internettet.
+Den kompakte proceslinje aktiverer små knapper og skjuler Søg og Widgets. Hvis Windows tillader politikken for
+widgets, er kontakten til widgets utilgængelig, mens den kompakte proceslinje er aktiv. Ellers skjuler Pilox
+widgets direkte på proceslinjen. Deaktivering gendanner det oprindelige layout og den tidligere tilgængelighed
+af widgets.
+
+Hvis Stifinder lukker uventet flere gange, sætter Pilox ændringer af proceslinjen og genvejsmenuerne på pause.
+Klik på meddelelsen for at prøve igen. De øvrige funktioner virker stadig.
+
+Pilox kan have brug for en Internetforbindelse, første gang du bruger den kompakte proceslinje eller den
+kompakte Start-menu.
 
 ### Animér pilen for skjulte ikoner
 
@@ -67,7 +77,7 @@ Deaktivering holder pilen til skjulte ikoner stille.
 
 Viser et ikon i Windows 10-stil, når mikrofonen er i brug. Indstillingen er slået til som standard.
 
-### Brug lydstyrkekontrollen i retrostil
+### Brug lydstyrkekontrollen fra Windows 7
 
 Markeret: den oprindelige lydstyrkekontrol fra Windows 7. Ikke markeret: kontrollen fra Windows 10. Kræver den
 kompakte proceslinje.
@@ -97,7 +107,7 @@ Windows-indstillinger som Win+I.
 
 ## Stifinder
 
-### Fordybende genvejsmenuer fra Windows 10
+### Genvejsmenuer som i Windows 10
 
 Bruger genvejsmenuer i Windows 10-stil til filer og mapper. Kræver Windows 11 x64.
 
@@ -122,6 +132,9 @@ webapps kan køre langsommere med denne indstilling.
 
 ### Skjul distraktioner, og brug en tom startside
 
+Frigør knappen Favoritter fra værktøjslinjen og holder den skjult, mens denne indstilling er aktiveret.
+Stjernen i adresselinjen er stadig tilgængelig.
+
 Bruger tomme startsider og nye faner. Skjuler Copilot, Rewards, indkøbsforslag og forhåndsvisning af faner og
 undertrykker reklamebeskeder og automatisk import fra andre browsere. Kørsel i baggrunden deaktiveres også.
 
@@ -132,7 +145,7 @@ nyere. Gælder ikke InPrivate eller gæstevinduer. Med tomme nye faner slået ti
 når erstatningsfanen lukkes.
 
 Luk alle Edge-vinduer, og åbn browseren igen efter ændringer. Hvis du slår en indstilling fra eller afslutter
-Pilox, gendannes de gemte browserindstillinger.
+Pilox, gendannes de gemte browserpolitikker og genveje.
 
 ## Generelt
 
@@ -165,7 +178,7 @@ Når indstillinger lukkes med ugemte ændringer, spørges der, om de skal gemmes
 Tryk på F1 i Indstillinger for at åbne hjælpen.
 
 I Hjælp og Om åbner Ctrl+F søgning, F3 og Skift+F3 finder næste og forrige forekomst, og Ctrl+P åbner
-udskrivning. Lukning af disse formularer afslutter ikke Pilox.
+udskrivning. Pilox kører videre, når du lukker disse vinduer.
 
 Søger i teksten i det aktuelle Hjælp- eller Om-vindue. Du kan skelne mellem store og små bogstaver, søge efter
 hele ord, begrænse fund til starten eller slutningen af en linje, bruge regulære udtryk og søge baglæns.
@@ -177,9 +190,10 @@ Indstillinger, der ikke kan bruges på systemet, er nedtonede og utilgængelige.
 
 ## Bygning
 
-Åbn Pilox.slnx i Visual Studio med MSVC v145-værktøjer til x86/x64 og Windows SDK 10.0.26100.0, eller brug
-kommandoerne nedenfor. Det statisk linkede kørselsmiljø kræver ingen separat installation. Resultat:
-`Release\Pilox.exe` / `Debug\Pilox.exe`.
+Åbn `Pilox.slnx` i Visual Studio med MSVC v145-værktøjer til x86/x64 og Windows SDK 10.0.26100.0
+(`MakePri.exe`), eller brug kommandoerne nedenfor. Ved første kompilering kan der blive hentet NuGet-pakker.
+Det statisk linkede kørselsmiljø kræver ingen separat installation. Resultat: `Release\Pilox.exe` /
+`Debug\Pilox.exe`.
 
 [Krav til bygning og signering](../README.md#build)
 

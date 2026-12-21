@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.2.0
+ * Last modified for version 1.4.3.0
  */
 
 #include "TaskbarModel.h"
@@ -154,7 +154,10 @@ static FrameworkElement StartButton(const FrameworkElement& value) {
         winrt::hstring type = winrt::get_class_name(parent);
         if (type == L"Taskbar.ExperienceToggleButton") {
             FrameworkElement button = parent.as<FrameworkElement>();
-            return button.Name() == L"LaunchListButton" ? button : nullptr;
+            if (button.Name() == L"LaunchListButton") {
+                return button;
+            }
+            return nullptr;
         }
         if (type == L"Taskbar.TaskbarFrame") {
             break;

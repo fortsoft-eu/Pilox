@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.2.0
+ * Last modified for version 1.4.3.0
  */
 
 #pragma once
@@ -43,6 +43,7 @@ constexpr wchar_t EdgeHookErrorProperty[] = L"Pilox.Edge.Error";
 /// Selects direct blank new tabs and preservation of the window after its last tab closes.
 constexpr ULONG_PTR EdgeBlankPageFlag = 1;
 constexpr ULONG_PTR EdgeKeepWindowFlag = 2;
+constexpr ULONG_PTR EdgeSquareContentFlag = 4;
 
 /// Starts a new host generation after the previous host has completed its hook teardown.
 void BeginEdgeHooks(HWND owner);
@@ -60,5 +61,6 @@ bool RetainsEdgeHooks();
 BYTE* FindEdgePattern(HMODULE module, const char* section, std::string_view pattern,
     const char* reference = nullptr, size_t instruction = 0);
 BYTE* EdgeCallTarget(BYTE* call);
+BYTE* FindEdgeCall(BYTE* function, unsigned requested, BYTE** callSite = nullptr);
 HRESULT ReportEdgeHookFailure(const wchar_t* operation, void* target, int status);
 #endif

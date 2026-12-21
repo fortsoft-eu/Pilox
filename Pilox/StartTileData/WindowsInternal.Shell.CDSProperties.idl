@@ -1,16 +1,39 @@
-namespace WindowsInternal.Shell.CDSProperties
-{
+﻿/**
+ * Modifications for Pilox.
+ * Copyright (c) 2026 Petr Červinka - FortSoft <cervinka@fortsoft.eu>
+ * Copyright (c) 2026 ExplorerPatcher Developers
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ **
+ * Last modified for version 1.4.3.0
+ */
+
+namespace WindowsInternal.Shell.CDSProperties {
     [version(1)]
     [interface_name("IStartGlobalPropertiesChangedArgs", fb32f177-5f49-428d-b792-55be64cfaab1)]
-    runtimeclass StartGlobalPropertiesChangedArgs
-    {
+    runtimeclass StartGlobalPropertiesChangedArgs {
     };
 
     [version(1)]
     [interface_name("IStartGlobalProperties", ee807266-a2db-4c9a-a1b4-970d33f99c91)]
     [static_name("IStartGlobalPropertiesFactory", 2c670963-f8a9-4bbb-9adf-683a3a89537e)]
-    runtimeclass StartGlobalProperties
-    {
+    runtimeclass StartGlobalProperties {
         static StartGlobalProperties Create(Windows.System.User user);
 
         Boolean FullScreenMode { get; set; };
@@ -23,18 +46,17 @@ namespace WindowsInternal.Shell.CDSProperties
         IVectorView<Guid> GetVisiblePlaces();
         void SetVisiblePlaces(IVectorView<Guid> value);
         Boolean StartViewRestoring { get; set; };
-        event Windows.Foundation.TypedEventHandler<StartGlobalProperties, StartGlobalPropertiesChangedArgs> PropertiesChanged;
+        event Windows.Foundation.TypedEventHandler<StartGlobalProperties,
+            StartGlobalPropertiesChangedArgs> PropertiesChanged;
     };
 
     [version(1)]
     [interface_name("ICDSTilePropertiesBatchToken", ce38d147-d122-4396-9284-4d784d5ee5c0)]
-    runtimeclass CDSTilePropertiesBatchToken
-    {
+    runtimeclass CDSTilePropertiesBatchToken {
     };
 
     [flags]
-    enum CDSTilePropertiesKinds
-    {
+    enum CDSTilePropertiesKinds {
         None = 0,
         Local = 0x1,
         LocalVolatile = 0x2,
@@ -42,21 +64,19 @@ namespace WindowsInternal.Shell.CDSProperties
     };
 
     [uuid(0b95d7ec-539e-4ad0-bab3-fc5acd05f716)]
-    interface ICDSTilePropertiesItem
-    {
+    interface ICDSTilePropertiesItem {
         String Id { get; };
         CDSTilePropertiesKinds Kinds { get; };
     };
 
-    enum ExtendedReconciliationRequirements
-    {
+    enum ExtendedReconciliationRequirements {
         _0,
     };
 
     [version(1)]
     [interface_name("ICDSLocalTileProperties", f2456d27-5e13-42b8-bc25-00b4cc364e44)]
-    runtimeclass CDSLocalTileProperties : ICDSTilePropertiesItem
-    {
+    runtimeclass CDSLocalTileProperties
+            : ICDSTilePropertiesItem {
         Windows.Foundation.DateTime InstallTime { get; set; };
         void GetSeenNotifications(out UInt32 a2, out UInt32 a3, out UInt32 a4, out UInt32 a5, out UInt32 a6);
         void SetSeenNotifications(UInt32 a2, UInt32 a3, UInt32 a4, UInt32 a5, UInt32 a6);
@@ -67,8 +87,8 @@ namespace WindowsInternal.Shell.CDSProperties
 
     [version(1)]
     [interface_name("ICDSLocalVolatileTileProperties", 42bcc1f9-cee8-4141-8e63-b417cf554888)]
-    runtimeclass CDSLocalVolatileTileProperties : ICDSTilePropertiesItem
-    {
+    runtimeclass CDSLocalVolatileTileProperties
+            : ICDSTilePropertiesItem {
         Single Relevance { get; set; };
         UInt32 LaunchCount { get; set; };
         Windows.Foundation.DateTime LastLaunchTime { get; set; };
@@ -78,8 +98,8 @@ namespace WindowsInternal.Shell.CDSProperties
 
     [version(1)]
     [interface_name("ICDSRoamedTileProperties", 08f05079-9cdc-4a9f-a4ae-8a8661ecc402)]
-    runtimeclass CDSRoamedTileProperties : ICDSTilePropertiesItem
-    {
+    runtimeclass CDSRoamedTileProperties
+            : ICDSTilePropertiesItem {
         Windows.Foundation.DateTime FirstSeenTime { get; set; };
         Boolean WasRemovedFromRecentlyInstalledList { get; set; };
         Boolean WasRemovedFromFrequentAppsList { get; set; };
@@ -89,8 +109,7 @@ namespace WindowsInternal.Shell.CDSProperties
 
     [version(1)]
     [interface_name("ICDSTilePropertiesBatchedChangedArgs", f8300a47-099e-4d13-9282-e4df39796d67)]
-    runtimeclass CDSTilePropertiesBatchedChangedArgs
-    {
+    runtimeclass CDSTilePropertiesBatchedChangedArgs {
         IVectorView<ICDSTilePropertiesItem> ChangedTiles { get; };
         IVectorView<String> RemovedTiles { get; };
     };
@@ -98,8 +117,7 @@ namespace WindowsInternal.Shell.CDSProperties
     [version(1)]
     [interface_name("ICDSTilePropertiesBatched", 0bf1fd14-a677-4159-8385-0bce4347354a)]
     [static_name("ICDSTilePropertiesBatchedFactory", 3055f2cd-a89f-43f3-be60-867e2644b283)]
-    runtimeclass CDSTilePropertiesBatched
-    {
+    runtimeclass CDSTilePropertiesBatched {
         static CDSTilePropertiesBatched Create(Windows.System.User user, CDSTilePropertiesKinds kinds);
 
         CDSTilePropertiesKinds PropertyKinds { get; };
@@ -116,8 +134,11 @@ namespace WindowsInternal.Shell.CDSProperties
         void RemoveLocalProperties(String a2);
         void RemoveLocalVolatileProperties(String a2);
         void RemoveRoamedProperties(String a2);
-        event Windows.Foundation.TypedEventHandler<CDSTilePropertiesBatched, CDSTilePropertiesBatchedChangedArgs> LocalPropertiesChanged;
-        event Windows.Foundation.TypedEventHandler<CDSTilePropertiesBatched, CDSTilePropertiesBatchedChangedArgs> LocalVolatilePropertiesChanged;
-        event Windows.Foundation.TypedEventHandler<CDSTilePropertiesBatched, CDSTilePropertiesBatchedChangedArgs> RoamedPropertiesChanged;
+        event Windows.Foundation.TypedEventHandler<CDSTilePropertiesBatched,
+            CDSTilePropertiesBatchedChangedArgs> LocalPropertiesChanged;
+        event Windows.Foundation.TypedEventHandler<CDSTilePropertiesBatched,
+            CDSTilePropertiesBatchedChangedArgs> LocalVolatilePropertiesChanged;
+        event Windows.Foundation.TypedEventHandler<CDSTilePropertiesBatched,
+            CDSTilePropertiesBatchedChangedArgs> RoamedPropertiesChanged;
     };
 }

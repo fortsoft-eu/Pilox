@@ -1,10 +1,7 @@
 ﻿/**
  * Modifications for Pilox.
- **
- * This is open-source software licensed under the terms of the MIT License.
- *
- * Copyright (c) 2026 ExplorerPatcher Developers
  * Copyright (c) 2026 Petr Červinka - FortSoft <cervinka@fortsoft.eu>
+ * Copyright (c) 2026 ExplorerPatcher Developers
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -46,6 +43,7 @@ using RefCountedDirectionArray =
 class DECLSPEC_UUID("f56d4a12-5ab3-438f-850d-e633763c12fc") CBaseDisplacementHandler
         : public Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<Microsoft::WRL::ClassicCom>,
         IItemLayoutDisplacementHandler> {
+
     //~ Begin IItemLayoutDisplacementHandler Interface
     STDMETHODIMP SetCellArray(ICellArrayManager* cellArrayManager) override;
     STDMETHODIMP DisplaceItemsFromRect(const Geometry::CRect& targetRect,

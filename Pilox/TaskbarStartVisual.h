@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #pragma once
@@ -45,20 +45,20 @@
 
 /// Native animated Start-button visual interfaces.
 MIDL_INTERFACE("84100919-9E15-5106-9647-9654EDE335DE")
-INativeAnimatedVisual : IInspectable{
+INativeAnimatedVisual : IInspectable {
     virtual HRESULT STDMETHODCALLTYPE get_RootVisual(IInspectable * *value) = 0;
     virtual HRESULT STDMETHODCALLTYPE get_Size(winrt::Windows::Foundation::Numerics::float2* value) = 0;
     virtual HRESULT STDMETHODCALLTYPE get_Duration(ABI::Windows::Foundation::TimeSpan* value) = 0;
 };
 
 MIDL_INTERFACE("57AF690E-B331-5462-8CC6-C529A5DA4123")
-INativeAnimatedVisualSource : IInspectable{
+INativeAnimatedVisualSource : IInspectable {
     virtual HRESULT STDMETHODCALLTYPE TryCreateAnimatedVisual(IInspectable * compositor,
         IInspectable * *diagnostics, INativeAnimatedVisual * *visual) = 0;
 };
 
 MIDL_INTERFACE("1A3B53A7-A8FE-59A1-B544-43A4D9C81EF2")
-INativeAnimatedVisualSource2 : IInspectable{
+INativeAnimatedVisualSource2 : IInspectable {
     virtual HRESULT STDMETHODCALLTYPE get_Markers(IInspectable * *value) = 0;
 };
 
@@ -89,7 +89,7 @@ private:
 };
 
 MIDL_INTERFACE("BF7F8865-7B79-5354-9788-C21E523591EA")
-INativeAnimatedVisualPlayer : IInspectable{
+INativeAnimatedVisualPlayer : IInspectable {
     virtual HRESULT STDMETHODCALLTYPE get_Diagnostics(IInspectable * *value) = 0;
     virtual HRESULT STDMETHODCALLTYPE get_Duration(ABI::Windows::Foundation::TimeSpan* value) = 0;
     virtual HRESULT STDMETHODCALLTYPE get_Source(IInspectable** value) = 0;
@@ -114,7 +114,7 @@ INativeAnimatedVisualPlayer : IInspectable{
 };
 
 MIDL_INTERFACE("A4ADBA25-A34C-5D7A-BD40-61E0DDCA1298")
-INativeAnimatedVisualPlayerStatics : IInspectable{
+INativeAnimatedVisualPlayerStatics : IInspectable {
     virtual HRESULT STDMETHODCALLTYPE get_AutoPlayProperty(IInspectable * *value) = 0;
     virtual HRESULT STDMETHODCALLTYPE get_DiagnosticsProperty(IInspectable** value) = 0;
     virtual HRESULT STDMETHODCALLTYPE get_DurationProperty(IInspectable** value) = 0;

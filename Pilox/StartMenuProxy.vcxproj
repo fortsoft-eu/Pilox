@@ -126,7 +126,6 @@
         <ResourceCompile Include="StartMenuHook.rc" />
     </ItemGroup>
     <ItemGroup>
-        <None Include="MinHook\MinHook.def" />
         <None Include="MinHook\LICENSE.txt" />
         <None Include="prepare.ps1" />
         <ClInclude Include="MinHook\MinHook.h" />

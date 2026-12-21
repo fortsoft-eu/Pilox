@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.1.0
+ * Last modified for version 1.4.3.0
  */
 
 #include "EdgeSettingsController.h"
@@ -48,6 +48,7 @@ static constexpr EdgePolicy CleanPolicies[] = {
     EdgePolicy{ L"BackgroundModeEnabled", 0 },
     EdgePolicy{ L"ImportOnEachLaunch", 0 },
     EdgePolicy{ L"HideFirstRunExperience", 1 },
+    EdgePolicy{ L"FavoritesBarEnabled", 0 },
     EdgePolicy{ L"DefaultBrowserSettingsCampaignEnabled", 0 },
     EdgePolicy{ L"ShowRecommendationsEnabled", 0 },
     EdgePolicy{ L"PromotionalTabsEnabled", 0 },
@@ -78,6 +79,8 @@ static constexpr EdgePolicy CleanPolicies[] = {
 /// Standard app registration for the Chromium-based Edge browser.
 static constexpr wchar_t EdgeAppPath[] =
     L"Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\msedge.exe";
+
+constexpr wchar_t SingleArgumentSwitch[] = L" --single-argument ";
 
 /// Existing Edge shell handlers whose arguments are maintained.
 static constexpr const wchar_t* CommandPaths[] = {
@@ -412,6 +415,16 @@ HRESULT EdgeSettingsController::SaveState() const {
 std::wstring EdgeSettingsController::ConfigureArguments(const std::wstring& arguments,
         bool executable) const {
     std::wstring command = executable ? arguments : L"Pilox " + arguments;
+    std::wstring suffix;
+    size_t singleArgument = command.find(SingleArgumentSwitch);
+    if (singleArgument != std::wstring::npos) {
+        std::wstring argument = command.substr(singleArgument + ARRAYSIZE(SingleArgumentSwitch) - 1);
+        if (argument == L"\"%1\"" || argument == L"\"%L\"") {
+            argument = argument.substr(1, argument.size() - 2);
+        }
+        suffix = SingleArgumentSwitch + argument;
+        command.resize(singleArgument);
+    }
     int count = 0;
     wchar_t** parsed = CommandLineToArgvW(command.c_str(), &count);
     if (parsed == nullptr) {
@@ -425,7 +438,7 @@ std::wstring EdgeSettingsController::ConfigureArguments(const std::wstring& argu
         return arguments;
     }
     std::vector<std::wstring> configured;
-    bool hasPage = false;
+    bool hasPage = !suffix.empty();
     for (int index = 0; index < count; ++index) {
         configured.push_back(std::wstring(parsed[index]));
         if (index > 0 && parsed[index][0] != L'-' && *parsed[index]) {
@@ -474,7 +487,7 @@ std::wstring EdgeSettingsController::ConfigureArguments(const std::wstring& argu
         }
         result += QuoteArgument(configured[index]);
     }
-    return result;
+    return result + suffix;
 }
 
 /// Updates existing registered Edge launch commands while retaining their original values.

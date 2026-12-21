@@ -182,7 +182,6 @@
         <None Include="TaskbarStyleHost.cpp" />
     </ItemGroup>
     <ItemGroup>
-        <None Include="MinHook\MinHook.def" />
         <None Include="MinHook\LICENSE.txt" />
         <ClInclude Include="MinHook\MinHook.h" />
     </ItemGroup>

@@ -23,8 +23,9 @@ icona per aprire il menu.
 Impostazioni · Guida · Informazioni · Esci
 
 Funzioni principali attive per impostazione predefinita in Windows 11 x64: Alt+Tab nello stile di Windows 10;
-Angoli delle finestre squadrati; Barra delle applicazioni compatta; Menu Start compatto; Menu contestuali
-immersivi di Windows 10; Nascondi file e cartelle che iniziano con un punto. Aspetto delle finestre: Sistema.
+Angoli delle finestre squadrati; Barra delle applicazioni compatta; Menu Start compatto; Menu contestuali in
+stile Windows 10; Nascondi file e cartelle che iniziano con un punto.
+Aspetto delle finestre: Sistema.
 
 ## Impostazioni
 
@@ -47,7 +48,7 @@ selettore precedente. Richiede Windows 11 x64.
 
 ### Angoli delle finestre squadrati
 
-Sostituisce gli angoli arrotondati delle finestre con angoli squadrati.
+Sostituisce gli angoli arrotondati delle finestre con angoli squadrati. Richiede Windows 11.
 
 ### Aspetto delle finestre
 
@@ -60,7 +61,16 @@ abituale.
 Rende più compatta la barra delle applicazioni di Windows 11. La disattivazione o la chiusura ripristina la
 disposizione originale. Richiede Windows 11 x64.
 
-Al primo utilizzo potrebbe essere necessario scaricare dei file da Internet.
+La barra delle applicazioni compatta attiva i pulsanti piccoli e nasconde Ricerca e Widget. Se Windows
+consente il criterio dei widget, il relativo interruttore rimane disabilitato mentre la barra compatta è
+attiva. In caso contrario, Pilox nasconde i widget direttamente sulla barra delle applicazioni. La
+disattivazione ripristina la disposizione originale e la precedente disponibilità dei widget.
+
+Se Esplora file si chiude più volte in modo imprevisto, Pilox sospende le modifiche alla barra delle
+applicazioni e ai menu contestuali. Fare clic sulla notifica per riprovare. Le altre funzioni restano attive.
+
+Pilox potrebbe richiedere una connessione a Internet al primo utilizzo della barra delle applicazioni compatta
+o del menu Start compatto.
 
 ### Anima la freccia delle icone nascoste
 
@@ -71,7 +81,7 @@ Disattivando l’opzione, la freccia delle icone nascoste rimane ferma.
 Mostra un’icona in stile Windows 10 quando il microfono è in uso. L’opzione è attiva per impostazione
 predefinita.
 
-### Usa il controllo del volume retrò
+### Usa il controllo del volume di Windows 7
 
 Selezionato: controllo del volume originale di Windows 7. Non selezionato: controllo di Windows 10. Richiede
 la barra delle applicazioni compatta.
@@ -101,7 +111,7 @@ Impostazioni di Windows di Win+I.
 
 ## Esplora file
 
-### Menu contestuali immersivi di Windows 10
+### Menu contestuali in stile Windows 10
 
 Usa menu contestuali in stile Windows 10 per file e cartelle. Richiede Windows 11 x64.
 
@@ -126,18 +136,21 @@ indirizzi. Le applicazioni web con grafica impegnativa possono risultare più le
 
 ### Nascondi le distrazioni e usa una pagina iniziale vuota
 
+Rimuove il pulsante Preferiti dalla barra degli strumenti e lo mantiene nascosto mentre questa opzione è
+attiva. La stella nella barra degli indirizzi rimane disponibile.
+
 Usa pagine iniziali e nuove schede vuote. Nasconde Copilot, Rewards, i suggerimenti per gli acquisti e le
 anteprime delle schede, e limita gli avvisi promozionali e le importazioni automatiche da altri browser.
 Disattiva anche l’esecuzione in background.
 
-### Mantieni la finestra aperta dopo l’ultima scheda
+### Mantieni aperta la finestra alla chiusura dell’ultima scheda
 
 Chiudendo l’ultima scheda web, la finestra normale resta aperta con una nuova scheda. Richiede Edge 159 o
 successivo. Non si applica a InPrivate o alle finestre ospite. Con le nuove schede vuote attive, la finestra
 resta aperta anche chiudendo la scheda sostitutiva.
 
 Dopo aver modificato queste opzioni, chiudere tutte le finestre di Edge e riaprire il browser. Disattivare
-un’opzione o uscire da Pilox ripristina le impostazioni salvate del browser.
+un’opzione o uscire da Pilox ripristina i criteri salvati del browser e i collegamenti.
 
 ## Generale
 
@@ -171,7 +184,7 @@ Chiudendo le impostazioni con modifiche non salvate viene chiesto se salvarle.
 Premi F1 nelle impostazioni per aprire la guida.
 
 In Guida e Informazioni, Ctrl+F apre la ricerca, F3 e Maiusc+F3 cercano la corrispondenza successiva e
-precedente, e Ctrl+P apre la stampa. Chiudere questi moduli lascia Pilox in esecuzione.
+precedente, e Ctrl+P apre la stampa. Pilox rimane in esecuzione quando si chiudono queste finestre.
 
 Cerca nel testo della finestra Guida o Informazioni corrente. È possibile distinguere maiuscole e minuscole,
 cercare parole intere, limitare le corrispondenze all’inizio o alla fine di una riga, usare un’espressione
@@ -184,8 +197,9 @@ Pilox è destinato a Windows 8, Windows Server 2012 e versioni successive. Alcun
 
 ## Compilazione
 
-Aprire Pilox.slnx in Visual Studio con gli strumenti MSVC v145 x86/x64 e Windows SDK 10.0.26100.0 oppure usare
-i comandi seguenti. Il runtime collegato staticamente non richiede installazioni aggiuntive. Output:
+Aprire `Pilox.slnx` in Visual Studio con gli strumenti MSVC v145 x86/x64 e Windows SDK 10.0.26100.0
+(`MakePri.exe`) oppure usare i comandi seguenti. Durante la prima compilazione potrebbero essere scaricati
+pacchetti NuGet. Il runtime collegato staticamente non richiede installazioni aggiuntive. Output:
 `Release\Pilox.exe` / `Debug\Pilox.exe`.
 
 [Requisiti di compilazione e firma](../README.md#build)

@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.2.0
+ * Last modified for version 1.4.3.0
  */
 
 #include "TaskbarModel.h"
@@ -443,7 +443,10 @@ static HRESULT SnapshotPath(IXamlDiagnostics* diagnostics, std::wstring& path) {
         return E_OUTOFMEMORY;
     }
     SysFreeString(value);
-    return path.empty() ? E_INVALIDARG : S_OK;
+    if (path.empty()) {
+        return E_INVALIDARG;
+    }
+    return S_OK;
 }
 
 /// Escapes or normalizes a text field for the taskbar diagnostic output.
@@ -469,7 +472,7 @@ static HRESULT WriteLine(FILE* stream, const std::wstring& value) {
     }
     std::string encoded(static_cast<size_t>(count), '\0');
     if (!WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS, value.data(), length, encoded.data(), count,
-        nullptr, nullptr)) {
+            nullptr, nullptr)) {
         return HRESULT_FROM_WIN32(GetLastError());
     }
     if (fwrite(encoded.data(), 1, encoded.size(), stream) == encoded.size()) {
@@ -808,7 +811,7 @@ static HRESULT RefreshNativeGeometry() {
     DWORD_PTR reply = 0;
     SetLastError(ERROR_SUCCESS);
     if (!SendMessageTimeoutW(taskbar, WM_SETTINGCHANGE, SPI_SETLOGICALDPIOVERRIDE, 0,
-        SMTO_ABORTIFHUNG, 2000, &reply)) {
+            SMTO_ABORTIFHUNG, 2000, &reply)) {
         DWORD error = GetLastError();
         return HRESULT_FROM_WIN32(error ? error : ERROR_TIMEOUT);
     }
@@ -937,7 +940,10 @@ void TaskbarXamlStyler::Log(const wchar_t* operation, HRESULT result, size_t cou
 std::shared_ptr<TaskbarUiSession> TaskbarXamlStyler::FindSession(DWORD threadId) {
     std::lock_guard<std::mutex> guard(sessionLock);
     std::map<DWORD, std::shared_ptr<TaskbarUiSession>>::iterator found = sessions.find(threadId);
-    return found == sessions.end() ? nullptr : found->second;
+    if (found == sessions.end()) {
+        return nullptr;
+    }
+    return found->second;
 }
 
 /// Returns or creates the UI session associated with the selected native element.
@@ -1123,7 +1129,7 @@ HRESULT TaskbarXamlStyler::Initialize(IUnknown* suppliedSite) {
         return result;
     }
     if (!GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS,
-        reinterpret_cast<LPCWSTR>(WatchOwner), &watcherModule)) {
+            reinterpret_cast<LPCWSTR>(WatchOwner), &watcherModule)) {
         return HRESULT_FROM_WIN32(GetLastError());
     }
     AddRef();

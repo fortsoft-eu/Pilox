@@ -1,10 +1,7 @@
 ﻿/**
  * Modifications for Pilox.
- **
- * This is open-source software licensed under the terms of the MIT License.
- *
- * Copyright (c) 2026 ExplorerPatcher Developers
  * Copyright (c) 2026 Petr Červinka - FortSoft <cervinka@fortsoft.eu>
+ * Copyright (c) 2026 ExplorerPatcher Developers
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -24,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #pragma once
@@ -36,6 +33,7 @@
 class CCompoundDisplacementHandler
         : public Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<Microsoft::WRL::ClassicCom>,
         IItemLayoutDisplacementHandler> {
+
 public:
     CCompoundDisplacementHandler();
 
@@ -54,20 +52,20 @@ public:
         Microsoft::WRL::ComPtr<CRefCountedObject<PendingCellCoordinates>>;
 
     class DisplacementEvaluation {
+
     public:
         DISPLACEMENT_DIRECTION direction{};
         bool possible{};
         int distance{};
         CCoSimpleArray<RefCountedPendingCellCoordinates> chain;
         Geometry::CPoint position;
-
-        void Clear();
     };
 
     using RefCountedDisplacementEvaluation =
         Microsoft::WRL::ComPtr<CRefCountedObject<DisplacementEvaluation>>;
 
     class DisplacementEvaluationSet {
+
     public:
         RefCountedDisplacementEvaluation right;
         RefCountedDisplacementEvaluation left;
@@ -77,7 +75,7 @@ public:
         RefCountedDisplacementEvaluation selected;
 
         DisplacementEvaluationSet();
-        void Clear();
+        void Clear() const;
     };
 
     enum class ShiftCriteria {

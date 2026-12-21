@@ -18,7 +18,19 @@
     <ClCompile Include="StartTileData\AdjacentDisplacementHandler.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="StartTileData\ApplicationIdentity.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="StartTileData\AutoSysAppId.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="StartTileData\BaseDisplacementHandler.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="StartTileData\CallerIdentity.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="StartTileData\CallerIdentityCapability.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="StartTileData\CDSInitialCollectionProvider.cpp">
@@ -31,6 +43,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="StartTileData\CellArrayManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="StartTileData\CellAssignor.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="StartTileData\ColumnChangeMigrationHandler.cpp">
@@ -61,9 +76,6 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="StartTileData\GridTraversalOrder.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="StartTileData\GroupsCellAssignor.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="StartTileData\GroupsLayoutCollapseHandler.cpp">
@@ -102,13 +114,7 @@
     <ClCompile Include="StartTileData\PathCollapseHandler.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="StartTileData\pch.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="StartTileData\PinToStartContextMenu.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="StartTileData\PortraitTileCellAssignor.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="StartTileData\PortraitTileLayoutResolver.cpp">
@@ -126,7 +132,7 @@
     <ClCompile Include="StartTileData\StartTileCollection.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="StartTileData\TileCollectionInitializers.cpp">
+    <ClCompile Include="StartTileData\SysAppId.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="StartTileData\TileGridMetricsCalculator.cpp">
@@ -146,7 +152,13 @@
     <ClInclude Include="StartTileData\AgileGitPtr.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="StartTileData\ApplicationIdentity.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="StartTileData\AssertMacros.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="StartTileData\AutoSysAppId.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="StartTileData\BaseDisplacementHandler.h">
@@ -165,6 +177,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="StartTileData\CellArrayManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="StartTileData\CellAssignor.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="StartTileData\ColumnChangeMigrationHandler.h">
@@ -194,7 +209,7 @@
     <ClInclude Include="StartTileData\CuratedTileGroup.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="StartTileData\DataStoreCache_MoveMe.h">
+    <ClInclude Include="StartTileData\DataStoreCache.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="StartTileData\dobjutil.h">
@@ -212,9 +227,6 @@
     <ClInclude Include="StartTileData\ExternalFunctions.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="StartTileData\framework.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="StartTileData\GenericTraversalOrder.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -230,9 +242,6 @@
     <ClInclude Include="StartTileData\GridTraversalOrder.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="StartTileData\GroupsCellAssignor.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="StartTileData\GroupsLayoutCollapseHandler.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -242,34 +251,7 @@
     <ClInclude Include="StartTileData\GroupsLayoutResolverCallbackListener.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="StartTileData\HrNew.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="StartTileData\IApplicationResolver.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="StartTileData\ICellArray.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="StartTileData\ICellArrayManager.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="StartTileData\IDATypes_CuratedTileCollections_22621.1992.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="StartTileData\IDATypes_SharedStartModel_22621.1992.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="StartTileData\IDATypes_WrlWorkaround.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="StartTileData\IItemCellAssignor.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="StartTileData\IItemLayoutCollapseHandler.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="StartTileData\IItemMigrationHandler.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="StartTileData\InitializationPipelineObjectModel.h">
@@ -285,6 +267,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="StartTileData\ItemLayoutDisplacement.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="StartTileData\ItemLayoutInterfaces.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="StartTileData\ItemLayoutResolver.h">
@@ -314,9 +299,6 @@
     <ClInclude Include="StartTileData\pch.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="StartTileData\PortraitTileCellAssignor.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="StartTileData\PortraitTileLayoutResolver.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -335,9 +317,6 @@
     <ClInclude Include="StartTileData\Set.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="StartTileData\SharedModelCommon.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="StartTileData\SharedStartModel.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -347,10 +326,10 @@
     <ClInclude Include="StartTileData\SimpleHashTable.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="StartTileData\SimpleHashTableHelpers.h">
+    <ClInclude Include="StartTileData\StartTileCollection.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="StartTileData\StartTileCollection.h">
+    <ClInclude Include="StartTileData\SysAppId.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="StartTileData\TileCollectionInitializers.h">
@@ -381,9 +360,6 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="StartTileData\WaitForCompletion.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="StartTileData\Win8LayoutMigrationPostProcessor.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="StartTileData\windowscollections.h">
@@ -424,6 +400,9 @@
       <Filter>Source Files</Filter>
     </None>
     <None Include="StartTileData\shlwapip.def">
+      <Filter>Source Files</Filter>
+    </None>
+    <None Include="StartTileData\user32p.def">
       <Filter>Source Files</Filter>
     </None>
     <None Include="StartTileData\usermgrcli.def">

@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #pragma once
@@ -56,23 +56,23 @@ class TaskbarTrayLayout;
 
 /// Native tray icon data-model interfaces.
 MIDL_INTERFACE("87E53D34-BC57-586D-B433-C0FD65B66185")
-INativeTrayIconViewModel : public IInspectable{
+INativeTrayIconViewModel : public IInspectable {
     virtual HRESULT STDMETHODCALLTYPE get_Configuration(IInspectable * *value) = 0;
 };
 
 MIDL_INTERFACE("E1EBD49A-19BB-5174-AF4E-FF2662855FF3")
-INativeTrayIconConfiguration : public IInspectable{
+INativeTrayIconConfiguration : public IInspectable {
     virtual HRESULT STDMETHODCALLTYPE get_DataModel(IInspectable * *value) = 0;
 };
 
 MIDL_INTERFACE("674E739C-2B45-5B69-8666-D799947F767F")
-INativeTrayPowerDataModel : public IInspectable{};
+INativeTrayPowerDataModel : public IInspectable {};
 
 MIDL_INTERFACE("BD97CEA0-77E4-596B-A51A-FCE3B1869B92")
-INativeTrayNetworkDataModel : public IInspectable{};
+INativeTrayNetworkDataModel : public IInspectable {};
 
 MIDL_INTERFACE("1390A751-349B-594D-8FDD-0FED2E8BC5F3")
-INativeTrayVolumeDataModel : public IInspectable{};
+INativeTrayVolumeDataModel : public IInspectable {};
 
 /// Identifies the shell data model represented by a native tray control.
 enum class NativeTrayIconRole {

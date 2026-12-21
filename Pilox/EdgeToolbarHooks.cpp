@@ -21,18 +21,17 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.2.0
+ * Last modified for version 1.4.3.0
  */
 
 #include "EdgeToolbarHooks.h"
 #include "EdgeHook.h"
+#include "EdgeSymbols.h"
 #include "MinHook/MinHook.h"
 #include <atomic>
 #include <cstring>
 
 #ifdef _WIN64
-#include "MinHook/hde64.h"
-
 /// Native preference methods retain ownership of preference storage and notification delivery.
 using ReadBrowserBoolean = bool(*)(void* preferences, const EdgeStringView* name);
 using WriteBrowserBoolean = void(*)(void* preferences, const EdgeStringView* name, bool value);
@@ -49,21 +48,24 @@ static FindBrowserPreference findPreference = nullptr;
 static void* toolbarTargets[2]{};
 static bool toolbarRetained = false;
 static HRESULT toolbarStatus = S_FALSE;
+static DWORD toolbarSymbolGeneration = 0;
 static ULONGLONG nextToolbarAttempt = 0;
-static std::atomic<bool> toolbarEnabled{ false };
+static std::atomic<ULONG_PTR> toolbarOptions{ 0 };
 static thread_local bool synchronizingToolbar = false;
 
 /// Recognizes the actual toolbar preference without depending on localized button captions.
-static bool IsFavoritesPreference(const EdgeStringView* name) {
+static bool IsBrowserPreference(const EdgeStringView* name, const char* preference) {
+    size_t length = std::strlen(preference);
     return name
         && name->text
-        && name->length == sizeof(FavoritesPreference) - 1
-        && std::memcmp(name->text, FavoritesPreference, sizeof(FavoritesPreference) - 1) == 0;
+        && name->length == length
+        && std::memcmp(name->text, preference, length) == 0;
 }
 
-/// Uses the native preference service to unpin Favorites as soon as the profile becomes available.
+/// Applies the active toolbar and window options to native Boolean preferences.
 static bool ReadToolbarBoolean(void* preferences, const EdgeStringView* name) {
-    if (toolbarEnabled.load(std::memory_order_acquire) && !synchronizingToolbar) {
+    ULONG_PTR options = toolbarOptions.load(std::memory_order_acquire);
+    if (options & EdgeBlankPageFlag && !synchronizingToolbar) {
         synchronizingToolbar = true;
         EdgeStringView favorites{ FavoritesPreference, sizeof(FavoritesPreference) - 1 };
         if (findPreference(preferences, &favorites) && originalReadBoolean(preferences, &favorites)) {
@@ -72,39 +74,26 @@ static bool ReadToolbarBoolean(void* preferences, const EdgeStringView* name) {
         }
         synchronizingToolbar = false;
     }
+    if (options & EdgeBlankPageFlag
+        && (IsBrowserPreference(name, "bookmark_bar.show_on_all_tabs")
+            || IsBrowserPreference(name, "bookmark_bar.show_only_on_ntp"))) {
+        return false;
+    }
     return originalReadBoolean(preferences, name);
 }
 
-/// Keeps the toolbar preference unpinned while the browser simplification option is active.
+/// Enforces active options while preserving the original stored bar and tab preferences.
 static void WriteToolbarBoolean(void* preferences, const EdgeStringView* name, bool value) {
-    if (toolbarEnabled.load(std::memory_order_acquire) && IsFavoritesPreference(name)) {
+    ULONG_PTR options = toolbarOptions.load(std::memory_order_acquire);
+    if (options & EdgeBlankPageFlag && IsBrowserPreference(name, FavoritesPreference)) {
         value = false;
     }
-    originalWriteBoolean(preferences, name, value);
-}
-
-/// Resolves one direct call within a bounded native function using the bundled instruction decoder.
-static BYTE* FindToolbarCall(BYTE* function, unsigned requested, BYTE** callSite = nullptr) {
-    size_t offset = 0;
-    unsigned found = 0;
-    while (offset < 256) {
-        hde64s instruction{};
-        unsigned length = hde64_disasm(function + offset, &instruction);
-        if (!length || instruction.flags & F_ERROR || instruction.opcode == 0xC3) {
-            return nullptr;
-        }
-        if (instruction.opcode == 0xE8) {
-            if (found == requested) {
-                if (callSite) {
-                    *callSite = function + offset;
-                }
-                return EdgeCallTarget(function + offset);
-            }
-            ++found;
-        }
-        offset += length;
+    if (options & EdgeBlankPageFlag
+        && (IsBrowserPreference(name, "bookmark_bar.show_on_all_tabs")
+            || IsBrowserPreference(name, "bookmark_bar.show_only_on_ntp"))) {
+        return;
     }
-    return nullptr;
+    originalWriteBoolean(preferences, name, value);
 }
 
 /// Rejects resolved addresses outside executable committed pages belonging to the expected module.
@@ -118,7 +107,16 @@ static bool IsToolbarCode(HMODULE module, const BYTE* address) {
 }
 
 /// Resolves preference methods through validated callers and the native Boolean value constructor.
-static HRESULT ResolveToolbarMethods(HMODULE module, BYTE*& getter, BYTE*& setter) {
+HRESULT ResolveEdgeToolbarMethods(HMODULE module, BYTE*& getter, BYTE*& setter) {
+    EdgeSymbolTargets symbols;
+    RequestEdgeSymbols(module, false, symbols);
+    getter = EdgeSymbolAddress(module, symbols.readBoolean);
+    setter = EdgeSymbolAddress(module, symbols.writeBoolean);
+    BYTE* namedFind = EdgeSymbolAddress(module, symbols.findPreference);
+    if (getter && setter && namedFind) {
+        findPreference = reinterpret_cast<FindBrowserPreference>(namedFind);
+        return S_OK;
+    }
     BYTE* read = FindEdgePattern(module, ".text",
         "48 8B 49 ?? 48 8D 05 ?? ?? ?? ?? 48 8D 54 24 ?? 48 89 02 48 C7 42 08 25 00 00 00 E8 "
         "?? ?? ?? ?? 89 C3 0F 57 C0", FavoritesPreference, 4);
@@ -126,6 +124,7 @@ static HRESULT ResolveToolbarMethods(HMODULE module, BYTE*& getter, BYTE*& sette
         "44 8A 84 24 ?? ?? ?? ?? 48 8D 05 ?? ?? ?? ?? 48 8D 54 24 ?? 48 89 02 48 C7 42 08 18 "
         "00 00 00 48 89 F9 E8 ?? ?? ?? ?? 80 BC 24", HomePreference, 8);
     if (!read || !write) {
+        RequestEdgeSymbols(module, true, symbols);
         return HRESULT_FROM_WIN32(ERROR_REVISION_MISMATCH);
     }
     getter = EdgeCallTarget(read + 27);
@@ -133,8 +132,8 @@ static HRESULT ResolveToolbarMethods(HMODULE module, BYTE*& getter, BYTE*& sette
     if (!IsToolbarCode(module, getter) || !IsToolbarCode(module, setter)) {
         return HRESULT_FROM_WIN32(ERROR_INVALID_ADDRESS);
     }
-    BYTE* constructor = FindToolbarCall(setter, 0);
-    BYTE* setValue = FindToolbarCall(setter, 1);
+    BYTE* constructor = FindEdgeCall(setter, 0);
+    BYTE* setValue = FindEdgeCall(setter, 1);
     const BYTE booleanConstructor[]{ 0x48, 0x89, 0xC8, 0x88, 0x11, 0xC6, 0x41, 0x18, 0x01, 0xC3 };
     if (!IsToolbarCode(module, constructor)
             || !IsToolbarCode(module, setValue)
@@ -142,7 +141,7 @@ static HRESULT ResolveToolbarMethods(HMODULE module, BYTE*& getter, BYTE*& sette
         return HRESULT_FROM_WIN32(ERROR_REVISION_MISMATCH);
     }
     BYTE* findCall = nullptr;
-    BYTE* find = FindToolbarCall(setValue, 0, &findCall);
+    BYTE* find = FindEdgeCall(setValue, 0, &findCall);
     const BYTE checkedPreference[]{ 0x48, 0x85, 0xC0, 0x0F, 0x84 };
     const BYTE checkedType[]{ 0x8A, 0x48, 0x18, 0x3A, 0x4E, 0x18 };
     if (!IsToolbarCode(module, find)
@@ -177,7 +176,7 @@ static HRESULT PrepareToolbarHooks(HMODULE module) {
     }
     BYTE* getter = nullptr;
     BYTE* setter = nullptr;
-    result = ResolveToolbarMethods(module, getter, setter);
+    result = ResolveEdgeToolbarMethods(module, getter, setter);
     if (FAILED(result)) {
         return result;
     }
@@ -197,21 +196,37 @@ static HRESULT PrepareToolbarHooks(HMODULE module) {
         return result;
     }
     toolbarTargets[1] = setter;
+    HMODULE hookModule = nullptr;
+    if (!GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_PIN,
+            reinterpret_cast<LPCWSTR>(ReadToolbarBoolean), &hookModule)) {
+        HRESULT failure = HRESULT_FROM_WIN32(GetLastError());
+        HRESULT removed = RemoveToolbarHooks();
+        if (FAILED(removed)) {
+            return removed;
+        }
+        return failure;
+    }
     toolbarRetained = true;
     return S_OK;
 }
 #endif
 
 /// Updates toolbar integration independently of the already installed tab and window hooks.
-HRESULT UpdateEdgeToolbarHooks(HMODULE module, bool enabled) {
+HRESULT UpdateEdgeToolbarHooks(HMODULE module, ULONG_PTR options) {
 #ifdef _WIN64
-    if (!enabled) {
+    if (!options) {
         return StopEdgeToolbarHooks();
     }
-    if (toolbarEnabled.load(std::memory_order_acquire)) {
+    if (toolbarOptions.load(std::memory_order_acquire)) {
+        toolbarOptions.store(options, std::memory_order_release);
         return S_OK;
     }
     if (!toolbarRetained) {
+        DWORD generation = EdgeSymbolGeneration();
+        if (toolbarSymbolGeneration != generation) {
+            toolbarStatus = S_FALSE;
+            toolbarSymbolGeneration = generation;
+        }
         if (toolbarStatus == HRESULT_FROM_WIN32(ERROR_REVISION_MISMATCH)
                 || FAILED(toolbarStatus) && GetTickCount64() < nextToolbarAttempt) {
             return toolbarStatus;
@@ -234,11 +249,11 @@ HRESULT UpdateEdgeToolbarHooks(HMODULE module, bool enabled) {
             return result;
         }
     }
-    toolbarEnabled.store(true, std::memory_order_release);
+    toolbarOptions.store(options, std::memory_order_release);
     return S_OK;
 #else
     UNREFERENCED_PARAMETER(module);
-    UNREFERENCED_PARAMETER(enabled);
+    UNREFERENCED_PARAMETER(options);
     return S_FALSE;
 #endif
 }
@@ -246,7 +261,7 @@ HRESULT UpdateEdgeToolbarHooks(HMODULE module, bool enabled) {
 /// Withdraws toolbar behavior while retaining trampolines reachable by an in-flight browser call.
 HRESULT StopEdgeToolbarHooks() {
 #ifdef _WIN64
-    toolbarEnabled.store(false, std::memory_order_release);
+    toolbarOptions.store(0, std::memory_order_release);
     HRESULT result = S_OK;
     for (void* target : toolbarTargets) {
         if (target) {

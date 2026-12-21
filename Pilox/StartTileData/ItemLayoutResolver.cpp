@@ -1,10 +1,7 @@
 ﻿/**
  * Modifications for Pilox.
- **
- * This is open-source software licensed under the terms of the MIT License.
- *
- * Copyright (c) 2026 ExplorerPatcher Developers
  * Copyright (c) 2026 Petr Červinka - FortSoft <cervinka@fortsoft.eu>
+ * Copyright (c) 2026 ExplorerPatcher Developers
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -24,36 +21,25 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #include "pch.h"
-
 #include "ItemLayoutResolver.h"
-
 #include <Common.h>
 #include <wil/resource.h>
-
 #include "CellArrayManager.h"
 #include "ItemLayoutResolverProxy.h"
 #include "LandscapeToPortraitMigrationHandler.h"
 
 using namespace Microsoft::WRL;
 
-// @Note
-// wil::ScopeExit is the precursor to wil::scope_exit
-// e.g:
-
-// is the same as
-
-// in modern code.
-// Example taken from CItemLayoutResolver::ResizeItemUncommitted()
-
 EXTERN_C static const inline GUID c_emptyCellValue = {};
 
 CItemLayoutResolver::CItemLayoutResolver()
-    : _options(LRO_DISPLACE_INTO_NEGATIVE_SPACE), m_isCollapsed(false), m_enableCollapse(true) {
-}
+        : _options(LRO_DISPLACE_INTO_NEGATIVE_SPACE),
+        m_isCollapsed(false),
+        m_enableCollapse(true) {}
 
 CItemLayoutResolver::~CItemLayoutResolver() {
     if (m_itemLayoutResolverProxy != nullptr) {
@@ -66,10 +52,8 @@ CItemLayoutResolver::~CItemLayoutResolver() {
 
 HRESULT CItemLayoutResolver::RuntimeClassInitialize() {
     RETURN_IF_FAILED(MakeAndInitialize<CCellArrayManager>(&_spCellArrayManager));
-
     RETURN_IF_FAILED(MakeAndInitialize<ItemLayoutResolverProxy>(&m_itemLayoutResolverProxy, this));
     RETURN_IF_FAILED(_spCellArrayManager->RegisterCallback(m_itemLayoutResolverProxy.Get()));
-
     _isBatchingItemBoundsChangeUpdates = false;
     return S_OK;
 }
@@ -92,13 +76,11 @@ HRESULT CItemLayoutResolver::UnregisterInternalCallback(IItemLayoutResolverInter
 
 HRESULT CItemLayoutResolver::AddNewItem(REFGUID itemID, const SIZE sizeItemCells) {
     _NotifyNewItemAddedBegin();
-
     Geometry::CRect rcItemCellBounds;
     HRESULT hr = _GetCellAssignor()->CalculateLocationForNewItem(sizeItemCells, &rcItemCellBounds);
     if (SUCCEEDED(hr)) {
         hr = _spCellArrayManager->SetItem(itemID, rcItemCellBounds, SIO_SEND_BOUNDS_UPDATE);
     }
-
     _NotifyNewItemAddedEnd();
     return hr;
 }
@@ -111,12 +93,10 @@ HRESULT CItemLayoutResolver::InsertItemUncommitted(REFGUID itemID, const RECT rc
     auto cleanupOnFailure = wil::scope_exit([this] {
         LOG_IF_FAILED(_StopBatchingItemBoundsChangeUpdatesAndNotify());
     });
-
     RETURN_IF_FAILED(_StartBatchingItemBoundsChangeUpdates());
     RETURN_IF_FAILED(_spCellArrayManager->AbandonChanges());
     RETURN_IF_FAILED(_ModifyItemUncommittedInternal(itemID, rcDestination, ModificationOperation::Insert));
     RETURN_IF_FAILED(_StopBatchingItemBoundsChangeUpdatesAndNotify());
-
     cleanupOnFailure.release();
     return S_OK;
 }
@@ -125,19 +105,12 @@ HRESULT CItemLayoutResolver::ResizeItemUncommitted(REFGUID itemID, const SIZE si
     auto cleanupOnFailure = wil::scope_exit([this] {
         LOG_IF_FAILED(_StopBatchingItemBoundsChangeUpdatesAndNotify());
     });
-
     RETURN_IF_FAILED(_StartBatchingItemBoundsChangeUpdates());
-
     RETURN_IF_FAILED(_spCellArrayManager->AbandonChanges());
-
     Geometry::CRect rcItemBounds;
-
     RETURN_IF_FAILED(_FindTargetDestinationForNewSize(itemID, sizeItemCells, &rcItemBounds));
-
     RETURN_IF_FAILED(_ModifyItemUncommittedInternal(itemID, rcItemBounds, ModificationOperation::Resize));
-
     RETURN_IF_FAILED(_StopBatchingItemBoundsChangeUpdatesAndNotify());
-
     cleanupOnFailure.release();
     return S_OK;
 }
@@ -146,15 +119,12 @@ HRESULT CItemLayoutResolver::ResizeItemUncommitted(REFGUID itemID, const SIZE si
 HRESULT CItemLayoutResolver::SwapItemsUncommitted(REFGUID itemID1, REFGUID itemID2) {
     Geometry::CRect rcTileBounds;
     RETURN_IF_FAILED_EXPECTED(_spCellArrayManager->GetItemBounds(itemID1, rcTileBounds));
-
     auto scopeExit = wil::scope_exit([this] {
         LOG_IF_FAILED(_StopBatchingItemBoundsChangeUpdatesAndNotify());
     });
     RETURN_IF_FAILED(_StartBatchingItemBoundsChangeUpdates());
-
     RETURN_IF_FAILED(_spCellArrayManager->AbandonChanges());
     RETURN_IF_FAILED(_spCellArrayManager->SwapItemsUncommitted(itemID1, itemID2));
-
     return S_OK;
 }
 
@@ -170,12 +140,10 @@ HRESULT CItemLayoutResolver::AddContainer(REFGUID containerID, IItemLayoutResolv
 HRESULT CItemLayoutResolver::AddSizedContainer(REFGUID containerID, IItemLayoutResolver* pResolver,
         const RECT destination) {
     RETURN_IF_FAILED(_spCellArrayManager->SetItem(containerID, destination, SIO_NONE));
-
     auto removeOnFailure = wil::scope_exit([this, containerID] {
         _spCellArrayManager->RemoveItemUncommitted(containerID);
         _spCellArrayManager->CommitChanges();
     });
-
     RETURN_IF_FAILED(m_folderResolvers.AddItem(containerID, pResolver));
     removeOnFailure.release();
     return S_OK;
@@ -198,26 +166,20 @@ BOOL CItemLayoutResolver::IsCollapsed() {
 HRESULT CItemLayoutResolver::Collapse() {
     if (!m_isCollapsed) {
         m_isCollapsed = true;
-
         RECT newLayoutBounds;
         RETURN_IF_FAILED(GetLayoutBounds(&newLayoutBounds));
-
         _NotifyLayoutBoundsChange(newLayoutBounds);
     }
-
     return S_OK;
 }
 
 HRESULT CItemLayoutResolver::Expand() {
     if (m_isCollapsed) {
         m_isCollapsed = false;
-
         RECT newLayoutBounds;
         RETURN_IF_FAILED(GetLayoutBounds(&newLayoutBounds));
-
         _NotifyLayoutBoundsChange(newLayoutBounds);
     }
-
     return S_OK;
 }
 
@@ -227,26 +189,19 @@ HRESULT CItemLayoutResolver::RemoveItemUncommitted(REFGUID itemID) {
         auto cleanupOnFailure = wil::scope_exit([this] {
             LOG_IF_FAILED(_StopBatchingItemBoundsChangeUpdatesAndNotify());
         });
-
         RETURN_IF_FAILED(_StartBatchingItemBoundsChangeUpdates());
         RETURN_IF_FAILED(_spCellArrayManager->AbandonChanges());
-
         if (_spCellArrayManager->GetItemBounds(itemID, itemBounds) != S_OK) {
             itemBounds = Geometry::CRect(-1, -1, -1, -1);
         }
-
         RETURN_IF_FAILED(_spCellArrayManager->RemoveItemUncommitted(itemID));
-
         RETURN_IF_FAILED(_CleanupLayoutAfterOperation(itemBounds, Geometry::CRect()));
-
         if (SUCCEEDED(_batchedUpdates.ContainsKey(itemID))) {
             LOG_IF_FAILED(_batchedUpdates.DeleteItem(itemID));
         }
-
         RETURN_IF_FAILED(_StopBatchingItemBoundsChangeUpdatesAndNotify());
         cleanupOnFailure.release();
     }
-
     return S_OK;
 }
 
@@ -254,17 +209,13 @@ HRESULT CItemLayoutResolver::MoveItemUncommitted(REFGUID itemID, const POINT des
     auto cleanupOnFailure = wil::scope_exit([this] {
         LOG_IF_FAILED(_StopBatchingItemBoundsChangeUpdatesAndNotify());
     });
-
     RETURN_IF_FAILED(_StartBatchingItemBoundsChangeUpdates());
     RETURN_IF_FAILED(_spCellArrayManager->AbandonChanges());
-
     Geometry::CRect itemBounds;
     RETURN_IF_FAILED(_spCellArrayManager->GetItemBounds(itemID, itemBounds));
-
     itemBounds.MoveTo(destination.x, destination.y);
     RETURN_IF_FAILED(_ModifyItemUncommittedInternal(itemID, itemBounds, ModificationOperation::Move));
     RETURN_IF_FAILED(_StopBatchingItemBoundsChangeUpdatesAndNotify());
-
     cleanupOnFailure.release();
     return S_OK;
 }
@@ -276,12 +227,10 @@ BOOL CItemLayoutResolver::IsEmpty() {
 HRESULT CItemLayoutResolver::GetItemByCell(const POINT ptCell, GUID* pItemID) {
     HRESULT hr = E_FAIL;
     *pItemID = c_emptyCellValue;
-
     if (_spCellArrayManager->IsValidCellCoordinate(ptCell)) {
         hr = S_OK;
         *pItemID = _spCellArrayManager->GetItemAtCell(ptCell.x, ptCell.y);
     }
-
     return hr;
 }
 
@@ -302,7 +251,6 @@ HRESULT CItemLayoutResolver::GetLayoutBoundsWithoutItem(REFGUID itemID, RECT* bo
 HRESULT CItemLayoutResolver::GetItemBounds(REFGUID itemID, RECT* itemBounds) {
     Geometry::CRect tileBounds;
     RETURN_IF_FAILED_EXPECTED(_spCellArrayManager->GetItemBounds(itemID, tileBounds));
-
     *itemBounds = tileBounds;
     return S_OK;
 }
@@ -314,19 +262,15 @@ HRESULT CItemLayoutResolver::GetContainerSizeWithMargins(REFGUID containerID, SI
 HRESULT CItemLayoutResolver::GetLastOccupiedCellInColumn(const long column, REFGUID excludedItemID,
         POINT* occupiedCell, BOOL* columnUnoccupied) {
     GUID itemID = c_emptyCellValue;
-
     RECT layoutBounds;
     RETURN_IF_FAILED(GetLayoutBounds(&layoutBounds));
-
-    POINT checkCell;
-    checkCell.x = column;
-    for (checkCell.y = layoutBounds.bottom - 1; checkCell.y >= 0; --checkCell.y) {
+    POINT checkCell = { column, layoutBounds.bottom - 1 };
+    for (; checkCell.y >= 0; --checkCell.y) {
         if (SUCCEEDED(GetItemByCell(checkCell, &itemID)) && itemID != c_emptyCellValue
                 && itemID != excludedItemID) {
             break;
         }
     }
-
     *columnUnoccupied = itemID == c_emptyCellValue;
     *occupiedCell = checkCell;
     return S_OK;
@@ -342,16 +286,14 @@ HRESULT CItemLayoutResolver::GetContainerMargins(RECT* containerMargins) {
 
 HRESULT CItemLayoutResolver::SetMaxCellBounds(const int nMaxXBounds, const int nMaxYBounds) {
     HRESULT hr;
-
     CSet<GUID> rgItemsOutsideBounds;
     if (SUCCEEDED(_spCellArrayManager->GetItemsOutsideOfRect(Geometry::CRect(0, 0, nMaxXBounds, nMaxYBounds),
-            &rgItemsOutsideBounds))
+        &rgItemsOutsideBounds))
             && rgItemsOutsideBounds.GetCount() != 0) {
         hr = E_FAIL;
     } else {
         hr = _spCellArrayManager->SetMaximumCellArrayDimensions(nMaxXBounds, nMaxYBounds);
     }
-
     return hr;
 }
 
@@ -363,15 +305,12 @@ HRESULT CItemLayoutResolver::MigrateItems(IItemLayoutResolver* pSourceLayout,
         const LayoutMigrationOptions migrationOptions) {
     ComPtr<IItemMigrationHandler> spMigrationHandler;
     RETURN_IF_FAILED(s_CreateMigrationHandler(migrationOptions, &spMigrationHandler));
-    RETURN_IF_FAILED(spMigrationHandler->MigrateItems(
-        static_cast<CItemLayoutResolver*>(pSourceLayout)->_spCellArrayManager.Get(),
-        _spCellArrayManager.Get(), _GetCellAssignor()));
-
+    RETURN_IF_FAILED(spMigrationHandler->MigrateItems(static_cast<CItemLayoutResolver*>
+        (pSourceLayout)->_spCellArrayManager.Get(), _spCellArrayManager.Get(), _GetCellAssignor()));
     ComPtr<IItemLayoutResolverInternal> layoutResolverInternal;
     if (SUCCEEDED(pSourceLayout->QueryInterface(layoutResolverInternal.ReleaseAndGetAddressOf()))) {
         layoutResolverInternal->OnItemsMigrated(this);
     }
-
     return S_OK;
 }
 
@@ -381,14 +320,11 @@ HRESULT CItemLayoutResolver::CommitChanges() {
 
 HRESULT CItemLayoutResolver::AbandonChanges() {
     _StartBatchingItemBoundsChangeUpdates();
-
     auto cleanupOnFailure = wil::scope_exit([this] {
         LOG_IF_FAILED(_StopBatchingItemBoundsChangeUpdatesAndNotify());
     });
-
     RETURN_IF_FAILED(_spCellArrayManager->AbandonChanges());
     _StopBatchingItemBoundsChangeUpdatesAndNotify();
-
     cleanupOnFailure.release();
     return S_OK;
 }
@@ -400,10 +336,8 @@ HRESULT CItemLayoutResolver::RepairLayoutUncommitted() {
     auto cleanupOnFailure = wil::scope_exit([this] {
         LOG_IF_FAILED(_StopBatchingItemBoundsChangeUpdatesAndNotify());
     });
-
     RETURN_IF_FAILED(_RepairLayout());
     _StopBatchingItemBoundsChangeUpdatesAndNotify();
-
     cleanupOnFailure.release();
     return S_OK;
 }
@@ -418,7 +352,6 @@ void CItemLayoutResolver::CellArrayBoundsUpdated(const Geometry::CRect& rcLayout
 
 void CItemLayoutResolver::ItemRemovedPending(REFGUID itemID) {
     _NotifyItemRemovedPending(itemID);
-
     if (_spCellArrayManager->IsEmpty()) {
         _NotifyLastItemRemovedPending();
     }
@@ -428,55 +361,40 @@ void CItemLayoutResolver::ItemRemoved(REFGUID itemID) {
     _NotifyItemRemoved(itemID);
 }
 
-// No-op
-void CItemLayoutResolver::NewItemAddedBegin() {
-}
+void CItemLayoutResolver::NewItemAddedBegin() {}
 
-// No-op
-void CItemLayoutResolver::NewItemAddedEnd() {
-}
+void CItemLayoutResolver::NewItemAddedEnd() {}
 
-// No-op
-void CItemLayoutResolver::OnItemsMigrated(IItemLayoutResolver* pDestinationLayoutResolver, REFGUID groupID) {
-}
+void CItemLayoutResolver::OnItemsMigrated(IItemLayoutResolver* pDestinationLayoutResolver, REFGUID groupID) {}
 
 HRESULT CItemLayoutResolver::GroupBoundsChanged(REFGUID groupID) {
     return E_NOTIMPL;
 }
 
-// No-op
-void CItemLayoutResolver::GroupEmptiedPending(REFGUID groupID) {
-}
+void CItemLayoutResolver::GroupEmptiedPending(REFGUID groupID) {}
 
-// No-op
-void CItemLayoutResolver::GroupEmptied() {
-}
+void CItemLayoutResolver::GroupEmptied() {}
 
 HRESULT CItemLayoutResolver::GetGutterHitTarget(REFGUID tileID, const RECT targetBounds,
         POINT* pAdjustedTargetCell) {
     AutoIgnoredItem ignoredItem;
     ignoredItem.SetIgnoredItem(_spCellArrayManager.Get(), tileID, AutoIgnoredItemArray::Committed);
-
-    POINT targetCell = {targetBounds.left, targetBounds.top};
-
+    POINT targetCell = { targetBounds.left, targetBounds.top };
     ComPtr<ICommittedCellArrayManager> spCommittedCellArrayManager;
     RETURN_IF_FAILED(_spCellArrayManager.As(&spCommittedCellArrayManager));
-
     CSet<GUID> overlappingTiles;
     RETURN_IF_FAILED(spCommittedCellArrayManager->GetCommittedItemsInRect(targetBounds, &overlappingTiles));
     if (!overlappingTiles.GetCount()) {
         *pAdjustedTargetCell = targetCell;
         return S_OK;
     }
-
-    RECT targetRow = {targetBounds.left, targetBounds.top, targetBounds.right, targetBounds.top + 1};
+    RECT targetRow = { targetBounds.left, targetBounds.top, targetBounds.right, targetBounds.top + 1 };
     CSet<GUID> tilesInRow;
     RETURN_IF_FAILED(spCommittedCellArrayManager->GetCommittedItemsInRect(targetRow, &tilesInRow));
     if (!tilesInRow.GetCount()) {
         *pAdjustedTargetCell = targetCell;
         return S_OK;
     }
-
     LONG topRow = LONG_MAX;
     LONG bottomRow = LONG_MIN;
     tilesInRow.Enumerate([&spCommittedCellArrayManager, &topRow, &bottomRow](REFGUID value) -> bool {
@@ -487,13 +405,11 @@ HRESULT CItemLayoutResolver::GetGutterHitTarget(REFGUID tileID, const RECT targe
         }
         return true;
     });
-
     pAdjustedTargetCell->x = targetBounds.left;
     if (targetBounds.top == topRow) {
         pAdjustedTargetCell->y = topRow;
         return S_OK;
     }
-
     float f1 = (float)(targetBounds.top - topRow);
     float f2 = (float)(int)(bottomRow - topRow) * 0.5f;
     if (f2 > f1) {
@@ -508,48 +424,41 @@ HRESULT CItemLayoutResolver::GetGutterHitTarget(REFGUID tileID, const RECT targe
         pAdjustedTargetCell->y = topRow;
         return S_OK;
     }
-
     pAdjustedTargetCell->y = bottomRow + 1;
     while (pAdjustedTargetCell->y != targetBounds.top) {
         Geometry::CRect candidateLocation = targetRow;
         candidateLocation.MoveTo(pAdjustedTargetCell->x, pAdjustedTargetCell->y);
         candidateLocation.Offset(0, pAdjustedTargetCell->y <= targetBounds.top ? 1 : -1);
-
         CSet<GUID> tilesInAdjustedTarget;
-        RETURN_IF_FAILED(
-            spCommittedCellArrayManager->GetCommittedItemsInRect(candidateLocation, &tilesInAdjustedTarget));
-
+        RETURN_IF_FAILED(spCommittedCellArrayManager->GetCommittedItemsInRect(candidateLocation,
+            &tilesInAdjustedTarget));
         if (tilesInAdjustedTarget.GetCount()) {
             Geometry::CRect adjustedRect = targetBounds;
             adjustedRect.MoveTo(pAdjustedTargetCell->x, pAdjustedTargetCell->y);
-
             CSet<GUID> tilesInOriginalTarget;
-            RETURN_IF_FAILED(
-                spCommittedCellArrayManager->GetCommittedItemsInRect(adjustedRect, &tilesInOriginalTarget));
-
+            RETURN_IF_FAILED(spCommittedCellArrayManager->GetCommittedItemsInRect(adjustedRect,
+                &tilesInOriginalTarget));
             bool conflictingTile = false;
-            tilesInAdjustedTarget.Enumerate(
-                [&tilesInOriginalTarget, &conflictingTile](REFGUID value) -> bool {
-                    bool inOriginalTarget = SUCCEEDED(tilesInOriginalTarget.Contains(value));
-                    if (!inOriginalTarget) {
-                        conflictingTile = true;
-                    }
-                    return inOriginalTarget;
-                });
+            tilesInAdjustedTarget.Enumerate([&tilesInOriginalTarget,
+                    &conflictingTile](REFGUID value) -> bool {
+                bool inOriginalTarget = SUCCEEDED(tilesInOriginalTarget.Contains(value));
+                if (!inOriginalTarget) {
+                    conflictingTile = true;
+                }
+                return inOriginalTarget;
+            });
             if (conflictingTile) {
                 break;
             }
         }
-
         *pAdjustedTargetCell = candidateLocation.GetLocation();
     }
-
     return S_OK;
 }
 
 void CItemLayoutResolver::OnItemsMigrated(IItemLayoutResolver* pDestinationLayout) {
     (void)_htInternalCallbacks.Enum([&pDestinationLayout](IItemLayoutResolverInternalCallback*,
-                                        const ComPtr<IItemLayoutResolverInternalCallback>& callback) -> bool {
+            const ComPtr<IItemLayoutResolverInternalCallback>& callback) -> bool {
         callback->OnItemsMigrated(pDestinationLayout);
         return true;
     });
@@ -562,14 +471,12 @@ void CItemLayoutResolver::EnableCollapse(BOOL enableCollapse) {
 HRESULT CItemLayoutResolver::_ModifyItemUncommittedInternal(REFGUID itemID, const RECT& rcDestination,
         const ModificationOperation operation) {
     Geometry::CRect rcActualDestination = rcDestination;
-
     HRESULT hr = _PrepareLayoutBeforeOperation(Geometry::CRect(), Geometry::CRect());
     if (SUCCEEDED(hr)) {
         Geometry::CRect rcItemBounds;
         if (FAILED(_spCellArrayManager->GetItemBounds(itemID, rcItemBounds))) {
             rcItemBounds = Geometry::CRect(-1, -1, -1, -1);
         }
-
         hr = _spCellArrayManager->AddIgnoredItem(itemID);
         _spCellArrayManager->ContainRectInsideFixedArrayBounds(rcActualDestination);
         if (SUCCEEDED(hr)) {
@@ -582,14 +489,11 @@ HRESULT CItemLayoutResolver::_ModifyItemUncommittedInternal(REFGUID itemID, cons
                 }
             }
         }
-
         _spCellArrayManager->RemoveIgnoredItem(itemID);
-
         if (SUCCEEDED(hr)) {
             hr = _CleanupLayoutAfterOperation(rcItemBounds, rcActualDestination);
         }
     }
-
     return hr;
 }
 
@@ -600,20 +504,20 @@ HRESULT CItemLayoutResolver::_CommitChangesInternal() {
             _NotifyLastItemRemoved();
         }
     }
-
     return hr;
 }
 
 HRESULT CItemLayoutResolver::_Collapse(const Geometry::CRect& rcSourceCells,
         const Geometry::CRect& rcTargetCells) {
-    return m_enableCollapse
-        ? _collapseManager.Collapse(rcSourceCells, rcTargetCells, _spCellArrayManager.Get())
-        : S_OK;
+    if (m_enableCollapse) {
+        return _collapseManager.Collapse(rcSourceCells, rcTargetCells, _spCellArrayManager.Get());
+    }
+    return S_OK;
 }
 
 void CItemLayoutResolver::_NotifyNewItemAddedBegin() {
     (void)_htInternalCallbacks.Enum([](IItemLayoutResolverInternalCallback*,
-                                        const ComPtr<IItemLayoutResolverInternalCallback>& callback) -> bool {
+            const ComPtr<IItemLayoutResolverInternalCallback>& callback) -> bool {
         callback->NewItemAddedBegin();
         return true;
     });
@@ -621,7 +525,7 @@ void CItemLayoutResolver::_NotifyNewItemAddedBegin() {
 
 void CItemLayoutResolver::_NotifyNewItemAddedEnd() {
     (void)_htInternalCallbacks.Enum([](IItemLayoutResolverInternalCallback*,
-                                        const ComPtr<IItemLayoutResolverInternalCallback>& callback) -> bool {
+            const ComPtr<IItemLayoutResolverInternalCallback>& callback) -> bool {
         callback->NewItemAddedEnd();
         return true;
     });
@@ -632,7 +536,7 @@ void CItemLayoutResolver::_NotifyItemBoundsChange(REFGUID itemID, const RECT& rc
         _batchedUpdates.SetItem(itemID, rcItemBoundsCells);
     } else {
         (void)_htCallbacks.Enum([&itemID, &rcItemBoundsCells](IItemLayoutResolverCallback*,
-                                    const ComPtr<IItemLayoutResolverCallback>& callback) -> bool {
+                const ComPtr<IItemLayoutResolverCallback>& callback) -> bool {
             callback->ItemBoundsUpdated(&itemID, &rcItemBoundsCells, 1);
             return true;
         });
@@ -641,42 +545,42 @@ void CItemLayoutResolver::_NotifyItemBoundsChange(REFGUID itemID, const RECT& rc
 
 void CItemLayoutResolver::_NotifyLayoutBoundsChange(const Geometry::CRect& rcLayoutBoundsCells) {
     (void)_htCallbacks.Enum([&rcLayoutBoundsCells](IItemLayoutResolverCallback*,
-                                const ComPtr<IItemLayoutResolverCallback>& callback) -> bool {
+            const ComPtr<IItemLayoutResolverCallback>& callback) -> bool {
         callback->LayoutBoundsUpdated(rcLayoutBoundsCells);
         return true;
     });
 }
 
 void CItemLayoutResolver::_NotifyItemRemovedPending(REFGUID itemID) {
-    (void)_htCallbacks.Enum(
-        [&itemID](IItemLayoutResolverCallback*, const ComPtr<IItemLayoutResolverCallback>& callback) -> bool {
-            callback->ItemRemovedPending(itemID);
-            return true;
-        });
+    (void)_htCallbacks.Enum([&itemID](IItemLayoutResolverCallback*,
+            const ComPtr<IItemLayoutResolverCallback>& callback) -> bool {
+        callback->ItemRemovedPending(itemID);
+        return true;
+    });
 }
 
 void CItemLayoutResolver::_NotifyItemRemoved(REFGUID itemID) {
-    (void)_htCallbacks.Enum(
-        [&itemID](IItemLayoutResolverCallback*, const ComPtr<IItemLayoutResolverCallback>& callback) -> bool {
-            callback->ItemRemoved(itemID);
-            return true;
-        });
+    (void)_htCallbacks.Enum([&itemID](IItemLayoutResolverCallback*,
+            const ComPtr<IItemLayoutResolverCallback>& callback) -> bool {
+        callback->ItemRemoved(itemID);
+        return true;
+    });
 }
 
 void CItemLayoutResolver::_NotifyLastItemRemovedPending() {
-    (void)_htCallbacks.Enum(
-        [](IItemLayoutResolverCallback*, const ComPtr<IItemLayoutResolverCallback>& callback) -> bool {
-            callback->LastItemRemovedPending();
-            return true;
-        });
+    (void)_htCallbacks.Enum([](IItemLayoutResolverCallback*,
+            const ComPtr<IItemLayoutResolverCallback>& callback) -> bool {
+        callback->LastItemRemovedPending();
+        return true;
+    });
 }
 
 void CItemLayoutResolver::_NotifyLastItemRemoved() {
-    (void)_htCallbacks.Enum(
-        [](IItemLayoutResolverCallback*, const ComPtr<IItemLayoutResolverCallback>& callback) -> bool {
-            callback->LastItemRemoved();
-            return true;
-        });
+    (void)_htCallbacks.Enum([](IItemLayoutResolverCallback*,
+            const ComPtr<IItemLayoutResolverCallback>& callback) -> bool {
+        callback->LastItemRemoved();
+        return true;
+    });
 }
 
 HRESULT CItemLayoutResolver::_DisplaceItemsFromRect(const Geometry::CRect& targetRect,
@@ -695,48 +599,38 @@ HRESULT CItemLayoutResolver::_StartBatchingItemBoundsChangeUpdates() {
 // @Note: htUpdatesUnique added in 15063
 HRESULT CItemLayoutResolver::_StopBatchingItemBoundsChangeUpdatesAndNotify() {
     RETURN_HR_IF(E_FAIL, !_isBatchingItemBoundsChangeUpdates);
-
     _isBatchingItemBoundsChangeUpdates = false;
-
     CSimpleHashTable<GUID, Geometry::CRect> htUpdatesUnique;
     (void)_batchedUpdates.Enum([&htUpdatesUnique](REFGUID key, const Geometry::CRect& value) -> bool {
         htUpdatesUnique.SetItem(key, value);
         return true;
     });
-
     (void)htUpdatesUnique.Enum([this](REFGUID key, const Geometry::CRect& value) -> bool {
         _NotifyItemBoundsChange(key, value);
         return true;
     });
-
     return S_OK;
 }
 
 HRESULT CItemLayoutResolver::s_CreateMigrationHandler(const LayoutMigrationOptions& migrationOptions,
         IItemMigrationHandler** ppMigrationHandler) {
     *ppMigrationHandler = nullptr;
-
     ComPtr<IItemMigrationHandler> migrationHandler;
     switch (migrationOptions.migrationType) {
-    case LayoutMigrationType_LandscapeToPortrait:
-        migrationHandler = Make<CLandscapeToPortraitMigrationHandler>();
-        RETURN_IF_NULL_ALLOC(migrationHandler);
-        break;
-
-    case LayoutMigrationType_PortraitToLandscape:
-        RETURN_HR(E_NOTIMPL);
-
-    case LayoutMigrationType_ColumnChange:
-        migrationHandler = Make<CColumnChangeMigrationHandler>();
-        RETURN_IF_NULL_ALLOC(migrationHandler);
-        break;
-
-    default:
-        RETURN_HR(E_NOTIMPL);
+        case LayoutMigrationType_LandscapeToPortrait:
+            migrationHandler = Make<CLandscapeToPortraitMigrationHandler>();
+            RETURN_IF_NULL_ALLOC(migrationHandler);
+            break;
+        case LayoutMigrationType_PortraitToLandscape:
+            RETURN_HR(E_NOTIMPL);
+        case LayoutMigrationType_ColumnChange:
+            migrationHandler = Make<CColumnChangeMigrationHandler>();
+            RETURN_IF_NULL_ALLOC(migrationHandler);
+            break;
+        default:
+            RETURN_HR(E_NOTIMPL);
     }
-
     RETURN_IF_FAILED(migrationHandler->SetUnassignedItemId(migrationOptions.unassignedItemId));
-
     *ppMigrationHandler = migrationHandler.Detach();
     return S_OK;
 }

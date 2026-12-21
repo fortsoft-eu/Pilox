@@ -1,10 +1,7 @@
 ﻿/**
  * Modifications for Pilox.
- **
- * This is open-source software licensed under the terms of the MIT License.
- *
- * Copyright (c) 2026 ExplorerPatcher Developers
  * Copyright (c) 2026 Petr Červinka - FortSoft <cervinka@fortsoft.eu>
+ * Copyright (c) 2026 ExplorerPatcher Developers
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -24,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #pragma once
@@ -36,6 +33,7 @@
 #include "MarshaledInterface.h"
 
 class RpcOptionsHelper {
+
 public:
     static HRESULT GetRpcOptions(IUnknown* pInterface, IRpcOptions** ppRpcOptions) {
         return GetRpcOptions(pInterface, true, ppRpcOptions);
@@ -46,10 +44,8 @@ public:
         if (!pInterface) {
             return E_NOINTERFACE;
         }
-
         Microsoft::WRL::ComPtr<IRpcOptions> spRpcOptions;
         HRESULT hr = pInterface->QueryInterface(IID_PPV_ARGS(&spRpcOptions));
-
         if (SUCCEEDED(hr) && localOnly) {
             ULONG_PTR value;
             hr = spRpcOptions->Query(pInterface, COMBND_SERVER_LOCALITY, &value);
@@ -57,22 +53,17 @@ public:
                 hr = value == SERVER_LOCALITY_MACHINE_LOCAL ? S_OK : E_NOINTERFACE;
             }
         }
-
         if (SUCCEEDED(hr)) {
             *ppRpcOptions = spRpcOptions.Detach();
         }
-
         return hr;
     }
-
-    static HRESULT GetRpcOptionsAndSetDoNotDisturb(IUnknown* pInterface, IRpcOptions** ppRpcOptions);
-    static HRESULT SetDoNotDisturb(IUnknown*);
-
-private:
-    void SetDoNotDisturbInternal(IRpcOptions*, IUnknown*);
 };
 
-template <typename TAction, typename TComplete> class AutoStubBias {
+template <typename TAction,
+    typename TComplete>
+class AutoStubBias {
+
 public:
     AutoStubBias(IRpcOptions* pRpcOptions, TAction* stubInterface, TComplete* delegateInterface) : hr_(S_OK) {
         if (pRpcOptions && delegateInterface) {
@@ -90,8 +81,7 @@ public:
 
     ~AutoStubBias() {
         if (SUCCEEDED(hr_)) {
-            LARGE_INTEGER zero;
-            zero.QuadPart = 0;
+            const LARGE_INTEGER zero = {};
             spStream_->Seek(zero, 0, nullptr);
             LOG_IF_FAILED(CoReleaseMarshalData(spStream_.Get()));
         }
@@ -104,6 +94,7 @@ private:
 };
 
 class CThreadRefTaker {
+
 public:
     CThreadRefTaker() : _punkThreadRef(nullptr) {
         SHGetThreadRef(&_punkThreadRef);
@@ -123,6 +114,7 @@ protected:
 };
 
 namespace Windows::Internal {
+
     MIDL_INTERFACE("19874d36-ba31-46b7-986b-121aa1bbcd62")
     IAsyncFireCompletion : IUnknown {
         virtual HRESULT STDMETHODCALLTYPE InvokeFireCompletion() PURE;
@@ -133,8 +125,9 @@ namespace Windows::Internal {
 
     public:
         ComTaskPoolHandler(TaskApartment apartment, TaskOptions options)
-            : m_apartment(apartment), m_options(options), m_threadId(0) {
-        }
+                : m_apartment(apartment),
+                m_options(options),
+                m_threadId(0) {}
 
         HRESULT Start(IComPoolTask* task) {
             m_threadId = GetCurrentThreadId();
@@ -147,16 +140,14 @@ namespace Windows::Internal {
 
         static HRESULT _FireCompletion(IAsyncFireCompletion* pFireCompletion) {
             static long __declspec(thread) lThreadRecursionDepth;
-
             bool fAsyncCallback = false;
             if (lThreadRecursionDepth > 4) {
                 Microsoft::WRL::ComPtr<IAsyncFireCompletion> spFireCompletion = pFireCompletion;
                 fAsyncCallback =
                     SUCCEEDED(ComTaskPool::QueueTask(TaskApartment::Any, [spFireCompletion]() -> void {
-                        spFireCompletion->InvokeFireCompletion();
-                    }));
+                    spFireCompletion->InvokeFireCompletion();
+                }));
             }
-
             HRESULT hr;
             if (fAsyncCallback) {
                 hr = S_OK;
@@ -165,13 +156,10 @@ namespace Windows::Internal {
                 hr = pFireCompletion->InvokeFireCompletion();
                 --lThreadRecursionDepth;
             }
-
             return hr;
         }
 
-        void Cancel();
-
-        void OnComplete() {
+        void OnComplete() const {
             if (GetCurrentThreadId() != m_threadId) {
                 SHTaskPoolAllowThreadReuse();
             }
@@ -188,10 +176,11 @@ namespace Windows::Internal {
         virtual void STDMETHODCALLTYPE Complete(HRESULT) = 0;
     };
 
-    template <typename TResult> class AsyncDeferral {
+    template <typename TResult>
+    class AsyncDeferral {
+
     public:
-        AsyncDeferral(TResult& result, IAsyncDeferral* pDeferral) : _result(result), _spDeferral(pDeferral) {
-        }
+        AsyncDeferral(TResult& result, IAsyncDeferral* pDeferral) : _result(result), _spDeferral(pDeferral) {}
 
         AsyncDeferral(const AsyncDeferral&) = default;
         AsyncDeferral(AsyncDeferral&&) noexcept = default;
@@ -211,6 +200,7 @@ namespace Windows::Internal {
     };
 
     class CResultBase {
+
     public:
         IAsyncInfo* GetAsyncInfo() const {
             return m_asyncInfoWeak;
@@ -226,7 +216,10 @@ namespace Windows::Internal {
         }
 
         HRESULT MapErrorIfCanceled(HRESULT hr) const {
-            return SUCCEEDED(hr) && IsCanceled() ? HRESULT_FROM_WIN32(ERROR_CANCELLED) : hr;
+            if (SUCCEEDED(hr) && IsCanceled()) {
+                return HRESULT_FROM_WIN32(ERROR_CANCELLED);
+            }
+            return hr;
         }
 
         IAsyncDeferral* GetDeferral() {
@@ -243,8 +236,7 @@ namespace Windows::Internal {
             return AsyncDeferral<TResult>(result, spDeferral.Get());
         }
 
-        CResultBase() : m_asyncInfoWeak(nullptr), m_allowDismiss(true), m_deferred(false) {
-        }
+        CResultBase() : m_asyncInfoWeak(nullptr), m_allowDismiss(true), m_deferred(false) {}
 
         void SetAsyncAction(IAsyncInfo* pAsyncInfo) {
             m_asyncInfoWeak = pAsyncInfo;
@@ -264,7 +256,9 @@ namespace Windows::Internal {
         bool m_deferred;
     };
 
-    template <typename TResult> class CMarshaledInterfaceResult : public CResultBase {
+    template <typename TResult>
+    class CMarshaledInterfaceResult : public CResultBase {
+
     public:
         using ResultPtr = TResult*;
 
@@ -304,8 +298,8 @@ namespace Windows::Internal {
         CMarshaledInterface _spMarshal;
     };
 
-    class CNoResult
-            : public CResultBase {
+    class CNoResult : public CResultBase {
+
     public:
         using ResultPtr = int;
 
@@ -325,8 +319,7 @@ namespace Windows::Internal {
             return S_OK;
         }
 
-        void Close() {
-        }
+        void Close() {}
     };
 
     enum class AsyncStage {
@@ -335,7 +328,9 @@ namespace Windows::Internal {
         Cancel = 2,
     };
 
-    template <typename TResult> class AsyncCallbackBase {
+    template <typename TResult>
+    class AsyncCallbackBase {
+
     public:
         virtual ~AsyncCallbackBase() = default;
 
@@ -343,13 +338,17 @@ namespace Windows::Internal {
     };
 
     namespace type_details {
-        template <int... TIndices> struct sequence {};
+
+        template <int... TIndices>
+        struct sequence {};
 
         // Custom
-        template <int N, int... TIndices> struct make_sequence : make_sequence<N - 1, N - 1, TIndices...> {};
+        template <int N, int... TIndices>
+        struct make_sequence : make_sequence<N - 1, N - 1, TIndices...> {};
 
         // Custom
-        template <int... TIndices> struct make_sequence<0, TIndices...> {
+        template <int... TIndices>
+        struct make_sequence<0, TIndices...> {
             using type = sequence<TIndices...>;
         };
 
@@ -367,19 +366,15 @@ namespace Windows::Internal {
         typename TLambdaSuper, // <lambda_a1e75da4ef2c3c065ffeb9f08cddd285>
         typename TResult, // Windows::Internal::CHSTRINGResult
         typename... TArgs>
-    class COperationLambdaVar
-            : public AsyncCallbackBase<TResult>,
-            TLambdaSuper {
+    class COperationLambdaVar : public AsyncCallbackBase<TResult>, TLambdaSuper {
         static HRESULT InitItems(size_t count, IUnknown** from, const IID** iids,
                 Microsoft::WRL::AgileRef* to) {
             HRESULT hr = S_OK;
-
             for (size_t i = 0; SUCCEEDED(hr) && i < count; ++i) {
                 if (from[i]) {
                     hr = RoGetAgileReference(AGILEREFERENCE_DEFAULT, *iids[i], from[i], &to[i]);
                 }
             }
-
             return hr;
         }
 
@@ -407,10 +402,11 @@ namespace Windows::Internal {
     public:
         template <typename TLambda>
         COperationLambdaVar(TLambda&& lambda, TArgs*... args)
-            : TLambdaSuper(wistd::forward<TLambda>(lambda)), m_initResult(S_OK) {
+                : TLambdaSuper(wistd::forward<TLambda>(lambda)),
+                m_initResult(S_OK) {
             if constexpr (TIsStaged) {
-                const IID* iids[] = {nullptr, &__uuidof(TArgs)...};
-                IUnknown* unks[] = {nullptr, args...};
+                const IID* iids[] = { nullptr, &__uuidof(TArgs)... };
+                IUnknown* unks[] = { nullptr, args... };
                 m_initResult = InitItems(sizeof...(TArgs), unks + 1, iids + 1, m_marshaled);
             } else {
                 m_initResult = S_OK;
@@ -434,7 +430,10 @@ namespace Windows::Internal {
         Microsoft::WRL::AgileRef m_marshaled[1 + sizeof...(TArgs)];
     };
 
-    template <bool TIsStaged, typename TLambda, typename TResult, typename... TArgs>
+    template <bool TIsStaged,
+        typename TLambda,
+        typename TResult,
+        typename... TArgs>
     COperationLambdaVar<TIsStaged, TLambda, TResult, TArgs...>* MakeOpLambda(TLambda&& lambda,
             TArgs*... args) {
         return new (std::nothrow) COperationLambdaVar<TIsStaged, TLambda, TResult, TArgs...>(
@@ -446,24 +445,23 @@ namespace Windows::Internal {
         virtual HRESULT STDMETHODCALLTYPE Invoke(IUnknown*, int) = 0;
     };
 
-    template <typename T> class DECLSPEC_NOVTABLE AsyncProgress {
+    template <typename T>
+    class DECLSPEC_NOVTABLE AsyncProgress {
+
     public:
         virtual HRESULT SetProgress(const T) = 0;
     };
 
     inline RTL_RUN_ONCE s_bIsEnvironmentCheckDone;
 
-    template <typename TComplete, // ABI::Windows::Foundation::IAsyncActionCompletedHandler
-        Microsoft::WRL::AsyncResultType resultType, // Microsoft::WRL::SingleResult
-        typename TAsyncBaseOptions
-        // Microsoft::WRL::AsyncCausalityOptions<&AppointmentsManagerShowTimeFrameAsyncOperationName,
-        // &GUID_CAUSALITY_WINDOWS_PLATFORM_ID, 2>
-        >
-    class AsyncBaseFTM : public Microsoft::WRL::Implements<
-                             Microsoft::WRL::RuntimeClassFlags<Microsoft::WRL::WinRtClassicComMix>,
-                             Microsoft::WRL::AsyncBase<TComplete, Microsoft::WRL::Details::Nil, resultType,
-                                 TAsyncBaseOptions>,
-                             Microsoft::WRL::FtmBase> {
+    template <typename TComplete, Microsoft::WRL::AsyncResultType resultType,
+        typename TAsyncBaseOptions>
+    class AsyncBaseFTM
+            : public Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<
+                Microsoft::WRL::WinRtClassicComMix>,
+            Microsoft::WRL::AsyncBase<TComplete, Microsoft::WRL::Details::Nil, resultType, TAsyncBaseOptions>,
+            Microsoft::WRL::FtmBase> {
+
         typedef typename Microsoft::WRL::Details::ArgTraitsHelper<TComplete>::Traits CompleteTraits;
         typedef Microsoft::WRL::Details::AsyncOptionsHelper<TComplete, TAsyncBaseOptions> AllOptions;
 
@@ -483,15 +481,12 @@ namespace Windows::Internal {
                     hr = completedDelegate_.Initialize(completeHandler);
                     if (SUCCEEDED(hr)) {
                         this->TraceDelegateAssigned();
-
                         if (completeHandler) {
                             this->completedDelegateBucketAssist_ =
                                 Microsoft::WRL::Details::GetDelegateBucketAssist(completeHandler);
                             InterlockedIncrement(&completedDelegateLockCount_);
                         }
-
                         MemoryBarrier();
-
                         if (this->IsTerminalState()) {
                             this->FireCompletion();
                         }
@@ -518,28 +513,21 @@ namespace Windows::Internal {
         HRESULT FireCompletion() override {
             HRESULT hr = S_OK;
             this->TryTransitionToCompleted();
-
             if (completedDelegateLockCount_ > 0 && InterlockedIncrement(&this->cCallbackMade_) == 1) {
                 Microsoft::WRL::ComPtr<IAsyncInfo> asyncInfo = this;
                 Microsoft::WRL::ComPtr<typename Microsoft::WRL::Details::DerefHelper<
-                    typename CompleteTraits::Arg1Type>::DerefType>
-                    operationInterface;
-
+                    typename CompleteTraits::Arg1Type>::DerefType> operationInterface;
                 this->TraceOperationComplete();
-
                 if (SUCCEEDED(asyncInfo.As(&operationInterface))) {
                     Microsoft::WRL::Details::AsyncStatusInternal current =
                         Microsoft::WRL::Details::AsyncStatusInternal::_Undefined;
                     this->CurrentStatus(&current);
-
                     Microsoft::WRL::ComPtr<TComplete> completedDelegateLocal;
-                    if (SUCCEEDED(
-                            completedDelegate_.template CopyLocal<TComplete>(&completedDelegateLocal))) {
+                    if (SUCCEEDED(completedDelegate_.template
+                            CopyLocal<TComplete>(&completedDelegateLocal))) {
                         this->TraceCompletionNotificationStart();
-
                         Microsoft::WRL::ComPtr<IRpcOptions> spRpcOptions;
                         RpcOptionsHelper::GetRpcOptions(completedDelegateLocal.Get(), &spRpcOptions);
-
                         AutoStubBias b1(spRpcOptions.Get(), operationInterface.Get(),
                             completedDelegateLocal.Get());
                         hr = completedDelegateLocal->Invoke(operationInterface.Get(),
@@ -548,12 +536,10 @@ namespace Windows::Internal {
                             AllOptions::PropagationPolicy>::FireProgressErrorPropagationPolicyFilter(hr,
                             completedDelegateLocal.Get(), completedDelegateBucketAssist_);
                         UnlockCompleteDelegate();
-
                         this->TraceCompletionNotificationComplete();
                     }
                 }
             }
-
             return hr;
         }
 
@@ -578,7 +564,6 @@ namespace Windows::Internal {
                 ULONG_PTR value;
                 globalOptions->Query(COMGLB_RO_SETTINGS, &value);
             }
-
             HANDLE hProcess = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, GetCurrentProcessId());
             if (hProcess) {
                 HANDLE hToken;
@@ -591,12 +576,11 @@ namespace Windows::Internal {
                 }
                 CloseHandle(hProcess);
             }
-
             return TRUE;
         }
 
         bool TryLockCompleteDelegate() {
-            while(true) {
+            while (true) {
                 long oldValue = completedDelegateLockCount_;
                 if (oldValue <= 0) {
                     return false;
@@ -619,10 +603,11 @@ namespace Windows::Internal {
     template <typename TComplete, // ABI::Windows::Foundation::IAsyncOperationCompletedHandler<bool>
         typename TProgressDelegate, // INilDelegate
         Microsoft::WRL::AsyncResultType resultType, // Microsoft::WRL::SingleResult
-        typename TAsyncBaseOptions // TAsyncBaseOptions
-        >
+        typename TAsyncBaseOptions> // TAsyncBaseOptions
     class AsyncBaseWithProgressFTM
-            : public AsyncBaseFTM<TComplete, resultType, TAsyncBaseOptions> {
+            : public AsyncBaseFTM<TComplete,
+            resultType,
+            TAsyncBaseOptions> {
         typedef typename Microsoft::WRL::Details::ArgTraitsHelper<TProgressDelegate>::Traits ProgressedTraits;
         typedef Microsoft::WRL::Details::AsyncOptionsHelper<TComplete, TAsyncBaseOptions> AllOptions;
 
@@ -632,20 +617,17 @@ namespace Windows::Internal {
             if (SUCCEEDED(hr)) {
                 if (InterlockedIncrement(&cProgressDelegateAssigned_) == 1) {
                     hr = progressedDelegate_.Initialize(progressHandler);
-
                     if (progressHandler) {
                         progressedDelegateBucketAssist_ =
                             Microsoft::WRL::Details::GetDelegateBucketAssist(progressHandler);
                         InterlockedIncrement(&progressDelegateLockCount_);
                     }
-
                     MemoryBarrier();
                     this->TraceDelegateAssigned();
                 } else {
                     hr = E_ILLEGAL_DELEGATE_ASSIGNMENT;
                 }
             }
-
             return hr;
         }
 
@@ -662,32 +644,25 @@ namespace Windows::Internal {
         HRESULT FireProgress(const int arg) {
             HRESULT hr = S_OK;
             Microsoft::WRL::ComPtr<IAsyncInfo> asyncInfo = this;
-            Microsoft::WRL::ComPtr<
-                typename Microsoft::WRL::Details::DerefHelper<typename ProgressedTraits::Arg1Type>::DerefType>
-                operationInterface;
+            Microsoft::WRL::ComPtr<typename Microsoft::WRL::Details::DerefHelper<typename
+                ProgressedTraits::Arg1Type>::DerefType> operationInterface;
             if (TryLockProgressDelegate() && SUCCEEDED(asyncInfo.As(&operationInterface))) {
                 Microsoft::WRL::ComPtr<TProgressDelegate> progressedDelegateLocal;
                 if (SUCCEEDED(progressedDelegate_.template CopyLocal<TProgressDelegate>(
                         &progressedDelegateLocal))) {
                     this->TraceProgressNotificationStart();
-
                     Microsoft::WRL::ComPtr<IRpcOptions> spRpcOptions;
                     RpcOptionsHelper::GetRpcOptions(progressedDelegateLocal.Get(), &spRpcOptions);
-
                     AutoStubBias b1(spRpcOptions.Get(), operationInterface.Get(),
                         progressedDelegateLocal.Get());
-
                     hr = progressedDelegateLocal->Invoke(operationInterface.Get(), arg);
                     hr = Microsoft::WRL::ErrorPropagationPolicyTraits<
                         AllOptions::PropagationPolicy>::FireProgressErrorPropagationPolicyFilter(hr,
                         progressedDelegateLocal.Get(), progressedDelegateBucketAssist_);
-
                     this->TraceProgressNotificationComplete();
                 }
-
                 UnlockProgressDelegate();
             }
-
             return hr;
         }
 
@@ -706,7 +681,7 @@ namespace Windows::Internal {
         long cProgressDelegateAssigned_ = 0;
 
         bool TryLockProgressDelegate() {
-            while(true) {
+            while (true) {
                 long oldValue = progressDelegateLockCount_;
                 if (oldValue <= 0) {
                     return false;
@@ -736,23 +711,31 @@ namespace Windows::Internal {
         typename TResult, // CNoResult,
         typename TAsyncHandler, // ComTaskPoolHandler,
         typename TProgressDelegate, // INilDelegate,
-        typename TAsyncBaseOptions
-        // Microsoft::WRL::AsyncCausalityOptions<&AppointmentsManagerShowTimeFrameAsyncOperationName,
-        // &GUID_CAUSALITY_WINDOWS_PLATFORM_ID, 2>
-        >
+        typename TAsyncBaseOptions>
     class AsyncOperation final
-        : public AsyncProgress<int>,
-          public Microsoft::WRL::RuntimeClass<
-              Microsoft::WRL::RuntimeClassFlags<Microsoft::WRL::WinRtClassicComMix>,
-              AsyncBaseWithProgressFTM<TComplete, TProgressDelegate, TResult::c_callType, TAsyncBaseOptions>,
-              TOperation, IAsyncOperationLocal, Microsoft::WRL::CloakedIid<IAsyncDeferral>,
-              Microsoft::WRL::CloakedIid<IComPoolTask>, Microsoft::WRL::CloakedIid<IAsyncFireCompletion>> {
+            : public AsyncProgress<int>,
+            public Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<
+                Microsoft::WRL::WinRtClassicComMix>,
+            AsyncBaseWithProgressFTM<TComplete, TProgressDelegate, TResult::c_callType, TAsyncBaseOptions>,
+            TOperation,
+            IAsyncOperationLocal,
+            Microsoft::WRL::CloakedIid<IAsyncDeferral>,
+            Microsoft::WRL::CloakedIid<IComPoolTask>,
+            Microsoft::WRL::CloakedIid<IAsyncFireCompletion>> {
+
     public:
         AsyncOperation(auto asyncHandler, const WCHAR* const pszRuntimeName, TrustLevel trustLevel)
-            : m_runtimeClassName(pszRuntimeName), m_trustLevel(trustLevel), m_callbackCancelCount(0),
-              m_callbackExecuteCount(0), m_callbackRefs(2), m_callback(nullptr), m_completionsAllowed(0),
-              m_closeCount(0), m_deferralsCompleted(2), m_deferralResult(S_FALSE),
-              m_asyncHandler(asyncHandler) {
+                : m_runtimeClassName(pszRuntimeName),
+                m_trustLevel(trustLevel),
+                m_callbackCancelCount(0),
+                m_callbackExecuteCount(0),
+                m_callbackRefs(2),
+                m_callback(nullptr),
+                m_completionsAllowed(0),
+                m_closeCount(0),
+                m_deferralsCompleted(2),
+                m_deferralResult(S_FALSE),
+                m_asyncHandler(asyncHandler) {
             m_resultRetriever.SetAsyncAction(this);
         }
 
@@ -774,10 +757,7 @@ namespace Windows::Internal {
             return hr;
         }
 
-        STDMETHODIMP_(ULONG)
-
-        // IUnknown
-        Release() override {
+        STDMETHODIMP_(ULONG) Release() override {
             if constexpr (TResult::c_fThreadAffineGetAndClose) {
                 if (m_marshalResultRetriever.m_agileRef.Get()) {
                     this->RuntimeClassT::AddRef();
@@ -842,10 +822,7 @@ namespace Windows::Internal {
             return true;
         }
 
-        STDMETHODIMP_(void)
-
-        // Windows::Internal::IComPoolTask
-        Run() override {
+        STDMETHODIMP_(void) Run() override {
             HRESULT hr = S_OK;
             if (!this->ContinueAsyncOperation()) {
                 this->ErrorCode(&hr);
@@ -881,26 +858,20 @@ namespace Windows::Internal {
         }
 
         // Function body unknown
-        STDMETHODIMP put_Progress(
-                // Possible override from Windows::Foundation::IAsyncActionWithProgress<...>
-                TProgressDelegate*) {
+        STDMETHODIMP put_Progress(TProgressDelegate*) {
             static_assert(false);
             return E_NOTIMPL;
         }
 
         // Function body unknown
-        STDMETHODIMP get_Progress(
-                // Possible override from Windows::Foundation::IAsyncActionWithProgress<...>
-                TProgressDelegate**) {
+        STDMETHODIMP get_Progress(TProgressDelegate**) {
             static_assert(false);
             return E_NOTIMPL;
         }
 
-        STDMETHODIMP
-        GetResults()
-        // Possible override from Windows::Foundation::IAsyncAction or
-        // Windows::Foundation::IAsyncActionWithProgress<...>
-        {
+        STDMETHODIMP GetResults() {
+            // Possible override from Windows::Foundation::IAsyncAction or
+            // Windows::Foundation::IAsyncActionWithProgress<...>
             HRESULT hr = this->CheckValidStateForResultsCall();
             if (SUCCEEDED(hr)) {
                 this->ErrorCode(&hr);
@@ -908,9 +879,7 @@ namespace Windows::Internal {
             return hr;
         }
 
-        STDMETHODIMP GetResults(typename TResult::ResultPtr*
-                // Possible override from Windows::Foundation::IAsyncOperation<TResult::ResultPtr>
-                pResult) {
+        STDMETHODIMP GetResults(typename TResult::ResultPtr* pResult) {
             *pResult = TResult::Initial();
             HRESULT hr = this->CheckValidStateForResultsCall();
             if (SUCCEEDED(hr)) {
@@ -926,19 +895,13 @@ namespace Windows::Internal {
             return hr;
         }
 
-        STDMETHODIMP_(void)
-
-        // Windows::Internal::IAsyncOperationLocal
-        Dismiss() override {
+        STDMETHODIMP_(void) Dismiss() override {
             if (m_resultRetriever.AllowDismiss()) {
                 OnCancel();
             }
         }
 
-        STDMETHODIMP_(void)
-
-        // Windows::Internal::IAsyncDeferral
-        Complete(HRESULT hr) override {
+        STDMETHODIMP_(void) Complete(HRESULT hr) override {
             if (InterlockedCompareExchange(&m_deferralResult, hr, S_FALSE) == S_FALSE
                     && InterlockedDecrement(&m_deferralsCompleted) == 0) {
                 _AfterExecute(m_deferralResult);
@@ -985,7 +948,6 @@ namespace Windows::Internal {
             if (InterlockedIncrement(&m_callbackCancelCount) == 1) {
                 b = InterlockedDecrement(&m_callbackRefs) == 0;
             }
-
             if (SUCCEEDED(hr)) {
                 this->TryTransitionToCompleted(
                     Microsoft::WRL::CancelTransitionPolicy::TransitionFromCanceled);
@@ -997,7 +959,6 @@ namespace Windows::Internal {
                     this->TryTransitionToError(hr);
                 }
             }
-
             if (b) {
                 _AfterComplete();
             }
@@ -1007,14 +968,12 @@ namespace Windows::Internal {
             if (stage == AsyncStage::Cancel) {
                 if (InterlockedIncrement(&m_callbackCancelCount) == 1) {
                     m_callback->Run(AsyncStage::Cancel, hr, m_resultRetriever);
-
                     bool b = InterlockedDecrement(&m_callbackRefs) == 0;
                     if (InterlockedIncrement(&m_callbackExecuteCount) == 1) {
                         m_callback->Run(AsyncStage::Execute, HRESULT_FROM_WIN32(ERROR_CANCELLED),
                             m_resultRetriever);
                         b = InterlockedDecrement(&m_callbackRefs) == 0;
                     }
-
                     if (b) {
                         _AfterComplete();
                     }
@@ -1047,10 +1006,10 @@ namespace Windows::Internal {
         AgileGitPtr m_marshalResultRetriever;
         TAsyncHandler m_asyncHandler;
 
-        template <typename TOperationI, typename TResultI>
-        class AsyncOperationStub
-                : public CThreadRefTaker,
-                public Microsoft::WRL::RuntimeClass<TOperationI> {
+        template <typename TOperationI,
+            typename TResultI>
+        class AsyncOperationStub : public CThreadRefTaker, public Microsoft::WRL::RuntimeClass<TOperationI> {
+
         public:
             HRESULT RuntimeClassInitialize(TResultI* resultRetrieverWeak, IUnknown* asyncOperationLifetime) {
                 m_resultRetrieverWeak = resultRetrieverWeak;
@@ -1085,35 +1044,30 @@ namespace Windows::Internal {
             }
 
             // Function body unknown
-            STDMETHODIMP put_Progress(
-                    // Possible override from Windows::Foundation::IAsyncActionWithProgress<...>
-                    INilDelegate*) {
+            STDMETHODIMP put_Progress(INilDelegate*) {
                 static_assert(false);
                 return E_NOTIMPL;
             }
 
             // Function body unknown
-            STDMETHODIMP get_Progress(
-                    // Possible override from Windows::Foundation::IAsyncActionWithProgress<...>
-                    INilDelegate**) {
+            STDMETHODIMP get_Progress(INilDelegate**) {
                 static_assert(false);
                 return E_NOTIMPL;
             }
 
             // Function body unknown
-            STDMETHODIMP
-            GetResults()
-            // Possible override from Windows::Foundation::IAsyncAction or
-            // Windows::Foundation::IAsyncActionWithProgress<...>
-            {
+            STDMETHODIMP GetResults() {
+                // Possible override from Windows::Foundation::IAsyncAction or
+                // Windows::Foundation::IAsyncActionWithProgress<...>
                 static_assert(false);
                 return E_NOTIMPL;
             }
 
-            STDMETHODIMP GetResults(typename TResultI::ResultPtr*
-                    // Possible override from Windows::Foundation::IAsyncOperation<TResult::ResultPtr>
-                    pResult) {
-                return m_resultRetrieverWeak ? m_resultRetrieverWeak->Get(pResult) : E_ILLEGAL_METHOD_CALL;
+            STDMETHODIMP GetResults(typename TResultI::ResultPtr* pResult) {
+                if (m_resultRetrieverWeak) {
+                    return m_resultRetrieverWeak->Get(pResult);
+                }
+                return E_ILLEGAL_METHOD_CALL;
             }
 
         private:
@@ -1128,8 +1082,12 @@ namespace Windows::Internal {
         };
     };
 
-    template <typename TOperation, typename TComplete, typename TProgressDelegate, typename TResult,
-        typename TAsyncHandler, typename TAsyncBaseOptions>
+    template <typename TOperation,
+        typename TComplete,
+        typename TProgressDelegate,
+        typename TResult,
+        typename TAsyncHandler,
+        typename TAsyncBaseOptions>
     HRESULT MakeAsyncHelper(TOperation** ppOperation, TAsyncHandler&& handler,
             const WCHAR* const pszRuntimeName, TrustLevel trustLevel, AsyncCallbackBase<TResult>* pCallback) {
         *ppOperation = nullptr;
@@ -1150,11 +1108,11 @@ namespace Windows::Internal {
                 delete pCallback;
             }
         }
-
         return hr;
     }
 
-    template <typename TAsyncHandler, typename TAsyncBaseOptions>
+    template <typename TAsyncHandler,
+        typename TAsyncBaseOptions>
     HRESULT MakeAsyncActionHelper(TAsyncHandler&& handler, ABI::Windows::Foundation::IAsyncAction** ppAction,
             const WCHAR* const pszRuntimeName, TrustLevel trustLevel,
             AsyncCallbackBase<CNoResult>* pCallback) {
@@ -1164,28 +1122,35 @@ namespace Windows::Internal {
             pCallback);
     }
 
-    template <typename TAsyncHandler, typename TAsyncBaseOptions>
+    template <typename TAsyncHandler,
+        typename TAsyncBaseOptions>
     HRESULT MakeAsyncActionHelper(TAsyncHandler&& handler, ABI::Windows::Foundation::IAsyncAction** ppAction,
             TrustLevel trustLevel, AsyncCallbackBase<CNoResult>* pCallback) {
         return MakeAsyncActionHelper<TAsyncHandler, TAsyncBaseOptions>(wistd::forward<TAsyncHandler>(handler),
             ppAction, L"Windows.Foundation.IAsyncAction", trustLevel, pCallback);
     }
 
-    template <typename TAsyncBaseOptions, typename TAsyncHandler, typename TLambda>
+    template <typename TAsyncBaseOptions,
+        typename TAsyncHandler,
+        typename TLambda>
     HRESULT MakeAsyncAction(TAsyncHandler&& handler, ABI::Windows::Foundation::IAsyncAction** ppAction,
             TrustLevel trustLevel, TLambda&& lambda) {
         return MakeAsyncActionHelper<TAsyncHandler, TAsyncBaseOptions>(wistd::forward<TAsyncHandler>(handler),
             ppAction, trustLevel, MakeOpLambda<false, TLambda, CNoResult>(wistd::forward<TLambda>(lambda)));
     }
 
-    template <typename TAsyncBaseOptions, typename TAsyncHandler, typename TLambda>
+    template <typename TAsyncBaseOptions,
+        typename TAsyncHandler,
+        typename TLambda>
     HRESULT MakeStagedAsyncAction(TAsyncHandler&& handler, ABI::Windows::Foundation::IAsyncAction** ppAction,
             TrustLevel trustLevel, TLambda&& lambda) {
         return MakeAsyncActionHelper<TAsyncHandler, TAsyncBaseOptions>(wistd::forward<TAsyncHandler>(handler),
             ppAction, trustLevel, MakeOpLambda<true, TLambda, CNoResult>(wistd::forward<TLambda>(lambda)));
     }
 
-    template <typename TResult, typename TResultRaw, typename TAsyncHandler>
+    template <typename TResult,
+        typename TResultRaw,
+        typename TAsyncHandler>
     HRESULT MakeAsyncOperationHelper(TAsyncHandler&& handler,
             ABI::Windows::Foundation::IAsyncOperation<TResultRaw>** ppOperation,
             const WCHAR* const pszRuntimeName, TrustLevel trustLevel, AsyncCallbackBase<TResult>* pCallback) {
@@ -1195,7 +1160,9 @@ namespace Windows::Internal {
             wistd::forward<TAsyncHandler>(handler), pszRuntimeName, trustLevel, pCallback);
     }
 
-    template <typename TResult, typename TResultRaw, typename TAsyncHandler>
+    template <typename TResult,
+        typename TResultRaw,
+        typename TAsyncHandler>
     HRESULT MakeAsyncOperationHelper(TAsyncHandler&& handler,
             ABI::Windows::Foundation::IAsyncOperation<TResultRaw>** ppOperation, TrustLevel trustLevel,
             AsyncCallbackBase<TResult>* pCallback) {
@@ -1204,7 +1171,10 @@ namespace Windows::Internal {
             trustLevel, pCallback);
     }
 
-    template <typename TResult, typename TResultRaw, typename TAsyncHandler, typename TLambda>
+    template <typename TResult,
+        typename TResultRaw,
+        typename TAsyncHandler,
+        typename TLambda>
     HRESULT MakeAsyncOperation(TAsyncHandler&& handler,
             ABI::Windows::Foundation::IAsyncOperation<TResultRaw>** ppOperation, TrustLevel trustLevel,
             TLambda&& lambda) {
@@ -1212,7 +1182,10 @@ namespace Windows::Internal {
             ppOperation, trustLevel, MakeOpLambda<false, TLambda, TResult>(wistd::forward<TLambda>(lambda)));
     }
 
-    template <typename TResult, typename TResultRaw, typename TAsyncHandler, typename TLambda>
+    template <typename TResult,
+        typename TResultRaw,
+        typename TAsyncHandler,
+        typename TLambda>
     HRESULT MakeStagedAsyncOperation(TAsyncHandler&& handler,
             ABI::Windows::Foundation::IAsyncOperation<TResultRaw>** ppOperation, TrustLevel trustLevel,
             TLambda&& lambda) {
@@ -1220,7 +1193,10 @@ namespace Windows::Internal {
             ppOperation, trustLevel, MakeOpLambda<true, TLambda, TResult>(wistd::forward<TLambda>(lambda)));
     }
 
-    template <typename TResult, typename TResultRaw, typename TAsyncHandler, typename TMarshal1,
+    template <typename TResult,
+        typename TResultRaw,
+        typename TAsyncHandler,
+        typename TMarshal1,
         typename TLambda>
     HRESULT MakeStagedAsyncOperation(TAsyncHandler&& handler,
             ABI::Windows::Foundation::IAsyncOperation<TResultRaw>** ppOperation, TrustLevel trustLevel,
@@ -1230,8 +1206,12 @@ namespace Windows::Internal {
             MakeOpLambda<true, TLambda, TResult>(wistd::forward<TLambda>(lambda), pMarshal1));
     }
 
-    template <typename TResult, typename TResultRaw, typename TAsyncHandler, typename TMarshal1,
-        typename TMarshal2, typename TLambda>
+    template <typename TResult,
+        typename TResultRaw,
+        typename TAsyncHandler,
+        typename TMarshal1,
+        typename TMarshal2,
+        typename TLambda>
     HRESULT MakeStagedAsyncOperation(TAsyncHandler&& handler,
             ABI::Windows::Foundation::IAsyncOperation<TResultRaw>** ppOperation, TrustLevel trustLevel,
             TMarshal1* pMarshal1, TMarshal2* pMarshal2, TLambda&& lambda) {
@@ -1240,8 +1220,13 @@ namespace Windows::Internal {
             MakeOpLambda<true, TLambda, TResult>(wistd::forward<TLambda>(lambda), pMarshal1, pMarshal2));
     }
 
-    template <typename TResult, typename TResultRaw, typename TAsyncHandler, typename TMarshal1,
-        typename TMarshal2, typename TMarshal3, typename TLambda>
+    template <typename TResult,
+        typename TResultRaw,
+        typename TAsyncHandler,
+        typename TMarshal1,
+        typename TMarshal2,
+        typename TMarshal3,
+        typename TLambda>
     HRESULT MakeStagedAsyncOperation(TAsyncHandler&& handler,
             ABI::Windows::Foundation::IAsyncOperation<TResultRaw>** ppOperation, TrustLevel trustLevel,
             TMarshal1* pMarshal1, TMarshal2* pMarshal2, TMarshal3* pMarshal3, TLambda&& lambda) {

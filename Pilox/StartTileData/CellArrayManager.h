@@ -1,11 +1,35 @@
-﻿#pragma once
+﻿/**
+ * Modifications for Pilox.
+ * Copyright (c) 2026 Petr Červinka - FortSoft <cervinka@fortsoft.eu>
+ * Copyright (c) 2026 ExplorerPatcher Developers
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ **
+ * Last modified for version 1.4.3.0
+ */
 
-#include "ICellArray.h"
-#include "ICellArrayManager.h"
+#pragma once
+
+#include "ItemLayoutInterfaces.h"
 
 MIDL_INTERFACE("48aa14a7-b0e2-4a6e-8a9e-55e8c7a00533")
-ICommittedCellArrayManager : IUnknown
-{
+ICommittedCellArrayManager : IUnknown {
     virtual const GUID STDMETHODCALLTYPE GetCommittedItemAtCell(const int, const int) = 0;
     virtual HRESULT STDMETHODCALLTYPE GetCommittedItemBounds(REFGUID, Geometry::CRect&) = 0;
     virtual HRESULT STDMETHODCALLTYPE GetCommittedItemsInRect(const Geometry::CRect&, CSet<GUID>*) = 0;
@@ -14,11 +38,9 @@ ICommittedCellArrayManager : IUnknown
 };
 
 class CCellArrayManager
-    : public Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<Microsoft::WRL::ClassicCom>
-        , ICellArrayManager
-        , ICommittedCellArrayManager
-    >
-{
+        : public Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<Microsoft::WRL::ClassicCom>,
+        ICellArrayManager, ICommittedCellArrayManager> {
+
 public:
     CCellArrayManager();
 
@@ -35,13 +57,16 @@ public:
     STDMETHODIMP_(const GUID) GetItemAtCell(const int cellX, const int cellY) override;
     STDMETHODIMP_(bool) IsRectEmpty(const Geometry::CRect rcRect) override;
     STDMETHODIMP GetItemsInRect(const Geometry::CRect rcRect, CSet<GUID>* psetItemsInRect) override;
-    STDMETHODIMP GetItemsOutsideOfRect(const Geometry::CRect rcRect, CSet<GUID>* psetItemsOutsideRect) override;
+    STDMETHODIMP GetItemsOutsideOfRect(const Geometry::CRect rcRect,
+        CSet<GUID>* psetItemsOutsideRect) override;
     STDMETHODIMP GetItemBounds(REFGUID tileID, Geometry::CRect& rcRect) override;
-    STDMETHODIMP GetBoundingRectForItems(const CSet<GUID>& setItems, Geometry::CRect& rcBoundingRect) override;
+    STDMETHODIMP GetBoundingRectForItems(const CSet<GUID>& setItems,
+        Geometry::CRect& rcBoundingRect) override;
     STDMETHODIMP GetLayoutBoundsWithoutItem(REFGUID itemID, RECT* bounds) override;
     STDMETHODIMP ContainRectInsideFixedArrayBounds(Geometry::CRect& rcRect) override;
     STDMETHODIMP SetMaximumCellArrayDimensions(const int nMaxXBounds, const int nMaxYBounds) override;
-    STDMETHODIMP SetItem(REFGUID tileID, Geometry::CRect rcTileBoundsCells, SET_ITEM_OPTIONS options) override;
+    STDMETHODIMP SetItem(REFGUID tileID, Geometry::CRect rcTileBoundsCells,
+        SET_ITEM_OPTIONS options) override;
     STDMETHODIMP RemoveItemUncommitted(REFGUID tileID) override;
     STDMETHODIMP InsertEmptyColumn(Geometry::CRect, bool) override;
     STDMETHODIMP MoveItemUncommitted(REFGUID tileID, Geometry::CRect rcTileBoundsCells) override;
@@ -62,14 +87,14 @@ public:
     STDMETHODIMP RemoveIgnoredCommittedItem(REFGUID tileID) override;
     //~ End ICommittedCellArrayManager Interface
 
-    enum class NotifyItemRemoved
-    {
+    enum class NotifyItemRemoved {
         DoNotSendRemoveNotification = 0,
         SendRemoveNotification = 1
     };
 
 private:
-    CSimpleHashTable<ICellArrayManagerCallback*, Microsoft::WRL::ComPtr<ICellArrayManagerCallback>> _htCallbacks;
+    CSimpleHashTable<ICellArrayManagerCallback*,
+        Microsoft::WRL::ComPtr<ICellArrayManagerCallback>> _htCallbacks;
     Microsoft::WRL::ComPtr<ICellArray> _pCellArray;
     Geometry::CSize _sizeMaxBounds;
     CSimpleHashTable<GUID, Geometry::CRect> _htTileBounds;
@@ -86,7 +111,8 @@ private:
     void _NotifyTileRemovedPending(REFGUID tileID);
     void _NotifyTileRemoved(REFGUID tileID);
     HRESULT _ShrinkInfiniteDimensionEdges();
-    HRESULT _ShrinkInfiniteDimensionEdges(const Microsoft::WRL::ComPtr<ICellArray>& cellArray, bool* boundsChanged) const;
+    HRESULT _ShrinkInfiniteDimensionEdges(const Microsoft::WRL::ComPtr<ICellArray>& cellArray,
+        bool* boundsChanged) const;
     HRESULT _EnsureWorkingWithTemporaryChanges();
     HRESULT _SaveExistingCellArray();
     void _ClearCommittedCellArray();
@@ -94,36 +120,31 @@ private:
 };
 
 template <typename TLambda>
-void CCellArrayManager::_EnumerateAllCells(TLambda lambda)
-{
+void CCellArrayManager::_EnumerateAllCells(TLambda lambda) {
     Geometry::CRect currentArrayBounds = _pCellArray->GetArrayBounds();
-
-    for (int indexY = currentArrayBounds.top; indexY < currentArrayBounds.bottom; ++indexY)
-    {
-        for (int indexX = currentArrayBounds.left; indexX < currentArrayBounds.right; ++indexX)
-        {
-            if (!lambda(indexX, indexY, GetItemAtCell(indexX, indexY))) // Assumed return value usage
-            {
+    for (int indexY = currentArrayBounds.top; indexY < currentArrayBounds.bottom; ++indexY) {
+        for (int indexX = currentArrayBounds.left; indexX < currentArrayBounds.right; ++indexX) {
+            if (!lambda(indexX, indexY, GetItemAtCell(indexX, indexY))) { // Assumed return value usage
                 break;
             }
         }
     }
 }
 
-enum class AutoIgnoredItemArray
-{
+enum class AutoIgnoredItemArray {
     Pending = 0,
     Committed = 1
 };
 
-class AutoIgnoredItem
-{
+class AutoIgnoredItem {
+
 public:
     AutoIgnoredItem();
     AutoIgnoredItem(const AutoIgnoredItem& other) = delete;
     ~AutoIgnoredItem();
 
-    HRESULT SetIgnoredItem(ICellArrayManager* pCellArrayManager, REFGUID tileID, AutoIgnoredItemArray arrayToModify);
+    HRESULT SetIgnoredItem(ICellArrayManager* pCellArrayManager, REFGUID tileID,
+        AutoIgnoredItemArray arrayToModify);
 
 private:
     AutoIgnoredItemArray _arrayToModify;

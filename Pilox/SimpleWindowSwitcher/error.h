@@ -15,7 +15,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. See license.txt.
  **
- * Last modified for version 1.0.0.0
+ * Last modified for version 1.4.3.0
  */
 
 #ifndef _H_SWS_ERROR_H_
@@ -64,31 +64,31 @@ typedef HRESULT sws_error_t;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void sws_error_PrintStackTrace();
+    void sws_error_PrintStackTrace();
 
-char* sws_error_NumToDescription(sws_error_t errnum, BOOL* bType);
+    char* sws_error_NumToDescription(sws_error_t errnum, BOOL* bType);
 
-_Ret_range_(errnum, errnum) sws_error_t sws_error_Report(sws_error_t errnum, void* data);
+    _Ret_range_(errnum, errnum) sws_error_t sws_error_Report(sws_error_t errnum, void* data);
 
-_Ret_range_(hResult, hResult) inline sws_error_t sws_error_GetFromInternalError(HRESULT hResult) {
-    return hResult;
-}
+    _Ret_range_(hResult, hResult) inline sws_error_t sws_error_GetFromInternalError(HRESULT hResult) {
+        return hResult;
+    }
 
-_Ret_range_(hResult, hResult) inline sws_error_t sws_error_GetFromHRESULT(HRESULT hResult) {
-    return hResult;
-}
+    _Ret_range_(hResult, hResult) inline sws_error_t sws_error_GetFromHRESULT(HRESULT hResult) {
+        return hResult;
+    }
 
-inline sws_error_t sws_error_GetFromWin32Error(DWORD win32err) {
-    return HRESULT_FROM_WIN32(win32err);
-}
+    inline sws_error_t sws_error_GetFromWin32Error(DWORD win32err) {
+        return HRESULT_FROM_WIN32(win32err);
+    }
 
-inline sws_error_t sws_error_GetFromErrno(errno_t err) {
-    return sws_error_GetFromInternalError(err);
-}
+    inline sws_error_t sws_error_GetFromErrno(errno_t err) {
+        return sws_error_GetFromInternalError(err);
+    }
 
-inline sws_error_t sws_error_GetFromGdiplusStatus(int err) {
-    return err;
-}
+    inline sws_error_t sws_error_GetFromGdiplusStatus(int err) {
+        return err;
+    }
 #ifdef __cplusplus
 }
 #endif

@@ -13,7 +13,7 @@
 [Македонски](README.mk-MK.md) · [Српски](README.sr-Cyrl-RS.md) · [Українська](README.uk-UA.md) ·
 [Русский](README.ru-RU.md)
 
-Personalizare nativă Windows.
+Personalizare nativă pentru Windows.
 
 ## Utilizare
 
@@ -23,8 +23,9 @@ meniul.
 Setări · Ajutor · Despre · Ieșire
 
 Funcții principale activate implicit în Windows 11 x64: Alt+Tab în stilul Windows 10; Colțuri drepte ale
-ferestrelor; Bară de activități compactă; Meniu Start compact; Meniuri contextuale imersive din Windows 10;
-Ascunde fișierele și folderele care încep cu punct. Aspectul ferestrelor: Sistem.
+ferestrelor; Bară de activități compactă; Meniu Start compact; Meniuri contextuale în stilul Windows 10;
+Ascunde fișierele și folderele care încep cu punct.
+Aspectul ferestrelor: Sistem.
 
 ## Setări
 
@@ -32,7 +33,7 @@ Ascunde fișierele și folderele care încep cu punct. Aspectul ferestrelor: Sis
 
 **Anulare:** Închide setările. Dacă apare o întrebare, puteți alege dacă salvați modificările în așteptare.
 
-**Se aplică:** Salvează și aplică setările și păstrează fereastra deschisă.
+**Aplicare:** Salvează și aplică setările și păstrează fereastra deschisă.
 
 Rotița deasupra antetelor de file care nu încap le derulează fără a schimba fila selectată. Ctrl+Tab trece la
 fila următoare; Ctrl+Shift+Tab trece la fila anterioară.
@@ -46,19 +47,30 @@ anterior. Necesită Windows 11 x64.
 
 ### Colțuri drepte ale ferestrelor
 
-Înlocuiește colțurile rotunjite ale ferestrelor cu colțuri drepte.
+Înlocuiește colțurile rotunjite ale ferestrelor cu colțuri drepte. Necesită Windows 11.
 
 ### Aspectul ferestrelor
 
-Sistem restabilește cadrul sistemului. Celelalte opțiuni schimbă barele de titlu și cadrele ferestrelor
-compatibile. Ferestrele de foldere din Explorator și ferestrele consolei își păstrează aspectul obișnuit.
+Opțiunea „Sistem” restabilește cadrul implicit al ferestrelor. Celelalte opțiuni schimbă barele de titlu și
+cadrele ferestrelor compatibile. Ferestrele de foldere din Explorator și ferestrele consolei își păstrează
+aspectul obișnuit.
 
 ## Bară de activități
 
 Face bara de activități din Windows 11 mai compactă. Dezactivarea sau închiderea restabilește aspectul
 inițial. Necesită Windows 11 x64.
 
-La prima utilizare poate fi necesară descărcarea unor fișiere de pe internet.
+Bara de activități compactă activează butoanele mici și ascunde Căutare și Widgeturi. Dacă Windows permite
+politica pentru widgeturi, comutatorul lor rămâne indisponibil cât timp bara compactă este activă. În caz
+contrar, Pilox ascunde widgeturile direct pe bara de activități. Dezactivarea restabilește aspectul inițial și
+disponibilitatea anterioară a widgeturilor.
+
+Dacă Exploratorul de fișiere se închide pe neașteptate de mai multe ori, Pilox suspendă modificările barei de
+activități și ale meniurilor contextuale. Faceți clic pe notificare pentru a încerca din nou. Celelalte
+funcții rămân active.
+
+Pilox poate avea nevoie de o conexiune la Internet la prima utilizare a barei de activități compacte sau a
+meniului Start compact.
 
 ### Animează săgeata pictogramelor ascunse
 
@@ -68,7 +80,7 @@ Dezactivarea lasă nemișcată săgeata pictogramelor ascunse.
 
 Afișează o pictogramă în stilul Windows 10 când microfonul este în uz. Opțiunea este activată implicit.
 
-### Folosește controlul retro al volumului
+### Folosește controlul volumului din Windows 7
 
 Bifat: controlul de volum original din Windows 7. Debifat: controlul din Windows 10. Necesită bara de
 activități compactă.
@@ -98,7 +110,7 @@ Windows ca Win+I.
 
 ## Explorator
 
-### Meniuri contextuale imersive din Windows 10
+### Meniuri contextuale în stilul Windows 10
 
 Folosește meniuri contextuale în stil Windows 10 pentru fișiere și foldere. Necesită Windows 11 x64.
 
@@ -107,9 +119,9 @@ Folosește meniuri contextuale în stil Windows 10 pentru fișiere și foldere. 
 Ascunde în Explorator elementele ale căror nume încep cu punct, de exemplu .git. Reîmprospătați folderul după
 ce schimbați această setare. Activați afișarea elementelor ascunse pentru a le vedea.
 
-### Ascunde titlul și pictograma Explorer
+### Ascunde titlul și pictograma din Explorator
 
-Ascunde titlul și pictograma din barele de titlu ale ferestrelor de foldere din Explorer.
+Ascunde titlul și pictograma din bara de titlu a ferestrelor de foldere din Explorator.
 
 ## Microsoft Edge
 
@@ -122,18 +134,21 @@ Aplicațiile web cu grafică solicitantă pot funcționa mai lent cu această op
 
 ### Ascunde distragerile și folosește o pagină de pornire goală
 
+Desprinde butonul pentru paginile favorite de pe bara de instrumente și îl menține ascuns cât timp această
+opțiune este activă. Steaua din bara de adrese rămâne disponibilă.
+
 Folosește pagini de pornire și file noi goale. Ascunde Copilot, Rewards, sugestiile de cumpărături și
 previzualizările filelor și suprimă mesajele promoționale și importurile automate din alte browsere.
 Dezactivează și rularea în fundal.
 
-### Păstrează fereastra deschisă după ultima filă
+### Păstrează fereastra deschisă la închiderea ultimei file
 
 La închiderea ultimei file cu o pagină web, fereastra normală rămâne deschisă cu o filă nouă. Necesită Edge
 159 sau mai nou. Nu se aplică ferestrelor InPrivate sau celor pentru invitați. Cu filele noi goale activate,
 fereastra rămâne deschisă și la închiderea filei de înlocuire.
 
 După modificarea acestor opțiuni, închideți toate ferestrele Edge și redeschideți browserul. Dezactivarea unei
-opțiuni sau închiderea Pilox restabilește setările salvate ale browserului.
+opțiuni sau închiderea Pilox restabilește politicile salvate ale browserului și comenzile rapide.
 
 ## General
 
@@ -166,7 +181,7 @@ La închiderea setărilor cu modificări nesalvate se solicită salvarea acestor
 Apăsați F1 în Setări pentru a deschide ajutorul.
 
 În Ajutor și Despre, Ctrl+F deschide căutarea, F3 și Shift+F3 găsesc potrivirea următoare și anterioară, iar
-Ctrl+P deschide imprimarea. Închiderea acestor formulare nu închide Pilox.
+Ctrl+P deschide imprimarea. Pilox continuă să ruleze după închiderea acestor ferestre.
 
 Caută în textul ferestrei curente Ajutor sau Despre. Puteți distinge majusculele de minuscule, căuta cuvinte
 întregi, limita potrivirile la începutul sau sfârșitul liniei, folosi expresii regulate și căuta înapoi.
@@ -178,9 +193,9 @@ necesită Windows 11 x64. Opțiunile neaplicabile sistemului sunt estompate și 
 
 ## Compilare
 
-Deschideți Pilox.slnx în Visual Studio cu instrumentele MSVC v145 x86/x64 și Windows SDK 10.0.26100.0 sau
-utilizați comenzile de mai jos. Mediul de execuție legat static nu necesită instalare separată. Rezultat:
-`Release\Pilox.exe` / `Debug\Pilox.exe`.
+Deschideți `Pilox.slnx` în Visual Studio cu instrumentele MSVC v145 x86/x64 și Windows SDK 10.0.26100.0
+(`MakePri.exe`) sau utilizați comenzile de mai jos. La prima compilare se pot descărca pachete NuGet. Mediul
+de execuție legat static nu necesită instalare separată. Rezultat: `Release\Pilox.exe` / `Debug\Pilox.exe`.
 
 [Cerințe de compilare și semnare](../README.md#build)
 

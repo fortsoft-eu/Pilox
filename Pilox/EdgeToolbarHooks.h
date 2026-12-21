@@ -21,13 +21,17 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.2.0
+ * Last modified for version 1.4.3.0
  */
 
 #pragma once
 
 #include <windows.h>
 
-HRESULT UpdateEdgeToolbarHooks(HMODULE module, bool enabled);
+HRESULT UpdateEdgeToolbarHooks(HMODULE module, ULONG_PTR options);
 HRESULT StopEdgeToolbarHooks();
 bool RetainsEdgeToolbarHooks();
+
+#ifdef _WIN64
+HRESULT ResolveEdgeToolbarMethods(HMODULE module, BYTE*& getter, BYTE*& setter);
+#endif

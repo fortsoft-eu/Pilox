@@ -23,8 +23,9 @@ il-menu.
 Issettjar · Għajnuna · Dwar · Oħroġ
 
 Funzjonijiet ewlenin attivati b’mod awtomatiku fuq Windows 11 x64: Alt+Tab fl-istil ta’ Windows 10; Kantunieri
-kwadri tat-twieqi; Taskbar kompatta; Menu Start kompatt; Menus tal-kuntest immersivi ta’ Windows 10; Aħbi
-fajls u folders li jibdew b’punt. Dehra tat-twieqi: Tas-sistema.
+kwadri tat-twieqi; Strixxa tal-kompiti kompatta; Menu Start kompatt; Menus tal-kuntest fl-istil ta’ Windows
+10; Aħbi fajls u folders li jibdew b’punt.
+Dehra tat-twieqi: Tas-sistema.
 
 ## Issettjar
 
@@ -47,7 +48,7 @@ s-swiċċer preċedenti. Jeħtieġ Windows 11 x64.
 
 ### Kantunieri kwadri tat-twieqi
 
-Jibdel il-kantunieri ttondjati tat-twieqi f’kantunieri kwadri.
+Jibdel il-kantunieri ttondjati tat-twieqi f’kantunieri kwadri. Jeħtieġ Windows 11.
 
 ### Dehra tat-twieqi
 
@@ -56,10 +57,20 @@ tat-twieqi appoġġati. It-twieqi tal-folders fl-Esploratur u t-twieqi tal-konso
 
 ## Strixxa tal-kompiti
 
-Jagħmel it-taskbar ta’ Windows 11 aktar kompatta. Id-diżattivazzjoni jew il-ħruġ jirrestawra t-tqassim
-oriġinali. Jeħtieġ Windows 11 x64.
+Jagħmel l-istrixxa tal-kompiti ta’ Windows 11 aktar kompatta. Id-diżattivazzjoni jew il-ħruġ jirrestawra
+t-tqassim oriġinali. Jeħtieġ Windows 11 x64.
 
-Mal-ewwel użu jista’ jkun meħtieġ li jitniżżlu fajls mill-internet.
+L-istrixxa tal-kompiti kompatta tattiva buttuni żgħar u taħbi t-Tiftix u l-Widgets. Jekk Windows jippermetti
+l-politika tal-widgets, is-swiċċ tagħhom jibqa’ mhux disponibbli waqt li tkun qed taħdem l-istrixxa kompatta.
+Inkella, Pilox jaħbi l-widgets direttament fuq l-istrixxa tal-kompiti. Id-diżattivazzjoni tirrestawra
+t-tqassim oriġinali u d-disponibbiltà preċedenti tal-widgets.
+
+Jekk l-Esploratur tal-Fajls jingħalaq bla mistenni diversi drabi, Pilox iwaqqaf temporanjament il-bidliet
+fl-istrixxa tal-kompiti u fil-menus tal-kuntest. Ikklikkja fuq in-notifika biex terġa’ tipprova.
+Il-funzjonijiet l-oħra jibqgħu jaħdmu.
+
+Pilox jista’ jkollu bżonn konnessjoni mal-Internet l-ewwel darba li tuża l-istrixxa tal-kompiti kompatta jew
+il-menu Start kompatt.
 
 ### Anima l-vleġġa tal-ikoni moħbija
 
@@ -70,7 +81,7 @@ Meta tkun mitfija, il-vleġġa tal-ikoni moħbija tibqa’ wieqfa.
 Juri ikona fl-istil ta’ Windows 10 meta l-mikrofonu jkun qed jintuża. Din l-għażla tkun mixgħula b’mod
 awtomatiku.
 
-### Uża l-kontroll tal-volum retro
+### Uża l-kontroll tal-volum ta’ Windows 7
 
 Immarkat: il-kontroll oriġinali tal-volum ta’ Windows 7. Mhux immarkat: il-kontroll ta’ Windows 10. Jeħtieġ
 l-istrixxa tal-kompiti kompatta.
@@ -100,7 +111,7 @@ tal-Windows bħal Win+I.
 
 ## Esploratur
 
-### Menus tal-kuntest immersivi ta’ Windows 10
+### Menus tal-kuntest fl-istil ta’ Windows 10
 
 Juża menus tal-kuntest fl-istil ta’ Windows 10 għall-fajls u l-folders. Jeħtieġ Windows 11 x64.
 
@@ -109,9 +120,9 @@ Juża menus tal-kuntest fl-istil ta’ Windows 10 għall-fajls u l-folders. Jeħ
 Jaħbi fl-Esploratur l-oġġetti li isimhom jibda b’punt, bħal .git. Aġġorna l-folder wara li tibdel dan
 l-issettjar. Biex tarahom, ixgħel l-għażla li turi l-oġġetti moħbija.
 
-### Aħbi t-titlu u l-ikona ta’ Explorer
+### Aħbi t-titlu u l-ikona tal-Esploratur
 
-Jaħbi t-titlu u l-ikona fl-istrixxi tat-titlu tat-twieqi tal-folders tal-Explorer.
+Jaħbi t-titlu u l-ikona fl-istrixxa tat-titlu tat-twieqi tal-folders fl-Esploratur.
 
 ## Microsoft Edge
 
@@ -125,6 +136,9 @@ Apps tal-web bi grafika intensiva jistgħu jaħdmu aktar bil-mod b’din l-għa�
 
 ### Aħbi d-distrazzjonijiet u uża paġna ewlenija vojta
 
+Ineħħi l-buttuna Favoriti mill-istrixxa tal-għodod u jżommha moħbija waqt li din l-għażla tkun attivata.
+L-istilla fl-istrixxa tal-indirizzi tibqa’ disponibbli.
+
 Juża paġni tal-bidu u tabs ġodda vojta. Jaħbi Copilot, Rewards, suġġerimenti tax-xiri u previżjonijiet
 tat-tabs, u jwaqqaf messaġġi promozzjonali u importazzjonijiet awtomatiċi minn browsers oħra. Jiddiżattiva
 wkoll it-tħaddim fl-isfond.
@@ -136,7 +150,7 @@ Meta tingħalaq l-aħħar tab b’paġna web, tieqa normali tibqa’ miftuħa b�
 tibqa’ miftuħa wkoll meta tingħalaq it-tab ta’ sostituzzjoni.
 
 Wara li tibdel dawn l-għażliet, agħlaq it-twieqi kollha ta’ Edge u erġa’ iftaħ il-browser. It-tifi ta’ għażla
-jew l-għeluq ta’ Pilox jirrestawra s-settings salvati tal-browser.
+jew l-għeluq ta’ Pilox jirrestawra l-politiki salvati tal-browser u s-shortcuts.
 
 ## Ġenerali
 
@@ -169,7 +183,7 @@ Meta tagħlaq is-settings b’bidliet mhux issejvjati, tintalab tissejvjahom.
 Agħfas F1 fl-Issettjar biex tiftaħ l-Għajnuna.
 
 Fl-Għajnuna u Dwar, Ctrl+F jiftaħ it-tiftix, F3 u Shift+F3 isibu l-qbil li jmiss u ta’ qabel, u Ctrl+P jiftaħ
-l-istampar. Meta tagħlaq dawn il-formoli, Pilox jibqa’ jaħdem.
+l-istampar. Meta tagħlaq dawn it-twieqi, Pilox jibqa’ jaħdem.
 
 Ifittex fit-test tat-tieqa attwali Għajnuna jew Dwar. Tista’ tqis id-differenza bejn ittri kbar u żgħar,
 tfittex kliem sħiħ, tillimita l-qbil għall-bidu jew it-tmiem ta’ linja, tuża espressjonijiet regolari u
@@ -182,9 +196,9 @@ Windows 11 x64. Għażliet li ma japplikawx għas-sistema jidhru bil-griż u ma 
 
 ## Kompilazzjoni
 
-Iftaħ Pilox.slnx f’Visual Studio bl-għodod MSVC v145 x86/x64 u Windows SDK 10.0.26100.0, jew uża l-kmandi ta’
-hawn taħt. Ir-runtime marbut statikament ma jeħtieġx installazzjoni separata. Riżultat: `Release\Pilox.exe` /
-`Debug\Pilox.exe`.
+Iftaħ `Pilox.slnx` f’Visual Studio bl-għodod MSVC v145 x86/x64 u Windows SDK 10.0.26100.0 (`MakePri.exe`), jew
+uża l-kmandi ta’ hawn taħt. Waqt l-ewwel kumpilazzjoni jistgħu jitniżżlu pakketti NuGet. Ir-runtime marbut
+statikament ma jeħtieġx installazzjoni separata. Riżultat: `Release\Pilox.exe` / `Debug\Pilox.exe`.
 
 [Rekwiżiti għall-kompilazzjoni u ffirmar](../README.md#build)
 

@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.2.0
+ * Last modified for version 1.4.3.0
  */
 
 #pragma once
@@ -80,6 +80,11 @@ private:
 class StartMenuController {
 
 public:
+    StartMenuController() = default;
+    ~StartMenuController();
+    StartMenuController(const StartMenuController& other) = delete;
+    StartMenuController& operator=(const StartMenuController& other) = delete;
+
     HRESULT SetEnabled(bool value, bool atLogon = false);
     HRESULT Stop();
     HRESULT Restart() const;
@@ -88,8 +93,12 @@ public:
     bool IsEnabled() const;
 
 private:
+    HANDLE symbolProcess = nullptr;
     bool enabled = false;
     ULONGLONG startupDeadline = 0;
+    ULONGLONG symbolDeadline = 0;
+    ULONGLONG nextSymbolAttempt = 0;
+    HRESULT symbolFailure = S_OK;
     StartMenuPayload payload;
     StartMenuIntegration integration;
     std::wstring hostDirectory;
@@ -99,6 +108,9 @@ private:
     HRESULT Prepare();
     HRESULT Install(bool waitForHook);
     HRESULT RefreshAtLogon();
+    HRESULT BeginSymbols();
+    HRESULT RefreshSymbols();
+    HRESULT StopSymbols();
     HRESULT Restore();
     HRESULT ReleaseRuntime();
     void RollBackInstallation();
@@ -106,18 +118,18 @@ private:
 
 /// Native immersive-shell command service.
 MIDL_INTERFACE("D8D60399-A0F1-F987-5551-321FD1B49864")
-IStartMenuLauncher : IUnknown{
+IStartMenuLauncher : IUnknown {
     virtual HRESULT STDMETHODCALLTYPE ShowStartView(int method, int flags) = 0;
-    virtual HRESULT STDMETHODCALLTYPE Dismiss(int method) = 0;
-    virtual HRESULT STDMETHODCALLTYPE DismissToLastDesktopApplication(int method) = 0;
-    virtual HRESULT STDMETHODCALLTYPE DismissSynchronouslyWithoutTransition() = 0;
-    virtual HRESULT STDMETHODCALLTYPE IsVisible(BOOL* visible) = 0;
-    virtual HRESULT STDMETHODCALLTYPE OnStartButtonPressed(int showMethod, int dismissMethod) = 0;
-    virtual HRESULT STDMETHODCALLTYPE SetForeground() = 0;
-    virtual HRESULT STDMETHODCALLTYPE ConnectToMonitor(IUnknown* monitor) = 0;
-    virtual HRESULT STDMETHODCALLTYPE GetMonitor(IUnknown** monitor) = 0;
-    virtual HRESULT STDMETHODCALLTYPE OnFirstSignAnimationFinished() = 0;
-    virtual HRESULT STDMETHODCALLTYPE Prelaunch() = 0;
+virtual HRESULT STDMETHODCALLTYPE Dismiss(int method) = 0;
+virtual HRESULT STDMETHODCALLTYPE DismissToLastDesktopApplication(int method) = 0;
+virtual HRESULT STDMETHODCALLTYPE DismissSynchronouslyWithoutTransition() = 0;
+virtual HRESULT STDMETHODCALLTYPE IsVisible(BOOL* visible) = 0;
+virtual HRESULT STDMETHODCALLTYPE OnStartButtonPressed(int showMethod, int dismissMethod) = 0;
+virtual HRESULT STDMETHODCALLTYPE SetForeground() = 0;
+virtual HRESULT STDMETHODCALLTYPE ConnectToMonitor(IUnknown* monitor) = 0;
+virtual HRESULT STDMETHODCALLTYPE GetMonitor(IUnknown** monitor) = 0;
+virtual HRESULT STDMETHODCALLTYPE OnFirstSignAnimationFinished() = 0;
+virtual HRESULT STDMETHODCALLTYPE Prelaunch() = 0;
 };
 
 /// Coordinates shell-host preparation, taskbar integration and runtime status.
@@ -161,6 +173,7 @@ private:
     WPARAM generation = 0;
     unsigned startupAttemptsRemaining = 0;
     ULONGLONG nextStartupAttempt = 0;
+    HRESULT symbolFailure = S_OK;
     bool enabled = false;
     bool compactTaskbar = false;
     bool explorerMenus = false;
