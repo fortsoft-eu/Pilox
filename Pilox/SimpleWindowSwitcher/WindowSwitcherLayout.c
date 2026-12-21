@@ -91,8 +91,7 @@ static int _sws_WindowSwitcherLayout_ForwardStart(sws_WindowSwitcherLayout* _thi
     sws_WindowSwitcherLayoutWindow* windows = _this->pWindowList.pList;
     int index = _this->pWindowList.cbSize - 1;
     int top = 0;
-    BOOL found = FALSE;
-    for (; index >= 0; index--) {
+    for (BOOL found = FALSE; index >= 0; index--) {
         if (!found && !IsRectEmpty(&windows[index].rcWindow)) {
             top = windows[index].rcWindow.top;
             found = TRUE;
@@ -159,11 +158,10 @@ static unsigned int _sws_WindowSwitcherLayout_MeasureWindow(sws_WindowSwitcherLa
     unsigned int original_width = 0;
     if (_this->bIncludeWallpaper && pWindowList[iCurrentWindow].hWnd == _this->hWndWallpaper) {
         width = (_this->mi.rcMonitor.right - _this->mi.rcMonitor.left)
-            * _this->cbThumbnailAvailableHeight
-            / (_this->mi.rcMonitor.bottom - _this->mi.rcMonitor.top);
+            * _this->cbThumbnailAvailableHeight / (_this->mi.rcMonitor.bottom - _this->mi.rcMonitor.top);
     } else {
-        width = pWindowList[iCurrentWindow].sizWindow.cx * _this->cbThumbnailAvailableHeight
-            / pWindowList[iCurrentWindow].sizWindow.cy;
+        width = pWindowList[iCurrentWindow].sizWindow.cx
+            * _this->cbThumbnailAvailableHeight / pWindowList[iCurrentWindow].sizWindow.cy;
     }
     if (width > _this->cbMaxTileWidth || width > (UINT)pWindowList[iCurrentWindow].sizWindow.cx) {
         original_width = width;
@@ -214,8 +212,7 @@ static BOOL _sws_WindowSwitcherLayout_PreventLastRow(sws_WindowSwitcherLayout* _
     unsigned int next_width = 0;
     if (_this->bIncludeWallpaper && pWindowList[0].hWnd == _this->hWndWallpaper) {
         next_width = (_this->mi.rcMonitor.right - _this->mi.rcMonitor.left)
-            * _this->cbThumbnailAvailableHeight
-            / (_this->mi.rcMonitor.bottom - _this->mi.rcMonitor.top);
+            * _this->cbThumbnailAvailableHeight / (_this->mi.rcMonitor.bottom - _this->mi.rcMonitor.top);
     } else {
         next_width = sz.cx * _this->cbThumbnailAvailableHeight / sz.cy;
     }
@@ -735,8 +732,7 @@ static sws_error_t _sws_WindowSwitcherLayout_ScaleMetrics(sws_WindowSwitcherLayo
     _this->cbRightPadding = (UINT)(_this->cbRightPadding * (_this->cbDpiX / DEFAULT_DPI_X));
     _this->cbElementTopPadding = (UINT)(_this->cbElementTopPadding * (_this->cbDpiY / DEFAULT_DPI_Y));
     _this->cbElementLeftPadding = (UINT)(_this->cbElementLeftPadding * (_this->cbDpiX / DEFAULT_DPI_X));
-    _this->cbElementBottomPadding =
-        (UINT)(_this->cbElementBottomPadding * (_this->cbDpiY / DEFAULT_DPI_Y));
+    _this->cbElementBottomPadding = (UINT)(_this->cbElementBottomPadding * (_this->cbDpiY / DEFAULT_DPI_Y));
     _this->cbElementRightPadding = (UINT)(_this->cbElementRightPadding * (_this->cbDpiX / DEFAULT_DPI_X));
     _this->cbHDividerPadding = (UINT)(_this->cbHDividerPadding * (_this->cbDpiY / DEFAULT_DPI_Y));
     _this->cbVDividerPadding = (UINT)(_this->cbVDividerPadding * (_this->cbDpiX / DEFAULT_DPI_X));

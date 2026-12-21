@@ -970,8 +970,8 @@ static HRESULT LoadFonts(UINT dpi, HFONT& regular, HFONT& bold) {
     if (!user) {
         return HRESULT_FROM_WIN32(GetLastError());
     }
-    ParametersForDpi parameters =
-        reinterpret_cast<ParametersForDpi>(GetProcAddress(user, "SystemParametersInfoForDpi"));
+    ParametersForDpi parameters = reinterpret_cast<ParametersForDpi>(GetProcAddress(user,
+        "SystemParametersInfoForDpi"));
     if (!parameters) {
         return E_NOTIMPL;
     }
@@ -2126,7 +2126,7 @@ static void ReportIconError(HRESULT result, const wchar_t* detail) {
 
 /// Records the native icon element and the property changes owned by its replacement.
 TaskbarButtonIcon::TaskbarButtonIcon(const FrameworkElement& suppliedButton, const Image& suppliedImage,
-        const Grid& suppliedPanel)
+    const Grid& suppliedPanel)
         : button(suppliedButton),
         image(suppliedImage),
         replacement(),

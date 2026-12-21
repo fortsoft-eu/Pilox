@@ -35,14 +35,6 @@ inline long long sws_milliseconds_now() {
 }
 
 // https://stackoverflow.com/questions/13397571/precise-thread-sleep-needed-max-1ms-error
-// Declarations
-// Timer handle
-// Time defintion
-// Create timer
-// Set timer properties
-// Start & wait for timer
-// Clean resources
-// Slept without problems
 inline BOOLEAN sws_nanosleep(LONGLONG ns) {
     HANDLE timer;
     LARGE_INTEGER li = { 0 };

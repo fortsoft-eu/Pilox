@@ -270,7 +270,9 @@ static HRESULT PlacementFailure(const wchar_t* operation, const winrt::hresult_e
 
 /// Records the thumbnail frame and background used by placement tracking.
 TaskbarThumbnailPlacement::TaskbarThumbnailPlacement(const FrameworkElement& suppliedFrame,
-    const FrameworkElement& suppliedBackground) : frame(suppliedFrame), background(suppliedBackground) {}
+    const FrameworkElement& suppliedBackground)
+        : frame(suppliedFrame),
+        background(suppliedBackground) {}
 
 /// Checks whether this placement state belongs to the supplied frame and background.
 bool TaskbarThumbnailPlacement::Matches(const FrameworkElement& candidate,

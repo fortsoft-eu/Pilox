@@ -1635,9 +1635,12 @@ static void SetPowerIcon(HICON icon) {
 /// Reads the native battery icon used to initialize the power-icon feed.
 static void ReadInitialPowerIcon() {
     HMODULE module = GetModuleHandleW(L"batmeter.dll");
-    QueryNativeBattery query = module
-        ? reinterpret_cast<QueryNativeBattery>(GetProcAddress(module, "QueryBatteryData"))
-        : nullptr;
+    QueryNativeBattery query;
+    if (module) {
+        query = reinterpret_cast<QueryNativeBattery>(GetProcAddress(module, "QueryBatteryData"));
+    } else {
+        query = nullptr;
+    }
     if (!query) {
         return;
     }
@@ -3360,8 +3363,11 @@ void TaskbarTrayLayout::OnLayoutUpdated(const winrt::Windows::Foundation::IInspe
 
 /// Retains the tray view's native transform and initializes its alignment adjustment.
 TaskbarTrayAlignment::TaskbarTrayAlignment(const FrameworkElement& suppliedFrame,
-        const FrameworkElement& suppliedParent)
-    : frame(suppliedFrame), parent(suppliedParent), adjustment(), transform() {
+    const FrameworkElement& suppliedParent)
+        : frame(suppliedFrame),
+        parent(suppliedParent),
+        adjustment(),
+        transform() {
     Transform original = frame.RenderTransform();
     if (original) {
         transform.Children().Append(original);
@@ -3569,7 +3575,8 @@ HRESULT LoadTaskbarTrayMetrics(UINT dpi, bool light, TaskbarTrayMetrics& metrics
 
 /// Records the native overflow root and its property-change owner.
 TaskbarOverflowLayout::TaskbarOverflowLayout(const WrapGrid& suppliedGrid, const ItemsControl& suppliedItems)
-    : grid(suppliedGrid), items(suppliedItems) {
+        : grid(suppliedGrid),
+        items(suppliedItems) {
     winrt::check_hresult(LoadTaskbarOverflowMetrics(metrics));
 }
 

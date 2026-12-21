@@ -87,8 +87,12 @@ static Brush TaskbarBackground(const FrameworkElement& element) {
     winrt::check_hresult(palette.Load());
     bool light = element.ActualTheme() == winrt::Windows::UI::Xaml::ElementTheme::Light;
     DWORD value = palette.Background(light);
-    winrt::Windows::UI::Color color{ static_cast<BYTE>(value >> 24), GetRValue(value), GetGValue(value),
-        GetBValue(value) };
+    winrt::Windows::UI::Color color{
+        static_cast<BYTE>(value >> 24),
+        GetRValue(value),
+        GetGValue(value),
+        GetBValue(value)
+    };
     return SolidColorBrush(color);
 }
 
@@ -1320,7 +1324,7 @@ const wchar_t* TaskbarStyleChanges::Diagnostic() const {
 
 /// Retains the native XAML site and dispatcher used by a taskbar UI session.
 TaskbarUiSession::TaskbarUiSession(const winrt::Windows::UI::Core::CoreDispatcher& suppliedDispatcher)
-    : dispatcher(suppliedDispatcher) {
+        : dispatcher(suppliedDispatcher) {
     restored = CreateEventW(nullptr, TRUE, FALSE, nullptr);
     if (!restored) {
         winrt::throw_last_error();

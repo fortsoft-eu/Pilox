@@ -30,8 +30,8 @@ typedef struct _sws_IconPainter_CallbackParams {
     BOOL bUseApplicationIcon;
 } sws_IconPainter_CallbackParams;
 
-void sws_IconPainter_DrawIcon(HICON hIcon, HDC hDC, HBRUSH hBrush, void* pGdipGraphics, INT x, INT y, INT w,
-    INT h, RGBQUAD bkcol, BOOL bShouldFillBackground);
+void sws_IconPainter_DrawIcon(HICON hIcon, HDC hDC, HBRUSH hBrush, void* pGdipGraphics, INT x, INT y,
+    INT w, INT h, RGBQUAD bkcol, BOOL bShouldFillBackground);
 
 BOOL sws_IconPainter_ExtractAndDrawIconAsync(HWND hWnd, sws_IconPainter_CallbackParams* params);
 #endif

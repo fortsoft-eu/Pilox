@@ -45,8 +45,8 @@ using winrt::Windows::UI::Xaml::UIElement;
 
 /// Creates the discrete animation used to retain a requested template property value.
 TaskbarTemplateProperty::TaskbarTemplateProperty(const DependencyObject& suppliedObject,
-        const DependencyProperty& suppliedProperty, const std::wstring& suppliedName,
-        const winrt::Windows::Foundation::IInspectable& suppliedValue)
+    const DependencyProperty& suppliedProperty, const std::wstring& suppliedName,
+    const winrt::Windows::Foundation::IInspectable& suppliedValue)
         : object(suppliedObject),
         property(suppliedProperty),
         value(suppliedValue),

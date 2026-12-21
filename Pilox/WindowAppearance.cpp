@@ -205,7 +205,11 @@ bool CornerController::IsManagedShellWindow(HWND window) const {
         return false;
     }
     const wchar_t* fileName = wcsrchr(image, L'\\');
-    fileName = fileName ? fileName + 1 : image;
+    if (fileName) {
+        ++fileName;
+    } else {
+        fileName = image;
+    }
     return taskbar && _wcsicmp(fileName, L"explorer.exe") == 0
         || start && _wcsicmp(fileName, L"StartMenuExperienceHost.exe") == 0;
 }

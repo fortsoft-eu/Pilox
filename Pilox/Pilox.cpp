@@ -215,6 +215,7 @@ AppearanceSettings appearancePreferences;
 CornerController cornerController;
 BasicThemeController basicThemeController;
 VisualStylesController visualStylesController;
+
 /// The backup must outlive both controllers because their destructors can restore settings.
 SettingsBackup settingsBackup;
 ShellController shellController(settingsBackup);

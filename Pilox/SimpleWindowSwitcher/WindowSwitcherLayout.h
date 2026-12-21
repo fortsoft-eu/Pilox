@@ -84,6 +84,6 @@ sws_error_t sws_WindowSwitcherLayout_InvalidateLayout(sws_WindowSwitcherLayout* 
 sws_error_t sws_WindowSwitcherLayout_ComputeLayout(sws_WindowSwitcherLayout* _this, int direction,
     HWND hTarget);
 void sws_WindowSwitcherLayout_Clear(sws_WindowSwitcherLayout* _this);
-sws_error_t sws_WindowSwitcherLayout_Initialize(sws_WindowSwitcherLayout* _this, HMONITOR hMonitor, HWND hWnd,
-    DWORD* settings, sws_vector* pHWNDList, HWND hWndTarget, HWND hWndWallpaper);
+sws_error_t sws_WindowSwitcherLayout_Initialize(sws_WindowSwitcherLayout* _this, HMONITOR hMonitor,
+    HWND hWnd, DWORD* settings, sws_vector* pHWNDList, HWND hWndTarget, HWND hWndWallpaper);
 #endif

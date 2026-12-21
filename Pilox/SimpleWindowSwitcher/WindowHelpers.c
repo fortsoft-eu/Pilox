@@ -70,18 +70,16 @@ sws_error_t sws_WindowHelpers_PermitDarkMode(HWND hWnd) {
             _sws_AllowDarkModeForWindow(hWnd, TRUE);
         }
         return SWS_ERROR_SUCCESS;
-    } else {
-        return SWS_ERROR_NOT_INITIALIZED;
     }
+    return SWS_ERROR_NOT_INITIALIZED;
 }
 
 sws_error_t sws_WindowHelpers_RefreshImmersiveColorPolicyState() {
     if (_sws_RefreshImmersiveColorPolicyState) {
         _sws_RefreshImmersiveColorPolicyState();
         return SWS_ERROR_SUCCESS;
-    } else {
-        return SWS_ERROR_NOT_INITIALIZED;
     }
+    return SWS_ERROR_NOT_INITIALIZED;
 }
 
 sws_error_t sws_WindowHelpers_ShouldSystemUseDarkMode(DWORD* dwRes) {
@@ -94,12 +92,10 @@ sws_error_t sws_WindowHelpers_ShouldSystemUseDarkMode(DWORD* dwRes) {
         if (dwRes) {
             *dwRes = _sws_ShouldSystemUseDarkMode();
             return SWS_ERROR_SUCCESS;
-        } else {
-            return SWS_ERROR_INVALID_PARAMETER;
         }
-    } else {
-        return SWS_ERROR_NOT_INITIALIZED;
+        return SWS_ERROR_INVALID_PARAMETER;
     }
+    return SWS_ERROR_NOT_INITIALIZED;
 }
 
 sws_error_t sws_WindowHelpers_SetWindowBlur(HWND hWnd, int type, DWORD Color, DWORD Opacity) {
