@@ -35,6 +35,16 @@
     </Midl>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="TileInterfaces\resource.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="TileInterfaces\TileInterfaces.rc">
+      <Filter>Resource Files</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
     <None Include="StartTileData.packages.config">
       <Filter>Resource Files</Filter>
     </None>

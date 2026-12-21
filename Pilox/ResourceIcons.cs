@@ -75,8 +75,8 @@ public sealed class ResourceIcons {
     /// Enumerates resource names of the requested type through the supplied callback.
     /// </summary>
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
-    private static extern bool EnumResourceNames(IntPtr module, IntPtr type, ResourceNameCallback callback,
-        IntPtr parameter);
+    private static extern bool EnumResourceNames(IntPtr module, IntPtr type,
+        ResourceNameCallback callback, IntPtr parameter);
 
     /// <summary>
     /// Locates a named or numbered resource of the requested type in the mapped library.

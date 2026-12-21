@@ -186,7 +186,7 @@
         <ClInclude Include="MinHook\MinHook.h" />
     </ItemGroup>
     <ItemGroup>
-        <ResourceCompile Include="PiloxShellHook.rc" />
+        <ResourceCompile Include="PiloxShellHook\PiloxShellHook.rc" />
     </ItemGroup>
     <ItemGroup>
         <ClInclude Include="Localization.h" />
@@ -198,7 +198,7 @@
         <ClInclude Include="MinHook\table64.h" />
         <ClInclude Include="MinHook\trampoline.h" />
         <ClInclude Include="PersistWindowState.h" />
-        <ClInclude Include="resource.h" />
+        <ClInclude Include="PiloxShellHook\resource.h" />
     </ItemGroup>
     <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
     <ImportGroup Label="ExtensionTargets">

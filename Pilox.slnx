@@ -23,18 +23,18 @@
         <Project Path="Pilox\StartTileData.vcxproj" Id="f65b83ff-7dac-4c47-b07a-5e6e28fcbe4a">
             <BuildType Project="Release" />
             <Platform Solution="*|x86" Project="x64" />
-            <Build Project="false" />
         </Project>
         <Project Path="Pilox\TileInterfaces.vcxproj" Id="3c5f7e1f-06e1-4492-90a8-40c17d7f22ad">
             <BuildType Project="Release" />
             <Platform Solution="*|x86" Project="x64" />
-            <Build Project="false" />
         </Project>
     </Folder>
     <Folder Name="/Solution Items/">
         <File Path="BuildSigning.ps1" />
+        <File Path="PackageRelease.ps1" />
         <File Path="PiloxBuildSigning.targets" />
         <File Path="PiloxBuildSigning.xml" />
+        <File Path="Pilox\StartTilePackages.targets" />
         <File Path="license.txt" />
     </Folder>
 </Solution>

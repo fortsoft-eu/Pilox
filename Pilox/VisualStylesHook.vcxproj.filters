@@ -9,6 +9,12 @@
       <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
       <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
     </Filter>
+    <Filter Include="Header Files\Win32">
+      <UniqueIdentifier>{9C1B3E14-343E-4802-A798-826F9CB7D452}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\x64">
+      <UniqueIdentifier>{6915C47D-A76B-4221-A402-B204B1C02DF0}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Resource Files">
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
@@ -89,8 +95,11 @@
     <ClInclude Include="PersistWindowState.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="resource.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="VisualStylesHook\Win32\resource.h">
+      <Filter>Header Files\Win32</Filter>
+    </ClInclude>
+    <ClInclude Include="VisualStylesHook\x64\resource.h">
+      <Filter>Header Files\x64</Filter>
     </ClInclude>
     <ClInclude Include="SettingsStorage.h">
       <Filter>Header Files</Filter>
@@ -109,10 +118,10 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ResourceCompile Include="VisualStylesHook32.rc">
+    <ResourceCompile Include="VisualStylesHook\Win32\VisualStylesHook32.rc">
       <Filter>Resource Files</Filter>
     </ResourceCompile>
-    <ResourceCompile Include="VisualStylesHook64.rc">
+    <ResourceCompile Include="VisualStylesHook\x64\VisualStylesHook64.rc">
       <Filter>Resource Files</Filter>
     </ResourceCompile>
   </ItemGroup>

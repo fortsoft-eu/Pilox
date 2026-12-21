@@ -51,14 +51,15 @@ END
 
 #endif    // APSTUDIO_INVOKED
 
+
 /////////////////////////////////////////////////////////////////////////////
 //
 // Version
 //
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 1,0,0,0
- PRODUCTVERSION 1,0,0,0
+ FILEVERSION 1,4,3,0
+ PRODUCTVERSION 1,4,3,0
  FILEFLAGSMASK 0x3fL
 #ifdef _DEBUG
  FILEFLAGS 0x1L
@@ -73,15 +74,15 @@ BEGIN
     BEGIN
         BLOCK "040504b0"
         BEGIN
+            VALUE "Comments", "Includes SimpleWindowSwitcher by Valentin-Gabriel Radu (GPL-2.0)."
             VALUE "CompanyName", "FortSoft"
-            VALUE "FileDescription", "Pilox Start menu tile engine"
-            VALUE "FileVersion", "1.0.0.0"
-            VALUE "InternalName", "PiloxStartTileData"
+            VALUE "FileDescription", "Pilox window switcher library"
+            VALUE "FileVersion", "1.4.3.0"
+            VALUE "InternalName", "PiloxWindowSwitcher"
             VALUE "LegalCopyright", "Copyright © Petr Červinka — FortSoft 2026"
-            VALUE "OriginalFilename", "PiloxStartTileData.dll"
+            VALUE "OriginalFilename", "PiloxWindowSwitcher.dll"
             VALUE "ProductName", "Pilox"
-            VALUE "ProductVersion", "1.0.0.0"
-            VALUE "Comments", "Includes ep_starttiledata, copyright (c) 2026 ExplorerPatcher Developers."
+            VALUE "ProductVersion", "1.4.3.0"
         END
     END
     BLOCK "VarFileInfo"
@@ -93,11 +94,15 @@ END
 #endif    // Czech (Czech Republic) resources
 /////////////////////////////////////////////////////////////////////////////
 
+
+
 #ifndef APSTUDIO_INVOKED
 /////////////////////////////////////////////////////////////////////////////
 //
 // Generated from the TEXTINCLUDE 3 resource.
 //
 
+
 /////////////////////////////////////////////////////////////////////////////
 #endif    // not APSTUDIO_INVOKED
+

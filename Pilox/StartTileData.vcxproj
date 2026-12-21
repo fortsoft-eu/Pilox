@@ -263,10 +263,10 @@
     </ProjectReference>
   </ItemGroup>
     <ItemGroup>
-        <ResourceCompile Include="StartTileData.rc" />
+        <ResourceCompile Include="StartTileData\StartTileData.rc" />
     </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="resource.h" />
+    <ClInclude Include="StartTileData\resource.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="StartTileData\combasep.def" />
@@ -280,11 +280,19 @@
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <Import Project="StartTileData\DefToLib.targets" Condition="Exists('StartTileData\DefToLib.targets')" />
+  <ItemGroup>
+    <Clean Include="@(_DefToLib->'$(IntDir)%(Filename).lib')" />
+  </ItemGroup>
   <ImportGroup Label="ExtensionTargets">
     <Import Project="$(ProjectDir)..\PiloxBuildSigning.targets" />
     <Import Project="$(StartTilePackages)Microsoft.Windows.ImplementationLibrary.1.0.260126.7\build\native\Microsoft.Windows.ImplementationLibrary.targets" Condition="Exists('$(StartTilePackages)Microsoft.Windows.ImplementationLibrary.1.0.260126.7\build\native\Microsoft.Windows.ImplementationLibrary.targets')" />
     <Import Project="$(StartTilePackages)YY.NuGet.Import.Helper.1.0.1\build\native\YY.NuGet.Import.Helper.targets" Condition="Exists('$(StartTilePackages)YY.NuGet.Import.Helper.1.0.1\build\native\YY.NuGet.Import.Helper.targets')" />
   </ImportGroup>
+  <Import Project="StartTilePackages.targets" Condition="
+      !Exists('$(StartTilePackages)VC-LTL.5.3.1\build\native\VC-LTL.props')
+      Or !Exists('$(StartTilePackages)YY.NuGet.Import.Helper.1.0.1\build\native\YY.NuGet.Import.Helper.props')
+      Or !Exists('$(StartTilePackages)Microsoft.Windows.ImplementationLibrary.1.0.260126.7\build\native\Microsoft.Windows.ImplementationLibrary.targets')
+      Or !Exists('$(StartTilePackages)YY.NuGet.Import.Helper.1.0.1\build\native\YY.NuGet.Import.Helper.targets')" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>
       <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>

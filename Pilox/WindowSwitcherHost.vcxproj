@@ -53,10 +53,10 @@
         </ProjectReference>
     </ItemGroup>
     <ItemGroup>
-        <ResourceCompile Include="WindowSwitcherHost.rc" />
+        <ResourceCompile Include="WindowSwitcherHost\WindowSwitcherHost.rc" />
     </ItemGroup>
     <ItemGroup>
-        <ClInclude Include="resource.h" />
+        <ClInclude Include="WindowSwitcherHost\resource.h" />
     </ItemGroup>
     <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
     <ImportGroup Label="ExtensionTargets">

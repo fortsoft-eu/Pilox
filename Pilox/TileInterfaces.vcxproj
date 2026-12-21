@@ -86,12 +86,23 @@
     <Midl Include="StartTileData\WindowsInternal.Shell.UnifiedTile.idl" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="TileInterfaces\resource.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="TileInterfaces\TileInterfaces.rc">
+      <LinkCompiled>false</LinkCompiled>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
     <None Include="StartTileData.packages.config" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
     <Import Project="$(StartTilePackages)Microsoft.Windows.CppWinRT.2.0.250303.1\build\native\Microsoft.Windows.CppWinRT.targets" Condition="Exists('$(StartTilePackages)Microsoft.Windows.CppWinRT.2.0.250303.1\build\native\Microsoft.Windows.CppWinRT.targets')" />
   </ImportGroup>
+  <Import Project="StartTilePackages.targets" Condition="
+      !Exists('$(StartTilePackages)Microsoft.Windows.CppWinRT.2.0.250303.1\build\native\Microsoft.Windows.CppWinRT.props')
+      Or !Exists('$(StartTilePackages)Microsoft.Windows.CppWinRT.2.0.250303.1\build\native\Microsoft.Windows.CppWinRT.targets')" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>
       <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>

@@ -216,6 +216,7 @@
     <None Include="Resources\Resources.zh-TW.pri" />
     <None Include="Resources\StartMenu.dll" />
     <None Include="Resources\StartRuntime.dll" />
+    <Clean Include="$(ProjectDir)$(IntDir)Resources.pri" />
     <StartResourceIndex Include="Resources\Resources.ar-SA.pri" />
     <StartResourceIndex Include="Resources\Resources.bg-BG.pri" />
     <StartResourceIndex Include="Resources\Resources.ca-ES.pri" />
@@ -283,6 +284,14 @@
       <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
       <Private>false</Private>
     </ProjectReference>
+    <ProjectReference Include="StartTileData.vcxproj">
+      <Project>{F65B83FF-7DAC-4C47-B07A-5E6E28FCBE4A}</Project>
+      <SetConfiguration>Configuration=Release</SetConfiguration>
+      <SetPlatform>Platform=x64</SetPlatform>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <Private>false</Private>
+    </ProjectReference>
     <ProjectReference Include="PiloxShellHook.vcxproj">
       <Project>{CE7971CA-DA5D-454D-B3D7-EDFD9D9585DB}</Project>
       <SetPlatform>Platform=x64</SetPlatform>
@@ -314,21 +323,18 @@
   <ImportGroup Label="ExtensionTargets">
     <Import Project="$(ProjectDir)..\PiloxBuildSigning.targets" />
   </ImportGroup>
-  <Target Name="BuildStartPayloads" BeforeTargets="ResourceCompile">
-    <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)prepare.ps1&quot; -RestoreStart" />
-    <MSBuild Projects="$(ProjectDir)StartMenuProxy.vcxproj" Targets="Build" Properties="Configuration=$(Configuration);Platform=x64" />
-    <MSBuild Projects="$(ProjectDir)StartTileData.vcxproj" Targets="Build" Properties="Configuration=Release;Platform=x64;BuildProjectReferences=true;BuildingInsideVisualStudio=false;OnlyReferenceAndBuildProjectsEnabledInSolutionConfiguration=false" />
+  <Target Name="CopyShellPayloads" BeforeTargets="ResourceCompile">
     <Copy SourceFiles="$(ProjectDir)$(Configuration)\StartMenuProxy\x64\wincorlib.dll" DestinationFiles="$(ProjectDir)$(IntDir)PiloxStartProxy64.dll" />
     <Copy SourceFiles="$(ProjectDir)Release\StartTileData\x64\PiloxStartTileData.dll" DestinationFiles="$(ProjectDir)$(IntDir)PiloxStartTileData64.dll" />
-  </Target>
-  <Target Name="CopyShellPayloads" BeforeTargets="ResourceCompile">
     <Copy SourceFiles="$(ProjectDir)$(Configuration)\SimpleWindowSwitcher\PiloxWindowSwitcher.dll" DestinationFiles="$(ProjectDir)$(IntDir)PiloxWindowSwitcher64.dll" />
     <Copy SourceFiles="$(ProjectDir)$(Configuration)\WindowSwitcher\PiloxWindowSwitcher.exe" DestinationFiles="$(ProjectDir)$(IntDir)PiloxWindowSwitcher64.exe" />
     <Copy SourceFiles="$(PiloxShellHook64Source)" DestinationFiles="$(ProjectDir)$(IntDir)PiloxShellHook64.dll" />
     <Copy SourceFiles="$(ProjectDir)$(Configuration)\ShellHost\x64\PiloxShellHost.exe" DestinationFiles="$(ProjectDir)$(IntDir)PiloxShellHost64.exe" />
   </Target>
+  <Target Name="CleanVisualStylesHook64" AfterTargets="Clean">
+    <MSBuild Projects="$(ProjectDir)VisualStylesHook.vcxproj" Targets="Clean" Properties="Configuration=$(Configuration);Platform=x64" />
+  </Target>
   <Target Name="BuildVisualStylesHooks" BeforeTargets="ResourceCompile">
-    <MSBuild Projects="$(ProjectDir)VisualStylesHook.vcxproj" Targets="Build" Properties="Configuration=$(Configuration);Platform=Win32" />
     <MSBuild Projects="$(ProjectDir)VisualStylesHook.vcxproj" Targets="Build" Properties="Configuration=$(Configuration);Platform=x64" />
     <Copy SourceFiles="$(ProjectDir)$(Configuration)\VisualStylesHook\Win32\PiloxVisualStylesHook.dll" DestinationFiles="$(ProjectDir)$(IntDir)VisualStylesHook32.dll" />
     <Copy SourceFiles="$(ProjectDir)$(Configuration)\VisualStylesHook\x64\PiloxVisualStylesHook.dll" DestinationFiles="$(ProjectDir)$(IntDir)VisualStylesHook64.dll" />
@@ -336,7 +342,7 @@
   <Target Name="PrepareStartResources" Inputs="@(StartResourceIndex);$(ProjectDir)prepare.ps1;$(MSBuildProjectFullPath)" Outputs="$(ProjectDir)$(IntDir)Resources.pri">
     <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)prepare.ps1&quot; -StartResources -OutputDirectory &quot;$(ProjectDir)$(IntDir).&quot; -MakePriPath &quot;$(WindowsSdkDir)bin\$(WindowsTargetPlatformVersion)\x64\makepri.exe&quot;" />
   </Target>
-  <Target Name="PrepareEmbeddedPayloads" BeforeTargets="ResourceCompile" DependsOnTargets="BuildStartPayloads;CopyShellPayloads;BuildVisualStylesHooks;PrepareStartResources">
+  <Target Name="PrepareEmbeddedPayloads" BeforeTargets="ResourceCompile" DependsOnTargets="CopyShellPayloads;BuildVisualStylesHooks;PrepareStartResources">
     <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)prepare.ps1&quot; -OutputDirectory &quot;$(ProjectDir)$(IntDir).&quot;" />
   </Target>
   <ItemGroup Label="PrepareResources">

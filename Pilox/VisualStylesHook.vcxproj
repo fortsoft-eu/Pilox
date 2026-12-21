@@ -134,10 +134,10 @@
         <ClInclude Include="MinHook\MinHook.h" />
     </ItemGroup>
     <ItemGroup>
-        <ResourceCompile Include="VisualStylesHook32.rc">
+        <ResourceCompile Include="VisualStylesHook\Win32\VisualStylesHook32.rc">
             <ExcludedFromBuild Condition="'$(Platform)' == 'x64'">true</ExcludedFromBuild>
         </ResourceCompile>
-        <ResourceCompile Include="VisualStylesHook64.rc">
+        <ResourceCompile Include="VisualStylesHook\x64\VisualStylesHook64.rc">
             <ExcludedFromBuild Condition="'$(Platform)' == 'Win32'">true</ExcludedFromBuild>
         </ResourceCompile>
     </ItemGroup>
@@ -150,7 +150,8 @@
         <ClInclude Include="MinHook\table64.h" />
         <ClInclude Include="MinHook\trampoline.h" />
         <ClInclude Include="PersistWindowState.h" />
-        <ClInclude Include="resource.h" />
+        <ClInclude Include="VisualStylesHook\Win32\resource.h" />
+        <ClInclude Include="VisualStylesHook\x64\resource.h" />
         <ClInclude Include="SettingsStorage.h" />
     </ItemGroup>
     <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

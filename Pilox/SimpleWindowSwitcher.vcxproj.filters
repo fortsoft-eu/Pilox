@@ -59,7 +59,7 @@
     <ClInclude Include="PersistWindowState.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="resource.h">
+    <ClInclude Include="SimpleWindowSwitcher\resource.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="SettingsStorage.h">
@@ -106,7 +106,7 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ResourceCompile Include="SimpleWindowSwitcher.rc">
+    <ResourceCompile Include="SimpleWindowSwitcher\SimpleWindowSwitcher.rc">
       <Filter>Resource Files</Filter>
     </ResourceCompile>
   </ItemGroup>

@@ -71,10 +71,10 @@
         <None Include="Pilox.manifest" />
     </ItemGroup>
     <ItemGroup>
-        <ResourceCompile Include="PiloxShellHost.rc" />
+        <ResourceCompile Include="PiloxShellHost\PiloxShellHost.rc" />
     </ItemGroup>
     <ItemGroup>
-        <ClInclude Include="resource.h" />
+        <ClInclude Include="PiloxShellHost\resource.h" />
         <ClInclude Include="TaskbarModel.h" />
     </ItemGroup>
     <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

@@ -65,11 +65,11 @@
         
     </ItemGroup>
     <ItemGroup>
-        <ResourceCompile Include="SimpleWindowSwitcher.rc" />
+        <ResourceCompile Include="SimpleWindowSwitcher\SimpleWindowSwitcher.rc" />
     </ItemGroup>
     <ItemGroup>
         <ClInclude Include="PersistWindowState.h" />
-        <ClInclude Include="resource.h" />
+        <ClInclude Include="SimpleWindowSwitcher\resource.h" />
         <ClInclude Include="SimpleWindowSwitcher\def.h" />
         <ClInclude Include="SimpleWindowSwitcher\error.h" />
         <ClInclude Include="SimpleWindowSwitcher\IconPainter.h" />

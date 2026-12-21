@@ -123,7 +123,7 @@
         </ClCompile>
     </ItemGroup>
     <ItemGroup>
-        <ResourceCompile Include="StartMenuHook.rc" />
+        <ResourceCompile Include="StartMenuProxy\StartMenuHook.rc" />
     </ItemGroup>
     <ItemGroup>
         <None Include="MinHook\LICENSE.txt" />
@@ -139,7 +139,7 @@
         <ClInclude Include="MinHook\table64.h" />
         <ClInclude Include="MinHook\trampoline.h" />
         <ClInclude Include="PersistWindowState.h" />
-        <ClInclude Include="resource.h" />
+        <ClInclude Include="StartMenuProxy\resource.h" />
     </ItemGroup>
     <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
     <ImportGroup Label="ExtensionTargets">
