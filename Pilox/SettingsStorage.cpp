@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.3.0
+ * Last modified for version 1.4.3.1
  */
 
 #include "SettingsStorage.h"
@@ -57,6 +57,11 @@ constexpr DWORD DisableUnsavedWarningFlag = 0x400000;
 constexpr DWORD RoundedEdgeContentFlag = 0x1000000;
 constexpr DWORD EdgeDistractionsFlag = 0x2000000;
 constexpr DWORD CloseEdgeLastTabFlag = 0x4000000;
+
+/// Bits 27 and 28 record opt-outs from compact Explorer and blue title bars, respectively.
+/// Older Options values leave both bits clear, so both features start enabled.
+constexpr DWORD ModernExplorerFlag = 0x8000000;
+constexpr DWORD SystemTitleColorFlag = 0x10000000;
 constexpr DWORD SharpCornersFlag = 0x01;
 constexpr DWORD BasicFramesFlag = 0x02;
 constexpr DWORD ClassicFlag = 0x04;
@@ -1006,6 +1011,8 @@ AppearanceSettings AvailableAppearanceSettings(const AppearanceSettings& request
         settings.compactStart = false;
         settings.classicSwitcher = false;
         settings.classicExplorer = false;
+        settings.compactExplorer = false;
+        settings.blueTitle = false;
         settings.classicVolume = false;
         settings.animateTrayChevron = false;
         settings.classicMicrophone = false;
@@ -1071,6 +1078,8 @@ HRESULT LoadAppearanceSettings(const wchar_t* path, AppearanceSettings& settings
     settings.compactStart = (flags & CompactStartFlag) != 0;
     settings.classicSwitcher = (flags & ClassicSwitcherFlag) != 0;
     settings.classicExplorer = (flags & ClassicExplorerFlag) != 0;
+    settings.compactExplorer = (flags & ModernExplorerFlag) == 0;
+    settings.blueTitle = (flags & SystemTitleColorFlag) == 0;
     settings.hideExplorerTitleIcon = (flags & HideExplorerTitleIconFlag) != 0;
     settings.classicVolume = (flags & ModernVolumeFlag) == 0;
     settings.disableSmoothScroll = (flags & SmoothStartFlag) == 0;
@@ -1125,6 +1134,12 @@ HRESULT SaveAppearanceSettings(const wchar_t* path, const AppearanceSettings& se
     }
     if (settings.classicExplorer) {
         flags |= ClassicExplorerFlag;
+    }
+    if (!settings.compactExplorer) {
+        flags |= ModernExplorerFlag;
+    }
+    if (!settings.blueTitle) {
+        flags |= SystemTitleColorFlag;
     }
     if (settings.hideExplorerTitleIcon) {
         flags |= HideExplorerTitleIconFlag;

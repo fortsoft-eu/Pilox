@@ -22,9 +22,9 @@ gombbal az ikonjára.
 
 Beállítások · Súgó · Névjegy · Kilépés
 
-A Windows 11 x64 rendszeren alapértelmezés szerint engedélyezett fő funkciók: Alt+Tab a Windows 10 stílusában;
-Szögletes ablaksarkok; Kompakt tálca; Kompakt Start menü; Windows 10 stílusú helyi menük; Ponttal kezdődő
-fájlok és mappák elrejtése.
+A Windows 11 x64 rendszeren alapértelmezés szerint engedélyezett fő funkciók: Alt+Tab a Windows 10 stílusában
+· Az aktív ablak címsora legyen kék · Szögletes ablaksarkok · Kompakt tálca · Kompakt Start menü · Windows 10
+stílusú helyi menük · Ponttal kezdődő fájlok és mappák elrejtése · Kompakt Fájlkezelő a Windows 10 stílusában.
 Ablakok megjelenése: Rendszer szerinti.
 
 ## Beállítások
@@ -44,6 +44,10 @@ következő lapra, a Ctrl+Shift+Tab az előző lapra vált.
 
 Az Alt+Tab billentyűkkel előnézetek segítségével válthat az ablakok között. Kikapcsoláskor visszaállítja az
 előző ablakváltót. Windows 11 x64 szükséges.
+
+### Az aktív ablak címsora legyen kék
+
+Kékkel emeli ki az aktív ablakot, ha az a rendszer címsorát használja.
 
 ### Szögletes ablaksarkok
 
@@ -116,6 +120,11 @@ A fájlokhoz és mappákhoz Windows 10 stílusú helyi menüket használ. Window
 
 A Fájlkezelőben elrejti a ponttal kezdődő nevű elemeket, például a .git mappát. A módosítás után frissítse a
 mappát. Az elemek megtekintéséhez kapcsolja be a rejtett elemek megjelenítését.
+
+### Kompakt Fájlkezelő a Windows 10 stílusában
+
+Az új ablakokban a menüszalag össze van csukva, és az elemek közelebb vannak egymáshoz. A változás
+megtekintéséhez nyissa meg újra a már megnyitott ablakokat.
 
 ### A Fájlkezelő címének és ikonjának elrejtése
 

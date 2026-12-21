@@ -21,9 +21,9 @@ Starta Pilox.exe. Pilox körs i meddelandefältet. Högerklicka på ikonen för 
 
 Inställningar · Hjälp · Om · Avsluta
 
-Huvudfunktioner som är aktiverade som standard i Windows 11 x64: Alt+Tab i Windows 10-stil; Fyrkantiga
-fönsterhörn; Kompakt aktivitetsfält; Kompakt Start-meny; Snabbmenyer som i Windows 10; Dölj filer och mappar
-som börjar med en punkt.
+Huvudfunktioner som är aktiverade som standard i Windows 11 x64: Alt+Tab i Windows 10-stil · Blå namnlist i
+det aktiva fönstret · Fyrkantiga fönsterhörn · Kompakt aktivitetsfält · Kompakt Start-meny · Snabbmenyer som i
+Windows 10 · Dölj filer och mappar som börjar med en punkt · Kompakt Utforskare i Windows 10-stil.
 Fönsterutseende: Systemstandard.
 
 ## Inställningar
@@ -43,6 +43,10 @@ växlar till nästa flik; Ctrl+Skift+Tab växlar till föregående flik.
 
 Tryck på Alt+Tab för att växla mellan fönster med förhandsvisningar. Inaktivering återställer den tidigare
 fönsterväxlaren. Kräver Windows 11 x64.
+
+### Blå namnlist i det aktiva fönstret
+
+Markerar det aktiva fönstret med blått när det använder systemets namnlist.
 
 ### Fyrkantiga fönsterhörn
 
@@ -115,6 +119,11 @@ Använder snabbmenyer i Windows 10-stil för filer och mappar. Kräver Windows 1
 
 Döljer objekt i Utforskaren vars namn börjar med en punkt, till exempel .git. Uppdatera mappen när du har
 ändrat inställningen. Aktivera visning av dolda objekt för att se dem.
+
+### Kompakt Utforskare i Windows 10-stil
+
+Nya fönster har minimerat menyfliksområde och mindre avstånd mellan objekten. Öppna befintliga fönster igen
+för att se ändringen.
 
 ### Dölj Utforskarens titel och ikon
 

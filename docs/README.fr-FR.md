@@ -21,9 +21,10 @@ Lancez Pilox.exe. Pilox s’exécute dans la zone de notification. Un clic droit
 
 Paramètres · Aide · À propos · Quitter
 
-Principales fonctions activées par défaut sous Windows 11 x64: Alt+Tab dans le style de Windows 10; Coins de
-fenêtre carrés; Barre des tâches compacte; Menu Démarrer compact; Menus contextuels de style Windows 10;
-Masquer les fichiers et dossiers commençant par un point.
+Principales fonctions activées par défaut sous Windows 11 x64: Alt+Tab dans le style de Windows 10 · Barre de
+titre bleue pour la fenêtre active · Coins de fenêtre carrés · Barre des tâches compacte · Menu Démarrer
+compact · Menus contextuels de style Windows 10 · Masquer les fichiers et dossiers commençant par un point ·
+Explorateur compact de style Windows 10.
 Apparence des fenêtres: Système.
 
 ## Paramètres
@@ -44,6 +45,10 @@ Ctrl+Tab passe à l’onglet suivant ; Ctrl+Maj+Tab passe à l’onglet précéd
 
 Alt+Tab permet de passer d’une fenêtre à l’autre avec des aperçus. La désactivation rétablit le sélecteur
 précédent. Nécessite Windows 11 x64.
+
+### Barre de titre bleue pour la fenêtre active
+
+Colore en bleu la barre de titre de la fenêtre active si elle utilise celle du système.
 
 ### Coins de fenêtre carrés
 
@@ -118,6 +123,11 @@ Utilise des menus contextuels de style Windows 10 pour les fichiers et les dossi
 
 Masque dans l’Explorateur les éléments dont le nom commence par un point, comme .git. Actualisez le dossier
 après avoir changé ce réglage. Affichez les éléments masqués pour les retrouver.
+
+### Explorateur compact de style Windows 10
+
+Les nouvelles fenêtres affichent un ruban réduit et des éléments plus rapprochés. Rouvrez les fenêtres
+existantes pour voir le changement.
 
 ### Masquer le titre et l’icône de l’Explorateur
 

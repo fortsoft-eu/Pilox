@@ -58,8 +58,8 @@ END
 //
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 1,4,3,0
- PRODUCTVERSION 1,4,3,0
+ FILEVERSION 1,4,3,1
+ PRODUCTVERSION 1,4,3,1
  FILEFLAGSMASK 0x3fL
 #ifdef _DEBUG
  FILEFLAGS 0x1L
@@ -77,12 +77,12 @@ BEGIN
             VALUE "Comments", "Includes SimpleWindowSwitcher by Valentin-Gabriel Radu (GPL-2.0)."
             VALUE "CompanyName", "FortSoft"
             VALUE "FileDescription", "Pilox window switcher host"
-            VALUE "FileVersion", "1.4.3.0"
+            VALUE "FileVersion", "1.4.3.1"
             VALUE "InternalName", "PiloxWindowSwitcher"
             VALUE "LegalCopyright", "Copyright © Petr Červinka — FortSoft 2026"
             VALUE "OriginalFilename", "PiloxWindowSwitcher.exe"
             VALUE "ProductName", "Pilox"
-            VALUE "ProductVersion", "1.4.3.0"
+            VALUE "ProductVersion", "1.4.3.1"
         END
     END
     BLOCK "VarFileInfo"

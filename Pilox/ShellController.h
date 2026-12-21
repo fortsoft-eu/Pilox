@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.3.0
+ * Last modified for version 1.4.3.1
  */
 
 #pragma once
@@ -120,23 +120,25 @@ private:
 MIDL_INTERFACE("D8D60399-A0F1-F987-5551-321FD1B49864")
 IStartMenuLauncher : IUnknown {
     virtual HRESULT STDMETHODCALLTYPE ShowStartView(int method, int flags) = 0;
-virtual HRESULT STDMETHODCALLTYPE Dismiss(int method) = 0;
-virtual HRESULT STDMETHODCALLTYPE DismissToLastDesktopApplication(int method) = 0;
-virtual HRESULT STDMETHODCALLTYPE DismissSynchronouslyWithoutTransition() = 0;
-virtual HRESULT STDMETHODCALLTYPE IsVisible(BOOL* visible) = 0;
-virtual HRESULT STDMETHODCALLTYPE OnStartButtonPressed(int showMethod, int dismissMethod) = 0;
-virtual HRESULT STDMETHODCALLTYPE SetForeground() = 0;
-virtual HRESULT STDMETHODCALLTYPE ConnectToMonitor(IUnknown* monitor) = 0;
-virtual HRESULT STDMETHODCALLTYPE GetMonitor(IUnknown** monitor) = 0;
-virtual HRESULT STDMETHODCALLTYPE OnFirstSignAnimationFinished() = 0;
-virtual HRESULT STDMETHODCALLTYPE Prelaunch() = 0;
+    virtual HRESULT STDMETHODCALLTYPE Dismiss(int method) = 0;
+    virtual HRESULT STDMETHODCALLTYPE DismissToLastDesktopApplication(int method) = 0;
+    virtual HRESULT STDMETHODCALLTYPE DismissSynchronouslyWithoutTransition() = 0;
+    virtual HRESULT STDMETHODCALLTYPE IsVisible(BOOL* visible) = 0;
+    virtual HRESULT STDMETHODCALLTYPE OnStartButtonPressed(int showMethod, int dismissMethod) = 0;
+    virtual HRESULT STDMETHODCALLTYPE SetForeground() = 0;
+    virtual HRESULT STDMETHODCALLTYPE ConnectToMonitor(IUnknown* monitor) = 0;
+    virtual HRESULT STDMETHODCALLTYPE GetMonitor(IUnknown** monitor) = 0;
+    virtual HRESULT STDMETHODCALLTYPE OnFirstSignAnimationFinished() = 0;
+    virtual HRESULT STDMETHODCALLTYPE Prelaunch() = 0;
 };
+
+class SettingsBackup;
 
 /// Coordinates shell-host preparation, taskbar integration and runtime status.
 class ShellController {
 
 public:
-    ShellController() = default;
+    explicit ShellController(SettingsBackup& storage);
     ~ShellController();
     ShellController(const ShellController& other) = delete;
     ShellController& operator=(const ShellController& other) = delete;
@@ -158,6 +160,7 @@ public:
     HRESULT Refresh();
 
 private:
+    SettingsBackup& backup;
     HWND owner = nullptr;
     HANDLE process = nullptr;
     HANDLE ready = nullptr;
@@ -184,6 +187,7 @@ private:
     ShellPayload payload;
     ShellRecoveryState recovery;
 
+    HRESULT StopWorker();
     HRESULT StartWhenReady();
     HRESULT Start();
     HRESULT InitializeControl(DWORD childId);

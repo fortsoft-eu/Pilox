@@ -21,11 +21,12 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.3.0
+ * Last modified for version 1.4.3.1
  */
 
 #include "SettingsStorage.h"
 #include "ShellController.h"
+#include "SettingsBackup.h"
 #include "WindowAppearance.h"
 #include "Pilox.h"
 #include "ModernPrintDialog.h"
@@ -180,6 +181,8 @@ bool startupPreferenceChanged = false;
 bool allOptions = false;
 bool automaticStartup = false;
 static bool edgeInstalled = false;
+static bool compactExplorer = false;
+static bool blueTitle = false;
 
 /// Information-form placement, process and printing flags.
 static bool savePlacement = false;
@@ -199,6 +202,8 @@ HRESULT shellError = S_OK;
 HRESULT startError = S_OK;
 HRESULT switcherError = S_OK;
 HRESULT explorerError = S_OK;
+HRESULT compactExplorerError = S_OK;
+HRESULT blueTitleError = S_OK;
 HRESULT edgeError = S_OK;
 
 /// Active print job and modern print dialog.
@@ -210,12 +215,14 @@ AppearanceSettings appearancePreferences;
 CornerController cornerController;
 BasicThemeController basicThemeController;
 VisualStylesController visualStylesController;
-ShellController shellController;
+/// The backup must outlive both controllers because their destructors can restore settings.
+SettingsBackup settingsBackup;
+ShellController shellController(settingsBackup);
 StartMenuController startMenuController;
 WindowSwitcherController windowSwitcherController;
 ExplorerAppearanceController explorerAppearanceController;
 SettingsForm settingsForm;
-EdgeSettingsController edgeSettingsController;
+EdgeSettingsController edgeSettingsController(settingsBackup);
 StartupRegistration startupRegistration;
 
 /// Information forms, placement storage and print state, in initialization order.
@@ -306,6 +313,12 @@ static OperationError GetOperationError() {
     }
     if (FAILED(explorerError)) {
         return OperationError{ explorerError, TXT_HIDE_EXPLORER_TITLE_ICON };
+    }
+    if (FAILED(compactExplorerError)) {
+        return OperationError{ compactExplorerError, TXT_COMPACT_EXPLORER };
+    }
+    if (FAILED(blueTitleError)) {
+        return OperationError{ blueTitleError, TXT_BLUE_TITLE };
     }
     if (FAILED(edgeError)) {
         return OperationError{ edgeError, TXT_EDGE_TAB };
@@ -528,6 +541,8 @@ static AppearanceSettings ReadCurrentAppearance() {
     settings.squareEdgeContent = edgeSettingsController.HasSquareContent();
     settings.simplifyEdge = edgeSettingsController.IsSimplified();
     settings.keepEdgeWindowOpen = edgeSettingsController.KeepsWindowOpen();
+    settings.compactExplorer = compactExplorer;
+    settings.blueTitle = blueTitle;
     return settings;
 }
 
@@ -668,6 +683,14 @@ static HRESULT SaveAppearancePreferences(const AppearanceSettings& settings) {
     return S_OK;
 }
 
+/// Applies each option independently and tracks which settings the timer should enforce.
+static void ApplyShellAppearance(bool compact, bool blue) {
+    compactExplorer = compact;
+    blueTitle = blue;
+    blueTitleError = settingsBackup.ApplyAppearance(SettingsGroup::Title, blue);
+    compactExplorerError = settingsBackup.ApplyAppearance(SettingsGroup::Explorer, compact);
+}
+
 /// Applies the saved browser options only while Edge is installed.
 static void ApplyEdgePreferences(const AppearanceSettings& requested, bool installed) {
     edgeInstalled = installed;
@@ -732,6 +755,15 @@ static void ApplyAppearancePreferences() {
     }
     if (current.classicExplorer != settings.classicExplorer) {
         SetClassicExplorer(settings.classicExplorer);
+    }
+    if (current.compactExplorer != settings.compactExplorer || current.blueTitle != settings.blueTitle) {
+        ApplyShellAppearance(settings.compactExplorer, settings.blueTitle);
+        if (FAILED(compactExplorerError)) {
+            ShowError(T(TXT_COMPACT_EXPLORER), compactExplorerError);
+        }
+        if (FAILED(blueTitleError)) {
+            ShowError(T(TXT_BLUE_TITLE), blueTitleError);
+        }
     }
     if (current.hideExplorerTitleIcon != settings.hideExplorerTitleIcon) {
         SetExplorerTitleHidden(settings.hideExplorerTitleIcon);
@@ -800,6 +832,7 @@ static void InitializeAppearance(const AppearanceSettings& requested) {
     animateTrayChevron = settings.animateTrayChevron;
     classicMicrophone = settings.classicMicrophone;
     disableSmoothScroll = settings.disableSmoothScroll;
+    ApplyShellAppearance(settings.compactExplorer, settings.blueTitle);
     ApplyEdgePreferences(settings, EdgeSettingsController::IsInstalled());
     if (settings.classic) {
         ClassicMode mode = ClassicMode::Standard;
@@ -923,6 +956,12 @@ static void RefreshAppearance(UINT message) {
         }
     }
     if (message == WM_TIMER) {
+        if (compactExplorer) {
+            compactExplorerError = settingsBackup.ApplyAppearance(SettingsGroup::Explorer, true);
+        }
+        if (blueTitle) {
+            blueTitleError = settingsBackup.ApplyAppearance(SettingsGroup::Title, true);
+        }
         explorerError = explorerAppearanceController.GetLastError();
     } else {
         explorerError = explorerAppearanceController.Refresh();
@@ -1039,6 +1078,8 @@ static LRESULT CALLBACK WindowProcedure(HWND window, UINT message, WPARAM wParam
                 SetCompactStart(false);
                 SetClassicSwitcher(false);
                 SetClassicExplorer(false);
+                appearancePreferences.compactExplorer = false;
+                appearancePreferences.blueTitle = false;
                 SetExplorerTitleHidden(false);
                 SetCompactTaskbar(false);
                 SetWindowHeaderStyle(WindowHeaderStyle::System);
@@ -1046,6 +1087,7 @@ static LRESULT CALLBACK WindowProcedure(HWND window, UINT message, WPARAM wParam
                 SetVisualStylesDisabled(false);
                 SetEnabled(false);
                 SetBasicThemeEnabled(false);
+                ApplyShellAppearance(false, false);
             } else if (wParam == CompactTaskbarCommand || wParam == RestoreTaskbarCommand) {
                 SetCompactTaskbar(wParam == CompactTaskbarCommand);
             } else if (wParam == CompactStartCommand || wParam == RestoreStartCommand) {
@@ -1110,6 +1152,7 @@ static LRESULT CALLBACK WindowProcedure(HWND window, UINT message, WPARAM wParam
                 visualStylesController.StopAll();
                 basicThemeController.Stop();
                 cornerController.Stop();
+                ApplyShellAppearance(false, false);
             }
             return 0;
         case WM_CLOSE:
@@ -1126,6 +1169,7 @@ static LRESULT CALLBACK WindowProcedure(HWND window, UINT message, WPARAM wParam
             visualStylesError = visualStylesController.StopAll();
             basicThemeError = basicThemeController.Stop();
             cornerError = cornerController.Stop();
+            ApplyShellAppearance(false, false);
             if (OperationError error = GetOperationError(); FAILED(error.result)) {
                 ShowError(T(error.action), error.result);
             }
@@ -3772,6 +3816,9 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE previousInstan
     visualStylesController.StopAll();
     basicThemeController.Stop();
     cornerController.Stop();
+    if (compactExplorer || blueTitle) {
+        ApplyShellAppearance(false, false);
+    }
     CloseInformationWindows();
     if (result == -1) {
         DestroyWindow(controllerWindow);

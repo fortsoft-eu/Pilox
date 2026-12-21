@@ -21,9 +21,10 @@ Zaženite Pilox.exe. Pilox deluje v območju za obvestila. Z desnim klikom njego
 
 Nastavitve · Pomoč · O programu · Izhod
 
-Glavne funkcije, ki so privzeto vklopljene v sistemu Windows 11 x64: Alt+Tab v slogu sistema Windows 10; Ostri
-vogali oken; Kompaktna opravilna vrstica; Strnjen meni Start; Priročni meniji v slogu sistema Windows 10;
-Skrij datoteke in mape, katerih ime se začne s piko.
+Glavne funkcije, ki so privzeto vklopljene v sistemu Windows 11 x64: Alt+Tab v slogu sistema Windows 10 ·
+Modra naslovna vrstica aktivnega okna · Ostri vogali oken · Kompaktna opravilna vrstica · Strnjen meni Start ·
+Priročni meniji v slogu sistema Windows 10 · Skrij datoteke in mape, katerih ime se začne s piko · Strnjeni
+Raziskovalec v slogu sistema Windows 10.
 Videz oken: Sistemski.
 
 ## Nastavitve
@@ -43,6 +44,10 @@ Ctrl+Tab preklopi na naslednji zavihek; Ctrl+Shift+Tab preklopi na prejšnji zav
 
 Pritisnite Alt+Tab za preklapljanje med okni s predogledi. Izklop obnovi prejšnji preklopnik. Zahteva Windows
 11 x64.
+
+### Modra naslovna vrstica aktivnega okna
+
+Aktivno okno označi modro, če uporablja sistemsko naslovno vrstico.
 
 ### Ostri vogali oken
 
@@ -115,6 +120,11 @@ Za datoteke in mape uporablja priročne menije v slogu sistema Windows 10. Zahte
 
 V Raziskovalcu skrije elemente, katerih ime se začne s piko, na primer .git. Po spremembi nastavitve osvežite
 mapo. Za ogled vklopite prikaz skritih elementov.
+
+### Strnjeni Raziskovalec v slogu sistema Windows 10
+
+V novih oknih je trak strnjen, razmiki med elementi pa so manjši. Če želite videti spremembo, znova odprite
+obstoječa okna.
 
 ### Skrij naslov in ikono Raziskovalca
 

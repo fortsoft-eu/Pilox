@@ -21,9 +21,10 @@ Pokrenite Pilox.exe. Pilox radi u oblasti obavještenja. Desnim klikom na njegov
 
 Podešavanja · Pomoć · O programu · Izlaz
 
-Glavne funkcije podrazumijevano uključene u Windowsu 11 x64: Alt+Tab u stilu Windowsa 10; Oštri uglovi
-prozora; Kompaktna traka zadataka; Kompaktni meni Start; Kontekstni meniji u stilu Windowsa 10; Sakrij
-datoteke i fascikle čiji naziv počinje tačkom.
+Glavne funkcije podrazumijevano uključene u Windowsu 11 x64: Alt+Tab u stilu Windowsa 10 · Plava naslovna
+traka aktivnog prozora · Oštri uglovi prozora · Kompaktna traka zadataka · Kompaktni meni Start · Kontekstni
+meniji u stilu Windowsa 10 · Sakrij datoteke i fascikle čiji naziv počinje tačkom · Kompaktni preglednik
+datoteka u stilu Windowsa 10.
 Izgled prozora: Sistemski.
 
 ## Podešavanja
@@ -43,6 +44,10 @@ prelazi na sljedeću karticu; Ctrl+Shift+Tab prelazi na prethodnu karticu.
 
 Pritisnite Alt+Tab da prelazite s jednog prozora na drugi uz pregled. Isključivanje vraća prethodni
 prebacivač. Zahtijeva Windows 11 x64.
+
+### Plava naslovna traka aktivnog prozora
+
+Ističe aktivni prozor plavom bojom ako koristi sistemsku naslovnu traku.
 
 ### Oštri uglovi prozora
 
@@ -113,6 +118,11 @@ Koristi kontekstne menije u stilu Windowsa 10 za datoteke i fascikle. Zahtijeva 
 
 Sakriva u Istraživaču stavke čiji naziv počinje tačkom, na primjer .git. Osvježite fasciklu nakon promjene
 podešavanja. Uključite prikaz skrivenih stavki da biste ih vidjeli.
+
+### Kompaktni preglednik datoteka u stilu Windowsa 10
+
+Novi prozori imaju skupljenu traku i manji razmak između stavki. Ponovo otvorite postojeće prozore da vidite
+promjenu.
 
 ### Sakrij naslov i ikonu Istraživača
 

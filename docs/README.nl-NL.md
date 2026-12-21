@@ -22,9 +22,10 @@ openen.
 
 Instellingen · Help · Info · Afsluiten
 
-Belangrijkste functies die standaard zijn ingeschakeld in Windows 11 x64: Alt+Tab in Windows 10-stijl; Rechte
-vensterhoeken; Compacte taakbalk; Compact startmenu; Contextmenu’s in de stijl van Windows 10; Bestanden en
-mappen die met een punt beginnen verbergen.
+Belangrijkste functies die standaard zijn ingeschakeld in Windows 11 x64: Alt+Tab in Windows 10-stijl · Blauwe
+titelbalk voor het actieve venster · Rechte vensterhoeken · Compacte taakbalk · Compact startmenu ·
+Contextmenu’s in de stijl van Windows 10 · Bestanden en mappen die met een punt beginnen verbergen · Compacte
+Verkenner in Windows 10-stijl.
 Vensterweergave: Systeemstandaard.
 
 ## Instellingen
@@ -45,6 +46,10 @@ wijzigen. Ctrl+Tab gaat naar het volgende tabblad; Ctrl+Shift+Tab gaat naar het 
 
 Druk op Alt+Tab om tussen vensters te wisselen en hun miniaturen te zien. Uitschakelen herstelt de vorige
 vensterwisselaar. Vereist Windows 11 x64.
+
+### Blauwe titelbalk voor het actieve venster
+
+Markeert het actieve venster in het blauw als het de titelbalk van het systeem gebruikt.
 
 ### Rechte vensterhoeken
 
@@ -117,6 +122,11 @@ Gebruikt contextmenu’s in Windows 10-stijl voor bestanden en mappen. Vereist W
 
 Verbergt in Verkenner items waarvan de naam met een punt begint, zoals .git. Vernieuw de map nadat je deze
 instelling hebt gewijzigd. Schakel de weergave van verborgen items in om ze te zien.
+
+### Compacte Verkenner in Windows 10-stijl
+
+Nieuwe vensters hebben een samengevouwen lint en minder ruimte tussen items. Open bestaande vensters opnieuw
+om de wijziging te zien.
 
 ### Titel en pictogram van Verkenner verbergen
 

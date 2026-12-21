@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.1.0
+ * Last modified for version 1.4.3.1
  */
 
 #include "SettingsForm.h"
@@ -414,7 +414,7 @@ static void AlignSettingsControlRows(HWND window, const int* ids, std::size_t co
 
 /// Positions authored control rows using the common rounded pixel row step.
 static void LayoutSettingsControlRows(HWND window, bool allOptions) {
-    const int windowRows[]{ ID_SETTINGS_SWITCHER, ID_SETTINGS_SHARP };
+    const int windowRows[]{ ID_SETTINGS_SWITCHER, ID_SETTINGS_BLUE_TITLE, ID_SETTINGS_SHARP };
     const int taskbarRows[]{
         ID_SETTINGS_TASKBAR,
         ID_SETTINGS_CHEVRON,
@@ -429,7 +429,12 @@ static void LayoutSettingsControlRows(HWND window, bool allOptions) {
         ID_SETTINGS_FILE_LOCATION,
         ID_SETTINGS_START_ICON
     };
-    const int explorerRows[]{ ID_SETTINGS_EXPLORER, ID_SETTINGS_DOTFILES, ID_SETTINGS_EXPLORER_TITLE };
+    const int explorerRows[]{
+        ID_SETTINGS_EXPLORER,
+        ID_SETTINGS_DOTFILES,
+        ID_SETTINGS_COMPACT_EXPLORER,
+        ID_SETTINGS_EXPLORER_TITLE
+    };
     HWND windowsPage = GetDlgItem(window, IDD_SETTINGS_WINDOWS);
     AlignSettingsControlRows(windowsPage, windowRows, ARRAYSIZE(windowRows));
     AlignSettingsControlRows(GetDlgItem(window, IDD_SETTINGS_TASKBAR), taskbarRows, ARRAYSIZE(taskbarRows));
@@ -710,6 +715,7 @@ void SettingsForm::UpdateCaptions() {
     captionLanguage = language;
     std::wstring title = L"Pilox — " + std::wstring(T(TXT_SETTINGS));
     SetWindowTextW(window, title.c_str());
+    SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_BLUE_TITLE), T(TXT_BLUE_TITLE));
     SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_SHARP), T(TXT_SHARP_CORNERS));
     SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_BASIC), T(TXT_BASIC_TITLE_BARS));
     SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_UNTHEMED), T(TXT_UNTHEMED_TITLE_BARS));
@@ -729,6 +735,7 @@ void SettingsForm::UpdateCaptions() {
     SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_START_ICON), T(TXT_START_SETTINGS_ICON));
     SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_FILE_LOCATION), T(TXT_START_FILE_LOCATION));
     SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_SWITCHER), T(TXT_CLASSIC_SWITCHER));
+    SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_COMPACT_EXPLORER), T(TXT_COMPACT_EXPLORER));
     SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_EXPLORER), T(TXT_CLASSIC_EXPLORER));
     SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_EXPLORER_TITLE), T(TXT_HIDE_EXPLORER_TITLE_ICON));
     SetWindowTextW(GetSettingsControl(window, ID_SETTINGS_EDGE_SQUARE), T(TXT_EDGE_SQUARE));
@@ -781,6 +788,8 @@ void SettingsForm::UpdateStyleControls() const {
 /// Updates dependent and platform-specific controls without changing saved preferences.
 void SettingsForm::UpdateAvailability() {
     const int requiredWindows11[] = {
+        ID_SETTINGS_BLUE_TITLE,
+        ID_SETTINGS_COMPACT_EXPLORER,
         ID_SETTINGS_SHARP,
         ID_SETTINGS_TASKBAR,
         ID_SETTINGS_CHEVRON,
@@ -830,6 +839,8 @@ void SettingsForm::LoadControls() {
     if (settings.headerStyle != WindowHeaderStyle::System) {
         settings.basicFrames = false;
     }
+    SendMessageW(GetSettingsControl(window, ID_SETTINGS_BLUE_TITLE), BM_SETCHECK,
+        settings.blueTitle ? BST_CHECKED : BST_UNCHECKED, 0);
     SendMessageW(GetSettingsControl(window, ID_SETTINGS_SHARP), BM_SETCHECK,
         settings.sharpCorners ? BST_CHECKED : BST_UNCHECKED, 0);
     SendMessageW(GetSettingsControl(window, ID_SETTINGS_DOTFILES), BM_SETCHECK,
@@ -861,6 +872,8 @@ void SettingsForm::LoadControls() {
     EnableWindow(GetSettingsControl(window, ID_SETTINGS_FILE_LOCATION), settings.compactStart);
     SendMessageW(GetSettingsControl(window, ID_SETTINGS_SWITCHER), BM_SETCHECK,
         settings.classicSwitcher ? BST_CHECKED : BST_UNCHECKED, 0);
+    SendMessageW(GetSettingsControl(window, ID_SETTINGS_COMPACT_EXPLORER), BM_SETCHECK,
+        settings.compactExplorer ? BST_CHECKED : BST_UNCHECKED, 0);
     SendMessageW(GetSettingsControl(window, ID_SETTINGS_EXPLORER), BM_SETCHECK,
         settings.classicExplorer ? BST_CHECKED : BST_UNCHECKED, 0);
     SendMessageW(GetSettingsControl(window, ID_SETTINGS_EXPLORER_TITLE), BM_SETCHECK,
@@ -922,6 +935,7 @@ AppearanceSettings SettingsForm::ReadControls() const {
         settings.keepEdgeWindowOpen = IsSettingsChecked(window, ID_SETTINGS_EDGE_KEEP_OPEN);
     }
     if (windows11) {
+        settings.blueTitle = IsSettingsChecked(window, ID_SETTINGS_BLUE_TITLE);
         settings.sharpCorners = IsSettingsChecked(window, ID_SETTINGS_SHARP);
         settings.compactTaskbar = IsSettingsChecked(window, ID_SETTINGS_TASKBAR);
         settings.animateTrayChevron = IsSettingsChecked(window, ID_SETTINGS_CHEVRON);
@@ -933,6 +947,7 @@ AppearanceSettings SettingsForm::ReadControls() const {
         settings.showStartSettingsIcon = IsSettingsChecked(window, ID_SETTINGS_START_ICON);
         settings.alwaysShowStartFileLocation = IsSettingsChecked(window, ID_SETTINGS_FILE_LOCATION);
         settings.classicSwitcher = IsSettingsChecked(window, ID_SETTINGS_SWITCHER);
+        settings.compactExplorer = IsSettingsChecked(window, ID_SETTINGS_COMPACT_EXPLORER);
         settings.classicExplorer = IsSettingsChecked(window, ID_SETTINGS_EXPLORER);
     }
     if (windows8) {

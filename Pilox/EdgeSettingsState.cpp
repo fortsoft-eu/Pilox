@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.0.0
+ * Last modified for version 1.4.3.1
  */
 
 #include "EdgeSettingsState.h"
@@ -131,6 +131,7 @@ static bool ReadDataAttribute(IXmlReader* reader, const wchar_t* name, std::vect
 }
 
 /// Loads one complete registry recovery entry before exposing any of its fields.
+/// Older backups omit createdKeys, which leaves all existing registry keys in place.
 static bool ReadRegistryValue(IXmlReader* reader, EdgeRegistryValue& value) {
     std::wstring root;
     DWORD present = 0;
@@ -150,6 +151,10 @@ static bool ReadRegistryValue(IXmlReader* reader, EdgeRegistryValue& value) {
     } else if (root == L"HKEY_LOCAL_MACHINE") {
         value.root = HKEY_LOCAL_MACHINE;
     } else {
+        return false;
+    }
+    std::wstring created;
+    if (XmlAttribute(reader, L"createdKeys", created) && !ParseNumber(created, value.createdKeys)) {
         return false;
     }
     value.present = present != 0;
@@ -312,6 +317,7 @@ static HRESULT WriteElement(IXmlWriter* writer, const wchar_t* name, const EdgeX
 }
 
 /// Stores registry metadata and both byte-exact values as Base64.
+/// Writes createdKeys only for adapter paths that Pilox needs to create.
 static HRESULT WriteRegistryValue(IXmlWriter* writer, const EdgeRegistryValue& value) {
     const wchar_t* root = nullptr;
     if (value.root == HKEY_CURRENT_USER) {
@@ -338,9 +344,14 @@ static HRESULT WriteRegistryValue(IXmlWriter* writer, const EdgeRegistryValue& v
         EdgeXmlAttribute{ L"type", std::to_wstring(value.type) },
         EdgeXmlAttribute{ L"appliedType", std::to_wstring(value.appliedType) },
         EdgeXmlAttribute{ L"data", data },
-        EdgeXmlAttribute{ L"appliedData", appliedData }
+        EdgeXmlAttribute{ L"appliedData", appliedData },
+        EdgeXmlAttribute{ L"createdKeys", std::to_wstring(value.createdKeys) }
     };
-    return WriteElement(writer, L"RegistryValue", attributes, ARRAYSIZE(attributes));
+    UINT count = ARRAYSIZE(attributes);
+    if (!value.createdKeys) {
+        --count;
+    }
+    return WriteElement(writer, L"RegistryValue", attributes, count);
 }
 
 /// Writes the complete registry and shortcut journal before committing its stream.

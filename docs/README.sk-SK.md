@@ -21,9 +21,9 @@ Spustite Pilox.exe. Pilox beží v oblasti oznámení. Kliknutím pravým tlači
 
 Nastavenia · Pomoc · O programe · Koniec
 
-Hlavné funkcie predvolene zapnuté vo Windows 11 x64: Alt+Tab v štýle Windows 10; Ostré rohy okien; Kompaktný
-panel úloh; Kompaktná ponuka Štart; Kontextové ponuky v štýle Windows 10; Skryť súbory a priečinky začínajúce
-bodkou.
+Hlavné funkcie predvolene zapnuté vo Windows 11 x64: Alt+Tab v štýle Windows 10 · Modrý záhlavný panel
+aktívneho okna · Ostré rohy okien · Kompaktný panel úloh · Kompaktná ponuka Štart · Kontextové ponuky v štýle
+Windows 10 · Skryť súbory a priečinky začínajúce bodkou · Kompaktný Prieskumník v štýle Windows 10.
 Vzhľad okien: Systémový.
 
 ## Nastavenia
@@ -42,6 +42,10 @@ Ctrl+Shift+Tab prepne na predchádzajúcu kartu.
 ### Alt+Tab v štýle Windows 10
 
 Alt+Tab zobrazí pri prepínaní náhľady okien. Vypnutie obnoví predchádzajúci prepínač. Vyžaduje Windows 11 x64.
+
+### Modrý záhlavný panel aktívneho okna
+
+V oknách so systémovým záhlavím zvýrazní aktívne okno modrou farbou.
 
 ### Ostré rohy okien
 
@@ -113,6 +117,10 @@ Použije pre súbory a priečinky kontextové ponuky v štýle Windows 10. Vyža
 
 Skryje v Prieskumníkovi položky, ktorých názov sa začína bodkou, napríklad .git. Po zmene nastavenia obnovte
 priečinok. Položky uvidíte po zapnutí zobrazenia skrytých položiek.
+
+### Kompaktný Prieskumník v štýle Windows 10
+
+Nové okná majú zbalený pás s nástrojmi a menšie rozstupy medzi položkami. Už otvorené okná otvorte znova.
 
 ### Skryť titulok a ikonu Prieskumníka
 

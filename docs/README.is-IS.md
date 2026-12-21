@@ -21,9 +21,9 @@ Ræstu Pilox.exe. Pilox keyrir á tilkynningasvæðinu. Hægrismelltu á tákni�
 
 Stillingar · Hjálp · Um · Hætta
 
-Helstu eiginleikar sem eru sjálfgefið virkir í Windows 11 x64: Alt+Tab í stíl Windows 10; Rétt horn á gluggum;
-Þétt verkstika; Þétt upphafsvalmynd; Samhengisvalmyndir eins og í Windows 10; Fela skrár og möppur sem byrja á
-punkti.
+Helstu eiginleikar sem eru sjálfgefið virkir í Windows 11 x64: Alt+Tab í stíl Windows 10 · Blá titilstika á
+virka glugganum · Rétt horn á gluggum · Þétt verkstika · Þétt upphafsvalmynd · Samhengisvalmyndir eins og í
+Windows 10 · Fela skrár og möppur sem byrja á punkti · Þétt skráaryfirlit í stíl Windows 10.
 Útlit glugga: Kerfissjálfgefið.
 
 ## Stillingar
@@ -43,6 +43,10 @@ Ctrl+Tab fer á næsta flipa; Ctrl+Shift+Tab fer á fyrri flipa.
 
 Ýttu á Alt+Tab til að skipta milli glugga með forskoðun. Afvirkjun endurheimtir fyrri gluggaskipti. Krefst
 Windows 11 x64.
+
+### Blá titilstika á virka glugganum
+
+Auðkennir virka gluggann með bláum lit ef hann notar titilstiku kerfisins.
 
 ### Rétt horn á gluggum
 
@@ -111,6 +115,11 @@ Notar samhengisvalmyndir í Windows 10-stíl fyrir skrár og möppur. Krefst Win
 
 Felur atriði í Skráasafni sem bera heiti sem byrja á punkti, til dæmis .git. Endurnýjaðu möppuna eftir
 breytingu. Kveiktu á birtingu falinna atriða til að sjá þau.
+
+### Þétt skráaryfirlit í stíl Windows 10
+
+Í nýjum gluggum er borðinn felldur saman og bilið milli atriða minna. Opnaðu gluggana aftur til að sjá
+breytinguna.
 
 ### Fela titil og tákn Skráasafns
 

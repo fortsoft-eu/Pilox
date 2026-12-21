@@ -22,9 +22,10 @@ para abrir el menú.
 
 Configuración · Ayuda · Acerca de · Salir
 
-Funciones principales activadas por defecto en Windows 11 x64: Alt+Tab al estilo de Windows 10; Esquinas de
-ventana cuadradas; Barra de tareas compacta; Menú Inicio compacto; Menús contextuales al estilo de Windows 10;
-Ocultar archivos y carpetas que empiezan por un punto.
+Funciones principales activadas por defecto en Windows 11 x64: Alt+Tab al estilo de Windows 10 · Barra de
+título azul en la ventana activa · Esquinas de ventana cuadradas · Barra de tareas compacta · Menú Inicio
+compacto · Menús contextuales al estilo de Windows 10 · Ocultar archivos y carpetas que empiezan por un punto
+· Explorador compacto al estilo de Windows 10.
 Apariencia de las ventanas: Sistema.
 
 ## Configuración
@@ -45,6 +46,10 @@ Ctrl+Tab cambia a la pestaña siguiente; Ctrl+Mayús+Tab cambia a la pestaña an
 
 Pulsa Alt+Tab para cambiar de ventana con vistas previas. Al desactivarlo se restaura el selector anterior.
 Requiere Windows 11 x64.
+
+### Barra de título azul en la ventana activa
+
+Resalta en azul la barra de título de la ventana activa si usa la del sistema.
 
 ### Esquinas de ventana cuadradas
 
@@ -119,6 +124,11 @@ Usa menús contextuales al estilo de Windows 10 para archivos y carpetas. Requie
 
 Oculta en el Explorador los elementos cuyo nombre empieza por un punto, como .git. Actualiza la carpeta
 después de cambiar este ajuste. Activa la opción de mostrar elementos ocultos para verlos.
+
+### Explorador compacto al estilo de Windows 10
+
+Las ventanas nuevas muestran la cinta de opciones contraída y menos espacio entre elementos. Vuelva a abrir
+las ventanas existentes para ver el cambio.
 
 ### Ocultar título e icono del Explorador
 

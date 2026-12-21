@@ -21,12 +21,14 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.2.0
+ * Last modified for version 1.4.3.1
  */
 
 #pragma once
 
 #include <windows.h>
 
-HRESULT ApplyCompactTaskbarSettings();
-HRESULT RestoreCompactTaskbarPolicy();
+class SettingsBackup;
+
+HRESULT ApplyCompactTaskbarSettings(SettingsBackup& backup);
+HRESULT RestoreCompactTaskbarSettings(SettingsBackup& backup);

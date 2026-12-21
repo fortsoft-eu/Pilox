@@ -21,9 +21,10 @@ Pilox.exe dosyasını çalıştırın. Pilox bildirim alanında çalışır. Men
 
 Ayarlar · Yardım · Hakkında · Çıkış
 
-Windows 11 x64’te varsayılan olarak etkin olan başlıca özellikler: Windows 10 tarzında Alt+Tab; Kare pencere
-köşeleri; Kompakt görev çubuğu; Kompakt Başlat menüsü; Windows 10 tarzında bağlam menüleri; Noktayla başlayan
-dosya ve klasörleri gizle.
+Windows 11 x64’te varsayılan olarak etkin olan başlıca özellikler: Windows 10 tarzında Alt+Tab · Etkin
+pencerede mavi başlık çubuğu · Kare pencere köşeleri · Kompakt görev çubuğu · Kompakt Başlat menüsü · Windows
+10 tarzında bağlam menüleri · Noktayla başlayan dosya ve klasörleri gizle · Windows 10 tarzı kompakt Dosya
+Gezgini.
 Pencere görünümü: Sistem.
 
 ## Ayarlar
@@ -43,6 +44,10 @@ sonraki sekmeye; Ctrl+Shift+Tab önceki sekmeye geçer.
 
 Pencereler arasında önizlemelerle geçiş yapmak için Alt+Tab’a basın. Kapatıldığında önceki değiştirici geri
 yüklenir. Windows 11 x64 gerektirir.
+
+### Etkin pencerede mavi başlık çubuğu
+
+Sistem başlık çubuğunu kullanan etkin pencereyi mavi renkle vurgular.
 
 ### Kare pencere köşeleri
 
@@ -113,6 +118,11 @@ Dosya ve klasörler için Windows 10 tarzı bağlam menülerini kullanır. Windo
 
 Dosya Gezgini’nde adı noktayla başlayan öğeleri gizler, örneğin .git. Ayarı değiştirdikten sonra klasörü
 yenileyin. Bu öğeleri görmek için gizli öğeleri göstermeyi etkinleştirin.
+
+### Windows 10 tarzı kompakt Dosya Gezgini
+
+Yeni pencerelerde şerit daraltılır ve öğeler arasındaki boşluk azalır. Değişikliği görmek için açık
+pencereleri yeniden açın.
 
 ### Dosya Gezgini başlığını ve simgesini gizle
 

@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.3.0
+ * Last modified for version 1.4.3.1
  */
 
 #include "EdgeSettingsController.h"
@@ -155,36 +155,27 @@ bool EdgeSettingsController::IsInstalled() {
     return false;
 }
 
-/// Validates that recovery entries belong to Edge before any original values are restored.
-static bool IsExpectedState(const std::vector<EdgeRegistryValue>& values,
-        const std::vector<EdgeShortcutState>& shortcuts) {
-    for (const EdgeRegistryValue& value : values) {
-        bool expected = value.root == HKEY_CURRENT_USER
+/// Uses the shared backup for Edge policies, launch commands and shortcut arguments.
+EdgeSettingsController::EdgeSettingsController(SettingsBackup& storage) : backup(storage) {}
+
+/// Checks whether a backup entry targets an Edge policy or a registered Edge launch command.
+bool EdgeSettingsController::IsBrowserValue(const EdgeRegistryValue& value) {
+    if (value.root == HKEY_CURRENT_USER
             && (value.path == PolicyPath && !value.name.empty()
                 || value.path == L"Software\\Policies\\Microsoft\\Edge\\RestoreOnStartupURLs"
-                    && value.name == L"1");
-        if (!expected
-                && value.name.empty()
-                && value.present
-                && (value.root == HKEY_CURRENT_USER || value.root == HKEY_LOCAL_MACHINE)) {
-            for (const wchar_t* path : CommandPaths) {
-                if (value.path == path) {
-                    expected = true;
-                    break;
-                }
+                    && value.name == L"1")) {
+        return true;
+    }
+    if (value.name.empty()
+            && value.present
+            && (value.root == HKEY_CURRENT_USER || value.root == HKEY_LOCAL_MACHINE)) {
+        for (const wchar_t* path : CommandPaths) {
+            if (value.path == path) {
+                return true;
             }
         }
-        if (!expected) {
-            return false;
-        }
     }
-    for (const EdgeShortcutState& state : shortcuts) {
-        std::filesystem::path path(state.path);
-        if (!path.is_absolute() || _wcsicmp(path.extension().c_str(), L".lnk") != 0) {
-            return false;
-        }
-    }
-    return true;
+    return false;
 }
 
 /// Retains the first failed operation while allowing independent updates to finish.
@@ -192,50 +183,6 @@ static void RecordFailure(HRESULT& result, HRESULT operation) {
     if (SUCCEEDED(result) && FAILED(operation)) {
         result = operation;
     }
-}
-
-/// Reads a 64-bit registry value and distinguishes a missing value from an empty one.
-static HRESULT ReadValue(HKEY root, const wchar_t* path, const wchar_t* name, bool& present, DWORD& type,
-        std::vector<BYTE>& data) {
-    present = false;
-    data.clear();
-    HKEY key = nullptr;
-    LSTATUS result = RegOpenKeyExW(root, path, 0, KEY_QUERY_VALUE | KEY_WOW64_64KEY, &key);
-    if (result == ERROR_FILE_NOT_FOUND || result == ERROR_PATH_NOT_FOUND) {
-        return S_OK;
-    }
-    if (result != ERROR_SUCCESS) {
-        return HRESULT_FROM_WIN32(result);
-    }
-    DWORD size = 0;
-    result = RegQueryValueExW(key, name, nullptr, &type, nullptr, &size);
-    if (result == ERROR_SUCCESS) {
-        data.resize(size);
-        result = RegQueryValueExW(key, name, nullptr, &type, data.data(), &size);
-    }
-    RegCloseKey(key);
-    if (result == ERROR_FILE_NOT_FOUND) {
-        return S_OK;
-    }
-    if (result != ERROR_SUCCESS) {
-        return HRESULT_FROM_WIN32(result);
-    }
-    data.resize(size);
-    present = true;
-    return S_OK;
-}
-
-/// Writes a value through the native 64-bit registry view.
-static HRESULT SetValue(HKEY root, const wchar_t* path, const wchar_t* name, DWORD type, const void* data,
-        DWORD size) {
-    HKEY key = nullptr;
-    LSTATUS result = RegCreateKeyExW(root, path, 0, nullptr, 0, KEY_SET_VALUE | KEY_WOW64_64KEY,
-        nullptr, &key, nullptr);
-    if (result == ERROR_SUCCESS) {
-        result = RegSetValueExW(key, name, 0, type, static_cast<const BYTE*>(data), size);
-        RegCloseKey(key);
-    }
-    return HRESULT_FROM_WIN32(result);
 }
 
 /// Quotes one argument using Windows command-line backslash and quotation rules.
@@ -318,96 +265,34 @@ EdgeSettingsController::~EdgeSettingsController() {
     }
 }
 
-/// Persists the original value before applying or updating an owned registry override.
-HRESULT EdgeSettingsController::WriteValue(HKEY root, const wchar_t* path, const wchar_t* name, DWORD type,
-        const void* data, DWORD size) {
-    EdgeRegistryValue current;
-    current.root = root;
-    current.path = path;
-    current.name = name;
-    HRESULT result = ReadValue(root, path, name, current.present, current.type, current.data);
-    if (FAILED(result)) {
-        return result;
-    }
-    const BYTE* bytes = static_cast<const BYTE*>(data);
-    std::vector<BYTE> requested(bytes, bytes + size);
-    if (current.present && current.type == type && current.data == requested) {
-        return S_OK;
-    }
-    for (EdgeRegistryValue& value : values) {
-        if (value.root == root && value.path == path && value.name == name) {
-            value.appliedType = type;
-            value.appliedData = requested;
-            result = SaveState();
-            if (FAILED(result)) {
-                return result;
-            }
-            return SetValue(root, path, name, type, data, size);
-        }
-    }
-    current.appliedType = type;
-    current.appliedData = requested;
-    values.push_back(current);
-    result = SaveState();
-    if (FAILED(result)) {
-        return result;
-    }
-    return SetValue(root, path, name, type, data, size);
-}
-
 /// Maintains startup, blank-page, last-tab, and distraction policies for the selected options.
 HRESULT EdgeSettingsController::ApplyPolicies() {
     HRESULT result = S_OK;
     DWORD disabled = 0;
     if (keepWindowOpen) {
         DWORD enabled = 1;
-        RecordFailure(result, WriteValue(HKEY_CURRENT_USER, PolicyPath,
+        RecordFailure(result, backup.WriteValue(HKEY_CURRENT_USER, PolicyPath,
             L"SpawnNtpOnLastTabCloseEnabled", REG_DWORD, &enabled, sizeof(enabled)));
     }
-    RecordFailure(result, WriteValue(HKEY_CURRENT_USER, PolicyPath, L"StartupBoostEnabled", REG_DWORD,
+    RecordFailure(result, backup.WriteValue(HKEY_CURRENT_USER, PolicyPath, L"StartupBoostEnabled", REG_DWORD,
         &disabled, sizeof(disabled)));
-    RecordFailure(result, WriteValue(HKEY_CURRENT_USER, PolicyPath, L"BackgroundModeEnabled", REG_DWORD,
-        &disabled, sizeof(disabled)));
+    RecordFailure(result, backup.WriteValue(HKEY_CURRENT_USER, PolicyPath, L"BackgroundModeEnabled",
+        REG_DWORD, &disabled, sizeof(disabled)));
     if (simplify) {
         for (const EdgePolicy& policy : CleanPolicies) {
-            RecordFailure(result, WriteValue(HKEY_CURRENT_USER, PolicyPath, policy.name, REG_DWORD,
+            RecordFailure(result, backup.WriteValue(HKEY_CURRENT_USER, PolicyPath, policy.name, REG_DWORD,
                 &policy.value, sizeof(policy.value)));
         }
         const wchar_t blank[] = L"about:blank";
-        RecordFailure(result, WriteValue(HKEY_CURRENT_USER, PolicyPath, L"NewTabPageLocation", REG_SZ,
+        RecordFailure(result, backup.WriteValue(HKEY_CURRENT_USER, PolicyPath, L"NewTabPageLocation", REG_SZ,
             blank, sizeof(blank)));
-        RecordFailure(result, WriteValue(HKEY_CURRENT_USER, PolicyPath, L"HomepageLocation", REG_SZ,
+        RecordFailure(result, backup.WriteValue(HKEY_CURRENT_USER, PolicyPath, L"HomepageLocation", REG_SZ,
             blank, sizeof(blank)));
-        RecordFailure(result, WriteValue(HKEY_CURRENT_USER,
+        RecordFailure(result, backup.WriteValue(HKEY_CURRENT_USER,
             L"Software\\Policies\\Microsoft\\Edge\\RestoreOnStartupURLs", L"1", REG_SZ, blank,
             sizeof(blank)));
     }
     return result;
-}
-
-/// Locates the flat runtime directory and persistent recovery record.
-HRESULT EdgeSettingsController::InitializeStorage() {
-    wchar_t* local = nullptr;
-    HRESULT result = SHGetKnownFolderPath(FOLDERID_LocalAppData, 0, nullptr, &local);
-    if (FAILED(result)) {
-        return result;
-    }
-    std::wstring directory = std::wstring(local) + L"\\FortSoft\\Pilox";
-    statePath = directory + L"\\SettingsBackup.xml";
-    CoTaskMemFree(local);
-    int created = SHCreateDirectoryExW(nullptr, directory.c_str(), nullptr);
-    if (created != ERROR_SUCCESS && created != ERROR_ALREADY_EXISTS && created != ERROR_FILE_EXISTS) {
-        return HRESULT_FROM_WIN32(created);
-    }
-    return S_OK;
-}
-
-/// Writes the recovery XML for the remaining owned overrides.
-HRESULT EdgeSettingsController::SaveState() const {
-    if (statePath.empty()) {
-        return S_OK;
-    }
-    return WriteEdgeSettingsState(statePath, values, shortcuts);
 }
 
 /// Builds Edge switches while preserving profiles, existing features, and navigation targets.
@@ -499,7 +384,7 @@ HRESULT EdgeSettingsController::ApplyRegistryCommands() {
             bool present = false;
             DWORD type = REG_NONE;
             std::vector<BYTE> data;
-            HRESULT read = ReadValue(root, path, L"", present, type, data);
+            HRESULT read = SettingsBackup::ReadValue(root, path, L"", present, type, data);
             RecordFailure(result, read);
             if (FAILED(read)
                     || !present
@@ -515,7 +400,7 @@ HRESULT EdgeSettingsController::ApplyRegistryCommands() {
             }
             std::wstring original(reinterpret_cast<const wchar_t*>(data.data()),
                 data.size() / sizeof(wchar_t) - 1);
-            for (const EdgeRegistryValue& value : values) {
+            for (const EdgeRegistryValue& value : backup.values) {
                 if (value.root == root
                         && value.path == path
                         && value.name.empty()
@@ -527,7 +412,7 @@ HRESULT EdgeSettingsController::ApplyRegistryCommands() {
             }
             std::wstring configured = ConfigureArguments(original, true);
             DWORD size = static_cast<DWORD>((configured.size() + 1) * sizeof(wchar_t));
-            RecordFailure(result, WriteValue(root, path, L"", type, configured.c_str(), size));
+            RecordFailure(result, backup.WriteValue(root, path, L"", type, configured.c_str(), size));
         }
     }
     return result;
@@ -552,7 +437,7 @@ HRESULT EdgeSettingsController::ApplyShortcut(const std::wstring& path) {
         if (SUCCEEDED(result)) {
             std::wstring original = arguments.data();
             EdgeShortcutState* tracked = nullptr;
-            for (EdgeShortcutState& state : shortcuts) {
+            for (EdgeShortcutState& state : backup.shortcuts) {
                 if (state.path == path) {
                     tracked = &state;
                     if (state.appliedArguments == original) {
@@ -567,9 +452,9 @@ HRESULT EdgeSettingsController::ApplyShortcut(const std::wstring& path) {
                     tracked->appliedArguments = configured;
                 } else {
                     EdgeShortcutState state{ path, original, configured };
-                    shortcuts.push_back(state);
+                    backup.shortcuts.push_back(state);
                 }
-                result = SaveState();
+                result = backup.Save();
                 if (SUCCEEDED(result)) {
                     result = link->SetArguments(configured.c_str());
                 }
@@ -590,7 +475,7 @@ HRESULT EdgeSettingsController::ApplyShortcut(const std::wstring& path) {
     }
     if (FAILED(result) && !edgeTarget) {
         bool tracked = false;
-        for (const EdgeShortcutState& state : shortcuts) {
+        for (const EdgeShortcutState& state : backup.shortcuts) {
             if (state.path == path) {
                 tracked = true;
                 break;
@@ -647,18 +532,8 @@ HRESULT EdgeSettingsController::ApplyShortcuts() {
 /// Recovers an interrupted session and reapplies overrides when the selected options change.
 HRESULT EdgeSettingsController::SetEnabled(bool square, bool clean, bool keepOpen) {
     if (!recovered) {
-        HRESULT result = InitializeStorage();
+        HRESULT result = backup.Open();
         if (FAILED(result)) {
-            return result;
-        }
-        result = ReadEdgeSettingsState(statePath, values, shortcuts);
-        if (SUCCEEDED(result) && !IsExpectedState(values, shortcuts)) {
-            result = HRESULT_FROM_WIN32(ERROR_INVALID_DATA);
-        }
-        if (FAILED(result)) {
-            values.clear();
-            shortcuts.clear();
-            statePath.clear();
             return result;
         }
         recovered = true;
@@ -698,19 +573,19 @@ HRESULT EdgeSettingsController::Refresh(bool force) {
 
 /// Restores values still owned by Pilox and retains failed recovery entries for a later retry.
 HRESULT EdgeSettingsController::Stop() {
-    if (values.empty() && shortcuts.empty()) {
+    if (backup.values.empty() && backup.shortcuts.empty()) {
         squareContent = false;
         simplify = false;
         keepWindowOpen = false;
         refreshed = 0;
-        lastError = SaveState();
+        lastError = backup.Save();
         return lastError;
     }
     HRESULT result = S_OK;
     HRESULT initialized = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
     if (SUCCEEDED(initialized)) {
-        for (size_t index = shortcuts.size(); index > 0; --index) {
-            EdgeShortcutState& state = shortcuts[index - 1];
+        for (size_t index = backup.shortcuts.size(); index > 0; --index) {
+            EdgeShortcutState& state = backup.shortcuts[index - 1];
             IShellLinkW* link = nullptr;
             IPersistFile* file = nullptr;
             std::vector<wchar_t> arguments(32768);
@@ -742,44 +617,15 @@ HRESULT EdgeSettingsController::Stop() {
                 restored = S_OK;
             }
             if (SUCCEEDED(restored)) {
-                shortcuts.erase(shortcuts.begin() + index - 1);
+                backup.shortcuts.erase(backup.shortcuts.begin() + index - 1);
             }
             RecordFailure(result, restored);
         }
         CoUninitialize();
-    } else if (!shortcuts.empty()) {
+    } else if (!backup.shortcuts.empty()) {
         RecordFailure(result, initialized);
     }
-    for (size_t index = values.size(); index > 0; --index) {
-        const EdgeRegistryValue& value = values[index - 1];
-        bool present = false;
-        DWORD type = REG_NONE;
-        std::vector<BYTE> data;
-        HRESULT restored = ReadValue(value.root, value.path.c_str(), value.name.c_str(), present, type, data);
-        if (SUCCEEDED(restored) && present && type == value.appliedType && data == value.appliedData) {
-            if (value.present) {
-                restored = SetValue(value.root, value.path.c_str(), value.name.c_str(), value.type,
-                    value.data.data(), static_cast<DWORD>(value.data.size()));
-            } else {
-                HKEY key = nullptr;
-                LSTATUS opened = RegOpenKeyExW(value.root, value.path.c_str(), 0,
-                    KEY_SET_VALUE | KEY_WOW64_64KEY, &key);
-                if (opened == ERROR_SUCCESS) {
-                    opened = RegDeleteValueW(key, value.name.c_str());
-                    RegCloseKey(key);
-                }
-                if (opened == ERROR_FILE_NOT_FOUND || opened == ERROR_PATH_NOT_FOUND) {
-                    opened = ERROR_SUCCESS;
-                }
-                restored = HRESULT_FROM_WIN32(opened);
-            }
-        }
-        if (SUCCEEDED(restored)) {
-            values.erase(values.begin() + index - 1);
-        }
-        RecordFailure(result, restored);
-    }
-    RecordFailure(result, SaveState());
+    RecordFailure(result, backup.Restore(SettingsGroup::Browser));
     if (SUCCEEDED(result)) {
         squareContent = false;
         simplify = false;

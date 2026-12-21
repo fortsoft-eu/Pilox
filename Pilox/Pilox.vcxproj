@@ -105,6 +105,7 @@
     
     
     <ClCompile Include="TaskbarConnection.cpp" />
+    <ClCompile Include="SettingsBackup.cpp" />
     <ClCompile Include="TaskbarSettings.cpp" />
     <ClCompile Include="SelectionEdit.cpp" />
     <ClCompile Include="SystemDialogTemplate.cpp" />
@@ -148,6 +149,7 @@
     
     
     <ClInclude Include="TaskbarConnection.h" />
+    <ClInclude Include="SettingsBackup.h" />
     <ClInclude Include="TaskbarSettings.h" />
     <ClInclude Include="SelectionEdit.h" />
     <ClInclude Include="SystemDialogTemplate.h" />

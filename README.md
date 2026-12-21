@@ -22,9 +22,9 @@ Run Pilox.exe. Pilox runs in the notification area. Right-click its icon to open
 
 Settings · Help · About · Exit
 
-Main features enabled by default on Windows 11 x64: Alt+Tab in the style of Windows 10; Sharp window corners;
-Compact taskbar; Compact Start menu; Windows 10-style context menus; Hide files and folders starting with a
-dot.
+Main features enabled by default on Windows 11 x64: Alt+Tab in the style of Windows 10 · Blue title bar for
+the active window · Sharp window corners · Compact taskbar · Compact Start menu · Windows 10-style context
+menus · Hide files and folders starting with a dot · Compact Windows 10-style File Explorer.
 Window appearance: System default.
 
 ## Settings
@@ -44,6 +44,10 @@ Ctrl+Shift+Tab to switch to the previous tab.
 
 Press Alt+Tab to switch between windows with previews. Disabling restores the previous switcher. Requires
 Windows 11 x64.
+
+### Blue title bar for the active window
+
+Highlights the active window in blue when it uses the system title bar.
 
 ### Sharp window corners
 
@@ -115,6 +119,10 @@ Uses Windows 10-style context menus for files and folders. Requires Windows 11 x
 
 Hides items whose names start with a dot, such as .git, in File Explorer. Refresh the folder after changing
 this setting. Turn on Show hidden items to see them.
+
+### Compact Windows 10-style File Explorer
+
+New windows use a collapsed ribbon and closer item spacing. Reopen existing windows to see the change.
 
 ### Hide Explorer title and icon
 

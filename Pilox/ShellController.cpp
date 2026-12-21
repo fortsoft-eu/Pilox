@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.3.0
+ * Last modified for version 1.4.3.1
  */
 
 #include "ShellController.h"
@@ -106,18 +106,15 @@ static bool IsSymbolDownloadFailure(HRESULT result) {
         || result == HRESULT_FROM_WIN32(ERROR_NOT_CONNECTED);
 }
 
+/// Uses the shared backup to preserve taskbar settings across shell worker restarts.
+ShellController::ShellController(SettingsBackup& storage) : backup(storage) {}
+
 /// Stops the shell worker and releases the controller's process and IPC resources.
 ShellController::~ShellController() {
     HRESULT result = Stop();
     if (FAILED(result)) {
         wchar_t message[96]{};
         swprintf_s(message, L"Pilox shell shutdown failed: 0x%08lX\n", result);
-        OutputDebugStringW(message);
-    }
-    result = RestoreCompactTaskbarPolicy();
-    if (FAILED(result)) {
-        wchar_t message[128]{};
-        swprintf_s(message, L"Pilox could not restore the native widgets policy: 0x%08lX\n", result);
         OutputDebugStringW(message);
     }
 }
@@ -139,7 +136,7 @@ HRESULT ShellController::SetEnabled(HWND suppliedOwner, UINT suppliedNotificatio
     if (value) {
         nativeSettings = S_OK;
     } else {
-        nativeSettings = RestoreCompactTaskbarPolicy();
+        nativeSettings = RestoreCompactTaskbarSettings(backup);
     }
     if (!enabled) {
         startupAttemptsRemaining = 0;
@@ -287,7 +284,7 @@ HRESULT ShellController::InitializeControl(DWORD childId) {
 
 /// Prepares payloads, starts the suspended shell worker and publishes its startup connection.
 HRESULT ShellController::Start() {
-    HRESULT result = compactTaskbar ? ApplyCompactTaskbarSettings() : S_OK;
+    HRESULT result = compactTaskbar ? ApplyCompactTaskbarSettings(backup) : S_OK;
     if (SUCCEEDED(result)) {
         result = payload.Prepare();
     }
@@ -473,7 +470,7 @@ bool ShellController::IsPaused() const {
 /// Requests a shell-worker font refresh and returns the published operation status.
 HRESULT ShellController::RefreshFonts() const {
     if (compactTaskbar) {
-        HRESULT result = ApplyCompactTaskbarSettings();
+        HRESULT result = ApplyCompactTaskbarSettings(backup);
         if (FAILED(result)) {
             return result;
         }
@@ -525,7 +522,7 @@ void ShellController::Release() {
     active = false;
 }
 
-/// Requests shell-worker shutdown and waits for restoration before releasing its connection.
+/// Stops the worker and restores taskbar preferences only for the instance that owns the shell session.
 HRESULT ShellController::Stop() {
     recovery.Reset();
     symbolFailure = S_OK;
@@ -534,6 +531,18 @@ HRESULT ShellController::Stop() {
     compactTaskbar = false;
     explorerMenus = false;
     restarting = false;
+    HRESULT result = StopWorker();
+    if (owner) {
+        HRESULT restored = RestoreCompactTaskbarSettings(backup);
+        if (SUCCEEDED(result)) {
+            result = restored;
+        }
+    }
+    return result;
+}
+
+/// Waits for the worker to undo its shell changes before releasing the process and IPC handles.
+HRESULT ShellController::StopWorker() {
     HRESULT result = S_OK;
     if (process) {
         if (stop && !SetEvent(stop)) {
@@ -584,7 +593,7 @@ bool ShellController::UsesCompactTaskbar() const {
 /// Advances a pending logon activation and reads the running shell worker's status.
 HRESULT ShellController::Refresh() {
     if (compactTaskbar) {
-        HRESULT nativeSettings = ApplyCompactTaskbarSettings();
+        HRESULT nativeSettings = ApplyCompactTaskbarSettings(backup);
         if (FAILED(nativeSettings)) {
             return nativeSettings;
         }

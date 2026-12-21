@@ -21,9 +21,9 @@ Käivitage Pilox.exe. Pilox töötab teavitusalal. Menüü avamiseks paremklõps
 
 Sätted · Spikker · Teave · Välju
 
-Windows 11 x64 vaikimisi lubatud põhifunktsioonid: Alt+Tab Windows 10 stiilis; Kandilised aknanurgad;
-Kompaktne tegumiriba; Kompaktne Start-menüü; Windows 10 stiilis kontekstimenüüd; Peida punktiga algavad failid
-ja kaustad.
+Windows 11 x64 vaikimisi lubatud põhifunktsioonid: Alt+Tab Windows 10 stiilis · Aktiivse akna sinine
+tiitliriba · Kandilised aknanurgad · Kompaktne tegumiriba · Kompaktne Start-menüü · Windows 10 stiilis
+kontekstimenüüd · Peida punktiga algavad failid ja kaustad · Windows 10 stiilis kompaktne File Explorer.
 Akende kujundus: Süsteemne.
 
 ## Sätted
@@ -43,6 +43,10 @@ järgmisele vahelehele; Ctrl+Shift+Tab viib eelmisele vahelehele.
 
 Vajutage Alt+Tab, et akende vahel liikudes näha nende eelvaateid. Väljalülitamine taastab eelmise
 aknavahetaja. Vajalik on Windows 11 x64.
+
+### Aktiivse akna sinine tiitliriba
+
+Tõstab aktiivse akna sinisega esile, kui see kasutab süsteemi tiitliriba.
 
 ### Kandilised aknanurgad
 
@@ -112,6 +116,11 @@ Kasutab failide ja kaustade jaoks Windows 10 stiilis kontekstimenüüsid. Vajali
 
 Peidab failihalduris üksused, mille nimi algab punktiga, näiteks .git. Pärast sätte muutmist värskendage
 kausta. Nende üksuste nägemiseks lülitage sisse peidetud üksuste kuvamine.
+
+### Windows 10 stiilis kompaktne File Explorer
+
+Uutes akendes on lint ahendatud ja üksuste vahed väiksemad. Muudatuse nägemiseks avage olemasolevad aknad
+uuesti.
 
 ### Peida failihalduri pealkiri ja ikoon
 

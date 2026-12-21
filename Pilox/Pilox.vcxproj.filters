@@ -347,12 +347,18 @@
     <ClCompile Include="ShellRecoveryState.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="SettingsBackup.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="TaskbarSettings.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="ShellRecoveryState.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="SettingsBackup.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="TaskbarSettings.h">

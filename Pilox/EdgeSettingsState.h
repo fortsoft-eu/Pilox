@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.0.0
+ * Last modified for version 1.4.3.1
  */
 
 #pragma once
@@ -30,7 +30,8 @@
 #include <string>
 #include <vector>
 
-/// Keeps original and applied registry data for conditional restoration.
+/// Stores the original and applied registry data for each override.
+/// For Explorer adapters, createdKeys counts missing path components so cleanup preserves existing keys.
 struct EdgeRegistryValue {
     HKEY root = nullptr;
     std::wstring path;
@@ -38,6 +39,7 @@ struct EdgeRegistryValue {
     bool present = false;
     DWORD type = REG_NONE;
     DWORD appliedType = REG_NONE;
+    DWORD createdKeys = 0;
     std::vector<BYTE> data;
     std::vector<BYTE> appliedData;
 };

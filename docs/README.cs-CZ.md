@@ -22,9 +22,9 @@ otevřete nabídku.
 
 Nastavení · Nápověda · O programu · Konec
 
-Hlavní funkce zapnuté ve výchozím stavu ve Windows 11 x64: Alt+Tab ve stylu Windows 10; Ostré rohy oken;
-Kompaktní hlavní panel; Kompaktní nabídka Start; Kontextové nabídky ve stylu Windows 10; Skrýt soubory a
-složky začínající tečkou.
+Hlavní funkce zapnuté ve výchozím stavu ve Windows 11 x64: Alt+Tab ve stylu Windows 10 · Modré záhlaví
+aktivního okna · Ostré rohy oken · Kompaktní hlavní panel · Kompaktní nabídka Start · Kontextové nabídky ve
+stylu Windows 10 · Skrýt soubory a složky začínající tečkou · Kompaktní Průzkumník ve stylu Windows 10.
 Vzhled oken: Systémový.
 
 ## Nastavení
@@ -44,6 +44,10 @@ kartu a klávesami Ctrl+Shift+Tab na předchozí.
 
 Klávesami Alt+Tab můžete přepínat mezi okny s náhledy. Po vypnutí této volby se obnoví původní přepínač oken.
 Vyžaduje Windows 11 x64.
+
+### Modré záhlaví aktivního okna
+
+U oken se systémovým záhlavím zvýrazní aktivní okno modře.
 
 ### Ostré rohy oken
 
@@ -114,6 +118,10 @@ Zobrazí u souborů a složek kontextové nabídky ve stylu Windows 10. Vyžaduj
 
 Skryje v Průzkumníku položky s názvem začínajícím tečkou, například .git. Po změně volby obnovte zobrazení
 složky. Položky uvidíte, když zapnete zobrazení skrytých položek.
+
+### Kompaktní Průzkumník ve stylu Windows 10
+
+Nová okna mají sbalený pás karet a menší rozestupy mezi položkami. Už otevřená okna znovu otevřete.
 
 ### Skrýt titulek a ikonu Průzkumníka
 

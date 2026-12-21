@@ -22,9 +22,10 @@ meniul.
 
 Setări · Ajutor · Despre · Ieșire
 
-Funcții principale activate implicit în Windows 11 x64: Alt+Tab în stilul Windows 10; Colțuri drepte ale
-ferestrelor; Bară de activități compactă; Meniu Start compact; Meniuri contextuale în stilul Windows 10;
-Ascunde fișierele și folderele care încep cu punct.
+Funcții principale activate implicit în Windows 11 x64: Alt+Tab în stilul Windows 10 · Bară de titlu albastră
+pentru fereastra activă · Colțuri drepte ale ferestrelor · Bară de activități compactă · Meniu Start compact ·
+Meniuri contextuale în stilul Windows 10 · Ascunde fișierele și folderele care încep cu punct · Explorer
+compact în stilul Windows 10.
 Aspectul ferestrelor: Sistem.
 
 ## Setări
@@ -44,6 +45,10 @@ fila următoare; Ctrl+Shift+Tab trece la fila anterioară.
 
 Apăsați Alt+Tab pentru a comuta între ferestre cu previzualizări. Dezactivarea restabilește comutatorul
 anterior. Necesită Windows 11 x64.
+
+### Bară de titlu albastră pentru fereastra activă
+
+Evidențiază cu albastru fereastra activă dacă folosește bara de titlu a sistemului.
 
 ### Colțuri drepte ale ferestrelor
 
@@ -118,6 +123,11 @@ Folosește meniuri contextuale în stil Windows 10 pentru fișiere și foldere. 
 
 Ascunde în Explorator elementele ale căror nume încep cu punct, de exemplu .git. Reîmprospătați folderul după
 ce schimbați această setare. Activați afișarea elementelor ascunse pentru a le vedea.
+
+### Explorer compact în stilul Windows 10
+
+Ferestrele noi au panglica restrânsă și spații mai mici între elemente. Redeschideți ferestrele existente
+pentru a vedea modificarea.
 
 ### Ascunde titlul și pictograma din Explorator
 

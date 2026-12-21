@@ -21,24 +21,25 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.3.0
+ * Last modified for version 1.4.3.1
  */
 
 #pragma once
 
-#include "EdgeSettingsState.h"
+#include "SettingsBackup.h"
 #include <vector>
 
 /// Owns browser overrides, periodic enforcement, and conditional restoration of original settings.
 class EdgeSettingsController {
 
 public:
-    EdgeSettingsController() = default;
+    explicit EdgeSettingsController(SettingsBackup& storage);
     ~EdgeSettingsController();
     EdgeSettingsController(const EdgeSettingsController&) = delete;
     EdgeSettingsController& operator=(const EdgeSettingsController&) = delete;
 
     static bool IsInstalled();
+    static bool IsBrowserValue(const EdgeRegistryValue& value);
     HRESULT SetEnabled(bool squareContent, bool simplify, bool keepWindowOpen);
     HRESULT Refresh(bool force = false);
     HRESULT Stop();
@@ -47,23 +48,17 @@ public:
     bool KeepsWindowOpen() const;
 
 private:
+    SettingsBackup& backup;
     bool squareContent = false;
     bool simplify = false;
     bool keepWindowOpen = false;
     bool recovered = false;
     ULONGLONG refreshed = 0;
     HRESULT lastError = S_OK;
-    std::wstring statePath;
-    std::vector<EdgeRegistryValue> values;
-    std::vector<EdgeShortcutState> shortcuts;
 
-    HRESULT InitializeStorage();
-    HRESULT SaveState() const;
     HRESULT ApplyPolicies();
     HRESULT ApplyRegistryCommands();
     HRESULT ApplyShortcuts();
     HRESULT ApplyShortcut(const std::wstring& path);
-    HRESULT WriteValue(HKEY root, const wchar_t* path, const wchar_t* name, DWORD type, const void* data,
-        DWORD size);
     std::wstring ConfigureArguments(const std::wstring& arguments, bool executable) const;
 };

@@ -22,9 +22,10 @@ uz tā ikonas.
 
 Iestatījumi · Palīdzība · Par programmu · Iziet
 
-Galvenās funkcijas, kas sistēmā Windows 11 x64 ir iespējotas pēc noklusējuma: Alt+Tab Windows 10 stilā; Taisni
-logu stūri; Kompakta uzdevumjosla; Kompakta sākuma izvēlne; Kontekstizvēlnes Windows 10 stilā; Slēpt failus un
-mapes, kuru nosaukums sākas ar punktu.
+Galvenās funkcijas, kas sistēmā Windows 11 x64 ir iespējotas pēc noklusējuma: Alt+Tab Windows 10 stilā · Zila
+aktīvā loga virsrakstjosla · Taisni logu stūri · Kompakta uzdevumjosla · Kompakta sākuma izvēlne ·
+Kontekstizvēlnes Windows 10 stilā · Slēpt failus un mapes, kuru nosaukums sākas ar punktu · Kompakts failu
+pārlūks Windows 10 stilā.
 Logu izskats: Sistēmas.
 
 ## Iestatījumi
@@ -44,6 +45,10 @@ pārslēdz uz nākamo cilni; Ctrl+Shift+Tab pārslēdz uz iepriekšējo cilni.
 
 Nospiediet Alt+Tab, lai pārslēgtos starp logiem ar priekšskatījumiem. Izslēgšana atjauno iepriekšējo
 pārslēdzēju. Nepieciešama Windows 11 x64.
+
+### Zila aktīvā loga virsrakstjosla
+
+Iezīmē aktīvo logu zilā krāsā, ja tam ir sistēmas virsrakstjosla.
 
 ### Taisni logu stūri
 
@@ -115,6 +120,11 @@ Failiem un mapēm izmanto Windows 10 stila kontekstizvēlnes. Nepieciešama Wind
 
 Paslēpj Failu pārlūkā vienumus, kuru nosaukums sākas ar punktu, piemēram, .git. Pēc iestatījuma maiņas
 atsvaidziniet mapi. Lai šos vienumus redzētu, ieslēdziet paslēpto vienumu rādīšanu.
+
+### Kompakts failu pārlūks Windows 10 stilā
+
+Jaunos logos lente ir sakļauta, un atstarpes starp vienumiem ir mazākas. Lai redzētu izmaiņas, vēlreiz
+atveriet esošos logus.
 
 ### Paslēpt failu pārlūka virsrakstu un ikonu
 

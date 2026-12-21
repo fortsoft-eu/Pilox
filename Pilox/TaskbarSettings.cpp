@@ -21,34 +21,14 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.3.0
+ * Last modified for version 1.4.3.1
  */
 
 #include "TaskbarSettings.h"
-#include "SettingsStorage.h"
+#include "SettingsBackup.h"
 #include <cstdio>
 
-/// Describes one native Windows preference required by the compact taskbar.
-struct NativeTaskbarSetting {
-    const wchar_t* path;
-    const wchar_t* name;
-    DWORD value;
-};
-
-constexpr wchar_t AdvancedSettings[] = L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced";
-constexpr wchar_t SearchSettings[] = L"Software\\Microsoft\\Windows\\CurrentVersion\\Search";
-constexpr NativeTaskbarSetting CompactTaskbarSettings[]{
-    { AdvancedSettings, L"TaskbarSize", 1 },
-    { AdvancedSettings, L"TaskbarSi", 0 },
-    { AdvancedSettings, L"TaskbarSmallIcons", 1 },
-    { AdvancedSettings, L"IconSizePreference", 0 },
-    { AdvancedSettings, L"ShowTaskViewButton", 0 },
-    { AdvancedSettings, L"TaskbarAl", 0 },
-    { AdvancedSettings, L"TaskbarGlomLevel", 2 },
-    { AdvancedSettings, L"MMTaskbarGlomLevel", 2 },
-    { SearchSettings, L"SearchboxTaskbarMode", 0 }
-};
-
+/// The widget policy uses 0 and 1. Its machine-wide backup reserves 2 for an absent policy.
 constexpr wchar_t WidgetPolicyPath[] = L"SOFTWARE\\Policies\\Microsoft\\Dsh";
 constexpr wchar_t WidgetPolicyValue[] = L"AllowNewsAndInterests";
 constexpr wchar_t WidgetStatePath[] = L"SOFTWARE\\FortSoft\\Pilox";
@@ -134,7 +114,7 @@ static LSTATUS ReadWidgetPolicy(DWORD& value) {
     return result;
 }
 
-/// Saves the previous device policy before disabling widgets through the supported Windows setting.
+/// Saves the original widget policy once so later refreshes cannot replace it with an intermediate value.
 static HRESULT ApplyCompactWidgetPolicy() {
     if (widgetPolicyDenied) {
         return S_FALSE;
@@ -144,18 +124,27 @@ static HRESULT ApplyCompactWidgetPolicy() {
     if (result != ERROR_SUCCESS || previous == 0) {
         return HRESULT_FROM_WIN32(result);
     }
-    result = WriteMachineTaskbarValue(WidgetStatePath, WidgetStateValue, &previous);
+    DWORD saved = 0;
+    result = ReadMachineTaskbarValue(WidgetStatePath, WidgetStateValue, saved);
+    bool firstChange = result == ERROR_FILE_NOT_FOUND || result == ERROR_PATH_NOT_FOUND;
+    if (firstChange) {
+        result = WriteMachineTaskbarValue(WidgetStatePath, WidgetStateValue, &previous);
+    } else if (result == ERROR_SUCCESS && saved > MissingWidgetPolicy) {
+        return HRESULT_FROM_WIN32(ERROR_INVALID_DATA);
+    }
     if (result != ERROR_SUCCESS) {
         return HRESULT_FROM_WIN32(result);
     }
     DWORD disabled = 0;
     result = WriteMachineTaskbarValue(WidgetPolicyPath, WidgetPolicyValue, &disabled);
     if (result != ERROR_SUCCESS) {
-        LSTATUS cleared = WriteMachineTaskbarValue(WidgetStatePath, WidgetStateValue, nullptr);
-        if (cleared != ERROR_SUCCESS) {
-            wchar_t message[128]{};
-            swprintf_s(message, L"Pilox could not clear its unused widgets policy backup: %ld.\n", cleared);
-            OutputDebugStringW(message);
+        if (firstChange) {
+            LSTATUS cleared = WriteMachineTaskbarValue(WidgetStatePath, WidgetStateValue, nullptr);
+            if (cleared != ERROR_SUCCESS) {
+                wchar_t message[128]{};
+                swprintf_s(message, L"Pilox could not clear its widgets policy backup: %ld.\n", cleared);
+                OutputDebugStringW(message);
+            }
         }
         if (result == ERROR_ACCESS_DENIED) {
             widgetPolicyDenied = true;
@@ -168,7 +157,7 @@ static HRESULT ApplyCompactWidgetPolicy() {
 }
 
 /// Restores only a widget policy still owned by Pilox, including recovery after an interrupted run.
-HRESULT RestoreCompactTaskbarPolicy() {
+static HRESULT RestoreCompactTaskbarPolicy() {
     widgetPolicyDenied = false;
     DWORD previous = 0;
     LSTATUS result = ReadMachineTaskbarValue(WidgetStatePath, WidgetStateValue, previous);
@@ -201,46 +190,21 @@ HRESULT RestoreCompactTaskbarPolicy() {
     return HRESULT_FROM_WIN32(result);
 }
 
-/// Applies native compact-panel preferences and notifies Windows only after an actual change.
-HRESULT ApplyCompactTaskbarSettings() {
+/// Applies the machine policy separately from the nine user preferences saved in SettingsBackup.xml.
+HRESULT ApplyCompactTaskbarSettings(SettingsBackup& backup) {
     HRESULT policy = ApplyCompactWidgetPolicy();
     if (FAILED(policy)) {
         return policy;
     }
-    bool changed = false;
-    for (const NativeTaskbarSetting& setting : CompactTaskbarSettings) {
-        DWORD current = 0;
-        DWORD bytes = sizeof(current);
-        LSTATUS result = RegGetValueW(HKEY_CURRENT_USER, setting.path, setting.name, RRF_RT_REG_DWORD,
-            nullptr, &current, &bytes);
-        if (result == ERROR_SUCCESS && current == setting.value) {
-            continue;
-        }
-        if (result != ERROR_SUCCESS
-                && result != ERROR_FILE_NOT_FOUND
-                && result != ERROR_PATH_NOT_FOUND
-                && result != ERROR_UNSUPPORTED_TYPE) {
-            return HRESULT_FROM_WIN32(result);
-        }
-        result = WriteSettingsValue(setting.path, setting.name, REG_DWORD, &setting.value,
-            sizeof(setting.value));
-        if (result != ERROR_SUCCESS) {
-            wchar_t message[160]{};
-            swprintf_s(message, L"Pilox could not set the native taskbar preference %s: %ld.\n",
-                setting.name, result);
-            OutputDebugStringW(message);
-            return HRESULT_FROM_WIN32(result);
-        }
-        changed = true;
+    return backup.ApplyAppearance(SettingsGroup::Taskbar, true);
+}
+
+/// Attempts both restorations so a failure in user preferences cannot prevent widget policy recovery.
+HRESULT RestoreCompactTaskbarSettings(SettingsBackup& backup) {
+    HRESULT settings = backup.Restore(SettingsGroup::Taskbar);
+    HRESULT policy = RestoreCompactTaskbarPolicy();
+    if (FAILED(settings)) {
+        return settings;
     }
-    if (changed) {
-        DWORD_PTR reply = 0;
-        SetLastError(ERROR_SUCCESS);
-        if (!SendMessageTimeoutW(HWND_BROADCAST, WM_SETTINGCHANGE, 0,
-                reinterpret_cast<LPARAM>(L"TraySettings"), SMTO_ABORTIFHUNG, 2000, &reply)) {
-            DWORD error = GetLastError();
-            return HRESULT_FROM_WIN32(error ? error : ERROR_TIMEOUT);
-        }
-    }
-    return S_OK;
+    return policy;
 }

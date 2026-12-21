@@ -22,9 +22,10 @@ menu.
 
 Definições · Ajuda · Acerca de · Sair
 
-Principais funcionalidades ativadas por predefinição no Windows 11 x64: Alt+Tab ao estilo do Windows 10;
-Cantos das janelas quadrados; Barra de tarefas compacta; Menu Iniciar compacto; Menus de contexto ao estilo do
-Windows 10; Ocultar ficheiros e pastas cujo nome começa por um ponto.
+Principais funcionalidades ativadas por predefinição no Windows 11 x64: Alt+Tab ao estilo do Windows 10 ·
+Barra de título azul na janela ativa · Cantos das janelas quadrados · Barra de tarefas compacta · Menu Iniciar
+compacto · Menus de contexto ao estilo do Windows 10 · Ocultar ficheiros e pastas cujo nome começa por um
+ponto · Explorador compacto ao estilo do Windows 10.
 Aspeto das janelas: Sistema.
 
 ## Definições
@@ -45,6 +46,10 @@ Ctrl+Tab muda para o separador seguinte; Ctrl+Shift+Tab muda para o separador an
 
 Prima Alt+Tab para alternar entre janelas com pré-visualizações. Desativar restaura o alternador anterior.
 Requer Windows 11 x64.
+
+### Barra de título azul na janela ativa
+
+Realça a azul a janela ativa se esta utilizar a barra de título do sistema.
 
 ### Cantos das janelas quadrados
 
@@ -120,6 +125,11 @@ Usa menus de contexto ao estilo do Windows 10 para ficheiros e pastas. Requer Wi
 
 Oculta no Explorador de Ficheiros os itens cujo nome começa por um ponto, como .git. Atualize a pasta após
 alterar esta opção. Para os ver, ative a apresentação de itens ocultos.
+
+### Explorador compacto ao estilo do Windows 10
+
+As novas janelas têm o friso minimizado e menos espaço entre os itens. Volte a abrir as janelas existentes
+para ver a alteração.
 
 ### Ocultar título e ícone do Explorador
 

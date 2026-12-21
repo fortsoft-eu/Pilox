@@ -22,9 +22,10 @@ painikkeella.
 
 Asetukset · Ohje · Tietoja · Lopeta
 
-Windows 11 x64:ssä oletusarvoisesti käytössä olevat päätoiminnot: Alt+Tab Windows 10 -tyyliin; Suorakulmaiset
-ikkunankulmat; Tiivis tehtäväpalkki; Kompakti Käynnistä-valikko; Windows 10 -tyyliset pikavalikot; Piilota
-pisteellä alkavat tiedostot ja kansiot.
+Windows 11 x64:ssä oletusarvoisesti käytössä olevat päätoiminnot: Alt+Tab Windows 10 -tyyliin · Aktiivisen
+ikkunan sininen otsikkorivi · Suorakulmaiset ikkunankulmat · Tiivis tehtäväpalkki · Kompakti Käynnistä-valikko
+· Windows 10 -tyyliset pikavalikot · Piilota pisteellä alkavat tiedostot ja kansiot · Tiivis Windows 10
+-tyylinen Resurssienhallinta.
 Ikkunoiden ulkoasu: Järjestelmä.
 
 ## Asetukset
@@ -44,6 +45,10 @@ siirtyy seuraavaan välilehteen; Ctrl+Vaihto+Tab siirtyy edelliseen välilehteen
 
 Vaihda ikkunasta toiseen esikatselukuvien avulla painamalla Alt+Tab. Poistaminen käytöstä palauttaa edellisen
 ikkunanvaihtajan. Vaatii Windows 11 x64:n.
+
+### Aktiivisen ikkunan sininen otsikkorivi
+
+Korostaa aktiivisen ikkunan sinisellä, kun ikkuna käyttää järjestelmän otsikkoriviä.
 
 ### Suorakulmaiset ikkunankulmat
 
@@ -116,6 +121,11 @@ Käyttää Windows 10 -tyylisiä pikavalikoita tiedostoille ja kansioille. Vaati
 
 Piilottaa Resurssienhallinnassa kohteet, joiden nimi alkaa pisteellä, kuten .git. Päivitä kansio asetuksen
 muuttamisen jälkeen. Ota piilotetut kohteet näkyviin, jos haluat nähdä ne.
+
+### Tiivis Windows 10 -tyylinen Resurssienhallinta
+
+Uusissa ikkunoissa valintanauha on pienennetty ja kohteet ovat lähempänä toisiaan. Avaa aiemmat ikkunat
+uudelleen nähdäksesi muutoksen.
 
 ### Piilota Resurssienhallinnan otsikko ja kuvake
 

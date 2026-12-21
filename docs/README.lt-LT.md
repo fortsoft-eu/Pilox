@@ -23,8 +23,9 @@ piktogramą.
 Parametrai · Žinynas · Apie · Išeiti
 
 Pagrindinės funkcijos, įjungtos pagal numatytąsias nuostatas sistemoje Windows 11 x64: Windows 10 stiliaus
-Alt+Tab; Statūs langų kampai; Kompaktiška užduočių juosta; Kompaktiškas meniu Pradėti; Windows 10 stiliaus
-kontekstiniai meniu; Slėpti tašku prasidedančius failus ir aplankus.
+Alt+Tab · Mėlyna aktyvaus lango pavadinimo juosta · Statūs langų kampai · Kompaktiška užduočių juosta ·
+Kompaktiškas meniu Pradėti · Windows 10 stiliaus kontekstiniai meniu · Slėpti tašku prasidedančius failus ir
+aplankus · Kompaktiška „Windows 10“ stiliaus naršyklė.
 Langų išvaizda: Sistemos.
 
 ## Parametrai
@@ -44,6 +45,10 @@ perjungia į kitą kortelę; Ctrl+Shift+Tab perjungia į ankstesnę kortelę.
 
 Paspauskite Alt+Tab, kad perjungtumėte langus su peržiūromis. Išjungus atkuriamas ankstesnis perjungiklis.
 Reikia Windows 11 x64.
+
+### Mėlyna aktyvaus lango pavadinimo juosta
+
+Jei naudojama sistemos pavadinimo juosta, aktyvus langas paryškinamas mėlynai.
 
 ### Statūs langų kampai
 
@@ -117,6 +122,11 @@ Failams ir aplankams naudoja Windows 10 stiliaus kontekstinius meniu. Reikia Win
 
 Failų naršyklėje paslepia elementus, kurių pavadinimas prasideda tašku, pavyzdžiui, .git. Pakeitę nuostatą
 atnaujinkite aplanko rodinį. Norėdami matyti šiuos elementus, įjunkite paslėptų elementų rodymą.
+
+### Kompaktiška „Windows 10“ stiliaus naršyklė
+
+Naujuose languose juostelė sutraukta, o tarpai tarp elementų mažesni. Kad pamatytumėte pakeitimą, iš naujo
+atverkite esamus langus.
 
 ### Slėpti failų naršyklės pavadinimą ir piktogramą
 

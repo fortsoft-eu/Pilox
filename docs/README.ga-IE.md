@@ -21,9 +21,10 @@ Rith Pilox.exe. Ritheann Pilox sa limistéar fógraí. Deaschliceáil ar a dheil
 
 Socruithe · Cabhair · Maidir leis · Scoir
 
-Príomhghnéithe atá cumasaithe de réir réamhshocraithe ar Windows 11 x64: Alt+Tab i stíl Windows 10; Cúinní
-cearnacha fuinneog; Tascbharra dlúth; Roghchlár Tosaigh dlúth; Roghchláir chomhthéacs i stíl Windows 10;
-Folaigh comhaid agus fillteáin a thosaíonn le ponc.
+Príomhghnéithe atá cumasaithe de réir réamhshocraithe ar Windows 11 x64: Alt+Tab i stíl Windows 10 · Barra
+teidil gorm don fhuinneog ghníomhach · Cúinní cearnacha fuinneog · Tascbharra dlúth · Roghchlár Tosaigh dlúth
+· Roghchláir chomhthéacs i stíl Windows 10 · Folaigh comhaid agus fillteáin a thosaíonn le ponc · Taiscéalaí
+Comhad dlúth i stíl Windows 10.
 Cuma na bhfuinneog: Réamhshocrú córais.
 
 ## Socruithe
@@ -45,6 +46,10 @@ athrú. Téann Ctrl+Tab go dtí an chéad chluaisín eile; téann Ctrl+Shift+Tab
 
 Brúigh Alt+Tab chun aistriú idir fuinneoga le réamhamhairc. Athchóirítear an seanmhalartóir nuair a
 dhíchumasaítear é. Teastaíonn Windows 11 x64.
+
+### Barra teidil gorm don fhuinneog ghníomhach
+
+Aibhsíonn sé an fhuinneog ghníomhach le gorm má úsáideann sí barra teidil an chórais.
 
 ### Cúinní cearnacha fuinneog
 
@@ -120,6 +125,11 @@ céanna le Win+I.
 
 Folaíonn sé míreanna sa Taiscéalaí a dtosaíonn a n-ainm le ponc, mar shampla .git. Athnuaigh an fillteán tar
 éis an socrú a athrú. Cas air taispeáint na míreanna folaithe chun iad a fheiceáil.
+
+### Taiscéalaí Comhad dlúth i stíl Windows 10
+
+Bíonn an ribín leacaithe agus níos lú spáis idir míreanna i bhfuinneoga nua. Athoscail na fuinneoga atá ar
+oscailt chun an t-athrú a fheiceáil.
 
 ### Folaigh teideal agus deilbhín an Taiscéalaí
 

@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.3.0
+ * Last modified for version 1.4.3.1
  */
 
 #include "Localization.h"
@@ -138,6 +138,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animovat šipku skrytých ikon" },
         LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Ikona mikrofonu ve stylu Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab ve stylu Windows 10" },
+        LocalizedText{ TXT_BLUE_TITLE, L"Modré záhlaví aktivního okna" },
+        LocalizedText{ TXT_COMPACT_EXPLORER, L"Kompaktní Průzkumník ve stylu Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Kontextové nabídky ve stylu Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Skrýt titulek a ikonu Průzkumníka" },
         LocalizedText{ TXT_COMPACT_START, L"Kompaktní nabídka Start" },
@@ -194,7 +196,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"kolečkem myši. Klávesami Ctrl+Tab přejdete na další kartu a klávesami Ctrl+Shift+Tab na "
             L"předchozí.\r\n\r\nOKNA\r\nAlt+Tab ve stylu Windows 10\r\nKlávesami Alt+Tab můžete přepínat mezi"
             L" okny s náhledy. Po vypnutí této volby se obnoví původní přepínač oken. Vyžaduje Windows 11 "
-            L"x64.\r\n\r\nOstré rohy oken\r\nZmění zaoblené rohy oken na ostré. Vyžaduje Windows 11.\r\n\r\n"
+            L"x64.\r\n\r\nModré záhlaví aktivního okna\r\nU oken se systémovým záhlavím zvýrazní aktivní "
+            L"okno modře.\r\n\r\nOstré rohy oken\r\nZmění zaoblené rohy oken na ostré. Vyžaduje Windows "
+            L"11.\r\n\r\n"
             L"Vzhled oken\r\nVolba „Systémový“ obnoví výchozí vzhled oken. Ostatní volby mění záhlaví a rámy "
             L"podporovaných oken. Okna složek Průzkumníka a konzolová okna si zachovají svůj vzhled.\r\n\r\n"
             L"HLAVNÍ PANEL\r\nKompaktní hlavní panel\r\nZmenší hlavní panel ve Windows 11. Po vypnutí volby "
@@ -222,10 +226,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L" u souborů a složek kontextové nabídky ve stylu Windows 10. Vyžaduje Windows 11 x64.\r\n\r\n"
             L"Skrýt soubory a složky začínající tečkou\r\nSkryje v Průzkumníku položky s názvem začínajícím "
             L"tečkou, například .git. Po změně volby obnovte zobrazení složky. Položky uvidíte, když zapnete "
-            L"zobrazení skrytých položek.\r\n\r\nSkrýt titulek a ikonu Průzkumníka\r\nV oknech složek "
-            L"Průzkumníka skryje titulek a ikonu v záhlaví.\r\n\r\nMICROSOFT EDGE\r\nTyto volby jsou ve "
-            L"výchozím stavu zapnuté. Dokud je Pilox spuštěný, průběžně uplatňuje zvolené nastavení "
-            L"prohlížeče.\r\n\r\nObsah webových stránek bez zaoblení a okrajů\r\nOdstraní zaoblení webových "
+            L"zobrazení skrytých položek.\r\n\r\nKompaktní Průzkumník ve stylu Windows 10\r\nNová okna mají "
+            L"sbalený pás karet a menší rozestupy mezi položkami. Už otevřená okna znovu otevřete.\r\n\r\n"
+            L"Skrýt titulek a ikonu Průzkumníka\r\nV oknech složek Průzkumníka skryje titulek a ikonu v "
+            L"záhlaví.\r\n\r\nMICROSOFT EDGE\r\nTyto volby jsou ve výchozím stavu zapnuté. Dokud je Pilox "
+            L"spuštěný, průběžně uplatňuje zvolené nastavení prohlížeče.\r\n\r\n"
+            L"Obsah webových stránek bez zaoblení a okrajů\r\nOdstraní zaoblení webových "
             L"stránek a vnitřní rámeček a upraví vzhled karet a adresního řádku. Graficky náročné webové "
             L"aplikace mohou být při této volbě pomalejší.\r\n\r\nSkrýt rušivé prvky a nastavit prázdnou "
             L"úvodní stránku\r\nOdepne tlačítko Oblíbené z panelu nástrojů a ponechá ho skryté, dokud je tato"
@@ -315,6 +321,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animate the hidden icons arrow" },
         LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Windows 10-style microphone icon" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab in the style of Windows 10" },
+        LocalizedText{ TXT_BLUE_TITLE, L"Blue title bar for the active window" },
+        LocalizedText{ TXT_COMPACT_EXPLORER, L"Compact Windows 10-style File Explorer" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Windows 10-style context menus" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Hide Explorer title and icon" },
         LocalizedText{ TXT_COMPACT_START, L"Compact Start menu" },
@@ -372,36 +380,40 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"\r\nIf the tabs do not fit, scroll the tab strip with the mouse wheel. Press Ctrl+Tab to switch"
             L" to the next tab or Ctrl+Shift+Tab to switch to the previous tab.\r\n\r\nWINDOWS\r\nAlt+Tab in "
             L"the style of Windows 10\r\nPress Alt+Tab to switch between windows with previews. Disabling "
-            L"restores the previous switcher. Requires Windows 11 x64.\r\n\r\nSharp window corners\r\nGives "
-            L"windows square corners. Requires Windows 11.\r\n\r\nWindow appearance\r\nSystem default "
-            L"restores the system frame. The other options change the title bars and frames of supported "
-            L"windows. File Explorer folders and console windows keep their usual appearance.\r\n\r\nTASKBAR"
-            L"\r\nCompact taskbar\r\nMakes the Windows 11 taskbar more compact. Turning off this option or "
-            L"exiting Pilox restores the original layout. Requires Windows 11 x64.\r\n\r\nThe compact taskbar"
-            L" uses small buttons and hides Search and Widgets. If Windows allows Pilox to change the Widgets"
-            L" policy, the Widgets switch in Windows Settings is unavailable while the compact taskbar is "
-            L"active. Otherwise, Pilox hides Widgets directly on the taskbar. Turning off the compact taskbar"
-            L" restores the previous Widgets setting.\r\n\r\nIf File Explorer repeatedly closes unexpectedly,"
-            L" Pilox pauses its taskbar and context menu changes. Click the notification to try again. Other "
-            L"features keep working.\r\n\r\nPilox may need an Internet connection the first time you use the "
-            L"compact taskbar or the compact Start menu.\r\n\r\nAnimate the hidden icons arrow\r\nTurn off "
-            L"this option to stop the arrow from moving.\r\n\r\nWindows 10-style microphone icon\r\nShows a "
-            L"Windows 10-style icon when the microphone is in use. This option is on by default.\r\n\r\nUse "
-            L"the Windows 7 volume control\r\nTurn on this option to use the Windows 7 volume control. Turn "
-            L"it off to use the Windows 10 volume control. Requires the compact taskbar.\r\n\r\nSTART MENU"
-            L"\r\nCompact Start menu\r\nShows a Windows 10-style Start menu with tiles. It works with either "
-            L"taskbar layout. Turning off this option or exiting Pilox restores the previous Start menu. "
-            L"Requires Windows 11 x64.\r\n\r\nDisable smooth scrolling\r\nThe mouse wheel scrolls in steps "
-            L"without animation.\r\n\r\nAlways show scrollbars\r\nKeeps scrollbars visible in the compact "
-            L"Start menu even when the pointer is elsewhere. Turn this option off to follow the Windows "
-            L"setting.\r\n\r\nAlways offer Open file location\r\nAdds the command to an app’s right-click "
+            L"restores the previous switcher. Requires Windows 11 x64.\r\n\r\nBlue title bar for the active "
+            L"window\r\nHighlights the active window in blue when it uses the system title bar.\r\n\r\nSharp "
+            L"window corners\r\nGives windows square corners. Requires Windows 11.\r\n\r\nWindow "
+            L"appearance\r\nSystem default restores the system frame. The other options change the title bars"
+            L" and frames of supported windows. File Explorer folders and console windows keep their usual "
+            L"appearance.\r\n\r\nTASKBAR\r\nCompact taskbar\r\nMakes the Windows 11 taskbar more compact. "
+            L"Turning off this option or exiting Pilox restores the original layout. Requires Windows 11 x64."
+            L"\r\n\r\nThe compact taskbar uses small buttons and hides Search and Widgets. If Windows allows "
+            L"Pilox to change the Widgets policy, the Widgets switch in Windows Settings is unavailable while"
+            L" the compact taskbar is active. Otherwise, Pilox hides Widgets directly on the taskbar. Turning"
+            L" off the compact taskbar restores the previous Widgets setting.\r\n\r\nIf File Explorer "
+            L"repeatedly closes unexpectedly, Pilox pauses its taskbar and context menu changes. Click the "
+            L"notification to try again. Other features keep working.\r\n\r\nPilox may need an Internet "
+            L"connection the first time you use the compact taskbar or the compact Start menu.\r\n\r\nAnimate"
+            L" the hidden icons arrow\r\nTurn off this option to stop the arrow from moving.\r\n\r\nWindows "
+            L"10-style microphone icon\r\nShows a Windows 10-style icon when the microphone is in use. This "
+            L"option is on by default.\r\n\r\nUse the Windows 7 volume control\r\nTurn on this option to use "
+            L"the Windows 7 volume control. Turn it off to use the Windows 10 volume control. Requires the "
+            L"compact taskbar.\r\n\r\nSTART MENU\r\nCompact Start menu\r\nShows a Windows 10-style Start menu"
+            L" with tiles. It works with either taskbar layout. Turning off this option or exiting Pilox "
+            L"restores the previous Start menu. Requires Windows 11 x64.\r\n\r\nDisable smooth scrolling\r\n"
+            L"The mouse wheel scrolls in steps without animation.\r\n\r\nAlways show scrollbars\r\nKeeps "
+            L"scrollbars visible in the compact Start menu even when the pointer is elsewhere. Turn this "
+            L"option off to follow the Windows setting.\r\n\r\n"
+            L"Always offer Open file location\r\nAdds the command to an app’s right-click "
             L"menu when Pilox can find its file or folder.\r\n\r\nSettings icon\r\nShows the Settings button "
             L"on the left side of the compact Start menu. It opens Windows Settings, just like Win+I.\r\n\r\n"
             L"EXPLORER\r\nWindows 10-style context menus\r\nUses Windows 10-style context menus for files and"
             L" folders. Requires Windows 11 x64.\r\n\r\nHide files and folders starting with a dot\r\nHides "
             L"items whose names start with a dot, such as .git, in File Explorer. Refresh the folder after "
-            L"changing this setting. Turn on Show hidden items to see them.\r\n\r\nHide Explorer title and "
-            L"icon\r\nHides the title and icon in the title bars of Explorer folder windows.\r\n\r\nMICROSOFT"
+            L"changing this setting. Turn on Show hidden items to see them.\r\n\r\nCompact Windows 10-style "
+            L"File Explorer\r\nNew windows use a collapsed ribbon and closer item spacing. Reopen existing "
+            L"windows to see the change.\r\n\r\nHide Explorer title and icon\r\nHides the title and icon in "
+            L"the title bars of Explorer folder windows.\r\n\r\nMICROSOFT"
             L" EDGE\r\nThese options are on by default. Pilox keeps the selected browser settings applied "
             L"while it runs.\r\n\r\nRemove rounded corners and margins from web content\r\nRemoves rounded "
             L"webpage corners and the inner frame, and adjusts tabs and the address bar. Graphics-intensive "
@@ -491,6 +503,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animate the hidden icons arrow" },
         LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Windows 10-style microphone icon" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab in the style of Windows 10" },
+        LocalizedText{ TXT_BLUE_TITLE, L"Blue title bar for the active window" },
+        LocalizedText{ TXT_COMPACT_EXPLORER, L"Compact Windows 10-style File Explorer" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Windows 10-style context menus" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Hide Explorer title and icon" },
         LocalizedText{ TXT_COMPACT_START, L"Compact Start menu" },
@@ -548,36 +562,40 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"\r\nIf the tabs do not fit, scroll the tab strip with the mouse wheel. Press Ctrl+Tab to switch"
             L" to the next tab or Ctrl+Shift+Tab to switch to the previous tab.\r\n\r\nWINDOWS\r\nAlt+Tab in "
             L"the style of Windows 10\r\nPress Alt+Tab to switch between windows with previews. Disabling "
-            L"restores the previous switcher. Requires Windows 11 x64.\r\n\r\nSharp window corners\r\nGives "
-            L"windows square corners. Requires Windows 11.\r\n\r\nWindow appearance\r\nSystem default "
-            L"restores the system frame. The other options change the title bars and frames of supported "
-            L"windows. File Explorer folders and console windows keep their usual appearance.\r\n\r\nTASKBAR"
-            L"\r\nCompact taskbar\r\nMakes the Windows 11 taskbar more compact. Turning off this option or "
-            L"exiting Pilox restores the original layout. Requires Windows 11 x64.\r\n\r\nThe compact taskbar"
-            L" uses small buttons and hides Search and Widgets. If Windows allows Pilox to change the Widgets"
-            L" policy, the Widgets switch in Windows Settings is unavailable while the compact taskbar is "
-            L"active. Otherwise, Pilox hides Widgets directly on the taskbar. Turning off the compact taskbar"
-            L" restores the previous Widgets setting.\r\n\r\nIf File Explorer repeatedly closes unexpectedly,"
-            L" Pilox pauses its taskbar and context menu changes. Click the notification to try again. Other "
-            L"features keep working.\r\n\r\nPilox may need an Internet connection the first time you use the "
-            L"compact taskbar or the compact Start menu.\r\n\r\nAnimate the hidden icons arrow\r\nTurn off "
-            L"this option to stop the arrow from moving.\r\n\r\nWindows 10-style microphone icon\r\nShows a "
-            L"Windows 10-style icon when the microphone is in use. This option is on by default.\r\n\r\nUse "
-            L"the Windows 7 volume control\r\nTurn on this option to use the Windows 7 volume control. Turn "
-            L"it off to use the Windows 10 volume control. Requires the compact taskbar.\r\n\r\nSTART MENU"
-            L"\r\nCompact Start menu\r\nShows a Windows 10-style Start menu with tiles. It works with either "
-            L"taskbar layout. Turning off this option or exiting Pilox restores the previous Start menu. "
-            L"Requires Windows 11 x64.\r\n\r\nDisable smooth scrolling\r\nThe mouse wheel scrolls in steps "
-            L"without animation.\r\n\r\nAlways show scrollbars\r\nKeeps scrollbars visible in the compact "
-            L"Start menu even when the pointer is elsewhere. Turn this option off to follow the Windows "
-            L"setting.\r\n\r\nAlways offer Open file location\r\nAdds the command to an app’s right-click "
+            L"restores the previous switcher. Requires Windows 11 x64.\r\n\r\nBlue title bar for the active "
+            L"window\r\nHighlights the active window in blue when it uses the system title bar.\r\n\r\nSharp "
+            L"window corners\r\nGives windows square corners. Requires Windows 11.\r\n\r\nWindow "
+            L"appearance\r\nSystem default restores the system frame. The other options change the title bars"
+            L" and frames of supported windows. File Explorer folders and console windows keep their usual "
+            L"appearance.\r\n\r\nTASKBAR\r\nCompact taskbar\r\nMakes the Windows 11 taskbar more compact. "
+            L"Turning off this option or exiting Pilox restores the original layout. Requires Windows 11 x64."
+            L"\r\n\r\nThe compact taskbar uses small buttons and hides Search and Widgets. If Windows allows "
+            L"Pilox to change the Widgets policy, the Widgets switch in Windows Settings is unavailable while"
+            L" the compact taskbar is active. Otherwise, Pilox hides Widgets directly on the taskbar. Turning"
+            L" off the compact taskbar restores the previous Widgets setting.\r\n\r\nIf File Explorer "
+            L"repeatedly closes unexpectedly, Pilox pauses its taskbar and context menu changes. Click the "
+            L"notification to try again. Other features keep working.\r\n\r\nPilox may need an Internet "
+            L"connection the first time you use the compact taskbar or the compact Start menu.\r\n\r\nAnimate"
+            L" the hidden icons arrow\r\nTurn off this option to stop the arrow from moving.\r\n\r\nWindows "
+            L"10-style microphone icon\r\nShows a Windows 10-style icon when the microphone is in use. This "
+            L"option is on by default.\r\n\r\nUse the Windows 7 volume control\r\nTurn on this option to use "
+            L"the Windows 7 volume control. Turn it off to use the Windows 10 volume control. Requires the "
+            L"compact taskbar.\r\n\r\nSTART MENU\r\nCompact Start menu\r\nShows a Windows 10-style Start menu"
+            L" with tiles. It works with either taskbar layout. Turning off this option or exiting Pilox "
+            L"restores the previous Start menu. Requires Windows 11 x64.\r\n\r\nDisable smooth scrolling\r\n"
+            L"The mouse wheel scrolls in steps without animation.\r\n\r\nAlways show scrollbars\r\nKeeps "
+            L"scrollbars visible in the compact Start menu even when the pointer is elsewhere. Turn this "
+            L"option off to follow the Windows setting.\r\n\r\n"
+            L"Always offer Open file location\r\nAdds the command to an app’s right-click "
             L"menu when Pilox can find its file or folder.\r\n\r\nSettings icon\r\nShows the Settings button "
             L"on the left side of the compact Start menu. It opens Windows Settings, just like Win+I.\r\n\r\n"
             L"EXPLORER\r\nWindows 10-style context menus\r\nUses Windows 10-style context menus for files and"
             L" folders. Requires Windows 11 x64.\r\n\r\nHide files and folders starting with a dot\r\nHides "
             L"items whose names start with a dot, such as .git, in File Explorer. Refresh the folder after "
-            L"changing this setting. Turn on Show hidden items to see them.\r\n\r\nHide Explorer title and "
-            L"icon\r\nHides the title and icon in the title bars of Explorer folder windows.\r\n\r\nMICROSOFT"
+            L"changing this setting. Turn on Show hidden items to see them.\r\n\r\nCompact Windows 10-style "
+            L"File Explorer\r\nNew windows use a collapsed ribbon and closer item spacing. Reopen existing "
+            L"windows to see the change.\r\n\r\nHide Explorer title and icon\r\nHides the title and icon in "
+            L"the title bars of Explorer folder windows.\r\n\r\nMICROSOFT"
             L" EDGE\r\nThese options are on by default. Pilox keeps the selected browser settings applied "
             L"while it runs.\r\n\r\nRemove rounded corners and margins from web content\r\nRemoves rounded "
             L"webpage corners and the inner frame, and adjusts tabs and the address bar. Graphics-intensive "
@@ -667,6 +685,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animate the hidden icons arrow" },
         LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Windows 10-style microphone icon" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab in the style of Windows 10" },
+        LocalizedText{ TXT_BLUE_TITLE, L"Blue title bar for the active window" },
+        LocalizedText{ TXT_COMPACT_EXPLORER, L"Compact Windows 10-style File Explorer" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Windows 10-style context menus" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Hide Explorer title and icon" },
         LocalizedText{ TXT_COMPACT_START, L"Compact Start menu" },
@@ -724,36 +744,40 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"\r\nIf the tabs do not fit, scroll the tab strip with the mouse wheel. Press Ctrl+Tab to switch"
             L" to the next tab or Ctrl+Shift+Tab to switch to the previous tab.\r\n\r\nWINDOWS\r\nAlt+Tab in "
             L"the style of Windows 10\r\nPress Alt+Tab to switch between windows with previews. Disabling "
-            L"restores the previous switcher. Requires Windows 11 x64.\r\n\r\nSharp window corners\r\nGives "
-            L"windows square corners. Requires Windows 11.\r\n\r\nWindow appearance\r\nSystem default "
-            L"restores the system frame. The other options change the title bars and frames of supported "
-            L"windows. File Explorer folders and console windows keep their usual appearance.\r\n\r\nTASKBAR"
-            L"\r\nCompact taskbar\r\nMakes the Windows 11 taskbar more compact. Turning off this option or "
-            L"exiting Pilox restores the original layout. Requires Windows 11 x64.\r\n\r\nThe compact taskbar"
-            L" uses small buttons and hides Search and Widgets. If Windows allows Pilox to change the Widgets"
-            L" policy, the Widgets switch in Windows Settings is unavailable while the compact taskbar is "
-            L"active. Otherwise, Pilox hides Widgets directly on the taskbar. Turning off the compact taskbar"
-            L" restores the previous Widgets setting.\r\n\r\nIf File Explorer repeatedly closes unexpectedly,"
-            L" Pilox pauses its taskbar and context menu changes. Click the notification to try again. Other "
-            L"features keep working.\r\n\r\nPilox may need an Internet connection the first time you use the "
-            L"compact taskbar or the compact Start menu.\r\n\r\nAnimate the hidden icons arrow\r\nTurn off "
-            L"this option to stop the arrow from moving.\r\n\r\nWindows 10-style microphone icon\r\nShows a "
-            L"Windows 10-style icon when the microphone is in use. This option is on by default.\r\n\r\nUse "
-            L"the Windows 7 volume control\r\nTurn on this option to use the Windows 7 volume control. Turn "
-            L"it off to use the Windows 10 volume control. Requires the compact taskbar.\r\n\r\nSTART MENU"
-            L"\r\nCompact Start menu\r\nShows a Windows 10-style Start menu with tiles. It works with either "
-            L"taskbar layout. Turning off this option or exiting Pilox restores the previous Start menu. "
-            L"Requires Windows 11 x64.\r\n\r\nDisable smooth scrolling\r\nThe mouse wheel scrolls in steps "
-            L"without animation.\r\n\r\nAlways show scrollbars\r\nKeeps scrollbars visible in the compact "
-            L"Start menu even when the pointer is elsewhere. Turn this option off to follow the Windows "
-            L"setting.\r\n\r\nAlways offer Open file location\r\nAdds the command to an app’s right-click "
+            L"restores the previous switcher. Requires Windows 11 x64.\r\n\r\nBlue title bar for the active "
+            L"window\r\nHighlights the active window in blue when it uses the system title bar.\r\n\r\nSharp "
+            L"window corners\r\nGives windows square corners. Requires Windows 11.\r\n\r\nWindow "
+            L"appearance\r\nSystem default restores the system frame. The other options change the title bars"
+            L" and frames of supported windows. File Explorer folders and console windows keep their usual "
+            L"appearance.\r\n\r\nTASKBAR\r\nCompact taskbar\r\nMakes the Windows 11 taskbar more compact. "
+            L"Turning off this option or exiting Pilox restores the original layout. Requires Windows 11 x64."
+            L"\r\n\r\nThe compact taskbar uses small buttons and hides Search and Widgets. If Windows allows "
+            L"Pilox to change the Widgets policy, the Widgets switch in Windows Settings is unavailable while"
+            L" the compact taskbar is active. Otherwise, Pilox hides Widgets directly on the taskbar. Turning"
+            L" off the compact taskbar restores the previous Widgets setting.\r\n\r\nIf File Explorer "
+            L"repeatedly closes unexpectedly, Pilox pauses its taskbar and context menu changes. Click the "
+            L"notification to try again. Other features keep working.\r\n\r\nPilox may need an Internet "
+            L"connection the first time you use the compact taskbar or the compact Start menu.\r\n\r\nAnimate"
+            L" the hidden icons arrow\r\nTurn off this option to stop the arrow from moving.\r\n\r\nWindows "
+            L"10-style microphone icon\r\nShows a Windows 10-style icon when the microphone is in use. This "
+            L"option is on by default.\r\n\r\nUse the Windows 7 volume control\r\nTurn on this option to use "
+            L"the Windows 7 volume control. Turn it off to use the Windows 10 volume control. Requires the "
+            L"compact taskbar.\r\n\r\nSTART MENU\r\nCompact Start menu\r\nShows a Windows 10-style Start menu"
+            L" with tiles. It works with either taskbar layout. Turning off this option or exiting Pilox "
+            L"restores the previous Start menu. Requires Windows 11 x64.\r\n\r\nDisable smooth scrolling\r\n"
+            L"The mouse wheel scrolls in steps without animation.\r\n\r\nAlways show scrollbars\r\nKeeps "
+            L"scrollbars visible in the compact Start menu even when the pointer is elsewhere. Turn this "
+            L"option off to follow the Windows setting.\r\n\r\n"
+            L"Always offer Open file location\r\nAdds the command to an app’s right-click "
             L"menu when Pilox can find its file or folder.\r\n\r\nSettings icon\r\nShows the Settings button "
             L"on the left side of the compact Start menu. It opens Windows Settings, just like Win+I.\r\n\r\n"
             L"EXPLORER\r\nWindows 10-style context menus\r\nUses Windows 10-style context menus for files and"
             L" folders. Requires Windows 11 x64.\r\n\r\nHide files and folders starting with a dot\r\nHides "
             L"items whose names start with a dot, such as .git, in File Explorer. Refresh the folder after "
-            L"changing this setting. Turn on Show hidden items to see them.\r\n\r\nHide Explorer title and "
-            L"icon\r\nHides the title and icon in the title bars of Explorer folder windows.\r\n\r\nMICROSOFT"
+            L"changing this setting. Turn on Show hidden items to see them.\r\n\r\nCompact Windows 10-style "
+            L"File Explorer\r\nNew windows use a collapsed ribbon and closer item spacing. Reopen existing "
+            L"windows to see the change.\r\n\r\nHide Explorer title and icon\r\nHides the title and icon in "
+            L"the title bars of Explorer folder windows.\r\n\r\nMICROSOFT"
             L" EDGE\r\nThese options are on by default. Pilox keeps the selected browser settings applied "
             L"while it runs.\r\n\r\nRemove rounded corners and margins from web content\r\nRemoves rounded "
             L"webpage corners and the inner frame, and adjusts tabs and the address bar. Graphics-intensive "
@@ -844,6 +868,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Pfeil für ausgeblendete Symbole animieren" },
         LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Mikrofonsymbol im Stil von Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab im Stil von Windows 10" },
+        LocalizedText{ TXT_BLUE_TITLE, L"Blaue Titelleiste für das aktive Fenster" },
+        LocalizedText{ TXT_COMPACT_EXPLORER, L"Kompakter Explorer im Stil von Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Kontextmenüs im Stil von Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Explorer-Titel und -Symbol ausblenden" },
         LocalizedText{ TXT_COMPACT_START, L"Kompaktes Startmenü" },
@@ -907,11 +933,13 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"verschieben. Mit Strg+Tab wechseln Sie zur nächsten Registerkarte und mit Strg+Umschalt+Tab zur"
             L" vorherigen.\r\n\r\nFENSTER\r\nAlt+Tab im Stil von Windows 10\r\nMit Alt+Tab wechseln Sie "
             L"zwischen Fenstern mit Vorschau. Ausschalten stellt den vorherigen Fensterwechsler wieder her. "
-            L"Erfordert Windows 11 x64.\r\n\r\nFenster ohne abgerundete Ecken\r\nErsetzt abgerundete "
-            L"Fensterecken durch eckige. Erfordert Windows 11.\r\n\r\nFensterdarstellung\r\n„Systemstandard“ "
-            L"stellt den Systemrahmen wieder her. Die übrigen Optionen ändern Titelleisten und Rahmen "
-            L"unterstützter Fenster. Ordnerfenster im Explorer und Konsolenfenster behalten ihr gewohntes "
-            L"Aussehen.\r\n\r\nTASKLEISTE\r\nKompakte Taskleiste\r\nMacht die Taskleiste von Windows 11 "
+            L"Erfordert Windows 11 x64.\r\n\r\nBlaue Titelleiste für das aktive Fenster\r\nFärbt die "
+            L"Titelleiste des aktiven Fensters blau, wenn es die Systemtitelleiste verwendet.\r\n\r\nFenster "
+            L"ohne abgerundete Ecken\r\nErsetzt abgerundete Fensterecken durch eckige. Erfordert Windows "
+            L"11.\r\n\r\nFensterdarstellung\r\n„Systemstandard“ stellt den Systemrahmen wieder her. Die "
+            L"übrigen Optionen ändern Titelleisten und Rahmen unterstützter Fenster. Ordnerfenster im "
+            L"Explorer und Konsolenfenster behalten ihr gewohntes Aussehen.\r\n\r\n"
+            L"TASKLEISTE\r\nKompakte Taskleiste\r\nMacht die Taskleiste von Windows 11 "
             L"kompakter. Ausschalten oder Beenden stellt das ursprüngliche Layout wieder her. Erfordert "
             L"Windows 11 x64.\r\n\r\nDie kompakte Taskleiste aktiviert kleine Schaltflächen und blendet Suche"
             L" und Widgets aus. Wenn Windows die Widgets-Richtlinie zulässt, bleibt der Widgets-Schalter "
@@ -940,7 +968,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Dateien und Ordner. Erfordert Windows 11 x64.\r\n\r\nDateien und Ordner mit führendem Punkt "
             L"ausblenden\r\nBlendet im Explorer Einträge aus, deren Namen mit einem Punkt beginnen, etwa "
             L".git. Aktualisieren Sie den Ordner nach einer Änderung. Blenden Sie ausgeblendete Elemente ein,"
-            L" um sie zu sehen.\r\n\r\nExplorer-Titel und -Symbol ausblenden\r\nBlendet Titel und Symbol in "
+            L" um sie zu sehen.\r\n\r\nKompakter Explorer im Stil von Windows 10\r\nNeue Fenster haben ein "
+            L"minimiertes Menüband und kleinere Abstände zwischen den Einträgen. Öffnen Sie vorhandene "
+            L"Fenster erneut.\r\n\r\nExplorer-Titel und -Symbol ausblenden\r\nBlendet Titel und Symbol in "
             L"den Titelleisten der Explorer-Ordnerfenster aus.\r\n\r\nMICROSOFT EDGE\r\nDiese Optionen sind "
             L"standardmäßig aktiviert. Pilox hält die gewählten Browsereinstellungen während seiner "
             L"Ausführung aufrecht.\r\n\r\nWebinhalte ohne abgerundete Ecken und Ränder\r\nEntfernt "
@@ -1041,6 +1071,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animer la flèche des icônes masquées" },
         LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Icône de microphone de style Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab dans le style de Windows 10" },
+        LocalizedText{ TXT_BLUE_TITLE, L"Barre de titre bleue pour la fenêtre active" },
+        LocalizedText{ TXT_COMPACT_EXPLORER, L"Explorateur compact de style Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Menus contextuels de style Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Masquer le titre et l’icône de l’Explorateur" },
         LocalizedText{ TXT_COMPACT_START, L"Menu Démarrer compact" },
@@ -1104,11 +1136,13 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"changer l’onglet sélectionné. Ctrl+Tab passe à l’onglet suivant ; Ctrl+Maj+Tab passe à l’onglet"
             L" précédent.\r\n\r\nFENÊTRES\r\nAlt+Tab dans le style de Windows 10\r\nAlt+Tab permet de passer "
             L"d’une fenêtre à l’autre avec des aperçus. La désactivation rétablit le sélecteur précédent. "
-            L"Nécessite Windows 11 x64.\r\n\r\nCoins de fenêtre carrés\r\nRemplace les coins arrondis des "
-            L"fenêtres par des coins carrés. Nécessite Windows 11.\r\n\r\nApparence des fenêtres\r\n« Système"
-            L" » rétablit le cadre du système. Les autres options modifient les barres de titre et les cadres"
-            L" des fenêtres prises en charge. Les fenêtres de dossiers de l’Explorateur et les consoles "
-            L"gardent leur apparence habituelle.\r\n\r\nBARRE DES TÂCHES\r\nBarre des tâches compacte\r\nRend"
+            L"Nécessite Windows 11 x64.\r\n\r\nBarre de titre bleue pour la fenêtre active\r\nColore en bleu "
+            L"la barre de titre de la fenêtre active si elle utilise celle du système.\r\n\r\nCoins de "
+            L"fenêtre carrés\r\nRemplace les coins arrondis des fenêtres par des coins carrés. Nécessite "
+            L"Windows 11.\r\n\r\nApparence des fenêtres\r\n« Système » rétablit le cadre du système. Les "
+            L"autres options modifient les barres de titre et les cadres des fenêtres prises en charge. Les "
+            L"fenêtres de dossiers de l’Explorateur et les consoles gardent leur apparence habituelle.\r\n"
+            L"\r\nBARRE DES TÂCHES\r\nBarre des tâches compacte\r\nRend"
             L" la barre des tâches de Windows 11 plus compacte. La désactivation ou la fermeture rétablit la "
             L"disposition initiale. Nécessite Windows 11 x64.\r\n\r\nLa barre des tâches compacte active les "
             L"petits boutons et masque Recherche et Widgets. Si Windows autorise la stratégie Widgets, le "
@@ -1138,8 +1172,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"fichiers et les dossiers. Nécessite Windows 11 x64.\r\n\r\nMasquer les fichiers et dossiers "
             L"commençant par un point\r\nMasque dans l’Explorateur les éléments dont le nom commence par un "
             L"point, comme .git. Actualisez le dossier après avoir changé ce réglage. Affichez les éléments "
-            L"masqués pour les retrouver.\r\n\r\nMasquer le titre et l’icône de l’Explorateur\r\nMasque le "
-            L"titre et l’icône dans les barres de titre des fenêtres de dossiers de l’Explorateur.\r\n\r\n"
+            L"masqués pour les retrouver.\r\n\r\nExplorateur compact de style Windows 10\r\nLes nouvelles "
+            L"fenêtres affichent un ruban réduit et des éléments plus rapprochés. Rouvrez les fenêtres "
+            L"existantes pour voir le changement.\r\n\r\nMasquer le titre et l’icône de l’Explorateur\r\n"
+            L"Masque le titre et l’icône dans les barres de titre des fenêtres de dossiers de "
+            L"l’Explorateur.\r\n\r\n"
             L"MICROSOFT EDGE\r\nCes options sont activées par défaut. Pilox maintient les réglages choisis du"
             L" navigateur pendant son fonctionnement.\r\n\r\nContenu web sans coins arrondis ni marges\r\n"
             L"Supprime les coins arrondis et le cadre intérieur des pages web et ajuste les onglets et la "
@@ -1238,6 +1275,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animar la flecha de iconos ocultos" },
         LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Icono del micrófono al estilo de Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab al estilo de Windows 10" },
+        LocalizedText{ TXT_BLUE_TITLE, L"Barra de título azul en la ventana activa" },
+        LocalizedText{ TXT_COMPACT_EXPLORER, L"Explorador compacto al estilo de Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Menús contextuales al estilo de Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Ocultar título e icono del Explorador" },
         LocalizedText{ TXT_COMPACT_START, L"Menú Inicio compacto" },
@@ -1299,11 +1338,13 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L" Ctrl+Tab cambia a la pestaña siguiente; Ctrl+Mayús+Tab cambia a la pestaña anterior.\r\n\r\n"
             L"VENTANAS\r\nAlt+Tab al estilo de Windows 10\r\nPulsa Alt+Tab para cambiar de ventana con vistas"
             L" previas. Al desactivarlo se restaura el selector anterior. Requiere Windows 11 x64.\r\n\r\n"
-            L"Esquinas de ventana cuadradas\r\nCambia las esquinas redondeadas de las ventanas por esquinas "
-            L"cuadradas. Requiere Windows 11.\r\n\r\nApariencia de las ventanas\r\n«Sistema» restaura el "
-            L"marco del sistema. Las demás opciones cambian las barras de título y los marcos de las ventanas"
-            L" compatibles. Las ventanas de carpetas del Explorador y las consolas conservan su aspecto "
-            L"habitual.\r\n\r\nBARRA DE TAREAS\r\nBarra de tareas compacta\r\nHace más compacta la barra de "
+            L"Barra de título azul en la ventana activa\r\nResalta en azul la barra de título de la ventana "
+            L"activa si usa la del sistema.\r\n\r\nEsquinas de ventana cuadradas\r\nCambia las esquinas "
+            L"redondeadas de las ventanas por esquinas cuadradas. Requiere Windows 11.\r\n\r\nApariencia de "
+            L"las ventanas\r\n«Sistema» restaura el marco del sistema. Las demás opciones cambian las barras "
+            L"de título y los marcos de las ventanas compatibles. Las ventanas de carpetas del Explorador y "
+            L"las consolas conservan su aspecto habitual.\r\n\r\n"
+            L"BARRA DE TAREAS\r\nBarra de tareas compacta\r\nHace más compacta la barra de "
             L"tareas de Windows 11. Al desactivar o salir se restaura la distribución original. Requiere "
             L"Windows 11 x64.\r\n\r\nLa barra de tareas compacta activa los botones pequeños y oculta "
             L"Búsqueda y Widgets. Si Windows permite la directiva de Widgets, su interruptor permanece "
@@ -1332,8 +1373,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"archivos y carpetas. Requiere Windows 11 x64.\r\n\r\nOcultar archivos y carpetas que empiezan "
             L"por un punto\r\nOculta en el Explorador los elementos cuyo nombre empieza por un punto, como "
             L".git. Actualiza la carpeta después de cambiar este ajuste. Activa la opción de mostrar "
-            L"elementos ocultos para verlos.\r\n\r\nOcultar título e icono del Explorador\r\nOculta el título"
-            L" y el icono en las barras de título de las ventanas de carpetas del Explorador.\r\n\r\n"
+            L"elementos ocultos para verlos.\r\n\r\nExplorador compacto al estilo de Windows 10\r\nLas "
+            L"ventanas nuevas muestran la cinta de opciones contraída y menos espacio entre elementos. "
+            L"Vuelva a abrir las ventanas existentes para ver el cambio.\r\n\r\nOcultar título e icono del "
+            L"Explorador\r\nOculta el título y el icono en las barras de título de las ventanas de carpetas "
+            L"del Explorador.\r\n\r\n"
             L"MICROSOFT EDGE\r\nEstas opciones están activadas de forma predeterminada. Pilox mantiene los "
             L"ajustes elegidos del navegador mientras está en ejecución.\r\n\r\nContenido web sin esquinas "
             L"redondeadas ni márgenes\r\nElimina las esquinas redondeadas y el marco interior de las páginas "
@@ -1430,6 +1474,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Anima la freccia delle icone nascoste" },
         LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Icona del microfono in stile Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab nello stile di Windows 10" },
+        LocalizedText{ TXT_BLUE_TITLE, L"Barra del titolo blu per la finestra attiva" },
+        LocalizedText{ TXT_COMPACT_EXPLORER, L"Esplora file compatto in stile Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Menu contestuali in stile Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Nascondi titolo e icona di Esplora file" },
         LocalizedText{ TXT_COMPACT_START, L"Menu Start compatto" },
@@ -1489,14 +1535,16 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"selezionata. Ctrl+Tab passa alla scheda successiva; Ctrl+Maiusc+Tab passa alla scheda "
             L"precedente.\r\n\r\nFINESTRE\r\nAlt+Tab nello stile di Windows 10\r\nPremi Alt+Tab per passare "
             L"da una finestra all’altra con le anteprime. Disattivandolo si ripristina il selettore "
-            L"precedente. Richiede Windows 11 x64.\r\n\r\nAngoli delle finestre squadrati\r\nSostituisce gli "
-            L"angoli arrotondati delle finestre con angoli squadrati. Richiede Windows 11.\r\n\r\nAspetto "
-            L"delle finestre\r\n«Sistema» ripristina la cornice di sistema. Le altre opzioni modificano le "
-            L"barre del titolo e i bordi delle finestre supportate. Le cartelle di Esplora file e le finestre"
-            L" della console mantengono il loro aspetto abituale.\r\n\r\nBARRA DELLE APPLICAZIONI\r\nBarra "
-            L"delle applicazioni compatta\r\nRende più compatta la barra delle applicazioni di Windows 11. La"
-            L" disattivazione o la chiusura ripristina la disposizione originale. Richiede Windows 11 x64."
-            L"\r\n\r\nLa barra delle applicazioni compatta attiva i pulsanti piccoli e nasconde Ricerca e "
+            L"precedente. Richiede Windows 11 x64.\r\n\r\nBarra del titolo blu per la finestra attiva\r\n"
+            L"Evidenzia in blu la finestra attiva se usa la barra del titolo di sistema.\r\n\r\nAngoli delle "
+            L"finestre squadrati\r\nSostituisce gli angoli arrotondati delle finestre con angoli squadrati. "
+            L"Richiede Windows 11.\r\n\r\nAspetto delle finestre\r\n«Sistema» ripristina la cornice di "
+            L"sistema. Le altre opzioni modificano le barre del titolo e i bordi delle finestre supportate. "
+            L"Le cartelle di Esplora file e le finestre della console mantengono il loro aspetto "
+            L"abituale.\r\n\r\nBARRA DELLE APPLICAZIONI\r\nBarra delle applicazioni compatta\r\nRende più "
+            L"compatta la barra delle applicazioni di Windows 11. La disattivazione o la chiusura ripristina "
+            L"la disposizione originale. Richiede Windows 11 x64.\r\n\r\n"
+            L"La barra delle applicazioni compatta attiva i pulsanti piccoli e nasconde Ricerca e "
             L"Widget. Se Windows consente il criterio dei widget, il relativo interruttore rimane "
             L"disabilitato mentre la barra compatta è attiva. In caso contrario, Pilox nasconde i widget "
             L"direttamente sulla barra delle applicazioni. La disattivazione ripristina la disposizione "
@@ -1523,10 +1571,13 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"contestuali in stile Windows 10 per file e cartelle. Richiede Windows 11 x64.\r\n\r\nNascondi "
             L"file e cartelle che iniziano con un punto\r\nNasconde in Esplora file gli elementi il cui nome "
             L"inizia con un punto, come .git. Aggiorna la cartella dopo aver cambiato questa impostazione. "
-            L"Per vederli, attiva la visualizzazione degli elementi nascosti.\r\n\r\nNascondi titolo e icona "
-            L"di Esplora file\r\nNasconde il titolo e l’icona nelle barre del titolo delle finestre delle "
-            L"cartelle di Esplora file.\r\n\r\nMICROSOFT EDGE\r\nQueste opzioni sono attive per impostazione "
-            L"predefinita. Pilox mantiene le impostazioni scelte del browser mentre è in esecuzione.\r\n\r\n"
+            L"Per vederli, attiva la visualizzazione degli elementi nascosti.\r\n\r\nEsplora file compatto "
+            L"in stile Windows 10\r\nLe nuove finestre hanno la barra multifunzione ridotta e meno spazio "
+            L"tra gli elementi. Riaprire le finestre esistenti per vedere la modifica.\r\n\r\nNascondi "
+            L"titolo e icona di Esplora file\r\nNasconde il titolo e l’icona nelle barre del titolo delle "
+            L"finestre delle cartelle di Esplora file.\r\n\r\nMICROSOFT EDGE\r\nQueste opzioni sono attive "
+            L"per impostazione predefinita. Pilox mantiene le impostazioni scelte del browser mentre è in "
+            L"esecuzione.\r\n\r\n"
             L"Contenuto web senza angoli arrotondati e margini\r\nRimuove gli angoli arrotondati e la cornice"
             L" interna delle pagine web e modifica le schede e la barra degli indirizzi. Le applicazioni web "
             L"con grafica impegnativa possono risultare più lente.\r\n\r\nNascondi le distrazioni e usa una "
@@ -1620,6 +1671,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animar a seta dos ícones ocultos" },
         LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Ícone do microfone ao estilo do Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab ao estilo do Windows 10" },
+        LocalizedText{ TXT_BLUE_TITLE, L"Barra de título azul na janela ativa" },
+        LocalizedText{ TXT_COMPACT_EXPLORER, L"Explorador compacto ao estilo do Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Menus de contexto ao estilo do Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Ocultar título e ícone do Explorador" },
         LocalizedText{ TXT_COMPACT_START, L"Menu Iniciar compacto" },
@@ -1680,9 +1733,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"separadores que não cabem desloca-os sem mudar o separador selecionado. Ctrl+Tab muda para o "
             L"separador seguinte; Ctrl+Shift+Tab muda para o separador anterior.\r\n\r\nJANELAS\r\nAlt+Tab ao"
             L" estilo do Windows 10\r\nPrima Alt+Tab para alternar entre janelas com pré-visualizações. "
-            L"Desativar restaura o alternador anterior. Requer Windows 11 x64.\r\n\r\nCantos das janelas "
-            L"quadrados\r\nAltera os cantos arredondados das janelas para cantos retos. Requer Windows 11."
-            L"\r\n\r\nAspeto das janelas\r\n«Sistema» repõe a moldura do sistema. As restantes opções alteram"
+            L"Desativar restaura o alternador anterior. Requer Windows 11 x64.\r\n\r\nBarra de título azul "
+            L"na janela ativa\r\nRealça a azul a janela ativa se esta utilizar a barra de título do "
+            L"sistema.\r\n\r\nCantos das janelas quadrados\r\nAltera os cantos arredondados das janelas para "
+            L"cantos retos. Requer Windows 11.\r\n\r\n"
+            L"Aspeto das janelas\r\n«Sistema» repõe a moldura do sistema. As restantes opções alteram"
             L" as barras de título e as molduras das janelas compatíveis. As janelas de pastas do Explorador "
             L"de Ficheiros e as consolas mantêm o aspeto habitual.\r\n\r\nBARRA DE TAREFAS\r\nBarra de "
             L"tarefas compacta\r\nTorna a barra de tarefas do Windows 11 mais compacta. Desativar ou sair "
@@ -1713,8 +1768,10 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"ficheiros e pastas. Requer Windows 11 x64.\r\n\r\nOcultar ficheiros e pastas cujo nome começa "
             L"por um ponto\r\nOculta no Explorador de Ficheiros os itens cujo nome começa por um ponto, como "
             L".git. Atualize a pasta após alterar esta opção. Para os ver, ative a apresentação de itens "
-            L"ocultos.\r\n\r\nOcultar título e ícone do Explorador\r\nOculta o título e o ícone nas barras de"
-            L" título das janelas de pastas do Explorador.\r\n\r\nMICROSOFT EDGE\r\nEstas opções estão "
+            L"ocultos.\r\n\r\nExplorador compacto ao estilo do Windows 10\r\nAs novas janelas têm o friso "
+            L"minimizado e menos espaço entre os itens. Volte a abrir as janelas existentes para ver a "
+            L"alteração.\r\n\r\nOcultar título e ícone do Explorador\r\nOculta o título e o ícone nas barras "
+            L"de título das janelas de pastas do Explorador.\r\n\r\nMICROSOFT EDGE\r\nEstas opções estão "
             L"ativadas por predefinição. O Pilox mantém as definições escolhidas do navegador enquanto "
             L"estiver em execução.\r\n\r\nConteúdo Web sem cantos arredondados nem margens\r\nRemove os "
             L"cantos arredondados e a moldura interior das páginas Web e ajusta os separadores e a barra de "
@@ -1809,6 +1866,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animuj strzałkę ukrytych ikon" },
         LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Ikona mikrofonu w stylu Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab w stylu Windows 10" },
+        LocalizedText{ TXT_BLUE_TITLE, L"Niebieski pasek tytułu aktywnego okna" },
+        LocalizedText{ TXT_COMPACT_EXPLORER, L"Kompaktowy Eksplorator w stylu Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Menu kontekstowe w stylu Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Ukryj tytuł i ikonę Eksploratora" },
         LocalizedText{ TXT_COMPACT_START, L"Kompaktowe menu Start" },
@@ -1865,20 +1924,22 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"nagłówkami kart przewija je bez zmiany wybranej karty. Ctrl+Tab przełącza na następną kartę; "
             L"Ctrl+Shift+Tab przełącza na poprzednią kartę.\r\n\r\nOKNA\r\nAlt+Tab w stylu Windows 10\r\n"
             L"Naciśnij Alt+Tab, aby przełączać okna z podglądem. Wyłączenie przywraca poprzedni przełącznik. "
-            L"Wymaga Windows 11 x64.\r\n\r\nOstre narożniki okien\r\nZmienia zaokrąglone narożniki okien na "
-            L"ostre. Wymaga Windows 11.\r\n\r\nWygląd okien\r\n„Systemowy” przywraca ramkę systemową. "
-            L"Pozostałe opcje zmieniają paski tytułu i obramowania obsługiwanych okien. Okna folderów "
-            L"Eksploratora plików i okna konsoli zachowują swój zwykły wygląd.\r\n\r\nPASEK ZADAŃ\r\n"
-            L"Kompaktowy pasek zadań\r\nZmniejsza pasek zadań systemu Windows 11. Wyłączenie lub zamknięcie "
-            L"przywraca pierwotny układ. Wymaga Windows 11 x64.\r\n\r\nKompaktowy pasek zadań włącza małe "
-            L"przyciski i ukrywa wyszukiwanie oraz widżety. Jeśli Windows zezwala na zmianę zasad widżetów, "
-            L"ich przełącznik pozostaje niedostępny podczas działania kompaktowego paska. W przeciwnym razie "
-            L"Pilox ukrywa widżety bezpośrednio na pasku zadań. Wyłączenie przywraca pierwotny układ paska i "
-            L"wcześniejszą dostępność widżetów.\r\n\r\nJeśli Eksplorator plików kilka razy nieoczekiwanie "
-            L"zakończy działanie, Pilox wstrzyma modyfikacje paska zadań i menu kontekstowych. Kliknij "
-            L"powiadomienie, aby spróbować ponownie. Pozostałe funkcje nadal działają.\r\n\r\nPrzy pierwszym "
-            L"użyciu kompaktowego paska zadań lub kompaktowego menu Start Pilox może potrzebować połączenia z"
-            L" Internetem.\r\n\r\nAnimuj strzałkę ukrytych ikon\r\nWyłączenie pozostawia strzałkę ukrytych "
+            L"Wymaga Windows 11 x64.\r\n\r\nNiebieski pasek tytułu aktywnego okna\r\nWyróżnia aktywne okno "
+            L"na niebiesko, jeśli korzysta ono z systemowego paska tytułu.\r\n\r\nOstre narożniki okien\r\n"
+            L"Zmienia zaokrąglone narożniki okien na ostre. Wymaga Windows 11.\r\n\r\nWygląd okien\r\n"
+            L"„Systemowy” przywraca ramkę systemową. Pozostałe opcje zmieniają paski tytułu i obramowania "
+            L"obsługiwanych okien. Okna folderów Eksploratora plików i okna konsoli zachowują swój zwykły "
+            L"wygląd.\r\n\r\nPASEK ZADAŃ\r\nKompaktowy pasek zadań\r\nZmniejsza pasek zadań systemu Windows "
+            L"11. Wyłączenie lub zamknięcie przywraca pierwotny układ. Wymaga Windows 11 x64.\r\n\r\n"
+            L"Kompaktowy pasek zadań włącza małe przyciski i ukrywa wyszukiwanie oraz widżety. Jeśli Windows "
+            L"zezwala na zmianę zasad widżetów, ich przełącznik pozostaje niedostępny podczas działania "
+            L"kompaktowego paska. W przeciwnym razie Pilox ukrywa widżety bezpośrednio na pasku zadań. "
+            L"Wyłączenie przywraca pierwotny układ paska i wcześniejszą dostępność widżetów.\r\n\r\nJeśli "
+            L"Eksplorator plików kilka razy nieoczekiwanie zakończy działanie, Pilox wstrzyma modyfikacje "
+            L"paska zadań i menu kontekstowych. Kliknij powiadomienie, aby spróbować ponownie. Pozostałe "
+            L"funkcje nadal działają.\r\n\r\nPrzy pierwszym użyciu kompaktowego paska zadań lub kompaktowego "
+            L"menu Start Pilox może potrzebować połączenia z Internetem.\r\n\r\n"
+            L"Animuj strzałkę ukrytych ikon\r\nWyłączenie pozostawia strzałkę ukrytych "
             L"ikon nieruchomą.\r\n\r\nIkona mikrofonu w stylu Windows 10\r\nWyświetla ikonę w stylu Windows "
             L"10, gdy mikrofon jest używany. Opcja jest domyślnie włączona.\r\n\r\nUżywaj regulatora "
             L"głośności z Windows 7\r\nZaznaczone: oryginalny regulator głośności Windows 7. Niezaznaczone: "
@@ -1895,8 +1956,10 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"stylu Windows 10 dla plików i folderów. Wymaga Windows 11 x64.\r\n\r\nUkrywaj pliki i foldery z"
             L" nazwą zaczynającą się od kropki\r\nUkrywa w Eksploratorze plików elementy o nazwach "
             L"zaczynających się od kropki, na przykład .git. Po zmianie ustawienia odśwież folder. Aby "
-            L"zobaczyć te elementy, włącz wyświetlanie elementów ukrytych.\r\n\r\nUkryj tytuł i ikonę "
-            L"Eksploratora\r\nUkrywa tytuł i ikonę na paskach tytułu okien folderów Eksploratora.\r\n\r\n"
+            L"zobaczyć te elementy, włącz wyświetlanie elementów ukrytych.\r\n\r\nKompaktowy Eksplorator w "
+            L"stylu Windows 10\r\nNowe okna mają zwiniętą wstążkę i mniejsze odstępy między elementami. Aby "
+            L"zobaczyć zmianę, otwórz ponownie istniejące okna.\r\n\r\nUkryj tytuł i ikonę Eksploratora\r\n"
+            L"Ukrywa tytuł i ikonę na paskach tytułu okien folderów Eksploratora.\r\n\r\n"
             L"MICROSOFT EDGE\r\nTe opcje są domyślnie włączone. Pilox utrzymuje wybrane ustawienia "
             L"przeglądarki podczas działania.\r\n\r\nTreść stron bez zaokrąglonych rogów i marginesów\r\n"
             L"Usuwa zaokrąglone narożniki i wewnętrzną ramkę stron oraz zmienia wygląd kart i paska adresu. "
@@ -1989,6 +2052,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animovať šípku skrytých ikon" },
         LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Ikona mikrofónu v štýle Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab v štýle Windows 10" },
+        LocalizedText{ TXT_BLUE_TITLE, L"Modrý záhlavný panel aktívneho okna" },
+        LocalizedText{ TXT_COMPACT_EXPLORER, L"Kompaktný Prieskumník v štýle Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Kontextové ponuky v štýle Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Skryť titulok a ikonu Prieskumníka" },
         LocalizedText{ TXT_COMPACT_START, L"Kompaktná ponuka Štart" },
@@ -2044,12 +2109,14 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"otvorené.\r\n\r\nAk sa všetky karty nezmestia, posuňte ich záhlavia kolieskom myši. Ctrl+Tab "
             L"prepne na ďalšiu kartu; Ctrl+Shift+Tab prepne na predchádzajúcu kartu.\r\n\r\nOKNÁ\r\nAlt+Tab v"
             L" štýle Windows 10\r\nAlt+Tab zobrazí pri prepínaní náhľady okien. Vypnutie obnoví "
-            L"predchádzajúci prepínač. Vyžaduje Windows 11 x64.\r\n\r\nOstré rohy okien\r\nZmení zaoblené "
-            L"rohy okien na ostré. Vyžaduje Windows 11.\r\n\r\nVzhľad okien\r\n„Systémový“ obnoví systémový "
-            L"rám. Ostatné voľby menia titulky a rámy podporovaných okien. Okná priečinkov Prieskumníka a "
-            L"konzolové okná si zachovajú svoj vzhľad.\r\n\r\nPANEL ÚLOH\r\nKompaktný panel úloh\r\nZmenší "
-            L"panel úloh Windows 11. Vypnutie alebo ukončenie obnoví pôvodné rozloženie. Vyžaduje Windows 11 "
-            L"x64.\r\n\r\nKompaktný panel úloh zapne malé tlačidlá a skryje vyhľadávanie a miniaplikácie. Ak "
+            L"predchádzajúci prepínač. Vyžaduje Windows 11 x64.\r\n\r\nModrý záhlavný panel aktívneho "
+            L"okna\r\nV oknách so systémovým záhlavím zvýrazní aktívne okno modrou farbou.\r\n\r\nOstré rohy "
+            L"okien\r\nZmení zaoblené rohy okien na ostré. Vyžaduje Windows 11.\r\n\r\nVzhľad okien\r\n"
+            L"„Systémový“ obnoví systémový rám. Ostatné voľby menia titulky a rámy podporovaných okien. Okná "
+            L"priečinkov Prieskumníka a konzolové okná si zachovajú svoj vzhľad.\r\n\r\nPANEL ÚLOH\r\n"
+            L"Kompaktný panel úloh\r\nZmenší panel úloh Windows 11. Vypnutie alebo ukončenie obnoví pôvodné "
+            L"rozloženie. Vyžaduje Windows 11 x64.\r\n\r\n"
+            L"Kompaktný panel úloh zapne malé tlačidlá a skryje vyhľadávanie a miniaplikácie. Ak "
             L"Windows dovolí zmenu politiky miniaplikácií, ich prepínač zostane počas používania kompaktného "
             L"panela nedostupný. Inak ich Pilox skryje priamo na paneli úloh. Vypnutie obnoví pôvodné "
             L"rozloženie panela a predchádzajúcu dostupnosť miniaplikácií.\r\n\r\nAk sa Prieskumník opakovane"
@@ -2073,8 +2140,10 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"priečinky kontextové ponuky v štýle Windows 10. Vyžaduje Windows 11 x64.\r\n\r\nSkryť súbory a "
             L"priečinky začínajúce bodkou\r\nSkryje v Prieskumníkovi položky, ktorých názov sa začína bodkou,"
             L" napríklad .git. Po zmene nastavenia obnovte priečinok. Položky uvidíte po zapnutí zobrazenia "
-            L"skrytých položiek.\r\n\r\nSkryť titulok a ikonu Prieskumníka\r\nSkryje titulok a ikonu v "
-            L"záhlaví okien priečinkov Prieskumníka.\r\n\r\nMICROSOFT EDGE\r\nTieto voľby sú predvolene "
+            L"skrytých položiek.\r\n\r\nKompaktný Prieskumník v štýle Windows 10\r\nNové okná majú zbalený "
+            L"pás s nástrojmi a menšie rozstupy medzi položkami. Už otvorené okná otvorte znova.\r\n\r\n"
+            L"Skryť titulok a ikonu Prieskumníka\r\nSkryje titulok a ikonu v záhlaví okien priečinkov "
+            L"Prieskumníka.\r\n\r\nMICROSOFT EDGE\r\nTieto voľby sú predvolene "
             L"zapnuté. Pilox počas behu udržiava vybrané nastavenia prehliadača.\r\n\r\nObsah webových "
             L"stránok bez zaoblenia a okrajov\r\nOdstráni zaoblenie webových stránok a vnútorný rámček a "
             L"upraví vzhľad kariet a panela s adresou. Graficky náročné webové aplikácie môžu byť pri tejto "
@@ -2165,6 +2234,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animér pilen for skjulte ikoner" },
         LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Mikrofonikon i Windows 10-stil" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab i Windows 10-stil" },
+        LocalizedText{ TXT_BLUE_TITLE, L"Blå titellinje i det aktive vindue" },
+        LocalizedText{ TXT_COMPACT_EXPLORER, L"Kompakt Stifinder i Windows 10-stil" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Genvejsmenuer som i Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Skjul Stifinders titel og ikon" },
         LocalizedText{ TXT_COMPACT_START, L"Kompakt startmenu" },
@@ -2223,11 +2294,13 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"være der, ruller overskrifterne uden at ændre den valgte fane. Ctrl+Tab skifter til næste fane;"
             L" Ctrl+Skift+Tab skifter til forrige fane.\r\n\r\nVINDUER\r\nAlt+Tab i Windows 10-stil\r\nTryk "
             L"på Alt+Tab for at skifte mellem vinduer med forhåndsvisning. Deaktivering gendanner den "
-            L"tidligere vinduesskifter. Kræver Windows 11 x64.\r\n\r\nFirkantede vindueshjørner\r\nÆndrer "
-            L"afrundede vindueshjørner til firkantede. Kræver Windows 11.\r\n\r\nVinduers udseende\r\n"
-            L"Systemstandard gendanner systemets ramme. De øvrige indstillinger ændrer titellinjer og rammer "
-            L"i understøttede vinduer. Mappevinduer i Stifinder og konsolvinduer beholder deres sædvanlige "
-            L"udseende.\r\n\r\nPROCESLINJE\r\nKompakt proceslinje\r\nGør proceslinjen i Windows 11 mere "
+            L"tidligere vinduesskifter. Kræver Windows 11 x64.\r\n\r\nBlå titellinje i det aktive vindue\r\n"
+            L"Fremhæver det aktive vindue med blå, når det bruger systemets titellinje.\r\n\r\nFirkantede "
+            L"vindueshjørner\r\nÆndrer afrundede vindueshjørner til firkantede. Kræver Windows 11.\r\n\r\n"
+            L"Vinduers udseende\r\nSystemstandard gendanner systemets ramme. De øvrige indstillinger ændrer "
+            L"titellinjer og rammer i understøttede vinduer. Mappevinduer i Stifinder og konsolvinduer "
+            L"beholder deres sædvanlige udseende.\r\n\r\n"
+            L"PROCESLINJE\r\nKompakt proceslinje\r\nGør proceslinjen i Windows 11 mere "
             L"kompakt. Deaktivering eller afslutning gendanner det oprindelige layout. Kræver Windows 11 x64."
             L"\r\n\r\nDen kompakte proceslinje aktiverer små knapper og skjuler Søg og Widgets. Hvis Windows "
             L"tillader politikken for widgets, er kontakten til widgets utilgængelig, mens den kompakte "
@@ -2253,8 +2326,10 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"\r\nBruger genvejsmenuer i Windows 10-stil til filer og mapper. Kræver Windows 11 x64.\r\n\r\n"
             L"Skjul filer og mapper, der begynder med et punktum\r\nSkjuler elementer i Stifinder, hvis navn "
             L"begynder med punktum, f.eks. .git. Opdater mappen efter ændringen. Slå visning af skjulte "
-            L"elementer til for at se dem.\r\n\r\nSkjul Stifinders titel og ikon\r\nSkjuler titel og ikon i "
-            L"titellinjerne på Stifinders mappevinduer.\r\n\r\nMICROSOFT EDGE\r\nDisse indstillinger er slået"
+            L"elementer til for at se dem.\r\n\r\nKompakt Stifinder i Windows 10-stil\r\nNye vinduer har "
+            L"minimeret bånd og mindre afstand mellem elementerne. Åbn eksisterende vinduer igen for at se "
+            L"ændringen.\r\n\r\nSkjul Stifinders titel og ikon\r\nSkjuler titel og ikon i titellinjerne på "
+            L"Stifinders mappevinduer.\r\n\r\nMICROSOFT EDGE\r\nDisse indstillinger er slået"
             L" til som standard. Pilox fastholder de valgte browserindstillinger, mens programmet kører.\r\n"
             L"\r\nWebindhold uden afrundede hjørner og margener\r\nFjerner afrundede hjørner og den "
             L"indvendige ramme på websider og tilpasser faner og adresselinjen. Grafiktunge webapps kan køre "
@@ -2346,6 +2421,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animoi piilotettujen kuvakkeiden nuoli" },
         LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Windows 10 -tyylinen mikrofonikuvake" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab Windows 10 -tyyliin" },
+        LocalizedText{ TXT_BLUE_TITLE, L"Aktiivisen ikkunan sininen otsikkorivi" },
+        LocalizedText{ TXT_COMPACT_EXPLORER, L"Tiivis Windows 10 -tyylinen Resurssienhallinta" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Windows 10 -tyyliset pikavalikot" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Piilota Resurssienhallinnan otsikko ja kuvake" },
         LocalizedText{ TXT_COMPACT_START, L"Kompakti Käynnistä-valikko" },
@@ -2402,11 +2479,13 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"ylittäviä välilehtien otsakkeita muuttamatta valittua välilehteä. Ctrl+Tab siirtyy seuraavaan "
             L"välilehteen; Ctrl+Vaihto+Tab siirtyy edelliseen välilehteen.\r\n\r\nIKKUNAT\r\nAlt+Tab Windows "
             L"10 -tyyliin\r\nVaihda ikkunasta toiseen esikatselukuvien avulla painamalla Alt+Tab. Poistaminen"
-            L" käytöstä palauttaa edellisen ikkunanvaihtajan. Vaatii Windows 11 x64:n.\r\n\r\nSuorakulmaiset "
-            L"ikkunankulmat\r\nMuuttaa pyöristetyt ikkunankulmat suorakulmaisiksi. Vaatii Windows 11:n.\r\n"
-            L"\r\nIkkunoiden ulkoasu\r\nJärjestelmä palauttaa järjestelmän kehyksen. Muut vaihtoehdot "
-            L"muuttavat tuettujen ikkunoiden otsikkorivejä ja kehyksiä. Resurssienhallinnan kansioikkunat ja "
-            L"konsoli-ikkunat säilyttävät tavallisen ulkoasunsa.\r\n\r\nTEHTÄVÄPALKKI\r\nTiivis tehtäväpalkki"
+            L" käytöstä palauttaa edellisen ikkunanvaihtajan. Vaatii Windows 11 x64:n.\r\n\r\nAktiivisen "
+            L"ikkunan sininen otsikkorivi\r\nKorostaa aktiivisen ikkunan sinisellä, kun ikkuna käyttää "
+            L"järjestelmän otsikkoriviä.\r\n\r\nSuorakulmaiset ikkunankulmat\r\nMuuttaa pyöristetyt "
+            L"ikkunankulmat suorakulmaisiksi. Vaatii Windows 11:n.\r\n\r\nIkkunoiden ulkoasu\r\nJärjestelmä "
+            L"palauttaa järjestelmän kehyksen. Muut vaihtoehdot muuttavat tuettujen ikkunoiden otsikkorivejä "
+            L"ja kehyksiä. Resurssienhallinnan kansioikkunat ja konsoli-ikkunat säilyttävät tavallisen "
+            L"ulkoasunsa.\r\n\r\nTEHTÄVÄPALKKI\r\nTiivis tehtäväpalkki"
             L"\r\nTekee Windows 11:n tehtäväpalkista pienemmän. Poistaminen käytöstä tai sulkeminen palauttaa"
             L" alkuperäisen asettelun. Vaatii Windows 11 x64:n.\r\n\r\nTiivis tehtäväpalkki ottaa käyttöön "
             L"pienet painikkeet ja piilottaa haun ja pienoisohjelmat. Jos Windows sallii pienoisohjelmien "
@@ -2435,11 +2514,13 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"pikavalikoita tiedostoille ja kansioille. Vaatii Windows 11 x64:n.\r\n\r\nPiilota pisteellä "
             L"alkavat tiedostot ja kansiot\r\nPiilottaa Resurssienhallinnassa kohteet, joiden nimi alkaa "
             L"pisteellä, kuten .git. Päivitä kansio asetuksen muuttamisen jälkeen. Ota piilotetut kohteet "
-            L"näkyviin, jos haluat nähdä ne.\r\n\r\nPiilota Resurssienhallinnan otsikko ja kuvake\r\n"
-            L"Piilottaa otsikon ja kuvakkeen Resurssienhallinnan kansioikkunoiden otsikkopalkeista.\r\n\r\n"
-            L"MICROSOFT EDGE\r\nNämä valinnat ovat oletusarvoisesti käytössä. Pilox ylläpitää valittuja "
-            L"selainasetuksia ollessaan käynnissä.\r\n\r\nVerkkosisältö ilman pyöristettyjä kulmia ja "
-            L"marginaaleja\r\nPoistaa verkkosivujen pyöristetyt kulmat ja sisäkehyksen sekä muuttaa "
+            L"näkyviin, jos haluat nähdä ne.\r\n\r\nTiivis Windows 10 -tyylinen Resurssienhallinta\r\n"
+            L"Uusissa ikkunoissa valintanauha on pienennetty ja kohteet ovat lähempänä toisiaan. Avaa "
+            L"aiemmat ikkunat uudelleen nähdäksesi muutoksen.\r\n\r\nPiilota Resurssienhallinnan otsikko ja "
+            L"kuvake\r\nPiilottaa otsikon ja kuvakkeen Resurssienhallinnan kansioikkunoiden otsikkopalkeista."
+            L"\r\n\r\nMICROSOFT EDGE\r\nNämä valinnat ovat oletusarvoisesti käytössä. Pilox ylläpitää "
+            L"valittuja selainasetuksia ollessaan käynnissä.\r\n\r\nVerkkosisältö ilman pyöristettyjä kulmia "
+            L"ja marginaaleja\r\nPoistaa verkkosivujen pyöristetyt kulmat ja sisäkehyksen sekä muuttaa "
             L"välilehtien ja osoiterivin ulkoasua. Grafiikaltaan vaativat verkkosovellukset voivat toimia "
             L"hitaammin tämän valinnan kanssa.\r\n\r\nPiilota häiriötekijät ja käytä tyhjää aloitussivua\r\n"
             L"Poistaa Suosikit-painikkeen kiinnityksen työkaluriviltä ja pitää sen piilotettuna tämän "
@@ -2531,6 +2612,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Hreyfa ör falinna tákna" },
         LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Hljóðnematákn í stíl Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab í stíl Windows 10" },
+        LocalizedText{ TXT_BLUE_TITLE, L"Blá titilstika á virka glugganum" },
+        LocalizedText{ TXT_COMPACT_EXPLORER, L"Þétt skráaryfirlit í stíl Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Samhengisvalmyndir eins og í Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Fela titil og tákn Skráasafns" },
         LocalizedText{ TXT_COMPACT_START, L"Þétt upphafsvalmynd" },
@@ -2588,11 +2671,13 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L" glugganum opnum.\r\n\r\nMúsarhjólið yfir flipahausum sem komast ekki fyrir flettir hausunum án"
             L" þess að skipta um valinn flipa. Ctrl+Tab fer á næsta flipa; Ctrl+Shift+Tab fer á fyrri flipa."
             L"\r\n\r\nGLUGGAR\r\nAlt+Tab í stíl Windows 10\r\nÝttu á Alt+Tab til að skipta milli glugga með "
-            L"forskoðun. Afvirkjun endurheimtir fyrri gluggaskipti. Krefst Windows 11 x64.\r\n\r\nRétt horn á"
-            L" gluggum\r\nBreytir ávölum gluggahornum í rétt horn. Krefst Windows 11.\r\n\r\nÚtlit glugga\r\n"
-            L"Kerfissjálfgefið endurheimtir kerfisrammann. Hinir valkostirnir breyta titilstikum og römmum "
-            L"glugga sem eru studdir. Möppugluggar í Skráasafni og skipanalínugluggar halda venjulegu útliti."
-            L"\r\n\r\nVERKSTIKA\r\nÞétt verkstika\r\nGerir verkstiku Windows 11 þéttari. Slökkt er á "
+            L"forskoðun. Afvirkjun endurheimtir fyrri gluggaskipti. Krefst Windows 11 x64.\r\n\r\nBlá "
+            L"titilstika á virka glugganum\r\nAuðkennir virka gluggann með bláum lit ef hann notar "
+            L"titilstiku kerfisins.\r\n\r\nRétt horn á gluggum\r\nBreytir ávölum gluggahornum í rétt horn. "
+            L"Krefst Windows 11.\r\n\r\nÚtlit glugga\r\nKerfissjálfgefið endurheimtir kerfisrammann. Hinir "
+            L"valkostirnir breyta titilstikum og römmum glugga sem eru studdir. Möppugluggar í Skráasafni og "
+            L"skipanalínugluggar halda venjulegu útliti.\r\n\r\n"
+            L"VERKSTIKA\r\nÞétt verkstika\r\nGerir verkstiku Windows 11 þéttari. Slökkt er á "
             L"breytingunum við afvirkjun eða lokun. Krefst Windows 11 x64.\r\n\r\nÞétt verkstika virkjar "
             L"litla hnappa og felur leit og græjur. Ef Windows leyfir reglu fyrir græjur er rofi þeirra "
             L"óvirkur á meðan þétt verkstika er í notkun. Annars felur Pilox græjurnar á verkstikunni. Ef "
@@ -2616,8 +2701,10 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Samhengisvalmyndir eins og í Windows 10\r\nNotar samhengisvalmyndir í Windows 10-stíl fyrir "
             L"skrár og möppur. Krefst Windows 11 x64.\r\n\r\nFela skrár og möppur sem byrja á punkti\r\nFelur"
             L" atriði í Skráasafni sem bera heiti sem byrja á punkti, til dæmis .git. Endurnýjaðu möppuna "
-            L"eftir breytingu. Kveiktu á birtingu falinna atriða til að sjá þau.\r\n\r\nFela titil og tákn "
-            L"Skráasafns\r\nFelur titil og tákn á titilstikum möppuglugga í Skráasafni.\r\n\r\nMICROSOFT EDGE"
+            L"eftir breytingu. Kveiktu á birtingu falinna atriða til að sjá þau.\r\n\r\nÞétt skráaryfirlit í "
+            L"stíl Windows 10\r\nÍ nýjum gluggum er borðinn felldur saman og bilið milli atriða minna. "
+            L"Opnaðu gluggana aftur til að sjá breytinguna.\r\n\r\nFela titil og tákn Skráasafns\r\nFelur "
+            L"titil og tákn á titilstikum möppuglugga í Skráasafni.\r\n\r\nMICROSOFT EDGE"
             L"\r\nÞessir valkostir eru sjálfgefið virkir. Pilox viðheldur völdum stillingum vafrans meðan það"
             L" er í gangi.\r\n\r\nVefefni án ávalra horna og spássía\r\nFjarlægir ávöl horn og innri ramma "
             L"vefsíðna og breytir útliti flipa og veffangastikunnar. Vefforrit með krefjandi grafík geta "
@@ -2708,6 +2795,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animer pilen for skjulte ikoner" },
         LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Mikrofonikon i Windows 10-stil" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab i Windows 10-stil" },
+        LocalizedText{ TXT_BLUE_TITLE, L"Blå tittellinje i det aktive vinduet" },
+        LocalizedText{ TXT_COMPACT_EXPLORER, L"Kompakt Filutforsker i Windows 10-stil" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Hurtigmenyer som i Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Skjul tittel og ikon i Filutforsker" },
         LocalizedText{ TXT_COMPACT_START, L"Kompakt Start-meny" },
@@ -2766,10 +2855,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"overskriftene uten å endre den valgte fanen. Ctrl+Tab bytter til neste fane; Ctrl+Skift+Tab "
             L"bytter til forrige fane.\r\n\r\nVINDUER\r\nAlt+Tab i Windows 10-stil\r\nTrykk Alt+Tab for å "
             L"bytte mellom vinduer med forhåndsvisning. Deaktivering gjenoppretter den tidligere "
-            L"vindusbytteren. Krever Windows 11 x64.\r\n\r\nFirkantede vindushjørner\r\nEndrer avrundede "
-            L"vindushjørner til firkantede. Krever Windows 11.\r\n\r\nVindusutseende\r\nSystemstandard "
-            L"gjenoppretter systemrammen. De andre valgene endrer tittellinjer og rammer i vinduer som "
-            L"støttes. Mappevinduer i Filutforsker og konsollvinduer beholder det vanlige utseendet.\r\n\r\n"
+            L"vindusbytteren. Krever Windows 11 x64.\r\n\r\nBlå tittellinje i det aktive vinduet\r\n"
+            L"Fremhever det aktive vinduet med blått når det bruker systemets tittellinje.\r\n\r\nFirkantede "
+            L"vindushjørner\r\nEndrer avrundede vindushjørner til firkantede. Krever Windows 11.\r\n\r\n"
+            L"Vindusutseende\r\nSystemstandard gjenoppretter systemrammen. De andre valgene endrer "
+            L"tittellinjer og rammer i vinduer som støttes. Mappevinduer i Filutforsker og konsollvinduer "
+            L"beholder det vanlige utseendet.\r\n\r\n"
             L"OPPGAVELINJE\r\nKompakt oppgavelinje\r\nGjør oppgavelinjen i Windows 11 mer kompakt. "
             L"Deaktivering eller avslutning gjenoppretter det opprinnelige oppsettet. Krever Windows 11 x64."
             L"\r\n\r\nDen kompakte oppgavelinjen aktiverer små knapper og skjuler Søk og Widgeter. Hvis "
@@ -2796,8 +2887,10 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Bruker hurtigmenyer i Windows 10-stil for filer og mapper. Krever Windows 11 x64.\r\n\r\nSkjul "
             L"filer og mapper som begynner med punktum\r\nSkjuler elementer i Filutforsker som har navn som "
             L"begynner med punktum, for eksempel .git. Oppdater mappen etter at du har endret innstillingen. "
-            L"Slå på visning av skjulte elementer for å se dem.\r\n\r\nSkjul tittel og ikon i Filutforsker"
-            L"\r\nSkjuler tittel og ikon i tittellinjene til Filutforskers mappevinduer.\r\n\r\nMICROSOFT "
+            L"Slå på visning av skjulte elementer for å se dem.\r\n\r\nKompakt Filutforsker i Windows "
+            L"10-stil\r\nNye vinduer har minimert bånd og mindre avstand mellom elementene. Åpne eksisterende"
+            L" vinduer på nytt for å se endringen.\r\n\r\nSkjul tittel og ikon i Filutforsker\r\nSkjuler "
+            L"tittel og ikon i tittellinjene til Filutforskers mappevinduer.\r\n\r\nMICROSOFT "
             L"EDGE\r\nDisse valgene er på som standard. Pilox opprettholder de valgte nettleserinnstillingene"
             L" mens programmet kjører.\r\n\r\nNettinnhold uten avrundede hjørner og marger\r\nFjerner "
             L"avrundede hjørner og den indre rammen på nettsider og justerer faner og adresselinjen. "
@@ -2889,6 +2982,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animera pilen för dolda ikoner" },
         LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Mikrofonikon i Windows 10-stil" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab i Windows 10-stil" },
+        LocalizedText{ TXT_BLUE_TITLE, L"Blå namnlist i det aktiva fönstret" },
+        LocalizedText{ TXT_COMPACT_EXPLORER, L"Kompakt Utforskare i Windows 10-stil" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Snabbmenyer som i Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Dölj Utforskarens titel och ikon" },
         LocalizedText{ TXT_COMPACT_START, L"Kompakt Start-meny" },
@@ -2947,18 +3042,19 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"plats rullar rubrikerna utan att ändra den valda fliken. Ctrl+Tab växlar till nästa flik; "
             L"Ctrl+Skift+Tab växlar till föregående flik.\r\n\r\nFÖNSTER\r\nAlt+Tab i Windows 10-stil\r\n"
             L"Tryck på Alt+Tab för att växla mellan fönster med förhandsvisningar. Inaktivering återställer "
-            L"den tidigare fönsterväxlaren. Kräver Windows 11 x64.\r\n\r\nFyrkantiga fönsterhörn\r\nÄndrar "
-            L"rundade fönsterhörn till fyrkantiga. Kräver Windows 11.\r\n\r\nFönsterutseende\r\n"
-            L"Systemstandard återställer systemramen. De övriga alternativen ändrar namnlister och ramar i "
-            L"fönster som stöds. Mappfönster i Utforskaren och konsolfönster behåller sitt vanliga utseende."
-            L"\r\n\r\nAKTIVITETSFÄLT\r\nKompakt aktivitetsfält\r\nGör aktivitetsfältet i Windows 11 mer "
-            L"kompakt. Inaktivering eller avslut återställer den ursprungliga layouten. Kräver Windows 11 "
-            L"x64.\r\n\r\nDet kompakta aktivitetsfältet aktiverar små knappar och döljer Sök och Widgetar. Om"
-            L" Windows tillåter principen för widgetar är deras reglage otillgängligt medan det kompakta "
-            L"aktivitetsfältet används. I annat fall döljer Pilox widgetarna direkt i aktivitetsfältet. "
-            L"Inaktivering återställer den ursprungliga layouten och widgetarnas tidigare tillgänglighet.\r\n"
-            L"\r\nOm Utforskaren avslutas oväntat flera gånger pausar Pilox anpassningarna av "
-            L"aktivitetsfältet och snabbmenyerna. Klicka på aviseringen för att försöka igen. Övriga "
+            L"den tidigare fönsterväxlaren. Kräver Windows 11 x64.\r\n\r\nBlå namnlist i det aktiva "
+            L"fönstret\r\nMarkerar det aktiva fönstret med blått när det använder systemets namnlist.\r\n\r\n"
+            L"Fyrkantiga fönsterhörn\r\nÄndrar rundade fönsterhörn till fyrkantiga. Kräver Windows 11.\r\n"
+            L"\r\nFönsterutseende\r\nSystemstandard återställer systemramen. De övriga alternativen ändrar "
+            L"namnlister och ramar i fönster som stöds. Mappfönster i Utforskaren och konsolfönster behåller "
+            L"sitt vanliga utseende.\r\n\r\nAKTIVITETSFÄLT\r\nKompakt aktivitetsfält\r\nGör aktivitetsfältet "
+            L"i Windows 11 mer kompakt. Inaktivering eller avslut återställer den ursprungliga layouten. "
+            L"Kräver Windows 11 x64.\r\n\r\nDet kompakta aktivitetsfältet aktiverar små knappar och döljer "
+            L"Sök och Widgetar. Om Windows tillåter principen för widgetar är deras reglage otillgängligt "
+            L"medan det kompakta aktivitetsfältet används. I annat fall döljer Pilox widgetarna direkt i "
+            L"aktivitetsfältet. Inaktivering återställer den ursprungliga layouten och widgetarnas tidigare "
+            L"tillgänglighet.\r\n\r\nOm Utforskaren avslutas oväntat flera gånger pausar Pilox anpassningarna"
+            L" av aktivitetsfältet och snabbmenyerna. Klicka på aviseringen för att försöka igen. Övriga "
             L"funktioner fortsätter att fungera.\r\n\r\nPilox kan behöva en Internetanslutning första gången "
             L"du använder det kompakta aktivitetsfältet eller den kompakta Start-menyn.\r\n\r\nAnimera pilen "
             L"för dolda ikoner\r\nOm alternativet stängs av förblir pilen för dolda ikoner stilla.\r\n\r\n"
@@ -2977,7 +3073,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"UTFORSKAREN\r\nSnabbmenyer som i Windows 10\r\nAnvänder snabbmenyer i Windows 10-stil för filer"
             L" och mappar. Kräver Windows 11 x64.\r\n\r\nDölj filer och mappar som börjar med en punkt\r\n"
             L"Döljer objekt i Utforskaren vars namn börjar med en punkt, till exempel .git. Uppdatera mappen "
-            L"när du har ändrat inställningen. Aktivera visning av dolda objekt för att se dem.\r\n\r\nDölj "
+            L"när du har ändrat inställningen. Aktivera visning av dolda objekt för att se dem.\r\n\r\n"
+            L"Kompakt Utforskare i Windows 10-stil\r\nNya fönster har minimerat menyfliksområde och mindre "
+            L"avstånd mellan objekten. Öppna befintliga fönster igen för att se ändringen.\r\n\r\nDölj "
             L"Utforskarens titel och ikon\r\nDöljer titel och ikon i namnlisterna på Utforskarens "
             L"mappfönster.\r\n\r\nMICROSOFT EDGE\r\nDe här alternativen är aktiverade som standard. Pilox "
             L"upprätthåller de valda webbläsarinställningarna medan programmet körs.\r\n\r\nWebbinnehåll utan"
@@ -3073,6 +3171,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Gizli simgeler okunu canlandır" },
         LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Windows 10 tarzı mikrofon simgesi" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Windows 10 tarzında Alt+Tab" },
+        LocalizedText{ TXT_BLUE_TITLE, L"Etkin pencerede mavi başlık çubuğu" },
+        LocalizedText{ TXT_COMPACT_EXPLORER, L"Windows 10 tarzı kompakt Dosya Gezgini" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Windows 10 tarzında bağlam menüleri" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Dosya Gezgini başlığını ve simgesini gizle" },
         LocalizedText{ TXT_COMPACT_START, L"Kompakt Başlat menüsü" },
@@ -3129,13 +3229,14 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"değiştirmeden başlıkları kaydırır. Ctrl+Tab sonraki sekmeye; Ctrl+Shift+Tab önceki sekmeye "
             L"geçer.\r\n\r\nPENCERELER\r\nWindows 10 tarzında Alt+Tab\r\nPencereler arasında önizlemelerle "
             L"geçiş yapmak için Alt+Tab’a basın. Kapatıldığında önceki değiştirici geri yüklenir. Windows 11 "
-            L"x64 gerektirir.\r\n\r\nKare pencere köşeleri\r\nYuvarlatılmış pencere köşelerini keskin "
-            L"köşelere dönüştürür. Windows 11 gerektirir.\r\n\r\nPencere görünümü\r\nSistem, sistem "
-            L"çerçevesini geri yükler. Diğer seçenekler desteklenen pencerelerin başlık çubuklarını ve "
-            L"çerçevelerini değiştirir. Dosya Gezgini klasör pencereleri ve konsol pencereleri normal "
-            L"görünümlerini korur.\r\n\r\nGÖREV ÇUBUĞU\r\nKompakt görev çubuğu\r\nWindows 11 görev çubuğunu "
-            L"daha kompakt hâle getirir. Kapatma veya çıkış özgün düzeni geri yükler. Windows 11 x64 "
-            L"gerektirir.\r\n\r\nKompakt görev çubuğu küçük düğmeleri etkinleştirir, Arama ve Pencere "
+            L"x64 gerektirir.\r\n\r\nEtkin pencerede mavi başlık çubuğu\r\nSistem başlık çubuğunu kullanan "
+            L"etkin pencereyi mavi renkle vurgular.\r\n\r\nKare pencere köşeleri\r\nYuvarlatılmış pencere "
+            L"köşelerini keskin köşelere dönüştürür. Windows 11 gerektirir.\r\n\r\nPencere görünümü\r\n"
+            L"Sistem, sistem çerçevesini geri yükler. Diğer seçenekler desteklenen pencerelerin başlık "
+            L"çubuklarını ve çerçevelerini değiştirir. Dosya Gezgini klasör pencereleri ve konsol pencereleri"
+            L" normal görünümlerini korur.\r\n\r\nGÖREV ÇUBUĞU\r\nKompakt görev çubuğu\r\nWindows 11 görev "
+            L"çubuğunu daha kompakt hâle getirir. Kapatma veya çıkış özgün düzeni geri yükler. Windows 11 x64"
+            L" gerektirir.\r\n\r\nKompakt görev çubuğu küçük düğmeleri etkinleştirir, Arama ve Pencere "
             L"Öğelerini gizler. Windows, Pencere Öğeleri ilkesine izin veriyorsa kompakt görev çubuğu "
             L"çalışırken ilgili anahtar kullanılamaz. Aksi durumda Pilox, Pencere Öğelerini doğrudan görev "
             L"çubuğunda gizler. Devre dışı bırakılması özgün görev çubuğu düzenini ve Pencere Öğelerinin "
@@ -3160,7 +3261,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"menülerini kullanır. Windows 11 x64 gerektirir.\r\n\r\nNoktayla başlayan dosya ve klasörleri "
             L"gizle\r\nDosya Gezgini’nde adı noktayla başlayan öğeleri gizler, örneğin .git. Ayarı "
             L"değiştirdikten sonra klasörü yenileyin. Bu öğeleri görmek için gizli öğeleri göstermeyi "
-            L"etkinleştirin.\r\n\r\nDosya Gezgini başlığını ve simgesini gizle\r\nDosya Gezgini klasör "
+            L"etkinleştirin.\r\n\r\nWindows 10 tarzı kompakt Dosya Gezgini\r\nYeni pencerelerde şerit "
+            L"daraltılır ve öğeler arasındaki boşluk azalır. Değişikliği görmek için açık pencereleri "
+            L"yeniden açın.\r\n\r\nDosya Gezgini başlığını ve simgesini gizle\r\nDosya Gezgini klasör "
             L"pencerelerinin başlık çubuklarındaki başlığı ve simgeyi gizler.\r\n\r\nMICROSOFT EDGE\r\nBu "
             L"seçenekler varsayılan olarak açıktır. Pilox çalışırken seçilen tarayıcı ayarlarını korur.\r\n"
             L"\r\nWeb içeriğinde yuvarlatılmış köşeleri ve kenar boşluklarını kaldır\r\nWeb sayfalarının "
@@ -3255,6 +3358,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animeeri peidetud ikoonide noolt" },
         LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Windows 10 stiilis mikrofoniikoon" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab Windows 10 stiilis" },
+        LocalizedText{ TXT_BLUE_TITLE, L"Aktiivse akna sinine tiitliriba" },
+        LocalizedText{ TXT_COMPACT_EXPLORER, L"Windows 10 stiilis kompaktne File Explorer" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Windows 10 stiilis kontekstimenüüd" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Peida failihalduri pealkiri ja ikoon" },
         LocalizedText{ TXT_COMPACT_START, L"Kompaktne Start-menüü" },
@@ -3311,23 +3416,25 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"muutmata. Ctrl+Tab viib järgmisele vahelehele; Ctrl+Shift+Tab viib eelmisele vahelehele.\r\n"
             L"\r\nAKNAD\r\nAlt+Tab Windows 10 stiilis\r\nVajutage Alt+Tab, et akende vahel liikudes näha "
             L"nende eelvaateid. Väljalülitamine taastab eelmise aknavahetaja. Vajalik on Windows 11 x64.\r\n"
-            L"\r\nKandilised aknanurgad\r\nMuudab ümarad aknanurgad kandiliseks. Vajalik on Windows 11.\r\n"
-            L"\r\nAkende kujundus\r\nSüsteemne taastab süsteemi aknaraami. Muud valikud muudavad toetatud "
-            L"akende tiitliribasid ja raame. Failihalduri kaustaaknad ja konsooliaknad säilitavad tavapärase "
-            L"välimuse.\r\n\r\nTEGUMIRIBA\r\nKompaktne tegumiriba\r\nMuudab Windows 11 tegumiriba "
-            L"kompaktsemaks. Keelamine või väljumine taastab algse paigutuse. Vajalik on Windows 11 x64.\r\n"
-            L"\r\nKompaktne tegumiriba lülitab sisse väikesed nupud ning peidab otsingu ja vidinad. Kui "
-            L"Windows lubab vidinate poliitikat, ei saa nende lülitit kompaktse tegumiriba töötamise ajal "
-            L"kasutada. Muul juhul peidab Pilox vidinad otse tegumiribal. Väljalülitamine taastab tegumiriba "
-            L"algse paigutuse ja vidinate varasema saadavuse.\r\n\r\nKui failihaldur sulgub mitu korda "
-            L"ootamatult, peatab Pilox tegumiriba ja kontekstimenüüde kohandamise. Uuesti proovimiseks "
-            L"klõpsake teatisel. Muud funktsioonid töötavad edasi.\r\n\r\nPilox võib kompaktse tegumiriba või"
-            L" kompaktse menüü Start esmakordsel kasutamisel vajada Interneti-ühendust.\r\n\r\nAnimeeri "
-            L"peidetud ikoonide noolt\r\nKeelamisel jääb peidetud ikoonide nool liikumatuks.\r\n\r\nWindows "
-            L"10 stiilis mikrofoniikoon\r\nKuvab Windows 10 stiilis ikooni, kui mikrofon on kasutusel. Valik "
-            L"on vaikimisi sisse lülitatud.\r\n\r\nKasuta Windows 7 helitugevuse regulaatorit\r\nMärgitud: "
-            L"Windows 7 algne helitugevuse juhtimine. Märkimata: Windows 10 juhtimine. Vajab kompaktset "
-            L"tegumiriba.\r\n\r\nMENÜÜ START\r\nKompaktne Start-menüü\r\nKuvab Windows 10 stiilis paanidega "
+            L"\r\nAktiivse akna sinine tiitliriba\r\nTõstab aktiivse akna sinisega esile, kui see kasutab "
+            L"süsteemi tiitliriba.\r\n\r\nKandilised aknanurgad\r\nMuudab ümarad aknanurgad kandiliseks. "
+            L"Vajalik on Windows 11.\r\n\r\nAkende kujundus\r\nSüsteemne taastab süsteemi aknaraami. Muud "
+            L"valikud muudavad toetatud akende tiitliribasid ja raame. Failihalduri kaustaaknad ja "
+            L"konsooliaknad säilitavad tavapärase välimuse.\r\n\r\nTEGUMIRIBA\r\nKompaktne tegumiriba\r\n"
+            L"Muudab Windows 11 tegumiriba kompaktsemaks. Keelamine või väljumine taastab algse paigutuse. "
+            L"Vajalik on Windows 11 x64.\r\n\r\nKompaktne tegumiriba lülitab sisse väikesed nupud ning peidab"
+            L" otsingu ja vidinad. Kui Windows lubab vidinate poliitikat, ei saa nende lülitit kompaktse "
+            L"tegumiriba töötamise ajal kasutada. Muul juhul peidab Pilox vidinad otse tegumiribal. "
+            L"Väljalülitamine taastab tegumiriba algse paigutuse ja vidinate varasema saadavuse.\r\n\r\nKui "
+            L"failihaldur sulgub mitu korda ootamatult, peatab Pilox tegumiriba ja kontekstimenüüde "
+            L"kohandamise. Uuesti proovimiseks klõpsake teatisel. Muud funktsioonid töötavad edasi.\r\n\r\n"
+            L"Pilox võib kompaktse tegumiriba või kompaktse menüü Start esmakordsel kasutamisel vajada "
+            L"Interneti-ühendust.\r\n\r\nAnimeeri peidetud ikoonide noolt\r\nKeelamisel jääb peidetud "
+            L"ikoonide nool liikumatuks.\r\n\r\nWindows 10 stiilis mikrofoniikoon\r\nKuvab Windows 10 stiilis"
+            L" ikooni, kui mikrofon on kasutusel. Valik on vaikimisi sisse lülitatud.\r\n\r\nKasuta Windows 7"
+            L" helitugevuse regulaatorit\r\nMärgitud: Windows 7 algne helitugevuse juhtimine. Märkimata: "
+            L"Windows 10 juhtimine. Vajab kompaktset tegumiriba.\r\n\r\n"
+            L"MENÜÜ START\r\nKompaktne Start-menüü\r\nKuvab Windows 10 stiilis paanidega "
             L"Start-menüü. See töötab tegumiriba mõlema paigutusega. Väljalülitamine või väljumine taastab "
             L"eelmise režiimi. Vajalik on Windows 11 x64.\r\n\r\nKeela sujuv kerimine\r\nHiireratas kerib "
             L"menüüd sammhaaval ilma animatsioonita.\r\n\r\nKuva kerimisribad alati\r\nKompaktses "
@@ -3339,8 +3446,10 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"jaoks Windows 10 stiilis kontekstimenüüsid. Vajalik on Windows 11 x64.\r\n\r\nPeida punktiga "
             L"algavad failid ja kaustad\r\nPeidab failihalduris üksused, mille nimi algab punktiga, näiteks "
             L".git. Pärast sätte muutmist värskendage kausta. Nende üksuste nägemiseks lülitage sisse "
-            L"peidetud üksuste kuvamine.\r\n\r\nPeida failihalduri pealkiri ja ikoon\r\nPeidab failihalduri "
-            L"kaustaakende tiitliribal pealkirja ja ikooni.\r\n\r\nMICROSOFT EDGE\r\nNeed valikud on "
+            L"peidetud üksuste kuvamine.\r\n\r\nWindows 10 stiilis kompaktne File Explorer\r\nUutes akendes "
+            L"on lint ahendatud ja üksuste vahed väiksemad. Muudatuse nägemiseks avage olemasolevad aknad "
+            L"uuesti.\r\n\r\nPeida failihalduri pealkiri ja ikoon\r\nPeidab failihalduri kaustaakende "
+            L"tiitliribal pealkirja ja ikooni.\r\n\r\nMICROSOFT EDGE\r\nNeed valikud on "
             L"vaikimisi sisse lülitatud. Pilox hoiab valitud brauseriseaded kehtivana kogu töötamise ajal."
             L"\r\n\r\nVeebisisu ilma ümarate nurkade ja veeristeta\r\nEemaldab veebilehtede ümarad nurgad ja "
             L"sisemise raami ning muudab vahelehtede ja aadressiriba välimust. Graafikamahukad "
@@ -3431,6 +3540,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Beoigh saighead na ndeilbhíní folaithe" },
         LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Deilbhín micreafóin i stíl Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab i stíl Windows 10" },
+        LocalizedText{ TXT_BLUE_TITLE, L"Barra teidil gorm don fhuinneog ghníomhach" },
+        LocalizedText{ TXT_COMPACT_EXPLORER, L"Taiscéalaí Comhad dlúth i stíl Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Roghchláir chomhthéacs i stíl Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Folaigh teideal agus deilbhín an Taiscéalaí" },
         LocalizedText{ TXT_COMPACT_START, L"Roghchlár Tosaigh dlúth" },
@@ -3495,23 +3606,25 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L" go dtí an chéad chluaisín eile; téann Ctrl+Shift+Tab go dtí an cluaisín roimhe.\r\n\r\n"
             L"FUINNEOGA\r\nAlt+Tab i stíl Windows 10\r\nBrúigh Alt+Tab chun aistriú idir fuinneoga le "
             L"réamhamhairc. Athchóirítear an seanmhalartóir nuair a dhíchumasaítear é. Teastaíonn Windows 11 "
-            L"x64.\r\n\r\nCúinní cearnacha fuinneog\r\nAthraíonn sé coirnéil chruinne fuinneog go coirnéil "
-            L"chearnacha. Teastaíonn Windows 11.\r\n\r\nCuma na bhfuinneog\r\nAthchóiríonn Réamhshocrú córais"
-            L" fráma an chórais. Athraíonn na roghanna eile barraí teidil agus frámaí fuinneog a dtacaítear "
-            L"leo. Coinníonn fuinneoga fillteán an Taiscéalaí agus fuinneoga an chonsóil a ngnáthchuma.\r\n"
-            L"\r\nTASCBHARRA\r\nTascbharra dlúth\r\nDéanann sé tascbharra Windows 11 níos dlúithe. "
-            L"Athchóirítear an leagan amach bunaidh nuair a dhíchumasaítear é nó nuair a scoirtear. "
-            L"Teastaíonn Windows 11 x64.\r\n\r\nCumasaíonn an tascbharra dlúth cnaipí beaga agus folaíonn sé "
-            L"Cuardach agus Giuirléidí. Má cheadaíonn Windows an polasaí do ghiuirléidí, ní bhíonn a lasc ar "
-            L"fáil fad a bhíonn an tascbharra dlúth ag rith. Mura gceadaíonn, folaíonn Pilox na giuirléidí go"
-            L" díreach ar an tascbharra. Má dhíchumasaítear é, athchóirítear leagan amach bunaidh an "
-            L"tascbharra agus infhaighteacht na ngiuirléidí mar a bhí roimhe.\r\n\r\nMá dhúnann Taiscéalaí "
-            L"Comhad gan choinne arís agus arís eile, cuireann Pilox saincheapadh an tascbharra agus na "
-            L"roghchlár comhthéacs ar sos. Cliceáil ar an bhfógra chun triail eile a bhaint as. Leanann na "
-            L"gnéithe eile ag obair.\r\n\r\nD’fhéadfadh go mbeadh nasc leis an Idirlíon de dhíth ar Pilox an "
-            L"chéad uair a úsáideann tú an tascbharra dlúth nó an roghchlár Tosaigh dlúth.\r\n\r\nBeoigh "
-            L"saighead na ndeilbhíní folaithe\r\nFágann díchumasú an tsaighead deilbhíní folaithe ina stad."
-            L"\r\n\r\nDeilbhín micreafóin i stíl Windows 10\r\nTaispeánann sé deilbhín i stíl Windows 10 "
+            L"x64.\r\n\r\nBarra teidil gorm don fhuinneog ghníomhach\r\nAibhsíonn sé an fhuinneog ghníomhach "
+            L"le gorm má úsáideann sí barra teidil an chórais.\r\n\r\nCúinní cearnacha fuinneog\r\nAthraíonn "
+            L"sé coirnéil chruinne fuinneog go coirnéil chearnacha. Teastaíonn Windows 11.\r\n\r\nCuma na "
+            L"bhfuinneog\r\nAthchóiríonn Réamhshocrú córais fráma an chórais. Athraíonn na roghanna eile "
+            L"barraí teidil agus frámaí fuinneog a dtacaítear leo. Coinníonn fuinneoga fillteán an Taiscéalaí"
+            L" agus fuinneoga an chonsóil a ngnáthchuma.\r\n\r\nTASCBHARRA\r\nTascbharra dlúth\r\nDéanann sé "
+            L"tascbharra Windows 11 níos dlúithe. Athchóirítear an leagan amach bunaidh nuair a "
+            L"dhíchumasaítear é nó nuair a scoirtear. Teastaíonn Windows 11 x64.\r\n\r\nCumasaíonn an "
+            L"tascbharra dlúth cnaipí beaga agus folaíonn sé Cuardach agus Giuirléidí. Má cheadaíonn Windows "
+            L"an polasaí do ghiuirléidí, ní bhíonn a lasc ar fáil fad a bhíonn an tascbharra dlúth ag rith. "
+            L"Mura gceadaíonn, folaíonn Pilox na giuirléidí go díreach ar an tascbharra. Má dhíchumasaítear "
+            L"é, athchóirítear leagan amach bunaidh an tascbharra agus infhaighteacht na ngiuirléidí mar a "
+            L"bhí roimhe.\r\n\r\nMá dhúnann Taiscéalaí Comhad gan choinne arís agus arís eile, cuireann Pilox"
+            L" saincheapadh an tascbharra agus na roghchlár comhthéacs ar sos. Cliceáil ar an bhfógra chun "
+            L"triail eile a bhaint as. Leanann na gnéithe eile ag obair.\r\n\r\nD’fhéadfadh go mbeadh nasc "
+            L"leis an Idirlíon de dhíth ar Pilox an chéad uair a úsáideann tú an tascbharra dlúth nó an "
+            L"roghchlár Tosaigh dlúth.\r\n\r\nBeoigh saighead na ndeilbhíní folaithe\r\nFágann díchumasú an "
+            L"tsaighead deilbhíní folaithe ina stad.\r\n\r\n"
+            L"Deilbhín micreafóin i stíl Windows 10\r\nTaispeánann sé deilbhín i stíl Windows 10 "
             L"nuair a bhíonn an micreafón in úsáid. Bíonn an rogha seo ar siúl de réir réamhshocraithe.\r\n"
             L"\r\nÚsáid rialtán airde fuaime Windows 7\r\nTiceáilte: bunrialtán airde fuaime Windows 7. Gan "
             L"tic: rialtán Windows 10. Teastaíonn an tascbharra dlúth.\r\n\r\nROGHCHLÁR TOSAIGH\r\nRoghchlár "
@@ -3528,30 +3641,33 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"roghchláir chomhthéacs i stíl Windows 10 do chomhaid agus fillteáin. Teastaíonn Windows 11 x64."
             L"\r\n\r\nFolaigh comhaid agus fillteáin a thosaíonn le ponc\r\nFolaíonn sé míreanna sa "
             L"Taiscéalaí a dtosaíonn a n-ainm le ponc, mar shampla .git. Athnuaigh an fillteán tar éis an "
-            L"socrú a athrú. Cas air taispeáint na míreanna folaithe chun iad a fheiceáil.\r\n\r\nFolaigh "
-            L"teideal agus deilbhín an Taiscéalaí\r\nFolaíonn sé an teideal agus an deilbhín i mbarraí teidil"
-            L" fhuinneoga fillteán an Taiscéalaí.\r\n\r\nMICROSOFT EDGE\r\nTá na roghanna seo ar siúl de réir"
-            L" réamhshocraithe. Coinníonn Pilox na socruithe roghnaithe brabhsálaí i bhfeidhm agus é ag rith."
-            L"\r\n\r\nÁbhar gréasáin gan coirnéil chruinne ná imeall\r\nBaineann sé cúinní cruinnithe agus an"
-            L" fráma istigh de leathanaigh ghréasáin agus athraíonn sé na cluaisíní agus an barra seoltaí. "
-            L"D’fhéadfadh aipeanna gréasáin le grafaicí troma a bheith níos moille.\r\n\r\nFolaigh seachráin "
-            L"agus úsáid leathanach baile bán\r\nDíphionnálann sé an cnaipe Ceanáin ón mbarra uirlisí agus "
-            L"coinníonn sé folaithe é fad a bhíonn an rogha seo cumasaithe. Bíonn an réalta sa bharra seoltaí"
-            L" ar fáil i gcónaí.\r\n\r\nÚsáideann sé leathanaigh tosaigh agus cluaisíní nua bána. Folaíonn sé"
-            L" Copilot, Rewards, moltaí siopadóireachta agus réamhamhairc cluaisíní, agus cuireann sé cosc ar"
-            L" theachtaireachtaí fógraíochta agus ar iompórtáil uathoibríoch ó bhrabhsálaithe eile. "
-            L"Díchumasaíonn sé rith sa chúlra freisin.\r\n\r\nCoinnigh an fhuinneog ar oscailt tar éis an "
-            L"chluaisín deiridh\r\nMá dhúntar an cluaisín deiridh le leathanach gréasáin, fanann "
-            L"gnáthfhuinneog ar oscailt le cluaisín nua. Teastaíonn Edge 159 nó níos nuaí. Ní bhaineann sé le"
-            L" InPrivate ná le fuinneoga aoi. Má tá cluaisíní nua folmha cumasaithe, fanann an fhuinneog ar "
-            L"oscailt freisin nuair a dhúntar an cluaisín ionaid.\r\n\r\nTar éis na roghanna seo a athrú, dún"
-            L" gach fuinneog Edge agus oscail an brabhsálaí arís. Má mhúchann tú rogha nó má scoireann tú de "
-            L"Pilox, athchóirítear na polasaithe brabhsálaí agus na haicearraí a sábháladh.\r\n\r\nGINEARÁLTA"
-            L"\r\nTeanga an fheidhmchláir\r\nRoghnaigh an teanga sna socruithe. Athraíonn sí nuair a "
-            L"chuireann tú na socruithe i bhfeidhm agus coinnítear an rogha do thosuithe ina dhiaidh sin. "
-            L"Úsáidtear teanga chomhéadan Windows ar dtús, nó Béarla SAM mura dtacaítear léi.\r\n\r\nSábháil "
-            L"socruithe in XML\r\nNuair atá an rogha seo cumasaithe, sábháiltear na socruithe agus suíomhanna"
-            L" na bhfuinneog in %AppData%\\FortSoft\\Pilox\\settings.xml.\r\n\r\nTosaigh le Windows\r\n"
+            L"socrú a athrú. Cas air taispeáint na míreanna folaithe chun iad a fheiceáil.\r\n\r\nTaiscéalaí "
+            L"Comhad dlúth i stíl Windows 10\r\nBíonn an ribín leacaithe agus níos lú spáis idir míreanna i "
+            L"bhfuinneoga nua. Athoscail na fuinneoga atá ar oscailt chun an t-athrú a fheiceáil.\r\n\r\n"
+            L"Folaigh teideal agus deilbhín an Taiscéalaí\r\nFolaíonn sé an teideal agus an deilbhín i "
+            L"mbarraí teidil fhuinneoga fillteán an Taiscéalaí.\r\n\r\nMICROSOFT EDGE\r\nTá na roghanna seo "
+            L"ar siúl de réir réamhshocraithe. Coinníonn Pilox na socruithe roghnaithe brabhsálaí i bhfeidhm "
+            L"agus é ag rith.\r\n\r\nÁbhar gréasáin gan coirnéil chruinne ná imeall\r\nBaineann sé cúinní "
+            L"cruinnithe agus an fráma istigh de leathanaigh ghréasáin agus athraíonn sé na cluaisíní agus an"
+            L" barra seoltaí. D’fhéadfadh aipeanna gréasáin le grafaicí troma a bheith níos moille.\r\n\r\n"
+            L"Folaigh seachráin agus úsáid leathanach baile bán\r\nDíphionnálann sé an cnaipe Ceanáin ón "
+            L"mbarra uirlisí agus coinníonn sé folaithe é fad a bhíonn an rogha seo cumasaithe. Bíonn an "
+            L"réalta sa bharra seoltaí ar fáil i gcónaí.\r\n\r\nÚsáideann sé leathanaigh tosaigh agus "
+            L"cluaisíní nua bána. Folaíonn sé Copilot, Rewards, moltaí siopadóireachta agus réamhamhairc "
+            L"cluaisíní, agus cuireann sé cosc ar theachtaireachtaí fógraíochta agus ar iompórtáil "
+            L"uathoibríoch ó bhrabhsálaithe eile. Díchumasaíonn sé rith sa chúlra freisin.\r\n\r\nCoinnigh an"
+            L" fhuinneog ar oscailt tar éis an chluaisín deiridh\r\nMá dhúntar an cluaisín deiridh le "
+            L"leathanach gréasáin, fanann gnáthfhuinneog ar oscailt le cluaisín nua. Teastaíonn Edge 159 nó "
+            L"níos nuaí. Ní bhaineann sé le InPrivate ná le fuinneoga aoi. Má tá cluaisíní nua folmha "
+            L"cumasaithe, fanann an fhuinneog ar oscailt freisin nuair a dhúntar an cluaisín ionaid.\r\n\r\n"
+            L"Tar éis na roghanna seo a athrú, dún gach fuinneog Edge agus oscail an brabhsálaí arís. Má "
+            L"mhúchann tú rogha nó má scoireann tú de Pilox, athchóirítear na polasaithe brabhsálaí agus na "
+            L"haicearraí a sábháladh.\r\n\r\nGINEARÁLTA\r\nTeanga an fheidhmchláir\r\nRoghnaigh an teanga sna"
+            L" socruithe. Athraíonn sí nuair a chuireann tú na socruithe i bhfeidhm agus coinnítear an rogha "
+            L"do thosuithe ina dhiaidh sin. Úsáidtear teanga chomhéadan Windows ar dtús, nó Béarla SAM mura "
+            L"dtacaítear léi.\r\n\r\nSábháil socruithe in XML\r\nNuair atá an rogha seo cumasaithe, "
+            L"sábháiltear na socruithe agus suíomhanna na bhfuinneog in "
+            L"%AppData%\\FortSoft\\Pilox\\settings.xml.\r\n\r\nTosaigh le Windows\r\n"
             L"Tosaíonn sé Pilox go huathoibríoch nuair a shíníonn tú isteach i Windows. Má bhogann tú an clár"
             L" go fillteán eile, cumasaigh an tosú uathoibríoch arís.\r\n\r\nTabhair rabhadh faoi athruithe "
             L"gan sábháil\r\nNuair a dhúntar Socruithe le hathruithe gan sábháil, fiafraítear an bhfuil siad "
@@ -3629,6 +3745,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animuoti paslėptų piktogramų rodyklę" },
         LocalizedText{ TXT_CLASSIC_MICROPHONE, L"„Windows 10“ stiliaus mikrofono piktograma" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Windows 10 stiliaus Alt+Tab" },
+        LocalizedText{ TXT_BLUE_TITLE, L"Mėlyna aktyvaus lango pavadinimo juosta" },
+        LocalizedText{ TXT_COMPACT_EXPLORER, L"Kompaktiška „Windows 10“ stiliaus naršyklė" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Windows 10 stiliaus kontekstiniai meniu" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Slėpti failų naršyklės pavadinimą ir piktogramą" },
         LocalizedText{ TXT_COMPACT_START, L"Kompaktiškas meniu Pradėti" },
@@ -3685,19 +3803,21 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"skirtukų antraščių jas slenka nekeisdamas pasirinkto skirtuko. Ctrl+Tab perjungia į kitą "
             L"kortelę; Ctrl+Shift+Tab perjungia į ankstesnę kortelę.\r\n\r\nLANGAI\r\nWindows 10 stiliaus "
             L"Alt+Tab\r\nPaspauskite Alt+Tab, kad perjungtumėte langus su peržiūromis. Išjungus atkuriamas "
-            L"ankstesnis perjungiklis. Reikia Windows 11 x64.\r\n\r\nStatūs langų kampai\r\nPakeičia "
-            L"užapvalintus langų kampus stačiais. Reikia Windows 11.\r\n\r\nLangų išvaizda\r\n„Sistemos“ "
-            L"atkuria sistemos rėmelį. Kitos parinktys keičia palaikomų langų pavadinimo juostas ir rėmelius."
-            L" Failų naršyklės aplankų langai ir konsolės langai išlaiko įprastą išvaizdą.\r\n\r\nUŽDUOČIŲ "
-            L"JUOSTA\r\nKompaktiška užduočių juosta\r\nPadaro „Windows 11“ užduočių juostą kompaktiškesnę. "
-            L"Išjungus ar užvėrus atkuriamas pradinis išdėstymas. Reikia Windows 11 x64.\r\n\r\nKompaktiška "
-            L"užduočių juosta įjungia mažus mygtukus ir paslepia paiešką bei valdiklius. Jei Windows leidžia "
-            L"keisti valdiklių strategiją, jų jungiklis nepasiekiamas, kol veikia kompaktiška užduočių "
-            L"juosta. Kitu atveju „Pilox“ paslepia valdiklius tiesiogiai užduočių juostoje. Išjungus "
-            L"atkuriamas pradinis juostos išdėstymas ir ankstesnis valdiklių pasiekiamumas.\r\n\r\nJei failų "
-            L"naršyklė kelis kartus netikėtai užsidaro, „Pilox“ pristabdo užduočių juostos ir kontekstinių "
-            L"meniu tinkinimą. Jei norite bandyti dar kartą, spustelėkite pranešimą. Kitos funkcijos veikia "
-            L"toliau.\r\n\r\nPirmą kartą naudojant kompaktišką užduočių juostą arba kompaktišką Pradžios "
+            L"ankstesnis perjungiklis. Reikia Windows 11 x64.\r\n\r\nMėlyna aktyvaus lango pavadinimo "
+            L"juosta\r\nJei naudojama sistemos pavadinimo juosta, aktyvus langas paryškinamas mėlynai.\r\n"
+            L"\r\nStatūs langų kampai\r\nPakeičia užapvalintus langų kampus stačiais. Reikia Windows 11.\r\n"
+            L"\r\nLangų išvaizda\r\n„Sistemos“ atkuria sistemos rėmelį. Kitos parinktys keičia palaikomų "
+            L"langų pavadinimo juostas ir rėmelius. Failų naršyklės aplankų langai ir konsolės langai išlaiko"
+            L" įprastą išvaizdą.\r\n\r\nUŽDUOČIŲ JUOSTA\r\nKompaktiška užduočių juosta\r\nPadaro „Windows 11“"
+            L" užduočių juostą kompaktiškesnę. Išjungus ar užvėrus atkuriamas pradinis išdėstymas. Reikia "
+            L"Windows 11 x64.\r\n\r\nKompaktiška užduočių juosta įjungia mažus mygtukus ir paslepia paiešką "
+            L"bei valdiklius. Jei Windows leidžia keisti valdiklių strategiją, jų jungiklis nepasiekiamas, "
+            L"kol veikia kompaktiška užduočių juosta. Kitu atveju „Pilox“ paslepia valdiklius tiesiogiai "
+            L"užduočių juostoje. Išjungus atkuriamas pradinis juostos išdėstymas ir ankstesnis valdiklių "
+            L"pasiekiamumas.\r\n\r\nJei failų naršyklė kelis kartus netikėtai užsidaro, „Pilox“ pristabdo "
+            L"užduočių juostos ir kontekstinių meniu tinkinimą. Jei norite bandyti dar kartą, spustelėkite "
+            L"pranešimą. Kitos funkcijos veikia toliau.\r\n\r\n"
+            L"Pirmą kartą naudojant kompaktišką užduočių juostą arba kompaktišką Pradžios "
             L"meniu, Pilox gali reikėti Interneto ryšio.\r\n\r\nAnimuoti paslėptų piktogramų rodyklę\r\n"
             L"Išjungus paslėptų piktogramų rodyklė lieka nejudanti.\r\n\r\n„Windows 10“ stiliaus mikrofono "
             L"piktograma\r\nKai mikrofonas naudojamas, rodoma „Windows 10“ stiliaus piktograma. Parinktis "
@@ -3716,7 +3836,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"naudoja Windows 10 stiliaus kontekstinius meniu. Reikia Windows 11 x64.\r\n\r\nSlėpti tašku "
             L"prasidedančius failus ir aplankus\r\nFailų naršyklėje paslepia elementus, kurių pavadinimas "
             L"prasideda tašku, pavyzdžiui, .git. Pakeitę nuostatą atnaujinkite aplanko rodinį. Norėdami "
-            L"matyti šiuos elementus, įjunkite paslėptų elementų rodymą.\r\n\r\nSlėpti failų naršyklės "
+            L"matyti šiuos elementus, įjunkite paslėptų elementų rodymą.\r\n\r\nKompaktiška „Windows 10“ "
+            L"stiliaus naršyklė\r\nNaujuose languose juostelė sutraukta, o tarpai tarp elementų mažesni. Kad "
+            L"pamatytumėte pakeitimą, iš naujo atverkite esamus langus.\r\n\r\nSlėpti failų naršyklės "
             L"pavadinimą ir piktogramą\r\nPaslepia pavadinimą ir piktogramą Failų naršyklės aplankų langų "
             L"pavadinimų juostose.\r\n\r\nMICROSOFT EDGE\r\nŠios parinktys įjungtos pagal numatytuosius "
             L"nustatymus. Kol Pilox veikia, jis palaiko pasirinktus naršyklės nustatymus.\r\n\r\nŽiniatinklio"
@@ -3811,6 +3933,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animēt slēpto ikonu bultiņu" },
         LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Windows 10 stila mikrofona ikona" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab Windows 10 stilā" },
+        LocalizedText{ TXT_BLUE_TITLE, L"Zila aktīvā loga virsrakstjosla" },
+        LocalizedText{ TXT_COMPACT_EXPLORER, L"Kompakts failu pārlūks Windows 10 stilā" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Kontekstizvēlnes Windows 10 stilā" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Paslēpt failu pārlūka virsrakstu un ikonu" },
         LocalizedText{ TXT_COMPACT_START, L"Kompakta sākuma izvēlne" },
@@ -3867,16 +3991,18 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L" cilņu virsrakstiem, kas neietilpst, tos ritina, nemainot atlasīto cilni. Ctrl+Tab pārslēdz uz "
             L"nākamo cilni; Ctrl+Shift+Tab pārslēdz uz iepriekšējo cilni.\r\n\r\nLOGI\r\nAlt+Tab Windows 10 "
             L"stilā\r\nNospiediet Alt+Tab, lai pārslēgtos starp logiem ar priekšskatījumiem. Izslēgšana "
-            L"atjauno iepriekšējo pārslēdzēju. Nepieciešama Windows 11 x64.\r\n\r\nTaisni logu stūri\r\nMaina"
-            L" noapaļotus logu stūrus uz taisniem. Nepieciešama Windows 11.\r\n\r\nLogu izskats\r\n„Sistēmas“"
-            L" atjauno sistēmas rāmi. Pārējās opcijas maina atbalstīto logu virsrakstjoslas un rāmjus. Failu "
-            L"pārlūka mapju logi un konsoles logi saglabā ierasto izskatu.\r\n\r\nUZDEVUMJOSLA\r\nKompakta "
-            L"uzdevumjosla\r\nPadara Windows 11 uzdevumjoslu kompaktāku. Izslēgšana vai aizvēršana atjauno "
-            L"sākotnējo izkārtojumu. Nepieciešama Windows 11 x64.\r\n\r\nKompaktā uzdevumjosla ieslēdz mazās "
-            L"pogas un paslēpj meklēšanu un logrīkus. Ja Windows atļauj mainīt logrīku politiku, to slēdzis "
-            L"nav pieejams, kamēr darbojas kompaktā uzdevumjosla. Pretējā gadījumā Pilox paslēpj logrīkus "
-            L"tieši uzdevumjoslā. Izslēgšana atjauno sākotnējo izkārtojumu un logrīku iepriekšējo pieejamību."
-            L"\r\n\r\nJa failu pārlūks vairākas reizes negaidīti aizveras, Pilox aptur uzdevumjoslas un "
+            L"atjauno iepriekšējo pārslēdzēju. Nepieciešama Windows 11 x64.\r\n\r\nZila aktīvā loga "
+            L"virsrakstjosla\r\nIezīmē aktīvo logu zilā krāsā, ja tam ir sistēmas virsrakstjosla.\r\n\r\n"
+            L"Taisni logu stūri\r\nMaina noapaļotus logu stūrus uz taisniem. Nepieciešama Windows 11.\r\n\r\n"
+            L"Logu izskats\r\n„Sistēmas“ atjauno sistēmas rāmi. Pārējās opcijas maina atbalstīto logu "
+            L"virsrakstjoslas un rāmjus. Failu pārlūka mapju logi un konsoles logi saglabā ierasto "
+            L"izskatu.\r\n\r\nUZDEVUMJOSLA\r\nKompakta uzdevumjosla\r\nPadara Windows 11 uzdevumjoslu "
+            L"kompaktāku. Izslēgšana vai aizvēršana atjauno sākotnējo izkārtojumu. Nepieciešama Windows 11 "
+            L"x64.\r\n\r\nKompaktā uzdevumjosla ieslēdz mazās pogas un paslēpj meklēšanu un logrīkus. Ja "
+            L"Windows atļauj mainīt logrīku politiku, to slēdzis nav pieejams, kamēr darbojas kompaktā "
+            L"uzdevumjosla. Pretējā gadījumā Pilox paslēpj logrīkus tieši uzdevumjoslā. Izslēgšana atjauno "
+            L"sākotnējo izkārtojumu un logrīku iepriekšējo pieejamību.\r\n\r\n"
+            L"Ja failu pārlūks vairākas reizes negaidīti aizveras, Pilox aptur uzdevumjoslas un "
             L"kontekstizvēļņu pielāgošanu. Lai mēģinātu vēlreiz, noklikšķiniet uz paziņojuma. Pārējās "
             L"funkcijas turpina darboties.\r\n\r\nPirmo reizi izmantojot kompakto uzdevumjoslu vai kompakto "
             L"sākuma izvēlni, Pilox var būt nepieciešams Interneta savienojums.\r\n\r\nAnimēt slēpto ikonu "
@@ -3897,8 +4023,10 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Windows 10 stila kontekstizvēlnes. Nepieciešama Windows 11 x64.\r\n\r\nSlēpt failus un mapes, "
             L"kuru nosaukums sākas ar punktu\r\nPaslēpj Failu pārlūkā vienumus, kuru nosaukums sākas ar "
             L"punktu, piemēram, .git. Pēc iestatījuma maiņas atsvaidziniet mapi. Lai šos vienumus redzētu, "
-            L"ieslēdziet paslēpto vienumu rādīšanu.\r\n\r\nPaslēpt failu pārlūka virsrakstu un ikonu\r\n"
-            L"Paslēpj virsrakstu un ikonu Failu pārlūka mapju logu virsrakstjoslās.\r\n\r\nMICROSOFT EDGE\r\n"
+            L"ieslēdziet paslēpto vienumu rādīšanu.\r\n\r\nKompakts failu pārlūks Windows 10 stilā\r\nJaunos "
+            L"logos lente ir sakļauta, un atstarpes starp vienumiem ir mazākas. Lai redzētu izmaiņas, "
+            L"vēlreiz atveriet esošos logus.\r\n\r\nPaslēpt failu pārlūka virsrakstu un ikonu\r\nPaslēpj "
+            L"virsrakstu un ikonu Failu pārlūka mapju logu virsrakstjoslās.\r\n\r\nMICROSOFT EDGE\r\n"
             L"Šīs opcijas pēc noklusējuma ir ieslēgtas. Pilox darbības laikā uztur izvēlētos pārlūka "
             L"iestatījumus.\r\n\r\nTīmekļa saturs bez noapaļotiem stūriem un apmalēm\r\nNoņem tīmekļa lapu "
             L"noapaļotos stūrus un iekšējo rāmi un pielāgo cilnes un adreses joslu. Grafiski prasīgas tīmekļa"
@@ -3990,6 +4118,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Rejtett ikonok nyilának animálása" },
         LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Windows 10 stílusú mikrofonikon" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab a Windows 10 stílusában" },
+        LocalizedText{ TXT_BLUE_TITLE, L"Az aktív ablak címsora legyen kék" },
+        LocalizedText{ TXT_COMPACT_EXPLORER, L"Kompakt Fájlkezelő a Windows 10 stílusában" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Windows 10 stílusú helyi menük" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"A Fájlkezelő címének és ikonjának elrejtése" },
         LocalizedText{ TXT_COMPACT_START, L"Kompakt Start menü" },
@@ -4048,21 +4178,23 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L" látható lapfüleket görgeti a kiválasztott lap megváltoztatása nélkül. A Ctrl+Tab a következő "
             L"lapra, a Ctrl+Shift+Tab az előző lapra vált.\r\n\r\nABLAKOK\r\nAlt+Tab a Windows 10 stílusában"
             L"\r\nAz Alt+Tab billentyűkkel előnézetek segítségével válthat az ablakok között. Kikapcsoláskor "
-            L"visszaállítja az előző ablakváltót. Windows 11 x64 szükséges.\r\n\r\nSzögletes ablaksarkok\r\nA"
-            L" lekerekített ablaksarkokat szögletesre változtatja. Windows 11 szükséges.\r\n\r\nAblakok "
-            L"megjelenése\r\nA „Rendszer szerinti” visszaállítja a rendszer ablakkeretét. A többi beállítás a"
-            L" támogatott ablakok címsorát és keretét módosítja. A Fájlkezelő mappaablakai és a konzolablakok"
-            L" megőrzik megszokott megjelenésüket.\r\n\r\nTÁLCA\r\nKompakt tálca\r\nKompaktabbá teszi a "
-            L"Windows 11 tálcáját. Kikapcsoláskor vagy kilépéskor visszaáll az eredeti elrendezés. Windows 11"
-            L" x64 szükséges.\r\n\r\nA kompakt tálca bekapcsolja a kis gombokat, és elrejti a keresést és a "
-            L"minialkalmazásokat. Ha a Windows engedélyezi a minialkalmazások házirendjének módosítását, a "
-            L"kapcsolójuk nem érhető el, amíg a kompakt tálca működik. Ellenkező esetben a Pilox közvetlenül "
-            L"a tálcán rejti el a minialkalmazásokat. A kikapcsolás visszaállítja a tálca eredeti "
-            L"elrendezését és a minialkalmazások korábbi elérhetőségét.\r\n\r\nHa a Fájlkezelő többször "
-            L"váratlanul leáll, a Pilox szünetelteti a tálca és a helyi menük testreszabását. Az "
-            L"újrapróbálkozáshoz kattintson az értesítésre. A többi funkció továbbra is működik.\r\n\r\nA "
-            L"kompakt tálca vagy a kompakt Start menü első használatakor a Piloxnak Internetkapcsolatra lehet"
-            L" szüksége.\r\n\r\nRejtett ikonok nyilának animálása\r\nKikapcsolva a rejtett ikonok nyila "
+            L"visszaállítja az előző ablakváltót. Windows 11 x64 szükséges.\r\n\r\nAz aktív ablak címsora "
+            L"legyen kék\r\nKékkel emeli ki az aktív ablakot, ha az a rendszer címsorát használja.\r\n\r\n"
+            L"Szögletes ablaksarkok\r\nA lekerekített ablaksarkokat szögletesre változtatja. Windows 11 "
+            L"szükséges.\r\n\r\nAblakok megjelenése\r\nA „Rendszer szerinti” visszaállítja a rendszer "
+            L"ablakkeretét. A többi beállítás a támogatott ablakok címsorát és keretét módosítja. A "
+            L"Fájlkezelő mappaablakai és a konzolablakok megőrzik megszokott megjelenésüket.\r\n\r\nTÁLCA\r\n"
+            L"Kompakt tálca\r\nKompaktabbá teszi a Windows 11 tálcáját. Kikapcsoláskor vagy kilépéskor "
+            L"visszaáll az eredeti elrendezés. Windows 11 x64 szükséges.\r\n\r\nA kompakt tálca bekapcsolja a"
+            L" kis gombokat, és elrejti a keresést és a minialkalmazásokat. Ha a Windows engedélyezi a "
+            L"minialkalmazások házirendjének módosítását, a kapcsolójuk nem érhető el, amíg a kompakt tálca "
+            L"működik. Ellenkező esetben a Pilox közvetlenül a tálcán rejti el a minialkalmazásokat. A "
+            L"kikapcsolás visszaállítja a tálca eredeti elrendezését és a minialkalmazások korábbi "
+            L"elérhetőségét.\r\n\r\nHa a Fájlkezelő többször váratlanul leáll, a Pilox szünetelteti a tálca "
+            L"és a helyi menük testreszabását. Az újrapróbálkozáshoz kattintson az értesítésre. A többi "
+            L"funkció továbbra is működik.\r\n\r\nA kompakt tálca vagy a kompakt Start menü első "
+            L"használatakor a Piloxnak Internetkapcsolatra lehet szüksége.\r\n\r\n"
+            L"Rejtett ikonok nyilának animálása\r\nKikapcsolva a rejtett ikonok nyila "
             L"mozdulatlan marad.\r\n\r\nWindows 10 stílusú mikrofonikon\r\nA mikrofon használatakor Windows "
             L"10 stílusú ikont jelenít meg. A beállítás alapértelmezés szerint be van kapcsolva.\r\n\r\nA "
             L"Windows 7 hangerőszabályzójának használata\r\nBejelölve: az eredeti Windows 7-es "
@@ -4079,10 +4211,13 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"\r\nA fájlokhoz és mappákhoz Windows 10 stílusú helyi menüket használ. Windows 11 x64 "
             L"szükséges.\r\n\r\nPonttal kezdődő fájlok és mappák elrejtése\r\nA Fájlkezelőben elrejti a "
             L"ponttal kezdődő nevű elemeket, például a .git mappát. A módosítás után frissítse a mappát. Az "
-            L"elemek megtekintéséhez kapcsolja be a rejtett elemek megjelenítését.\r\n\r\nA Fájlkezelő "
-            L"címének és ikonjának elrejtése\r\nElrejti a címet és az ikont a Fájlkezelő mappaablakainak "
-            L"címsorában.\r\n\r\nMICROSOFT EDGE\r\nEzek a beállítások alapértelmezés szerint be vannak "
-            L"kapcsolva. A Pilox futás közben fenntartja a böngésző kiválasztott beállításait.\r\n\r\n"
+            L"elemek megtekintéséhez kapcsolja be a rejtett elemek megjelenítését.\r\n\r\nKompakt Fájlkezelő "
+            L"a Windows 10 stílusában\r\nAz új ablakokban a menüszalag össze van csukva, és az elemek "
+            L"közelebb vannak egymáshoz. A változás megtekintéséhez nyissa meg újra a már megnyitott "
+            L"ablakokat.\r\n\r\nA Fájlkezelő címének és ikonjának elrejtése\r\nElrejti a címet és az ikont a "
+            L"Fájlkezelő mappaablakainak címsorában.\r\n\r\nMICROSOFT EDGE\r\nEzek a beállítások "
+            L"alapértelmezés szerint be vannak kapcsolva. A Pilox futás közben fenntartja a böngésző "
+            L"kiválasztott beállításait.\r\n\r\n"
             L"Webtartalom lekerekített sarkok és margók nélkül\r\nEltávolítja a weboldalak lekerekített "
             L"sarkait és belső keretét, és módosítja a lapok és a címsor megjelenését. A nagy grafikai igényű"
             L" webalkalmazások ezzel a beállítással lassabbak lehetnek.\r\n\r\nZavaró funkciók elrejtése és "
@@ -4176,6 +4311,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Anima l-vleġġa tal-ikoni moħbija" },
         LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Ikona tal-mikrofonu fl-istil ta’ Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab fl-istil ta’ Windows 10" },
+        LocalizedText{ TXT_BLUE_TITLE, L"Barra tat-titlu blu għat-tieqa attiva" },
+        LocalizedText{ TXT_COMPACT_EXPLORER, L"Esploratur tal-Fajls kompatt stil Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Menus tal-kuntest fl-istil ta’ Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Aħbi t-titlu u l-ikona tal-Esploratur" },
         LocalizedText{ TXT_COMPACT_START, L"Menu Start kompatt" },
@@ -4234,9 +4371,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"tat-tabs li ma jidħlux tiskrolljahom mingħajr ma tbiddel it-tab magħżula. Ctrl+Tab jaqleb "
             L"għat-tab li jmiss; Ctrl+Shift+Tab jaqleb għat-tab ta’ qabel.\r\n\r\nTWIEQI\r\nAlt+Tab fl-istil "
             L"ta’ Windows 10\r\nAgħfas Alt+Tab biex taqleb bejn it-twieqi u tara l-previżjonijiet tagħhom. "
-            L"Id-diżattivazzjoni tirrestawra s-swiċċer preċedenti. Jeħtieġ Windows 11 x64.\r\n\r\nKantunieri "
-            L"kwadri tat-twieqi\r\nJibdel il-kantunieri ttondjati tat-twieqi f’kantunieri kwadri. Jeħtieġ "
-            L"Windows 11.\r\n\r\nDehra tat-twieqi\r\nTas-sistema jirrestawra l-qafas tas-sistema. L-għażliet "
+            L"Id-diżattivazzjoni tirrestawra s-swiċċer preċedenti. Jeħtieġ Windows 11 x64.\r\n\r\nBarra "
+            L"tat-titlu blu għat-tieqa attiva\r\nJenfasizza t-tieqa attiva bil-blu jekk tuża l-barra "
+            L"tat-titlu tas-sistema.\r\n\r\nKantunieri kwadri tat-twieqi\r\nJibdel il-kantunieri ttondjati "
+            L"tat-twieqi f’kantunieri kwadri. Jeħtieġ Windows 11.\r\n\r\n"
+            L"Dehra tat-twieqi\r\nTas-sistema jirrestawra l-qafas tas-sistema. L-għażliet "
             L"l-oħra jbiddlu l-istrixxi tat-titlu u l-gwarniċi tat-twieqi appoġġati. It-twieqi tal-folders "
             L"fl-Esploratur u t-twieqi tal-konsola jżommu d-dehra tas-soltu.\r\n\r\nSTRIXXA TAL-KOMPITI\r\n"
             L"Strixxa tal-kompiti kompatta\r\nJagħmel l-istrixxa tal-kompiti ta’ Windows 11 aktar kompatta. "
@@ -4268,10 +4407,13 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Windows 10 għall-fajls u l-folders. Jeħtieġ Windows 11 x64.\r\n\r\nAħbi fajls u folders li "
             L"jibdew b’punt\r\nJaħbi fl-Esploratur l-oġġetti li isimhom jibda b’punt, bħal .git. Aġġorna "
             L"l-folder wara li tibdel dan l-issettjar. Biex tarahom, ixgħel l-għażla li turi l-oġġetti "
-            L"moħbija.\r\n\r\nAħbi t-titlu u l-ikona tal-Esploratur\r\nJaħbi t-titlu u l-ikona fl-istrixxa "
-            L"tat-titlu tat-twieqi tal-folders fl-Esploratur.\r\n\r\nMICROSOFT EDGE\r\nDawn l-għażliet huma "
-            L"mixgħula b’mod awtomatiku. Pilox iżomm is-settings magħżula tal-browser fis-seħħ waqt li jkun "
-            L"qed jaħdem.\r\n\r\nKontenut tal-web mingħajr kantunieri tondi u marġini\r\nIneħħi l-kantunieri "
+            L"moħbija.\r\n\r\nEsploratur tal-Fajls kompatt stil Windows 10\r\nFit-twieqi ġodda ż-żigarella "
+            L"tkun miġbura u jkun hemm inqas spazju bejn l-elementi. Erġa’ iftaħ it-twieqi eżistenti biex "
+            L"tara l-bidla.\r\n\r\nAħbi t-titlu u l-ikona tal-Esploratur\r\nJaħbi t-titlu u l-ikona "
+            L"fl-istrixxa tat-titlu tat-twieqi tal-folders fl-Esploratur.\r\n\r\nMICROSOFT EDGE\r\nDawn "
+            L"l-għażliet huma mixgħula b’mod awtomatiku. Pilox iżomm is-settings magħżula tal-browser "
+            L"fis-seħħ waqt li jkun qed jaħdem.\r\n\r\n"
+            L"Kontenut tal-web mingħajr kantunieri tondi u marġini\r\nIneħħi l-kantunieri "
             L"ttondjati u l-qafas ta’ ġewwa tal-paġni web u jaġġusta t-tabs u l-istrixxa tal-indirizzi. Apps "
             L"tal-web bi grafika intensiva jistgħu jaħdmu aktar bil-mod b’din l-għażla.\r\n\r\nAħbi "
             L"d-distrazzjonijiet u uża paġna ewlenija vojta\r\nIneħħi l-buttuna Favoriti mill-istrixxa "
@@ -4363,6 +4505,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Pijl voor verborgen pictogrammen animeren" },
         LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Microfoonpictogram in Windows 10-stijl" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab in Windows 10-stijl" },
+        LocalizedText{ TXT_BLUE_TITLE, L"Blauwe titelbalk voor het actieve venster" },
+        LocalizedText{ TXT_COMPACT_EXPLORER, L"Compacte Verkenner in Windows 10-stijl" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Contextmenu’s in de stijl van Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Titel en pictogram van Verkenner verbergen" },
         LocalizedText{ TXT_COMPACT_START, L"Compact startmenu" },
@@ -4422,13 +4566,15 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"geselecteerde tabblad te wijzigen. Ctrl+Tab gaat naar het volgende tabblad; Ctrl+Shift+Tab gaat"
             L" naar het vorige tabblad.\r\n\r\nVENSTERS\r\nAlt+Tab in Windows 10-stijl\r\nDruk op Alt+Tab om "
             L"tussen vensters te wisselen en hun miniaturen te zien. Uitschakelen herstelt de vorige "
-            L"vensterwisselaar. Vereist Windows 11 x64.\r\n\r\nRechte vensterhoeken\r\nVervangt afgeronde "
-            L"vensterhoeken door rechte hoeken. Vereist Windows 11.\r\n\r\nVensterweergave\r\n"
-            L"Systeemstandaard herstelt het systeemkader. De overige opties wijzigen de titelbalken en randen"
-            L" van ondersteunde vensters. Mapvensters in Verkenner en consolevensters behouden hun "
-            L"gebruikelijke uiterlijk.\r\n\r\nTAAKBALK\r\nCompacte taakbalk\r\nMaakt de taakbalk van Windows "
-            L"11 compacter. Uitschakelen of afsluiten herstelt de oorspronkelijke indeling. Vereist Windows "
-            L"11 x64.\r\n\r\nDe compacte taakbalk schakelt kleine knoppen in en verbergt Zoeken en Widgets. "
+            L"vensterwisselaar. Vereist Windows 11 x64.\r\n\r\nBlauwe titelbalk voor het actieve venster\r\n"
+            L"Markeert het actieve venster in het blauw als het de titelbalk van het systeem gebruikt.\r\n"
+            L"\r\nRechte vensterhoeken\r\nVervangt afgeronde vensterhoeken door rechte hoeken. Vereist "
+            L"Windows 11.\r\n\r\nVensterweergave\r\nSysteemstandaard herstelt het systeemkader. De overige "
+            L"opties wijzigen de titelbalken en randen van ondersteunde vensters. Mapvensters in Verkenner en"
+            L" consolevensters behouden hun gebruikelijke uiterlijk.\r\n\r\nTAAKBALK\r\nCompacte taakbalk\r\n"
+            L"Maakt de taakbalk van Windows 11 compacter. Uitschakelen of afsluiten herstelt de "
+            L"oorspronkelijke indeling. Vereist Windows 11 x64.\r\n\r\n"
+            L"De compacte taakbalk schakelt kleine knoppen in en verbergt Zoeken en Widgets. "
             L"Als Windows het widgetbeleid toestaat, blijft de schakelaar voor widgets onbeschikbaar zolang "
             L"de compacte taakbalk actief is. Anders verbergt Pilox de widgets rechtstreeks op de taakbalk. "
             L"Uitschakelen herstelt de oorspronkelijke indeling en de eerdere beschikbaarheid van widgets."
@@ -4455,6 +4601,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Windows 11 x64.\r\n\r\nBestanden en mappen die met een punt beginnen verbergen\r\nVerbergt in "
             L"Verkenner items waarvan de naam met een punt begint, zoals .git. Vernieuw de map nadat je deze "
             L"instelling hebt gewijzigd. Schakel de weergave van verborgen items in om ze te zien.\r\n\r\n"
+            L"Compacte Verkenner in Windows 10-stijl\r\nNieuwe vensters hebben een samengevouwen lint en "
+            L"minder ruimte tussen items. Open bestaande vensters opnieuw om de wijziging te zien.\r\n\r\n"
             L"Titel en pictogram van Verkenner verbergen\r\nVerbergt de titel en het pictogram in de "
             L"titelbalken van mapvensters van Verkenner.\r\n\r\nMICROSOFT EDGE\r\nDeze opties staan standaard"
             L" aan. Pilox houdt de gekozen browserinstellingen actief zolang het programma draait.\r\n\r\n"
@@ -4551,6 +4699,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animează săgeata pictogramelor ascunse" },
         LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Pictogramă de microfon în stilul Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab în stilul Windows 10" },
+        LocalizedText{ TXT_BLUE_TITLE, L"Bară de titlu albastră pentru fereastra activă" },
+        LocalizedText{ TXT_COMPACT_EXPLORER, L"Explorer compact în stilul Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Meniuri contextuale în stilul Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Ascunde titlul și pictograma din Explorator" },
         LocalizedText{ TXT_COMPACT_START, L"Meniu Start compact" },
@@ -4609,8 +4759,10 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"nu încap le derulează fără a schimba fila selectată. Ctrl+Tab trece la fila următoare; "
             L"Ctrl+Shift+Tab trece la fila anterioară.\r\n\r\nFERESTRE\r\nAlt+Tab în stilul Windows 10\r\n"
             L"Apăsați Alt+Tab pentru a comuta între ferestre cu previzualizări. Dezactivarea restabilește "
-            L"comutatorul anterior. Necesită Windows 11 x64.\r\n\r\nColțuri drepte ale ferestrelor\r\n"
-            L"Înlocuiește colțurile rotunjite ale ferestrelor cu colțuri drepte. Necesită Windows 11.\r\n\r\n"
+            L"comutatorul anterior. Necesită Windows 11 x64.\r\n\r\nBară de titlu albastră pentru fereastra "
+            L"activă\r\nEvidențiază cu albastru fereastra activă dacă folosește bara de titlu a "
+            L"sistemului.\r\n\r\nColțuri drepte ale ferestrelor\r\nÎnlocuiește colțurile rotunjite ale "
+            L"ferestrelor cu colțuri drepte. Necesită Windows 11.\r\n\r\n"
             L"Aspectul ferestrelor\r\nOpțiunea „Sistem” restabilește cadrul implicit al ferestrelor. "
             L"Celelalte opțiuni schimbă barele de titlu și cadrele ferestrelor compatibile. Ferestrele de "
             L"foldere din Explorator și ferestrele consolei își păstrează aspectul obișnuit.\r\n\r\nBARĂ DE "
@@ -4642,7 +4794,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L" Windows 10 pentru fișiere și foldere. Necesită Windows 11 x64.\r\n\r\nAscunde fișierele și "
             L"folderele care încep cu punct\r\nAscunde în Explorator elementele ale căror nume încep cu "
             L"punct, de exemplu .git. Reîmprospătați folderul după ce schimbați această setare. Activați "
-            L"afișarea elementelor ascunse pentru a le vedea.\r\n\r\nAscunde titlul și pictograma din "
+            L"afișarea elementelor ascunse pentru a le vedea.\r\n\r\nExplorer compact în stilul Windows "
+            L"10\r\nFerestrele noi au panglica restrânsă și spații mai mici între elemente. Redeschideți "
+            L"ferestrele existente pentru a vedea modificarea.\r\n\r\nAscunde titlul și pictograma din "
             L"Explorator\r\nAscunde titlul și pictograma din bara de titlu a ferestrelor de foldere din "
             L"Explorator.\r\n\r\nMICROSOFT EDGE\r\nAceste opțiuni sunt activate implicit. Pilox menține "
             L"setările alese ale browserului cât timp rulează.\r\n\r\nConținut web fără colțuri rotunjite și "
@@ -4740,6 +4894,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Κίνηση του βέλους κρυφών εικονιδίων" },
         LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Εικονίδιο μικροφώνου στο στιλ των Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab στο στυλ των Windows 10" },
+        LocalizedText{ TXT_BLUE_TITLE, L"Μπλε γραμμή τίτλου στο ενεργό παράθυρο" },
+        LocalizedText{ TXT_COMPACT_EXPLORER, L"Συμπαγής Εξερεύνηση αρχείων σε στυλ Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Μενού περιβάλλοντος σε στυλ Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Απόκρυψη τίτλου και εικονιδίου Εξερεύνησης" },
         LocalizedText{ TXT_COMPACT_START, L"Συμπαγές μενού Έναρξη" },
@@ -4801,12 +4957,14 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"αλλάζει την επιλεγμένη καρτέλα. Το Ctrl+Tab μεταβαίνει στην επόμενη καρτέλα· το Ctrl+Shift+Tab "
             L"στην προηγούμενη καρτέλα.\r\n\r\nΠΑΡΑΘΥΡΑ\r\nAlt+Tab στο στυλ των Windows 10\r\nΠατήστε Alt+Tab"
             L" για εναλλαγή μεταξύ παραθύρων με προεπισκοπήσεις. Η απενεργοποίηση επαναφέρει την προηγούμενη "
-            L"εναλλαγή. Απαιτούνται Windows 11 x64.\r\n\r\nΤετράγωνες γωνίες παραθύρων\r\nΑλλάζει τις "
-            L"στρογγυλεμένες γωνίες των παραθύρων σε τετράγωνες. Απαιτούνται Windows 11.\r\n\r\nΕμφάνιση "
-            L"παραθύρων\r\nΗ επιλογή «Συστήματος» επαναφέρει το πλαίσιο του συστήματος. Οι υπόλοιπες επιλογές"
-            L" αλλάζουν τις γραμμές τίτλου και τα περιγράμματα των υποστηριζόμενων παραθύρων. Τα παράθυρα "
-            L"φακέλων στην Εξερεύνηση αρχείων και τα παράθυρα κονσόλας διατηρούν τη συνηθισμένη τους "
-            L"εμφάνιση.\r\n\r\nΓΡΑΜΜΗ ΕΡΓΑΣΙΩΝ\r\nΣυμπαγής γραμμή εργασιών\r\nΚάνει τη γραμμή εργασιών των "
+            L"εναλλαγή. Απαιτούνται Windows 11 x64.\r\n\r\nΜπλε γραμμή τίτλου στο ενεργό παράθυρο\r\n"
+            L"Επισημαίνει με μπλε το ενεργό παράθυρο όταν χρησιμοποιεί τη γραμμή τίτλου του συστήματος.\r\n"
+            L"\r\nΤετράγωνες γωνίες παραθύρων\r\nΑλλάζει τις στρογγυλεμένες γωνίες των παραθύρων σε "
+            L"τετράγωνες. Απαιτούνται Windows 11.\r\n\r\nΕμφάνιση παραθύρων\r\nΗ επιλογή «Συστήματος» "
+            L"επαναφέρει το πλαίσιο του συστήματος. Οι υπόλοιπες επιλογές αλλάζουν τις γραμμές τίτλου και τα "
+            L"περιγράμματα των υποστηριζόμενων παραθύρων. Τα παράθυρα φακέλων στην Εξερεύνηση αρχείων και τα "
+            L"παράθυρα κονσόλας διατηρούν τη συνηθισμένη τους εμφάνιση.\r\n\r\n"
+            L"ΓΡΑΜΜΗ ΕΡΓΑΣΙΩΝ\r\nΣυμπαγής γραμμή εργασιών\r\nΚάνει τη γραμμή εργασιών των "
             L"Windows 11 πιο συμπαγή. Η απενεργοποίηση ή έξοδος επαναφέρει την αρχική διάταξη. Απαιτούνται "
             L"Windows 11 x64.\r\n\r\nΗ συμπαγής γραμμή εργασιών ενεργοποιεί τα μικρά κουμπιά και κρύβει την "
             L"Αναζήτηση και τα Γραφικά στοιχεία. Αν τα Windows επιτρέπουν την πολιτική για τα γραφικά "
@@ -4837,16 +4995,19 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Απαιτούνται Windows 11 x64.\r\n\r\nΑπόκρυψη αρχείων και φακέλων που αρχίζουν με τελεία\r\n"
             L"Αποκρύπτει στην Εξερεύνηση αρχείων στοιχεία με όνομα που αρχίζει με τελεία, όπως το .git. "
             L"Ανανεώστε τον φάκελο μετά την αλλαγή της ρύθμισης. Ενεργοποιήστε την εμφάνιση κρυφών στοιχείων "
-            L"για να τα δείτε.\r\n\r\nΑπόκρυψη τίτλου και εικονιδίου Εξερεύνησης\r\nΑποκρύπτει τον τίτλο και "
-            L"το εικονίδιο στις γραμμές τίτλου των παραθύρων φακέλων της Εξερεύνησης.\r\n\r\nMICROSOFT EDGE"
-            L"\r\nΑυτές οι επιλογές είναι ενεργές από προεπιλογή. Το Pilox διατηρεί τις επιλεγμένες ρυθμίσεις"
-            L" του προγράμματος περιήγησης όσο εκτελείται.\r\n\r\nΠεριεχόμενο ιστού χωρίς στρογγυλεμένες "
-            L"γωνίες και περιθώρια\r\nΑφαιρεί τις στρογγυλεμένες γωνίες και το εσωτερικό πλαίσιο των "
-            L"ιστοσελίδων και προσαρμόζει τις καρτέλες και τη γραμμή διευθύνσεων. Οι εφαρμογές ιστού με "
-            L"απαιτητικά γραφικά μπορεί να είναι πιο αργές.\r\n\r\nΑπόκρυψη περισπασμών και χρήση κενής "
-            L"αρχικής σελίδας\r\nΞεκαρφιτσώνει το κουμπί Αγαπημένα από τη γραμμή εργαλείων και το διατηρεί "
-            L"κρυφό όσο είναι ενεργή αυτή η επιλογή. Το αστέρι στη γραμμή διευθύνσεων παραμένει διαθέσιμο."
-            L"\r\n\r\nΧρησιμοποιεί κενές αρχικές σελίδες και νέες καρτέλες. Κρύβει τα Copilot και Rewards, "
+            L"για να τα δείτε.\r\n\r\nΣυμπαγής Εξερεύνηση αρχείων σε στυλ Windows 10\r\nΤα νέα παράθυρα "
+            L"έχουν συμπτυγμένη κορδέλα και μικρότερα διαστήματα μεταξύ των στοιχείων. Ανοίξτε ξανά τα "
+            L"υπάρχοντα παράθυρα για να δείτε την αλλαγή.\r\n\r\nΑπόκρυψη τίτλου και εικονιδίου "
+            L"Εξερεύνησης\r\nΑποκρύπτει τον τίτλο και το εικονίδιο στις γραμμές τίτλου των παραθύρων φακέλων "
+            L"της Εξερεύνησης.\r\n\r\nMICROSOFT EDGE\r\nΑυτές οι επιλογές είναι ενεργές από προεπιλογή. Το "
+            L"Pilox διατηρεί τις επιλεγμένες ρυθμίσεις του προγράμματος περιήγησης όσο εκτελείται.\r\n\r\n"
+            L"Περιεχόμενο ιστού χωρίς στρογγυλεμένες γωνίες και περιθώρια\r\nΑφαιρεί τις στρογγυλεμένες "
+            L"γωνίες και το εσωτερικό πλαίσιο των ιστοσελίδων και προσαρμόζει τις καρτέλες και τη γραμμή "
+            L"διευθύνσεων. Οι εφαρμογές ιστού με απαιτητικά γραφικά μπορεί να είναι πιο αργές.\r\n\r\n"
+            L"Απόκρυψη περισπασμών και χρήση κενής αρχικής σελίδας\r\nΞεκαρφιτσώνει το κουμπί Αγαπημένα από "
+            L"τη γραμμή εργαλείων και το διατηρεί κρυφό όσο είναι ενεργή αυτή η επιλογή. Το αστέρι στη γραμμή"
+            L" διευθύνσεων παραμένει διαθέσιμο.\r\n\r\n"
+            L"Χρησιμοποιεί κενές αρχικές σελίδες και νέες καρτέλες. Κρύβει τα Copilot και Rewards, "
             L"τις προτάσεις αγορών και τις προεπισκοπήσεις καρτελών και καταστέλλει διαφημιστικά μηνύματα και"
             L" αυτόματες εισαγωγές από άλλα προγράμματα περιήγησης. Απενεργοποιεί επίσης την εκτέλεση στο "
             L"παρασκήνιο.\r\n\r\nΔιατήρηση του παραθύρου ανοιχτού όταν κλείνει η τελευταία καρτέλα\r\nΤο "
@@ -4936,6 +5097,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animiraj strelicu skrivenih ikona" },
         LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Ikona mikrofona u stilu Windowsa 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab u stilu Windowsa 10" },
+        LocalizedText{ TXT_BLUE_TITLE, L"Plava naslovna traka aktivnog prozora" },
+        LocalizedText{ TXT_COMPACT_EXPLORER, L"Kompaktni preglednik datoteka u stilu Windowsa 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Kontekstni meniji u stilu Windowsa 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Sakrij naslov i ikonu Istraživača" },
         LocalizedText{ TXT_COMPACT_START, L"Kompaktni meni Start" },
@@ -4996,19 +5159,21 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"bez promjene odabrane kartice. Ctrl+Tab prelazi na sljedeću karticu; Ctrl+Shift+Tab prelazi na "
             L"prethodnu karticu.\r\n\r\nPROZORI\r\nAlt+Tab u stilu Windowsa 10\r\nPritisnite Alt+Tab da "
             L"prelazite s jednog prozora na drugi uz pretpregled. Isključivanje vraća prethodni prebacivač. "
-            L"Zahtijeva Windows 11 x64.\r\n\r\nOštri uglovi prozora\r\nMijenja zaobljene uglove prozora u "
-            L"oštre. Zahtijeva Windows 11.\r\n\r\nIzgled prozora\r\n„Sistemski“ vraća sistemski okvir. Ostale"
-            L" opcije mijenjaju naslovne trake i okvire podržanih prozora. Prozori mapa u Istraživaču i "
-            L"prozori konzole zadržavaju uobičajeni izgled.\r\n\r\nTRAKA ZADATAKA\r\nKompaktna traka zadataka"
-            L"\r\nSmanjuje traku zadataka u Windowsu 11. Isključivanje ili izlazak vraća izvorni raspored. "
-            L"Zahtijeva Windows 11 x64.\r\n\r\nKompaktna traka zadataka uključuje malu dugmad i skriva "
-            L"pretragu i widgete. Ako Windows dopušta pravilo za widgete, njihov prekidač nije dostupan dok "
-            L"radi kompaktna traka. U suprotnom ih Pilox skriva direktno na traci zadataka. Isključivanje "
-            L"vraća izvorni raspored trake i prethodnu dostupnost widgeta.\r\n\r\nAko se Istraživač više puta"
-            L" neočekivano zatvori, Pilox privremeno obustavlja izmjene trake zadataka i kontekstnih menija. "
-            L"Kliknite na obavijest da pokušate ponovo. Ostale funkcije i dalje rade.\r\n\r\nPilox može "
-            L"trebati vezu s Internetom pri prvoj upotrebi kompaktne trake zadataka ili kompaktnog menija "
-            L"Start.\r\n\r\nAnimiraj strelicu skrivenih ikona\r\nIsključivanje ostavlja strelicu skrivenih "
+            L"Zahtijeva Windows 11 x64.\r\n\r\nPlava naslovna traka aktivnog prozora\r\nIstiče aktivni "
+            L"prozor plavom bojom ako koristi sistemsku naslovnu traku.\r\n\r\nOštri uglovi prozora\r\n"
+            L"Mijenja zaobljene uglove prozora u oštre. Zahtijeva Windows 11.\r\n\r\nIzgled prozora\r\n"
+            L"„Sistemski“ vraća sistemski okvir. Ostale opcije mijenjaju naslovne trake i okvire podržanih "
+            L"prozora. Prozori mapa u Istraživaču i prozori konzole zadržavaju uobičajeni izgled.\r\n\r\n"
+            L"TRAKA ZADATAKA\r\nKompaktna traka zadataka\r\nSmanjuje traku zadataka u Windowsu 11. "
+            L"Isključivanje ili izlazak vraća izvorni raspored. Zahtijeva Windows 11 x64.\r\n\r\nKompaktna "
+            L"traka zadataka uključuje malu dugmad i skriva pretragu i widgete. Ako Windows dopušta pravilo "
+            L"za widgete, njihov prekidač nije dostupan dok radi kompaktna traka. U suprotnom ih Pilox skriva"
+            L" direktno na traci zadataka. Isključivanje vraća izvorni raspored trake i prethodnu dostupnost "
+            L"widgeta.\r\n\r\nAko se Istraživač više puta neočekivano zatvori, Pilox privremeno obustavlja "
+            L"izmjene trake zadataka i kontekstnih menija. Kliknite na obavijest da pokušate ponovo. Ostale "
+            L"funkcije i dalje rade.\r\n\r\nPilox može trebati vezu s Internetom pri prvoj upotrebi kompaktne"
+            L" trake zadataka ili kompaktnog menija Start.\r\n\r\n"
+            L"Animiraj strelicu skrivenih ikona\r\nIsključivanje ostavlja strelicu skrivenih "
             L"ikona nepomičnom.\r\n\r\nIkona mikrofona u stilu Windowsa 10\r\nPrikazuje ikonu u stilu "
             L"Windowsa 10 dok se mikrofon koristi. Opcija je uključena prema zadanim postavkama.\r\n\r\n"
             L"Koristi kontrolu glasnoće iz Windowsa 7\r\nOznačeno: izvorna kontrola glasnoće iz Windowsa 7. "
@@ -5025,6 +5190,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"datoteke i mape. Zahtijeva Windows 11 x64.\r\n\r\nSakrij datoteke i mape čiji naziv počinje "
             L"tačkom\r\nSkriva u Istraživaču stavke čiji naziv počinje tačkom, kao što je .git. Osvježite "
             L"mapu nakon promjene postavke. Uključite prikaz skrivenih stavki da biste ih vidjeli.\r\n\r\n"
+            L"Kompaktni preglednik datoteka u stilu Windowsa 10\r\nNovi prozori imaju skupljenu vrpcu i "
+            L"manji razmak između stavki. Ponovo otvorite postojeće prozore da vidite promjenu.\r\n\r\n"
             L"Sakrij naslov i ikonu Istraživača\r\nSkriva naslov i ikonu na naslovnoj traci prozora mapa u "
             L"Istraživaču.\r\n\r\nMICROSOFT EDGE\r\nOve opcije su podrazumijevano uključene. Pilox održava "
             L"izabrane postavke preglednika dok radi.\r\n\r\nWeb sadržaj bez zaobljenih uglova i margina\r\n"
@@ -5117,6 +5284,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animiraj strelicu skrivenih ikona" },
         LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Ikona mikrofona u stilu sustava Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab u stilu sustava Windows 10" },
+        LocalizedText{ TXT_BLUE_TITLE, L"Plava naslovna traka aktivnog prozora" },
+        LocalizedText{ TXT_COMPACT_EXPLORER, L"Sažeti Eksplorer za datoteke u stilu sustava Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Kontekstni izbornici u stilu sustava Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Sakrij naslov i ikonu Eksplorera" },
         LocalizedText{ TXT_COMPACT_START, L"Kompaktni izbornik Start" },
@@ -5175,16 +5344,18 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"zaglavlja bez promjene odabrane kartice. Ctrl+Tab prelazi na sljedeću karticu; Ctrl+Shift+Tab "
             L"prelazi na prethodnu karticu.\r\n\r\nPROZORI\r\nAlt+Tab u stilu sustava Windows 10\r\n"
             L"Pritisnite Alt+Tab za prebacivanje između prozora uz pretpregled. Isključivanje vraća prethodni"
-            L" prebacivač. Zahtijeva Windows 11 x64.\r\n\r\nOštri kutovi prozora\r\nMijenja zaobljene kutove "
-            L"prozora u oštre. Zahtijeva Windows 11.\r\n\r\nIzgled prozora\r\n„Sistemski” vraća okvir "
-            L"sustava. Ostale mogućnosti mijenjaju naslovne trake i okvire podržanih prozora. Prozori mapa u "
-            L"Eksploreru i prozori konzole zadržavaju uobičajeni izgled.\r\n\r\nPROGRAMSKA TRAKA\r\nKompaktna"
-            L" programska traka\r\nSmanjuje programsku traku u sustavu Windows 11. Isključivanje ili izlazak "
-            L"vraća izvorni raspored. Zahtijeva Windows 11 x64.\r\n\r\nKompaktna programska traka uključuje "
-            L"male gumbe i skriva pretraživanje i widgete. Ako Windows dopušta pravilo za widgete, njihov "
-            L"prekidač nije dostupan dok radi kompaktna traka. U suprotnom ih Pilox skriva izravno na "
-            L"programskoj traci. Isključivanje vraća izvorni raspored trake i prethodnu dostupnost widgeta."
-            L"\r\n\r\nAko se Eksplorer za datoteke više puta neočekivano zatvori, Pilox privremeno obustavlja"
+            L" prebacivač. Zahtijeva Windows 11 x64.\r\n\r\nPlava naslovna traka aktivnog prozora\r\nIstiče "
+            L"aktivni prozor plavom bojom ako koristi naslovnu traku sustava.\r\n\r\nOštri kutovi prozora\r\n"
+            L"Mijenja zaobljene kutove prozora u oštre. Zahtijeva Windows 11.\r\n\r\nIzgled prozora\r\n"
+            L"„Sistemski” vraća okvir sustava. Ostale mogućnosti mijenjaju naslovne trake i okvire podržanih "
+            L"prozora. Prozori mapa u Eksploreru i prozori konzole zadržavaju uobičajeni izgled.\r\n\r\n"
+            L"PROGRAMSKA TRAKA\r\nKompaktna programska traka\r\nSmanjuje programsku traku u sustavu Windows "
+            L"11. Isključivanje ili izlazak vraća izvorni raspored. Zahtijeva Windows 11 x64.\r\n\r\n"
+            L"Kompaktna programska traka uključuje male gumbe i skriva pretraživanje i widgete. Ako Windows "
+            L"dopušta pravilo za widgete, njihov prekidač nije dostupan dok radi kompaktna traka. U suprotnom"
+            L" ih Pilox skriva izravno na programskoj traci. Isključivanje vraća izvorni raspored trake i "
+            L"prethodnu dostupnost widgeta.\r\n\r\n"
+            L"Ako se Eksplorer za datoteke više puta neočekivano zatvori, Pilox privremeno obustavlja"
             L" prilagodbe programske trake i kontekstnih izbornika. Kliknite obavijest da biste pokušali "
             L"ponovno. Ostale funkcije i dalje rade.\r\n\r\nPilox može trebati vezu s Internetom pri prvoj "
             L"upotrebi kompaktne programske trake ili kompaktnog izbornika Start.\r\n\r\nAnimiraj strelicu "
@@ -5205,14 +5376,17 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Windows 10\r\nKoristi kontekstne izbornike u stilu Windowsa 10 za datoteke i mape. Zahtijeva "
             L"Windows 11 x64.\r\n\r\nSakrij datoteke i mape čiji naziv počinje točkom\r\nSakriva u Eksploreru"
             L" stavke čiji naziv počinje točkom, kao što je .git. Osvježite mapu nakon promjene postavke. "
-            L"Uključite prikaz skrivenih stavki da biste ih vidjeli.\r\n\r\nSakrij naslov i ikonu Eksplorera"
-            L"\r\nSkriva naslov i ikonu na naslovnoj traci prozora mapa u Eksploreru.\r\n\r\nMICROSOFT EDGE"
-            L"\r\nOve su mogućnosti uključene prema zadanim postavkama. Pilox održava odabrane postavke "
-            L"preglednika dok je pokrenut.\r\n\r\nWeb-sadržaj bez zaobljenih kutova i margina\r\nUklanja "
-            L"zaobljene kutove i unutarnji okvir web-stranica te prilagođava kartice i adresnu traku. "
-            L"Grafički zahtjevne web-aplikacije mogu raditi sporije uz ovu mogućnost.\r\n\r\nSakrij ometajuće"
-            L" značajke i koristi praznu početnu stranicu\r\nOtkvači gumb Favoriti s alatne trake i drži ga "
-            L"skrivenim dok je ova mogućnost uključena. Zvjezdica u adresnoj traci ostaje dostupna.\r\n\r\n"
+            L"Uključite prikaz skrivenih stavki da biste ih vidjeli.\r\n\r\nSažeti Eksplorer za datoteke u "
+            L"stilu sustava Windows 10\r\nNovi prozori imaju sažetu vrpcu i manji razmak između stavki. "
+            L"Ponovno otvorite postojeće prozore da biste vidjeli promjenu.\r\n\r\nSakrij naslov i ikonu "
+            L"Eksplorera\r\nSkriva naslov i ikonu na naslovnoj traci prozora mapa u Eksploreru.\r\n\r\n"
+            L"MICROSOFT EDGE\r\nOve su mogućnosti uključene prema zadanim postavkama. Pilox održava odabrane "
+            L"postavke preglednika dok je pokrenut.\r\n\r\nWeb-sadržaj bez zaobljenih kutova i margina\r\n"
+            L"Uklanja zaobljene kutove i unutarnji okvir web-stranica te prilagođava kartice i adresnu traku."
+            L" Grafički zahtjevne web-aplikacije mogu raditi sporije uz ovu mogućnost.\r\n\r\nSakrij "
+            L"ometajuće značajke i koristi praznu početnu stranicu\r\nOtkvači gumb Favoriti s alatne trake i "
+            L"drži ga skrivenim dok je ova mogućnost uključena. Zvjezdica u adresnoj traci ostaje "
+            L"dostupna.\r\n\r\n"
             L"Upotrebljava prazne početne stranice i nove kartice. Skriva Copilot, Rewards, prijedloge za "
             L"kupnju i pretpreglede kartica te suzbija promotivne poruke i automatski uvoz iz drugih "
             L"preglednika. Isključuje i rad u pozadini.\r\n\r\nOstavi prozor otvoren nakon zatvaranja "
@@ -5299,6 +5473,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animiraj puščico skritih ikon" },
         LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Ikona mikrofona v slogu sistema Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab v slogu sistema Windows 10" },
+        LocalizedText{ TXT_BLUE_TITLE, L"Modra naslovna vrstica aktivnega okna" },
+        LocalizedText{ TXT_COMPACT_EXPLORER, L"Strnjeni Raziskovalec v slogu sistema Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Priročni meniji v slogu sistema Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Skrij naslov in ikono Raziskovalca" },
         LocalizedText{ TXT_COMPACT_START, L"Strnjen meni Start" },
@@ -5357,12 +5533,14 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L" spremembe izbranega zavihka. Ctrl+Tab preklopi na naslednji zavihek; Ctrl+Shift+Tab preklopi "
             L"na prejšnji zavihek.\r\n\r\nOKNA\r\nAlt+Tab v slogu sistema Windows 10\r\nPritisnite Alt+Tab za"
             L" preklapljanje med okni s predogledi. Izklop obnovi prejšnji preklopnik. Zahteva Windows 11 "
-            L"x64.\r\n\r\nOstri vogali oken\r\nSpremeni zaobljene vogale oken v ostre. Zahteva Windows 11."
-            L"\r\n\r\nVidez oken\r\nMožnost »Sistemski« obnovi sistemski okvir. Druge možnosti spremenijo "
-            L"naslovne vrstice in okvirje podprtih oken. Okna map v Raziskovalcu in okna konzole ohranijo "
-            L"običajen videz.\r\n\r\nOPRAVILNA VRSTICA\r\nKompaktna opravilna vrstica\r\nZmanjša opravilno "
-            L"vrstico sistema Windows 11. Izklop ali izhod obnovi prvotno postavitev. Zahteva Windows 11 x64."
-            L"\r\n\r\nKompaktna opravilna vrstica vklopi majhne gumbe ter skrije iskanje in pripomočke. Če "
+            L"x64.\r\n\r\nModra naslovna vrstica aktivnega okna\r\nAktivno okno označi modro, če uporablja "
+            L"sistemsko naslovno vrstico.\r\n\r\nOstri vogali oken\r\nSpremeni zaobljene vogale oken v "
+            L"ostre. Zahteva Windows 11.\r\n\r\nVidez oken\r\nMožnost »Sistemski« obnovi sistemski okvir. "
+            L"Druge možnosti spremenijo naslovne vrstice in okvirje podprtih oken. Okna map v Raziskovalcu in"
+            L" okna konzole ohranijo običajen videz.\r\n\r\nOPRAVILNA VRSTICA\r\nKompaktna opravilna "
+            L"vrstica\r\nZmanjša opravilno vrstico sistema Windows 11. Izklop ali izhod obnovi prvotno "
+            L"postavitev. Zahteva Windows 11 x64.\r\n\r\n"
+            L"Kompaktna opravilna vrstica vklopi majhne gumbe ter skrije iskanje in pripomočke. Če "
             L"Windows dovoli pravilnik za pripomočke, njihovo stikalo med delovanjem kompaktne vrstice ni na "
             L"voljo. Sicer Pilox skrije pripomočke neposredno v opravilni vrstici. Izklop obnovi prvotno "
             L"postavitev vrstice in prejšnjo razpoložljivost pripomočkov.\r\n\r\nČe se Raziskovalec večkrat "
@@ -5386,7 +5564,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"sistema Windows 10\r\nZa datoteke in mape uporablja priročne menije v slogu sistema Windows 10."
             L" Zahteva Windows 11 x64.\r\n\r\nSkrij datoteke in mape, katerih ime se začne s piko\r\nV "
             L"Raziskovalcu skrije elemente, katerih ime se začne s piko, na primer .git. Po spremembi "
-            L"nastavitve osvežite mapo. Za ogled vklopite prikaz skritih elementov.\r\n\r\nSkrij naslov in "
+            L"nastavitve osvežite mapo. Za ogled vklopite prikaz skritih elementov.\r\n\r\nStrnjeni "
+            L"Raziskovalec v slogu sistema Windows 10\r\nV novih oknih je trak strnjen, razmiki med elementi "
+            L"pa so manjši. Če želite videti spremembo, znova odprite obstoječa okna.\r\n\r\nSkrij naslov in "
             L"ikono Raziskovalca\r\nSkrije naslov in ikono v naslovnih vrsticah oken map Raziskovalca.\r\n"
             L"\r\nMICROSOFT EDGE\r\nTe možnosti so privzeto vključene. Pilox med delovanjem ohranja izbrane "
             L"nastavitve brskalnika.\r\n\r\nSpletna vsebina brez zaobljenih vogalov in robov\r\nOdstrani "
@@ -5479,6 +5659,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Animiraj strelicu skrivenih ikona" },
         LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Ikona mikrofona u stilu Windowsa 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab u stilu Windowsa 10" },
+        LocalizedText{ TXT_BLUE_TITLE, L"Plava naslovna traka aktivnog prozora" },
+        LocalizedText{ TXT_COMPACT_EXPLORER, L"Kompaktni preglednik datoteka u stilu Windowsa 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Kontekstni meniji u stilu Windowsa 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Sakrij naslov i ikonu Istraživača" },
         LocalizedText{ TXT_COMPACT_START, L"Kompaktni meni Start" },
@@ -5537,18 +5719,20 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"zaglavlja bez promjene izabrane kartice. Ctrl+Tab prelazi na sljedeću karticu; Ctrl+Shift+Tab "
             L"prelazi na prethodnu karticu.\r\n\r\nPROZORI\r\nAlt+Tab u stilu Windowsa 10\r\nPritisnite "
             L"Alt+Tab da prelazite s jednog prozora na drugi uz pregled. Isključivanje vraća prethodni "
-            L"prebacivač. Zahtijeva Windows 11 x64.\r\n\r\nOštri uglovi prozora\r\nMijenja zaobljene uglove "
-            L"prozora u oštre. Zahtijeva Windows 11.\r\n\r\nIzgled prozora\r\n„Sistemski“ vraća sistemski "
-            L"okvir. Ostale opcije mijenjaju naslovne trake i okvire podržanih prozora. Prozori fascikli u "
-            L"Istraživaču i prozori konzole zadržavaju uobičajeni izgled.\r\n\r\nTRAKA ZADATAKA\r\nKompaktna "
-            L"traka zadataka\r\nSmanjuje traku zadataka u Windowsu 11. Isključivanje ili izlazak vraća "
-            L"izvorni raspored. Zahtijeva Windows 11 x64.\r\n\r\nKompaktna traka zadataka uključuje malu "
-            L"dugmad i skriva pretragu i vidžete. Ako Windows dopušta pravilo za vidžete, njihov prekidač "
-            L"nije dostupan dok radi kompaktna traka. U suprotnom ih Pilox skriva direktno na traci zadataka."
-            L" Isključivanje vraća izvorni raspored trake i prethodnu dostupnost vidžeta.\r\n\r\nAko se "
-            L"Istraživač više puta neočekivano zatvori, Pilox privremeno obustavlja izmjene trake zadataka i "
-            L"kontekstnih menija. Kliknite na obavještenje da pokušate ponovo. Ostale funkcije i dalje rade."
-            L"\r\n\r\nPilox može trebati vezu s Internetom pri prvoj upotrebi kompaktne trake zadataka ili "
+            L"prebacivač. Zahtijeva Windows 11 x64.\r\n\r\nPlava naslovna traka aktivnog prozora\r\nIstiče "
+            L"aktivni prozor plavom bojom ako koristi sistemsku naslovnu traku.\r\n\r\nOštri uglovi "
+            L"prozora\r\nMijenja zaobljene uglove prozora u oštre. Zahtijeva Windows 11.\r\n\r\nIzgled "
+            L"prozora\r\n„Sistemski“ vraća sistemski okvir. Ostale opcije mijenjaju naslovne trake i okvire "
+            L"podržanih prozora. Prozori fascikli u Istraživaču i prozori konzole zadržavaju uobičajeni "
+            L"izgled.\r\n\r\nTRAKA ZADATAKA\r\nKompaktna traka zadataka\r\nSmanjuje traku zadataka u Windowsu"
+            L" 11. Isključivanje ili izlazak vraća izvorni raspored. Zahtijeva Windows 11 x64.\r\n\r\n"
+            L"Kompaktna traka zadataka uključuje malu dugmad i skriva pretragu i vidžete. Ako Windows dopušta"
+            L" pravilo za vidžete, njihov prekidač nije dostupan dok radi kompaktna traka. U suprotnom ih "
+            L"Pilox skriva direktno na traci zadataka. Isključivanje vraća izvorni raspored trake i prethodnu"
+            L" dostupnost vidžeta.\r\n\r\nAko se Istraživač više puta neočekivano zatvori, Pilox privremeno "
+            L"obustavlja izmjene trake zadataka i kontekstnih menija. Kliknite na obavještenje da pokušate "
+            L"ponovo. Ostale funkcije i dalje rade.\r\n\r\n"
+            L"Pilox može trebati vezu s Internetom pri prvoj upotrebi kompaktne trake zadataka ili "
             L"kompaktnog menija Start.\r\n\r\nAnimiraj strelicu skrivenih ikona\r\nIsključivanje ostavlja "
             L"strelicu skrivenih ikona nepomičnom.\r\n\r\nIkona mikrofona u stilu Windowsa 10\r\nPrikazuje "
             L"ikonu u stilu Windowsa 10 dok se mikrofon koristi. Opcija je podrazumijevano uključena.\r\n\r\n"
@@ -5566,7 +5750,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Windowsa 10 za datoteke i fascikle. Zahtijeva Windows 11 x64.\r\n\r\nSakrij datoteke i fascikle"
             L" čiji naziv počinje tačkom\r\nSakriva u Istraživaču stavke čiji naziv počinje tačkom, na "
             L"primjer .git. Osvježite fasciklu nakon promjene podešavanja. Uključite prikaz skrivenih stavki "
-            L"da biste ih vidjeli.\r\n\r\nSakrij naslov i ikonu Istraživača\r\nSkriva naslov i ikonu na "
+            L"da biste ih vidjeli.\r\n\r\nKompaktni preglednik datoteka u stilu Windowsa 10\r\nNovi prozori "
+            L"imaju skupljenu traku i manji razmak između stavki. Ponovo otvorite postojeće prozore da "
+            L"vidite promjenu.\r\n\r\nSakrij naslov i ikonu Istraživača\r\nSkriva naslov i ikonu na "
             L"naslovnoj traci prozora fascikli u Istraživaču.\r\n\r\nMICROSOFT EDGE\r\nOve opcije su "
             L"podrazumijevano uključene. Pilox održava izabrana podešavanja pregledača dok radi.\r\n\r\nWeb "
             L"sadržaj bez zaobljenih uglova i margina\r\nUklanja zaobljene uglove i unutrašnji okvir "
@@ -5661,6 +5847,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Анімаваць стрэлку схаваных значкоў" },
         LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Значок мікрафона ў стылі Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab у стылі Windows 10" },
+        LocalizedText{ TXT_BLUE_TITLE, L"Сіні загаловак актыўнага акна" },
+        LocalizedText{ TXT_COMPACT_EXPLORER, L"Кампактны Праваднік у стылі Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Кантэкстныя меню ў стылі Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Схаваць загаловак і значок Правадыра" },
         LocalizedText{ TXT_COMPACT_START, L"Кампактнае меню Пуск" },
@@ -5717,19 +5905,21 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L" іх без змены выбранай укладкі. Ctrl+Tab пераключае на наступную ўкладку; Ctrl+Shift+Tab "
             L"пераключае на папярэднюю ўкладку.\r\n\r\nВОКНЫ\r\nAlt+Tab у стылі Windows 10\r\nНацісніце "
             L"Alt+Tab, каб пераключацца паміж вокнамі з папярэднім праглядам. Выключэнне аднаўляе папярэдні "
-            L"пераключальнік. Патрабуецца Windows 11 x64.\r\n\r\nВострыя вуглы вокнаў\r\nЗамяняе закругленыя "
-            L"вуглы вокнаў на прамыя. Патрабуецца Windows 11.\r\n\r\nВыгляд вокнаў\r\n«Сістэмны» аднаўляе "
-            L"сістэмную рамку. Астатнія параметры змяняюць загалоўкі і рамкі вокнаў, якія падтрымліваюцца. "
-            L"Вокны папак Правадыра і вокны кансолі захоўваюць звычайны выгляд.\r\n\r\nПАНЭЛЬ ЗАДАЧ\r\n"
-            L"Кампактная панэль задач\r\nРобіць панэль задач Windows 11 больш кампактнай. Адключэнне або "
-            L"выхад аднаўляе зыходнае размяшчэнне. Патрабуецца Windows 11 x64.\r\n\r\nКампактная панэль задач"
-            L" уключае малыя кнопкі і хавае пошук і віджэты. Калі Windows дазваляе палітыку віджэтаў, іх "
-            L"пераключальнік застаецца недаступным падчас працы кампактнай панэлі. У адваротным выпадку Pilox"
-            L" хавае віджэты непасрэдна на панэлі задач. Адключэнне аднаўляе зыходнае размяшчэнне панэлі і "
-            L"ранейшую даступнасць віджэтаў.\r\n\r\nКалі Правадыр некалькі разоў нечакана завяршае працу, "
-            L"Pilox прыпыняе змены панэлі задач і кантэкстных меню. Націсніце на апавяшчэнне, каб паўтарыць "
-            L"спробу. Астатнія функцыі працуюць і далей.\r\n\r\nПры першым выкарыстанні кампактнай панэлі "
-            L"задач або кампактнага меню «Пуск» Pilox можа спатрэбіцца падключэнне да Інтэрнэту.\r\n\r\n"
+            L"пераключальнік. Патрабуецца Windows 11 x64.\r\n\r\nСіні загаловак актыўнага акна\r\nВылучае "
+            L"актыўнае акно сінім колерам, калі яно выкарыстоўвае сістэмны радок загалоўка.\r\n\r\nВострыя "
+            L"вуглы вокнаў\r\nЗамяняе закругленыя вуглы вокнаў на прамыя. Патрабуецца Windows 11.\r\n\r\n"
+            L"Выгляд вокнаў\r\n«Сістэмны» аднаўляе сістэмную рамку. Астатнія параметры змяняюць загалоўкі і "
+            L"рамкі вокнаў, якія падтрымліваюцца. Вокны папак Правадыра і вокны кансолі захоўваюць звычайны "
+            L"выгляд.\r\n\r\nПАНЭЛЬ ЗАДАЧ\r\nКампактная панэль задач\r\nРобіць панэль задач Windows 11 больш "
+            L"кампактнай. Адключэнне або выхад аднаўляе зыходнае размяшчэнне. Патрабуецца Windows 11 x64.\r\n"
+            L"\r\nКампактная панэль задач уключае малыя кнопкі і хавае пошук і віджэты. Калі Windows дазваляе"
+            L" палітыку віджэтаў, іх пераключальнік застаецца недаступным падчас працы кампактнай панэлі. У "
+            L"адваротным выпадку Pilox хавае віджэты непасрэдна на панэлі задач. Адключэнне аднаўляе зыходнае"
+            L" размяшчэнне панэлі і ранейшую даступнасць віджэтаў.\r\n\r\nКалі Правадыр некалькі разоў "
+            L"нечакана завяршае працу, Pilox прыпыняе змены панэлі задач і кантэкстных меню. Націсніце на "
+            L"апавяшчэнне, каб паўтарыць спробу. Астатнія функцыі працуюць і далей.\r\n\r\nПры першым "
+            L"выкарыстанні кампактнай панэлі задач або кампактнага меню «Пуск» Pilox можа спатрэбіцца "
+            L"падключэнне да Інтэрнэту.\r\n\r\n"
             L"Анімаваць стрэлку схаваных значкоў\r\nПры адключэнні стрэлка схаваных значкоў застаецца "
             L"нерухомай.\r\n\r\nЗначок мікрафона ў стылі Windows 10\r\nПаказвае значок у стылі Windows 10, "
             L"калі мікрафон выкарыстоўваецца. Параметр уключаны па змаўчанні.\r\n\r\nВыкарыстоўваць рэгулятар"
@@ -5747,8 +5937,10 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Windows 10 для файлаў і папак. Патрабуецца Windows 11 x64.\r\n\r\nХаваць файлы і папкі, назвы "
             L"якіх пачынаюцца з кропкі\r\nХавае ў Правадыры элементы, назвы якіх пачынаюцца з кропкі, "
             L"напрыклад .git. Пасля змены параметра абнавіце папку. Каб убачыць гэтыя элементы, уключыце "
-            L"паказ схаваных элементаў.\r\n\r\nСхаваць загаловак і значок Правадыра\r\nХавае загаловак і "
-            L"значок у радках загалоўкаў вокнаў папак Правадыра.\r\n\r\nMICROSOFT EDGE\r\nГэтыя параметры "
+            L"паказ схаваных элементаў.\r\n\r\nКампактны Праваднік у стылі Windows 10\r\nУ новых вокнах "
+            L"стужка згорнутая, а адлегласць паміж элементамі меншая. Каб убачыць змены, адкрыйце наяўныя "
+            L"вокны нанова.\r\n\r\nСхаваць загаловак і значок Правадыра\r\nХавае загаловак і значок у радках "
+            L"загалоўкаў вокнаў папак Правадыра.\r\n\r\nMICROSOFT EDGE\r\nГэтыя параметры "
             L"ўключаны па змаўчанні. Pilox падтрымлівае выбраныя налады браўзера, пакуль працуе.\r\n\r\n"
             L"Вэб-змесціва без закругленых вуглоў і палёў\r\nПрыбірае закругленыя вуглы і ўнутраную рамку "
             L"вэб-старонак, змяняе выгляд укладак і адраснага радка. Графічна патрабавальныя вэб-праграмы з "
@@ -5843,6 +6035,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Анимирай стрелката на скритите икони" },
         LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Икона на микрофона в стил Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab в стила на Windows 10" },
+        LocalizedText{ TXT_BLUE_TITLE, L"Синя заглавна лента на активния прозорец" },
+        LocalizedText{ TXT_COMPACT_EXPLORER, L"Компактен файлов мениджър в стил Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Контекстни менюта в стил Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON,
             L"Скриване на заглавието и иконата на файловия мениджър"
@@ -5902,10 +6096,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Ctrl+Tab преминава към следващия раздел; Ctrl+Shift+Tab преминава към предишния раздел.\r\n\r\n"
             L"ПРОЗОРЦИ\r\nAlt+Tab в стила на Windows 10\r\nНатиснете Alt+Tab, за да превключвате между "
             L"прозорци с предварителен преглед. Изключването възстановява предишния превключвател. Изисква "
-            L"Windows 11 x64.\r\n\r\nПравоъгълни ъгли на прозорците\r\nЗаменя заоблените ъгли на прозорците с"
-            L" прави. Изисква Windows 11.\r\n\r\nОблик на прозорците\r\n„Системен“ възстановява системната "
-            L"рамка. Другите опции променят заглавните ленти и рамките на поддържаните прозорци. Прозорците "
-            L"на папки във Файловия мениджър и прозорците на конзолата запазват обичайния си вид.\r\n\r\n"
+            L"Windows 11 x64.\r\n\r\nСиня заглавна лента на активния прозорец\r\nОткроява активния прозорец "
+            L"в синьо, ако той използва системната заглавна лента.\r\n\r\nПравоъгълни ъгли на прозорците\r\n"
+            L"Заменя заоблените ъгли на прозорците с прави. Изисква Windows 11.\r\n\r\nОблик на "
+            L"прозорците\r\n„Системен“ възстановява системната рамка. Другите опции променят заглавните ленти"
+            L" и рамките на поддържаните прозорци. Прозорците на папки във Файловия мениджър и прозорците на "
+            L"конзолата запазват обичайния си вид.\r\n\r\n"
             L"ЛЕНТА НА ЗАДАЧИТЕ\r\nКомпактна лента на задачите\r\nПрави лентата на задачите в Windows 11 "
             L"по-компактна. Изключването или изходът възстановява първоначалното оформление. Изисква Windows "
             L"11 x64.\r\n\r\nКомпактната лента на задачите включва малки бутони и скрива търсенето и "
@@ -5934,28 +6130,30 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"\r\nИзползва контекстни менюта в стила на Windows 10 за файлове и папки. Изисква Windows 11 "
             L"x64.\r\n\r\nСкриване на файлове и папки с имена, започващи с точка\r\nСкрива във Файловия "
             L"мениджър елементите, чиито имена започват с точка, например .git. Обновете папката след "
-            L"промяната. За да видите тези елементи, включете показването на скрити елементи.\r\n\r\nСкриване"
-            L" на заглавието и иконата на файловия мениджър\r\nСкрива заглавието и иконата в заглавната лента"
-            L" на прозорците на папки във Файловия мениджър.\r\n\r\nMICROSOFT EDGE\r\nТези опции са включени "
-            L"по подразбиране. Pilox поддържа избраните настройки на браузъра, докато работи.\r\n\r\nУеб "
-            L"съдържание без заоблени ъгли и полета\r\nПремахва заоблените ъгли и вътрешната рамка на уеб "
-            L"страниците и променя разделите и адресната лента. Уеб приложенията с тежка графика може да "
-            L"работят по-бавно с тази опция.\r\n\r\nСкриване на разсейващите функции и празна начална "
-            L"страница\r\nОткача бутона „Предпочитани“ от лентата с инструменти и го държи скрит, докато тази"
-            L" опция е включена. Звездата в адресната лента остава достъпна.\r\n\r\nИзползва празни начални "
-            L"страници и нови раздели. Скрива Copilot, Rewards, предложенията за пазаруване и прегледите на "
-            L"раздели и потиска рекламните съобщения и автоматичното импортиране от други браузъри. Изключва "
-            L"и работата във фонов режим.\r\n\r\nОставяне на прозореца отворен при затваряне на последния "
-            L"раздел\r\nСлед затваряне на последния раздел с уеб страница обикновеният прозорец остава "
-            L"отворен с нов раздел. Изисква Edge 159 или по-нов. Не се отнася за InPrivate или прозорци за "
-            L"гости. При включени празни нови раздели прозорецът остава отворен и след затваряне на "
-            L"заместващия раздел.\r\n\r\nСлед промяна на тези опции затворете всички прозорци на Edge и "
-            L"отворете браузъра отново. Изключването на опция или затварянето на Pilox възстановява "
-            L"запазените правила на браузъра и преки пътища.\r\n\r\nОБЩИ\r\nЕзик на програмата\r\nИзберете "
-            L"език от настройките. Езикът се сменя веднага след прилагането им, а изборът се запазва за "
-            L"следващите стартирания. Първоначално се използва езикът на интерфейса на Windows или "
-            L"американски английски.\r\n\r\nЗаписвай настройките във формат XML\r\nКогато тази опция е "
-            L"включена, настройките и позициите на прозорците се записват в "
+            L"промяната. За да видите тези елементи, включете показването на скрити елементи.\r\n\r\n"
+            L"Компактен файлов мениджър в стил Windows 10\r\nВ новите прозорци лентата е свита и разстоянието"
+            L" между елементите е по-малко. Отворете отново съществуващите прозорци, за да видите "
+            L"промяната.\r\n\r\nСкриване на заглавието и иконата на файловия мениджър\r\nСкрива заглавието и "
+            L"иконата в заглавната лента на прозорците на папки във Файловия мениджър.\r\n\r\nMICROSOFT "
+            L"EDGE\r\nТези опции са включени по подразбиране. Pilox поддържа избраните настройки на браузъра,"
+            L" докато работи.\r\n\r\nУеб съдържание без заоблени ъгли и полета\r\nПремахва заоблените ъгли и "
+            L"вътрешната рамка на уеб страниците и променя разделите и адресната лента. Уеб приложенията с "
+            L"тежка графика може да работят по-бавно с тази опция.\r\n\r\nСкриване на разсейващите функции и "
+            L"празна начална страница\r\nОткача бутона „Предпочитани“ от лентата с инструменти и го държи "
+            L"скрит, докато тази опция е включена. Звездата в адресната лента остава достъпна.\r\n\r\n"
+            L"Използва празни начални страници и нови раздели. Скрива Copilot, Rewards, предложенията за "
+            L"пазаруване и прегледите на раздели и потиска рекламните съобщения и автоматичното импортиране "
+            L"от други браузъри. Изключва и работата във фонов режим.\r\n\r\nОставяне на прозореца отворен "
+            L"при затваряне на последния раздел\r\nСлед затваряне на последния раздел с уеб страница "
+            L"обикновеният прозорец остава отворен с нов раздел. Изисква Edge 159 или по-нов. Не се отнася за"
+            L" InPrivate или прозорци за гости. При включени празни нови раздели прозорецът остава отворен и "
+            L"след затваряне на заместващия раздел.\r\n\r\nСлед промяна на тези опции затворете всички "
+            L"прозорци на Edge и отворете браузъра отново. Изключването на опция или затварянето на Pilox "
+            L"възстановява запазените правила на браузъра и преки пътища.\r\n\r\nОБЩИ\r\nЕзик на "
+            L"програмата\r\nИзберете език от настройките. Езикът се сменя веднага след прилагането им, а "
+            L"изборът се запазва за следващите стартирания. Първоначално се използва езикът на интерфейса на "
+            L"Windows или американски английски.\r\n\r\nЗаписвай настройките във формат XML\r\nКогато тази "
+            L"опция е включена, настройките и позициите на прозорците се записват в "
             L"%AppData%\\FortSoft\\Pilox\\settings.xml.\r\n\r\nСтартирай с Windows\r\nСтартира Pilox "
             L"автоматично при влизане в Windows. След преместване на програмата в друга папка включете отново"
             L" автоматичното стартиране.\r\n\r\nПредупреждавай за незаписани промени\r\nПри затваряне на "
@@ -6034,6 +6232,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Анимирај ја стрелката за скриени икони" },
         LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Икона за микрофон во стилот на Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab во стилот на Windows 10" },
+        LocalizedText{ TXT_BLUE_TITLE, L"Сина насловна лента на активниот прозорец" },
+        LocalizedText{ TXT_COMPACT_EXPLORER, L"Компактен истражувач на датотеки во стилот на Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Контекстни менија во стилот на Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Скриј ги насловот и иконата на Истражувачот" },
         LocalizedText{ TXT_COMPACT_START, L"Компактно мени Старт" },
@@ -6097,8 +6297,10 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Ctrl+Tab преминува на следното јазиче; Ctrl+Shift+Tab преминува на претходното јазиче.\r\n\r\n"
             L"ПРОЗОРЦИ\r\nAlt+Tab во стилот на Windows 10\r\nПритиснете Alt+Tab за да се префрлате меѓу "
             L"прозорци со преглед. Исклучувањето го враќа претходниот префрлувач. Потребен е Windows 11 x64."
-            L"\r\n\r\nОстри агли на прозорците\r\nГи менува заоблените агли на прозорците во прави. Потребен "
-            L"е Windows 11.\r\n\r\nИзглед на прозорците\r\n„Системски“ ја враќа системската рамка. Другите "
+            L"\r\n\r\nСина насловна лента на активниот прозорец\r\nГо истакнува активниот прозорец со сина "
+            L"боја ако ја користи системската насловна лента.\r\n\r\nОстри агли на прозорците\r\nГи менува "
+            L"заоблените агли на прозорците во прави. Потребен е Windows 11.\r\n\r\n"
+            L"Изглед на прозорците\r\n„Системски“ ја враќа системската рамка. Другите "
             L"опции ги менуваат насловните ленти и рамките на поддржаните прозорци. Прозорците со папки во "
             L"Истражувачот и прозорците на конзолата го задржуваат вообичаениот изглед.\r\n\r\nЛЕНТА СО "
             L"ЗАДАЧИ\r\nКомпактна лента со задачи\r\nЈа прави лентата со задачи во Windows 11 покомпактна. "
@@ -6129,10 +6331,13 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Windows 10\r\nКористи контекстни менија во стилот на Windows 10 за датотеки и папки. Потребен е"
             L" Windows 11 x64.\r\n\r\nСокриј датотеки и папки чии имиња почнуваат со точка\r\nГи крие во "
             L"Истражувачот ставките чие име почнува со точка, на пример .git. Освежете ја папката откако ќе "
-            L"ја смените поставката. Вклучете го приказот на скриени ставки за да ги видите.\r\n\r\nСкриј ги "
-            L"насловот и иконата на Истражувачот\r\nГи крие насловот и иконата во насловната лента на "
-            L"прозорците со папки во Истражувачот.\r\n\r\nMICROSOFT EDGE\r\nОвие опции се стандардно "
-            L"вклучени. Pilox ги одржува избраните поставки на прелистувачот додека работи.\r\n\r\n"
+            L"ја смените поставката. Вклучете го приказот на скриени ставки за да ги видите.\r\n\r\n"
+            L"Компактен истражувач на датотеки во стилот на Windows 10\r\nНовите прозорци имаат собрана "
+            L"лента и помало растојание меѓу ставките. Отворете ги постојните прозорци повторно за да ја "
+            L"видите промената.\r\n\r\nСкриј ги насловот и иконата на Истражувачот\r\nГи крие насловот и "
+            L"иконата во насловната лента на прозорците со папки во Истражувачот.\r\n\r\nMICROSOFT EDGE\r\n"
+            L"Овие опции се стандардно вклучени. Pilox ги одржува избраните поставки на прелистувачот додека "
+            L"работи.\r\n\r\n"
             L"Веб-содржина без заоблени агли и маргини\r\nГи отстранува заоблените агли и внатрешната рамка "
             L"на веб-страниците и ги приспособува јазичињата и адресната лента. Веб-апликациите со сложена "
             L"графика може да работат побавно со оваа опција.\r\n\r\nСокриј ги функциите што одвлекуваат "
@@ -6226,6 +6431,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Анимирај стрелицу скривених икона" },
         LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Икона микрофона у стилу система Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab у стилу система Windows 10" },
+        LocalizedText{ TXT_BLUE_TITLE, L"Плава насловна трака активног прозора" },
+        LocalizedText{ TXT_COMPACT_EXPLORER, L"Компактни истраживач датотека у стилу система Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Контекстни менији у стилу система Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Сакриј наслов и икону Истраживача" },
         LocalizedText{ TXT_COMPACT_START, L"Компактни мени Старт" },
@@ -6284,8 +6491,10 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"изабране картице. Ctrl+Tab прелази на следећу картицу; Ctrl+Shift+Tab прелази на претходну "
             L"картицу.\r\n\r\nПРОЗОРИ\r\nAlt+Tab у стилу система Windows 10\r\nПритисните Alt+Tab да "
             L"прелазите с једног прозора на други уз преглед. Искључивање враћа претходни пребацивач. Захтева"
-            L" Windows 11 x64.\r\n\r\nОштри углови прозора\r\nМења заобљене углове прозора у оштре. Захтева "
-            L"Windows 11.\r\n\r\nИзглед прозора\r\n„Системски“ враћа системски оквир. Остале опције мењају "
+            L" Windows 11 x64.\r\n\r\nПлава насловна трака активног прозора\r\nИстиче активни прозор плавом "
+            L"бојом ако користи системску насловну траку.\r\n\r\nОштри углови прозора\r\nМења заобљене "
+            L"углове прозора у оштре. Захтева Windows 11.\r\n\r\n"
+            L"Изглед прозора\r\n„Системски“ враћа системски оквир. Остале опције мењају "
             L"насловне траке и оквире подржаних прозора. Прозори фасцикли у Истраживачу и прозори конзоле "
             L"задржавају уобичајени изглед.\r\n\r\nТРАКА ЗАДАТАКА\r\nКомпактна трака задатака\r\nСмањује "
             L"траку задатака у Windows-у 11. Искључивање или излазак враћа изворни распоред. Захтева Windows "
@@ -6313,7 +6522,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"стилу система Windows 10 за датотеке и фасцикле. Захтева Windows 11 x64.\r\n\r\nСакриј датотеке"
             L" и фасцикле чији назив почиње тачком\r\nСакрива у Истраживачу ставке чији назив почиње тачком, "
             L"на пример .git. Освежите фасциклу након промене подешавања. Укључите приказ скривених ставки да"
-            L" бисте их видели.\r\n\r\nСакриј наслов и икону Истраживача\r\nСкрива наслов и икону на "
+            L" бисте их видели.\r\n\r\nКомпактни истраживач датотека у стилу система Windows 10\r\nНови "
+            L"прозори имају скупљену траку и мањи размак између ставки. Поново отворите постојеће прозоре да "
+            L"бисте видели промену.\r\n\r\nСакриј наслов и икону Истраживача\r\nСкрива наслов и икону на "
             L"насловној траци прозора фасцикли у Истраживачу.\r\n\r\nMICROSOFT EDGE\r\nОве опције су "
             L"подразумевано укључене. Pilox одржава изабрана подешавања прегледача док ради.\r\n\r\n"
             L"Веб-садржај без заобљених углова и маргина\r\nУклања заобљене углове и унутрашњи оквир "
@@ -6407,6 +6618,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Анімувати стрілку прихованих піктограм" },
         LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Піктограма мікрофона в стилі Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab у стилі Windows 10" },
+        LocalizedText{ TXT_BLUE_TITLE, L"Синій заголовок активного вікна" },
+        LocalizedText{ TXT_COMPACT_EXPLORER, L"Компактний Провідник у стилі Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Контекстні меню у стилі Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Приховати заголовок і піктограму Провідника" },
         LocalizedText{ TXT_COMPACT_START, L"Компактне меню Пуск" },
@@ -6466,7 +6679,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"Ctrl+Tab перемикає на наступну вкладку; Ctrl+Shift+Tab перемикає на попередню вкладку.\r\n\r\n"
             L"ВІКНА\r\nAlt+Tab у стилі Windows 10\r\nНатисніть Alt+Tab, щоб перемикатися між вікнами з "
             L"попереднім переглядом. Вимкнення відновлює попередній перемикач. Потрібна Windows 11 x64.\r\n"
-            L"\r\nПрямі кути вікон\r\nЗамінює заокруглені кути вікон на прямі. Потрібна Windows 11.\r\n\r\n"
+            L"\r\nСиній заголовок активного вікна\r\nВиділяє активне вікно синім кольором, якщо воно "
+            L"використовує системний рядок заголовка.\r\n\r\nПрямі кути вікон\r\nЗамінює заокруглені кути "
+            L"вікон на прямі. Потрібна Windows 11.\r\n\r\n"
             L"Вигляд вікон\r\n«Системний» відновлює системну рамку. Інші параметри змінюють заголовки й рамки"
             L" підтримуваних вікон. Вікна папок у Провіднику та вікна консолі зберігають звичний вигляд.\r\n"
             L"\r\nПАНЕЛЬ ЗАВДАНЬ\r\nКомпактна панель завдань\r\nРобить панель завдань Windows 11 "
@@ -6496,9 +6711,11 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"контекстні меню у стилі Windows 10 для файлів і папок. Потрібна Windows 11 x64.\r\n\r\n"
             L"Приховувати файли й папки, назви яких починаються з крапки\r\nПриховує у Провіднику елементи, "
             L"назви яких починаються з крапки, наприклад .git. Після зміни параметра оновіть папку. Щоб "
-            L"побачити ці елементи, увімкніть показ прихованих елементів.\r\n\r\nПриховати заголовок і "
-            L"піктограму Провідника\r\nПриховує заголовок і піктограму в рядках заголовків вікон папок "
-            L"Провідника.\r\n\r\nMICROSOFT EDGE\r\nЦі параметри ввімкнено типово. Pilox підтримує вибрані "
+            L"побачити ці елементи, увімкніть показ прихованих елементів.\r\n\r\nКомпактний Провідник у "
+            L"стилі Windows 10\r\nУ нових вікнах стрічку згорнуто, а відстань між елементами зменшено. Щоб "
+            L"побачити зміни, відкрийте наявні вікна знову.\r\n\r\nПриховати заголовок і піктограму "
+            L"Провідника\r\nПриховує заголовок і піктограму в рядках заголовків вікон папок Провідника.\r\n"
+            L"\r\nMICROSOFT EDGE\r\nЦі параметри ввімкнено типово. Pilox підтримує вибрані "
             L"налаштування браузера, поки працює.\r\n\r\nВебвміст без заокруглених кутів і полів\r\nПрибирає "
             L"заокруглені кути й внутрішню рамку вебсторінок та змінює вигляд вкладок і адресного рядка. "
             L"Графічно вимогливі вебзастосунки з цим параметром можуть працювати повільніше.\r\n\r\nПриховати"
@@ -6593,6 +6810,8 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
         LocalizedText{ TXT_ANIMATE_TRAY_CHEVRON, L"Анимировать стрелку скрытых значков" },
         LocalizedText{ TXT_CLASSIC_MICROPHONE, L"Значок микрофона в стиле Windows 10" },
         LocalizedText{ TXT_CLASSIC_SWITCHER, L"Alt+Tab в стиле Windows 10" },
+        LocalizedText{ TXT_BLUE_TITLE, L"Синий заголовок активного окна" },
+        LocalizedText{ TXT_COMPACT_EXPLORER, L"Компактный Проводник в стиле Windows 10" },
         LocalizedText{ TXT_CLASSIC_EXPLORER, L"Контекстные меню в стиле Windows 10" },
         LocalizedText{ TXT_HIDE_EXPLORER_TITLE_ICON, L"Скрыть заголовок и значок Проводника" },
         LocalizedText{ TXT_COMPACT_START, L"Компактное меню Пуск" },
@@ -6652,10 +6871,12 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"переключает на следующую вкладку; Ctrl+Shift+Tab переключает на предыдущую вкладку.\r\n\r\nОКНА"
             L"\r\nAlt+Tab в стиле Windows 10\r\nНажмите Alt+Tab для переключения между окнами с "
             L"предпросмотром. Выключение восстанавливает предыдущий переключатель. Требуется Windows 11 x64."
-            L"\r\n\r\nПрямые углы окон\r\nЗаменяет скруглённые углы окон прямыми. Требуется Windows 11.\r\n"
-            L"\r\nВид окон\r\n«Системный» восстанавливает системную рамку. Остальные параметры меняют "
-            L"заголовки и рамки поддерживаемых окон. Окна папок Проводника и окна консоли сохраняют привычный"
-            L" вид.\r\n\r\nПАНЕЛЬ ЗАДАЧ\r\nКомпактная панель задач\r\nДелает панель задач Windows 11 "
+            L"\r\n\r\nСиний заголовок активного окна\r\nВыделяет активное окно синим цветом, если оно "
+            L"использует системную строку заголовка.\r\n\r\nПрямые углы окон\r\nЗаменяет скруглённые углы "
+            L"окон прямыми. Требуется Windows 11.\r\n\r\nВид окон\r\n«Системный» восстанавливает системную "
+            L"рамку. Остальные параметры меняют заголовки и рамки поддерживаемых окон. Окна папок Проводника "
+            L"и окна консоли сохраняют привычный вид.\r\n\r\n"
+            L"ПАНЕЛЬ ЗАДАЧ\r\nКомпактная панель задач\r\nДелает панель задач Windows 11 "
             L"компактнее. Отключение или выход восстанавливает исходное расположение. Требуется Windows 11 "
             L"x64.\r\n\r\nКомпактная панель задач включает маленькие кнопки и скрывает поиск и "
             L"мини-приложения. Если Windows разрешает политику мини-приложений, их переключатель остаётся "
@@ -6682,7 +6903,9 @@ constexpr std::initializer_list<LocalizedLanguage> languageDefinitions{
             L"контекстные меню в стиле Windows 10 для файлов и папок. Требуется Windows 11 x64.\r\n\r\n"
             L"Скрывать файлы и папки, имена которых начинаются с точки\r\nСкрывает в Проводнике элементы, "
             L"названия которых начинаются с точки, например .git. После изменения настройки обновите папку. "
-            L"Чтобы увидеть эти элементы, включите показ скрытых элементов.\r\n\r\nСкрыть заголовок и значок "
+            L"Чтобы увидеть эти элементы, включите показ скрытых элементов.\r\n\r\nКомпактный Проводник в "
+            L"стиле Windows 10\r\nВ новых окнах лента свёрнута, а расстояние между элементами уменьшено. "
+            L"Чтобы увидеть изменения, заново откройте уже открытые окна.\r\n\r\nСкрыть заголовок и значок "
             L"Проводника\r\nСкрывает заголовок и значок в строках заголовков окон папок Проводника.\r\n\r\n"
             L"MICROSOFT EDGE\r\nЭти параметры включены по умолчанию. Pilox поддерживает выбранные настройки "
             L"браузера, пока работает.\r\n\r\nВеб-содержимое без скруглённых углов и полей\r\nУбирает "

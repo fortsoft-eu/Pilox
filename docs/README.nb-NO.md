@@ -21,9 +21,9 @@ Start Pilox.exe. Pilox kjører i systemstatusfeltet. Høyreklikk på ikonet for 
 
 Innstillinger · Hjelp · Om · Avslutt
 
-Hovedfunksjoner som er aktivert som standard i Windows 11 x64: Alt+Tab i Windows 10-stil; Firkantede
-vindushjørner; Kompakt oppgavelinje; Kompakt Start-meny; Hurtigmenyer som i Windows 10; Skjul filer og mapper
-som begynner med punktum.
+Hovedfunksjoner som er aktivert som standard i Windows 11 x64: Alt+Tab i Windows 10-stil · Blå tittellinje i
+det aktive vinduet · Firkantede vindushjørner · Kompakt oppgavelinje · Kompakt Start-meny · Hurtigmenyer som i
+Windows 10 · Skjul filer og mapper som begynner med punktum · Kompakt Filutforsker i Windows 10-stil.
 Vindusutseende: Systemstandard.
 
 ## Innstillinger
@@ -43,6 +43,10 @@ Ctrl+Tab bytter til neste fane; Ctrl+Skift+Tab bytter til forrige fane.
 
 Trykk Alt+Tab for å bytte mellom vinduer med forhåndsvisning. Deaktivering gjenoppretter den tidligere
 vindusbytteren. Krever Windows 11 x64.
+
+### Blå tittellinje i det aktive vinduet
+
+Fremhever det aktive vinduet med blått når det bruker systemets tittellinje.
 
 ### Firkantede vindushjørner
 
@@ -115,6 +119,11 @@ Bruker hurtigmenyer i Windows 10-stil for filer og mapper. Krever Windows 11 x64
 
 Skjuler elementer i Filutforsker som har navn som begynner med punktum, for eksempel .git. Oppdater mappen
 etter at du har endret innstillingen. Slå på visning av skjulte elementer for å se dem.
+
+### Kompakt Filutforsker i Windows 10-stil
+
+Nye vinduer har minimert bånd og mindre avstand mellom elementene. Åpne eksisterende vinduer på nytt for å se
+endringen.
 
 ### Skjul tittel og ikon i Filutforsker
 

@@ -21,9 +21,10 @@ Start Pilox.exe. Pilox kører i meddelelsesområdet. Højreklik på ikonet for a
 
 Indstillinger · Hjælp · Om · Afslut
 
-Vigtigste funktioner, der er slået til som standard i Windows 11 x64: Alt+Tab i Windows 10-stil; Firkantede
-vindueshjørner; Kompakt proceslinje; Kompakt startmenu; Genvejsmenuer som i Windows 10; Skjul filer og mapper,
-der begynder med et punktum.
+Vigtigste funktioner, der er slået til som standard i Windows 11 x64: Alt+Tab i Windows 10-stil · Blå
+titellinje i det aktive vindue · Firkantede vindueshjørner · Kompakt proceslinje · Kompakt startmenu ·
+Genvejsmenuer som i Windows 10 · Skjul filer og mapper, der begynder med et punktum · Kompakt Stifinder i
+Windows 10-stil.
 Vinduers udseende: Systemstandard.
 
 ## Indstillinger
@@ -43,6 +44,10 @@ Ctrl+Tab skifter til næste fane; Ctrl+Skift+Tab skifter til forrige fane.
 
 Tryk på Alt+Tab for at skifte mellem vinduer med forhåndsvisning. Deaktivering gendanner den tidligere
 vinduesskifter. Kræver Windows 11 x64.
+
+### Blå titellinje i det aktive vindue
+
+Fremhæver det aktive vindue med blå, når det bruger systemets titellinje.
 
 ### Firkantede vindueshjørner
 
@@ -115,6 +120,11 @@ Bruger genvejsmenuer i Windows 10-stil til filer og mapper. Kræver Windows 11 x
 
 Skjuler elementer i Stifinder, hvis navn begynder med punktum, f.eks. .git. Opdater mappen efter ændringen.
 Slå visning af skjulte elementer til for at se dem.
+
+### Kompakt Stifinder i Windows 10-stil
+
+Nye vinduer har minimeret bånd og mindre afstand mellem elementerne. Åbn eksisterende vinduer igen for at se
+ændringen.
 
 ### Skjul Stifinders titel og ikon
 

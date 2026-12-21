@@ -22,9 +22,10 @@ icona per aprire il menu.
 
 Impostazioni · Guida · Informazioni · Esci
 
-Funzioni principali attive per impostazione predefinita in Windows 11 x64: Alt+Tab nello stile di Windows 10;
-Angoli delle finestre squadrati; Barra delle applicazioni compatta; Menu Start compatto; Menu contestuali in
-stile Windows 10; Nascondi file e cartelle che iniziano con un punto.
+Funzioni principali attive per impostazione predefinita in Windows 11 x64: Alt+Tab nello stile di Windows 10 ·
+Barra del titolo blu per la finestra attiva · Angoli delle finestre squadrati · Barra delle applicazioni
+compatta · Menu Start compatto · Menu contestuali in stile Windows 10 · Nascondi file e cartelle che iniziano
+con un punto · Esplora file compatto in stile Windows 10.
 Aspetto delle finestre: Sistema.
 
 ## Impostazioni
@@ -45,6 +46,10 @@ Ctrl+Tab passa alla scheda successiva; Ctrl+Maiusc+Tab passa alla scheda precede
 
 Premi Alt+Tab per passare da una finestra all’altra con le anteprime. Disattivandolo si ripristina il
 selettore precedente. Richiede Windows 11 x64.
+
+### Barra del titolo blu per la finestra attiva
+
+Evidenzia in blu la finestra attiva se usa la barra del titolo di sistema.
 
 ### Angoli delle finestre squadrati
 
@@ -119,6 +124,11 @@ Usa menu contestuali in stile Windows 10 per file e cartelle. Richiede Windows 1
 
 Nasconde in Esplora file gli elementi il cui nome inizia con un punto, come .git. Aggiorna la cartella dopo
 aver cambiato questa impostazione. Per vederli, attiva la visualizzazione degli elementi nascosti.
+
+### Esplora file compatto in stile Windows 10
+
+Le nuove finestre hanno la barra multifunzione ridotta e meno spazio tra gli elementi. Riaprire le finestre
+esistenti per vedere la modifica.
 
 ### Nascondi titolo e icona di Esplora file
 

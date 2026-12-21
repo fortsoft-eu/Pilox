@@ -21,9 +21,10 @@ Starten Sie Pilox.exe. Pilox läuft im Infobereich. Ein Rechtsklick auf das Symb
 
 Einstellungen · Hilfe · Info · Beenden
 
-Unter Windows 11 x64 standardmäßig aktivierte Hauptfunktionen: Alt+Tab im Stil von Windows 10; Fenster ohne
-abgerundete Ecken; Kompakte Taskleiste; Kompaktes Startmenü; Kontextmenüs im Stil von Windows 10; Dateien und
-Ordner mit führendem Punkt ausblenden.
+Unter Windows 11 x64 standardmäßig aktivierte Hauptfunktionen: Alt+Tab im Stil von Windows 10 · Blaue
+Titelleiste für das aktive Fenster · Fenster ohne abgerundete Ecken · Kompakte Taskleiste · Kompaktes
+Startmenü · Kontextmenüs im Stil von Windows 10 · Dateien und Ordner mit führendem Punkt ausblenden ·
+Kompakter Explorer im Stil von Windows 10.
 Fensterdarstellung: Systemstandard.
 
 ## Einstellungen
@@ -44,6 +45,10 @@ Strg+Tab wechseln Sie zur nächsten Registerkarte und mit Strg+Umschalt+Tab zur 
 
 Mit Alt+Tab wechseln Sie zwischen Fenstern mit Vorschau. Ausschalten stellt den vorherigen Fensterwechsler
 wieder her. Erfordert Windows 11 x64.
+
+### Blaue Titelleiste für das aktive Fenster
+
+Färbt die Titelleiste des aktiven Fensters blau, wenn es die Systemtitelleiste verwendet.
 
 ### Fenster ohne abgerundete Ecken
 
@@ -117,6 +122,11 @@ Verwendet Kontextmenüs im Stil von Windows 10 für Dateien und Ordner. Erforder
 
 Blendet im Explorer Einträge aus, deren Namen mit einem Punkt beginnen, etwa .git. Aktualisieren Sie den
 Ordner nach einer Änderung. Blenden Sie ausgeblendete Elemente ein, um sie zu sehen.
+
+### Kompakter Explorer im Stil von Windows 10
+
+Neue Fenster haben ein minimiertes Menüband und kleinere Abstände zwischen den Einträgen. Öffnen Sie
+vorhandene Fenster erneut.
 
 ### Explorer-Titel und -Symbol ausblenden
 

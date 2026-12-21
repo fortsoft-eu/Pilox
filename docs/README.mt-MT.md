@@ -22,9 +22,10 @@ il-menu.
 
 Issettjar · Għajnuna · Dwar · Oħroġ
 
-Funzjonijiet ewlenin attivati b’mod awtomatiku fuq Windows 11 x64: Alt+Tab fl-istil ta’ Windows 10; Kantunieri
-kwadri tat-twieqi; Strixxa tal-kompiti kompatta; Menu Start kompatt; Menus tal-kuntest fl-istil ta’ Windows
-10; Aħbi fajls u folders li jibdew b’punt.
+Funzjonijiet ewlenin attivati b’mod awtomatiku fuq Windows 11 x64: Alt+Tab fl-istil ta’ Windows 10 · Barra
+tat-titlu blu għat-tieqa attiva · Kantunieri kwadri tat-twieqi · Strixxa tal-kompiti kompatta · Menu Start
+kompatt · Menus tal-kuntest fl-istil ta’ Windows 10 · Aħbi fajls u folders li jibdew b’punt · Esploratur
+tal-Fajls kompatt stil Windows 10.
 Dehra tat-twieqi: Tas-sistema.
 
 ## Issettjar
@@ -45,6 +46,10 @@ Ctrl+Tab jaqleb għat-tab li jmiss; Ctrl+Shift+Tab jaqleb għat-tab ta’ qabel.
 
 Agħfas Alt+Tab biex taqleb bejn it-twieqi u tara l-previżjonijiet tagħhom. Id-diżattivazzjoni tirrestawra
 s-swiċċer preċedenti. Jeħtieġ Windows 11 x64.
+
+### Barra tat-titlu blu għat-tieqa attiva
+
+Jenfasizza t-tieqa attiva bil-blu jekk tuża l-barra tat-titlu tas-sistema.
 
 ### Kantunieri kwadri tat-twieqi
 
@@ -119,6 +124,11 @@ Juża menus tal-kuntest fl-istil ta’ Windows 10 għall-fajls u l-folders. Jeħ
 
 Jaħbi fl-Esploratur l-oġġetti li isimhom jibda b’punt, bħal .git. Aġġorna l-folder wara li tibdel dan
 l-issettjar. Biex tarahom, ixgħel l-għażla li turi l-oġġetti moħbija.
+
+### Esploratur tal-Fajls kompatt stil Windows 10
+
+Fit-twieqi ġodda ż-żigarella tkun miġbura u jkun hemm inqas spazju bejn l-elementi. Erġa’ iftaħ it-twieqi
+eżistenti biex tara l-bidla.
 
 ### Aħbi t-titlu u l-ikona tal-Esploratur
 

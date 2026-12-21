@@ -22,9 +22,10 @@ otworzyć menu.
 
 Ustawienia · Pomoc · O programie · Zakończ
 
-Główne funkcje domyślnie włączone w Windows 11 x64: Alt+Tab w stylu Windows 10; Ostre narożniki okien;
-Kompaktowy pasek zadań; Kompaktowe menu Start; Menu kontekstowe w stylu Windows 10; Ukrywaj pliki i foldery z
-nazwą zaczynającą się od kropki.
+Główne funkcje domyślnie włączone w Windows 11 x64: Alt+Tab w stylu Windows 10 · Niebieski pasek tytułu
+aktywnego okna · Ostre narożniki okien · Kompaktowy pasek zadań · Kompaktowe menu Start · Menu kontekstowe w
+stylu Windows 10 · Ukrywaj pliki i foldery z nazwą zaczynającą się od kropki · Kompaktowy Eksplorator w stylu
+Windows 10.
 Wygląd okien: Systemowy.
 
 ## Ustawienia
@@ -44,6 +45,10 @@ na następną kartę; Ctrl+Shift+Tab przełącza na poprzednią kartę.
 
 Naciśnij Alt+Tab, aby przełączać okna z podglądem. Wyłączenie przywraca poprzedni przełącznik. Wymaga Windows
 11 x64.
+
+### Niebieski pasek tytułu aktywnego okna
+
+Wyróżnia aktywne okno na niebiesko, jeśli korzysta ono z systemowego paska tytułu.
 
 ### Ostre narożniki okien
 
@@ -116,6 +121,11 @@ Używa menu kontekstowych w stylu Windows 10 dla plików i folderów. Wymaga Win
 
 Ukrywa w Eksploratorze plików elementy o nazwach zaczynających się od kropki, na przykład .git. Po zmianie
 ustawienia odśwież folder. Aby zobaczyć te elementy, włącz wyświetlanie elementów ukrytych.
+
+### Kompaktowy Eksplorator w stylu Windows 10
+
+Nowe okna mają zwiniętą wstążkę i mniejsze odstępy między elementami. Aby zobaczyć zmianę, otwórz ponownie
+istniejące okna.
 
 ### Ukryj tytuł i ikonę Eksploratora
 

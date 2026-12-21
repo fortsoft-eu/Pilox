@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.0.0
+ * Last modified for version 1.4.3.1
  */
 
 #pragma once
@@ -65,6 +65,8 @@ struct AppearanceSettings {
     bool squareEdgeContent = true;
     bool simplifyEdge = true;
     bool keepEdgeWindowOpen = true;
+    bool compactExplorer = true;
+    bool blueTitle = true;
 };
 
 /// Selects the full-window appearance mode used by the visual-style hooks.
