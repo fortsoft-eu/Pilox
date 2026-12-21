@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
-    <StartTilePackages>$(MSBuildThisFileDirectory)Release\StartTileData\packages\</StartTilePackages>
+    <StartTilePackages>$(MSBuildThisFileDirectory)..\packages\</StartTilePackages>
   </PropertyGroup>
   <Import Project="$(StartTilePackages)Microsoft.Windows.CppWinRT.2.0.250303.1\build\native\Microsoft.Windows.CppWinRT.props" Condition="Exists('$(StartTilePackages)Microsoft.Windows.CppWinRT.2.0.250303.1\build\native\Microsoft.Windows.CppWinRT.props')" />
   <PropertyGroup Label="Globals">
@@ -94,7 +94,7 @@
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
-    <None Include="StartTileData.packages.config" />
+    <None Include="packages.TileInterfaces.config" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

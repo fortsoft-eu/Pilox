@@ -45,7 +45,7 @@
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
-    <None Include="StartTileData.packages.config">
+    <None Include="packages.TileInterfaces.config">
       <Filter>Resource Files</Filter>
     </None>
   </ItemGroup>

@@ -9,3 +9,7 @@
 
 # ZIP archives
 *.zip
+
+# NuGet packages
+*.nupkg
+/[Pp]ackages/

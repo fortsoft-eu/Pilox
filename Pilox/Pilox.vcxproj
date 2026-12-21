@@ -383,9 +383,6 @@
       <RawData>true</RawData>
       <Suffix>.bin</Suffix>
     </PreparePack>
-    <PrepareStartPackages Include="StartTileData.packages.config">
-      <PackagesDirectory>Release\StartTileData\packages</PackagesDirectory>
-    </PrepareStartPackages>
     <PrepareStartExports Include="Resources\StartRuntime.dll">
       <Library>wincorlib</Library>
       <ForwardModule>PiloxStartRuntime</ForwardModule>

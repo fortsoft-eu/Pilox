@@ -381,7 +381,7 @@
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
-    <None Include="StartTileData.packages.config">
+    <None Include="packages.StartTileData.config">
       <Filter>Resource Files</Filter>
     </None>
     <None Include="StartTileData\combasep.def">

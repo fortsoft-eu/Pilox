@@ -22,14 +22,14 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-Last modified for version 1.4.3.0
+Last modified for version 1.4.3.1
 -->
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
 	<PropertyGroup Condition="'$(DesignTimeBuild)' != 'true' And '$(StartPackagesRestored)' != 'true'">
 		<BuildDependsOn>BuildWithStartPackages</BuildDependsOn>
 	</PropertyGroup>
 	<Target Name="RestoreStartPackages">
-		<Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)prepare.ps1&quot; -RestoreStart" />
+		<MSBuild Projects="$(MSBuildProjectFullPath)" Targets="Restore" Properties="RestorePackagesConfig=true;RestoreRecursive=false;RestoreRepositoryPath=$(StartTilePackages)" />
 	</Target>
 	<!-- Reevaluate the project so MSBuild imports the restored props and targets. -->
 	<Target Name="BuildWithStartPackages" DependsOnTargets="RestoreStartPackages;EnsureNuGetPackageBuildImports">

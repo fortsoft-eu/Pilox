@@ -2,7 +2,9 @@
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <IntDir>$(MSBuildThisFileDirectory)$(Configuration)\StartTileData\$(Platform)\obj\</IntDir>
-    <StartTilePackages>$(MSBuildThisFileDirectory)Release\StartTileData\packages\</StartTilePackages>
+    <StartTilePackages>$(MSBuildThisFileDirectory)..\packages\</StartTilePackages>
+    <StartTileWil>$(StartTilePackages)Microsoft.Windows.ImplementationLibrary.1.0.260126.7\</StartTileWil>
+    <StartTileWilTargets>$(StartTileWil)build\native\Microsoft.Windows.ImplementationLibrary.targets</StartTileWilTargets>
     <ShouldUnsetParentConfigurationAndPlatform>false</ShouldUnsetParentConfigurationAndPlatform>
   </PropertyGroup>
   <Import Project="$(StartTilePackages)VC-LTL.5.3.1\build\native\VC-LTL.props" Condition="Exists('$(StartTilePackages)VC-LTL.5.3.1\build\native\VC-LTL.props')" />
@@ -99,6 +101,7 @@
         $(ProjectDir)$(Configuration)\TileInterfaces\$(Platform)\obj\Generated Files;
         %(AdditionalIncludeDirectories)
       </AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories Condition="!Exists('$(StartTileWilTargets)')">$(StartTileWil)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
     </ClCompile>
     <Link>
@@ -251,7 +254,7 @@
     <ClCompile Include="StartTileData\StartLayoutFactory.cpp" />
     <ClCompile Include="StartTileData\SysAppId.cpp" />
     <ClCompile Include="StartTileData\TileGridMetricsCalculator.cpp" />
-    <None Include="StartTileData.packages.config" />
+    <None Include="packages.StartTileData.config" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="TileInterfaces.vcxproj">
@@ -285,19 +288,19 @@
   </ItemGroup>
   <ImportGroup Label="ExtensionTargets">
     <Import Project="$(ProjectDir)..\PiloxBuildSigning.targets" />
-    <Import Project="$(StartTilePackages)Microsoft.Windows.ImplementationLibrary.1.0.260126.7\build\native\Microsoft.Windows.ImplementationLibrary.targets" Condition="Exists('$(StartTilePackages)Microsoft.Windows.ImplementationLibrary.1.0.260126.7\build\native\Microsoft.Windows.ImplementationLibrary.targets')" />
+    <Import Project="$(StartTileWilTargets)" Condition="Exists('$(StartTileWilTargets)')" />
     <Import Project="$(StartTilePackages)YY.NuGet.Import.Helper.1.0.1\build\native\YY.NuGet.Import.Helper.targets" Condition="Exists('$(StartTilePackages)YY.NuGet.Import.Helper.1.0.1\build\native\YY.NuGet.Import.Helper.targets')" />
   </ImportGroup>
   <Import Project="StartTilePackages.targets" Condition="
       !Exists('$(StartTilePackages)VC-LTL.5.3.1\build\native\VC-LTL.props')
       Or !Exists('$(StartTilePackages)YY.NuGet.Import.Helper.1.0.1\build\native\YY.NuGet.Import.Helper.props')
-      Or !Exists('$(StartTilePackages)Microsoft.Windows.ImplementationLibrary.1.0.260126.7\build\native\Microsoft.Windows.ImplementationLibrary.targets')
+      Or !Exists('$(StartTileWilTargets)')
       Or !Exists('$(StartTilePackages)YY.NuGet.Import.Helper.1.0.1\build\native\YY.NuGet.Import.Helper.targets')" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>
       <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
     </PropertyGroup>
-    <Error Condition="!Exists('$(StartTilePackages)Microsoft.Windows.ImplementationLibrary.1.0.260126.7\build\native\Microsoft.Windows.ImplementationLibrary.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(StartTilePackages)Microsoft.Windows.ImplementationLibrary.1.0.260126.7\build\native\Microsoft.Windows.ImplementationLibrary.targets'))" />
+    <Error Condition="!Exists('$(StartTileWilTargets)')" Text="$([System.String]::Format('$(ErrorText)', '$(StartTileWilTargets)'))" />
     <Error Condition="!Exists('$(StartTilePackages)YY.NuGet.Import.Helper.1.0.1\build\native\YY.NuGet.Import.Helper.props')" Text="$([System.String]::Format('$(ErrorText)', '$(StartTilePackages)YY.NuGet.Import.Helper.1.0.1\build\native\YY.NuGet.Import.Helper.props'))" />
     <Error Condition="!Exists('$(StartTilePackages)YY.NuGet.Import.Helper.1.0.1\build\native\YY.NuGet.Import.Helper.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(StartTilePackages)YY.NuGet.Import.Helper.1.0.1\build\native\YY.NuGet.Import.Helper.targets'))" />
     <Error Condition="!Exists('$(StartTilePackages)VC-LTL.5.3.1\build\native\VC-LTL.props')" Text="$([System.String]::Format('$(ErrorText)', '$(StartTilePackages)VC-LTL.5.3.1\build\native\VC-LTL.props'))" />
