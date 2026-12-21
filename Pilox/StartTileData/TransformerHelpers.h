@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.3.0
+ * Last modified for version 1.4.3.1
  */
 
 #pragma once
@@ -42,15 +42,12 @@ namespace WindowsInternal::Shell::UnifiedTile::CuratedTileCollections {
             using namespace DataStoreCache::CuratedTileCollectionTransformer;
             wil::com_ptr<ICuratedTileCollectionTransformer> transformer;
             CreateCuratedTileCollectionTransformer(nullptr, context->_user.get(), &transformer);
-            std::shared_ptr<CuratedRoot> transformerRoot;
-            {
-                transformerRoot = transformer->HasLayoutRoot(collectionName)
-                    ? transformer->GetCuratedTileCollectionRoot(collectionName,
-                          CuratedTileCollectionTransformerOptions_0)
-                    : transformer->CreateNewLayoutRoot(collectionName,
-                          CuratedTileCollectionTransformerOptions_0);
+            if (transformer->HasLayoutRoot(collectionName)) {
+                return transformer->GetCuratedTileCollectionRoot(collectionName,
+                    CuratedTileCollectionTransformerOptions_0);
             }
-            return transformerRoot;
+            return transformer->CreateNewLayoutRoot(collectionName,
+                CuratedTileCollectionTransformerOptions_0);
         }
 
         static bool HasTransformerRoot(const WCHAR* collectionName,
