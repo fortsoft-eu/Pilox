@@ -21,7 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.3.0
+ * Last modified for version 1.4.3.1
  */
 
 #include "WindowHeader.h"
@@ -911,26 +911,25 @@ LRESULT WindowHeader::HitTest(POINT point) const {
         if (top) {
             if (left) {
                 return HTTOPLEFT;
-            } else if (right) {
-                return HTTOPRIGHT;
-            } else {
-                return HTTOP;
             }
+            if (right) {
+                return HTTOPRIGHT;
+            }
+            return HTTOP;
         }
         if (bottom) {
             if (left) {
                 return HTBOTTOMLEFT;
-            } else if (right) {
-                return HTBOTTOMRIGHT;
-            } else {
-                return HTBOTTOM;
             }
+            if (right) {
+                return HTBOTTOMRIGHT;
+            }
+            return HTBOTTOM;
         }
         if (left) {
             return HTLEFT;
-        } else {
-            return HTRIGHT;
         }
+        return HTRIGHT;
     }
     for (int index = 0; index < 3; ++index) {
         if (PtInRect(&layout.buttons[index], local)) {

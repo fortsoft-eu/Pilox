@@ -15,7 +15,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. See license.txt.
  **
- * Last modified for version 1.4.3.0
+ * Last modified for version 1.4.3.1
  */
 
 #include "WindowSwitcher.h"
@@ -478,10 +478,9 @@ static void WINAPI _sws_WindowSwitcher_Calculate(sws_WindowSwitcher* _this, HWND
         if (_this->layout.pWindowList.cbSize == 0
                 || !IsRectEmpty(&pWindowList[_this->layout.iIndex].rcWindow)) {
             break;
-        } else {
-            hWndInitial = pWindowList[_this->layout.iIndex].hWnd;
-            sws_WindowSwitcherLayout_Clear(&_this->layout);
         }
+        hWndInitial = pWindowList[_this->layout.iIndex].hWnd;
+        sws_WindowSwitcherLayout_Clear(&_this->layout);
     }
 }
 
@@ -1846,7 +1845,8 @@ static LRESULT _sws_WindowSwitcher_NavigateVisible(sws_WindowSwitcher* _this, HW
         _this->mode = SWS_WINDOWSWITCHER_LAYOUTMODE_MINI;
         _sws_WindowSwitcher_Show(_this);
         return 0;
-    } else if (((uMsg == WM_KEYDOWN || uMsg == WM_SYSKEYDOWN) && wParam == VK_TAB
+    }
+    if (((uMsg == WM_KEYDOWN || uMsg == WM_SYSKEYDOWN) && wParam == VK_TAB
         || uMsg == WM_HOTKEY && (int)wParam > 0)
             && _this->mode == SWS_WINDOWSWITCHER_LAYOUTMODE_MINI) {
         _this->mode = SWS_WINDOWSWITCHER_LAYOUTMODE_FULL;
@@ -1962,9 +1962,8 @@ static LRESULT _sws_WindowSwitcher_OnMouseAction(sws_WindowSwitcher* _this, UINT
     if (uMsg == WM_LBUTTONUP || uMsg == WM_MBUTTONUP) {
         if (!_this->bIsMouseClicking) {
             return 0;
-        } else {
-            _this->bIsMouseClicking = FALSE;
         }
+        _this->bIsMouseClicking = FALSE;
     }
     sws_WindowSwitcherLayoutWindow* pWindowList = _this->layout.pWindowList.pList;
     if (!pWindowList) {
@@ -2226,51 +2225,68 @@ static LRESULT _sws_WindowsSwitcher_WndProc(HWND hWnd, UINT uMsg, WPARAM wParam,
     }
     if (uMsg == WM_TIMER && wParam == SWS_WINDOWSWITCHER_TIMER_ASYNCKEYCHECK) {
         return _sws_WindowSwitcher_OnAltReleaseTimer(_this, hWnd, uMsg, wParam, lParam);
-    } else if (uMsg == WM_TIMER && wParam == SWS_WINDOWSWITCHER_TIMER_UPDATEACCESSIBLETEXT) {
+    }
+    if (uMsg == WM_TIMER && wParam == SWS_WINDOWSWITCHER_TIMER_UPDATEACCESSIBLETEXT) {
         return _sws_WindowSwitcher_OnAccessibleTimer(_this, hWnd, uMsg, wParam, lParam);
-    } else if (uMsg == WM_TIMER && wParam == SWS_WINDOWSWITCHER_TIMER_PAINT) {
+    }
+    if (uMsg == WM_TIMER && wParam == SWS_WINDOWSWITCHER_TIMER_PAINT) {
         return _sws_WindowSwitcher_OnPaintTimer(_this, hWnd, uMsg, wParam, lParam);
-    } else if (uMsg == WM_TIMER && wParam == SWS_WINDOWSWITCHER_TIMER_CLOSEHWND) {
+    }
+    if (uMsg == WM_TIMER && wParam == SWS_WINDOWSWITCHER_TIMER_CLOSEHWND) {
         return _sws_WindowSwitcher_OnCloseTimer(_this, hWnd, uMsg, wParam, lParam);
-    } else if (uMsg == SWS_WINDOWSWITCHER_PAINT_MSG) {
+    }
+    if (uMsg == SWS_WINDOWSWITCHER_PAINT_MSG) {
         return _sws_WindowSwitcher_OnPaintMessage(_this, hWnd, uMsg, wParam, lParam);
-    } else if (uMsg == WM_ERASEBKGND) {
+    }
+    if (uMsg == WM_ERASEBKGND) {
         return 1;
-    } else if (_this && uMsg == _this->msgShellHook && lParam) {
+    }
+    if (_this && uMsg == _this->msgShellHook && lParam) {
         return _sws_WindowSwitcher_OnShellMessage(_this, hWnd, uMsg, wParam, lParam);
-    } else if (uMsg == WM_SETTINGCHANGE) {
+    }
+    if (uMsg == WM_SETTINGCHANGE) {
         return _sws_WindowSwitcher_OnSettingChange(_this, hWnd, uMsg, wParam, lParam);
-    } else if (uMsg == WM_CLOSE) {
+    }
+    if (uMsg == WM_CLOSE) {
         DestroyWindow(hWnd);
         return 0;
-    } else if (uMsg == WM_DESTROY) {
+    }
+    if (uMsg == WM_DESTROY) {
         PostQuitMessage(0);
         SetEvent(_this->hEvExit);
         return 0;
-    } else if (0 && uMsg == WM_NCHITTEST) {
+    }
+    if (0 && uMsg == WM_NCHITTEST) {
         return HTCAPTION;
-    } else if (uMsg == WM_SHOWWINDOW) {
+    }
+    if (uMsg == WM_SHOWWINDOW) {
         return _sws_WindowSwitcher_OnShowMessage(_this, hWnd, wParam);
-    } else if (uMsg == WM_PAINT && _this->dwTheme != SWS_WINDOWSWITCHER_THEME_NONE) {
+    }
+    if (uMsg == WM_PAINT && _this->dwTheme != SWS_WINDOWSWITCHER_THEME_NONE) {
         sws_WindowSwitcher_Paint(_this, _this->dwPaintFlags);
         _this->dwPaintFlags = SWS_WINDOWSWITCHER_PAINTFLAGS_NONE;
         return 0;
-    } else if (uMsg == WM_MOUSEMOVE) {
+    }
+    if (uMsg == WM_MOUSEMOVE) {
         return _sws_WindowSwitcher_OnMouseMove(_this, hWnd, lParam);
-    } else if (uMsg == WM_LBUTTONDOWN || uMsg == WM_MBUTTONDOWN) {
+    }
+    if (uMsg == WM_LBUTTONDOWN || uMsg == WM_MBUTTONDOWN) {
         _this->bIsMouseClicking = TRUE;
         return 0;
-    } else if (uMsg == WM_LBUTTONUP
+    }
+    if (uMsg == WM_LBUTTONUP
             || uMsg == WM_MBUTTONUP
             || (uMsg == WM_KEYDOWN || uMsg == WM_SYSKEYDOWN) && wParam == VK_DELETE) {
         return _sws_WindowSwitcher_OnMouseAction(_this, uMsg, lParam);
-    } else if (uMsg == WM_KEYUP && wParam == VK_ESCAPE
+    }
+    if (uMsg == WM_KEYUP && wParam == VK_ESCAPE
             || uMsg == WM_KILLFOCUS
             || uMsg == WM_ACTIVATE && wParam == WA_INACTIVE) {
         _this->bWasControl = FALSE;
         ShowWindow(_this->hWnd, SW_HIDE);
         return 0;
-    } else if (uMsg == WM_KEYUP && wParam == VK_MENU && !_this->bWasControl
+    }
+    if (uMsg == WM_KEYUP && wParam == VK_MENU && !_this->bWasControl
         || (uMsg == WM_KEYUP || uMsg == WM_SYSKEYUP) && wParam == VK_SPACE
         || (uMsg == WM_KEYUP || uMsg == WM_SYSKEYUP) && wParam == VK_RETURN
         || uMsg == WM_KEYUP
@@ -2279,14 +2295,16 @@ static LRESULT _sws_WindowsSwitcher_WndProc(HWND hWnd, UINT uMsg, WPARAM wParam,
             && !_this->bWasControl) {
         _sws_WindowSwitcher_SwitchToSelectedItemAndDismiss(_this);
         return 0;
-    } else if (uMsg == WM_HOTKEY
+    }
+    if (uMsg == WM_HOTKEY
         || uMsg == WM_KEYDOWN
         || uMsg == WM_SYSKEYDOWN
         || uMsg == WM_MOUSEWHEEL
             && _this
             && _this->dwOriginalScrollWheelBehavior != SWS_SCROLLWHEELBEHAVIOR_DISABLED) {
         return _sws_WindowSwitcher_OnNavigationMessage(_this, hWnd, uMsg, wParam, lParam);
-    } else if (uMsg == WM_INPUTLANGCHANGE) {
+    }
+    if (uMsg == WM_INPUTLANGCHANGE) {
         sws_WindowSwitcher_UnregisterHotkeys(_this);
         HRESULT result = sws_WindowSwitcher_RegisterHotkeys(_this, (HKL)lParam);
         if (result == S_OK) {

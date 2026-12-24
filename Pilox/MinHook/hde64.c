@@ -226,7 +226,8 @@ pref_done:
                 }
             }
             goto no_error_operand;
-        } else if (hs->opcode2) {
+        }
+        if (hs->opcode2) {
             switch (opcode) {
                 case 0x50:
                 case 0xD7:

@@ -15,7 +15,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. See license.txt.
  **
- * Last modified for version 1.4.3.0
+ * Last modified for version 1.4.3.1
  */
 
 #include "WindowSwitcherLayout.h"
@@ -270,9 +270,8 @@ static BOOL _sws_WindowSwitcherLayout_AdvanceRow(sws_WindowSwitcherLayout* _this
             state->target = iCurrentWindow + 1;
             if (state->widthComputed) {
                 return FALSE;
-            } else {
-                state->finished = TRUE;
             }
+            state->finished = TRUE;
         }
     }
     if (!state->finished) {

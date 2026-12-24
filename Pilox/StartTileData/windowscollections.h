@@ -22,7 +22,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  **
- * Last modified for version 1.4.3.0
+ * Last modified for version 1.4.3.1
  */
 
 #pragma system_header
@@ -44,7 +44,6 @@
 //
 //
 // Collections
-
 //
 // ### class Vector
 //   A Dynamically resizable array.
@@ -54,11 +53,11 @@
 //     EqualityPredicate - (opt*) used for IndexOf equality.
 //     LifetimeTraits    - (opt*) used for managing resource lifetime of elements.
 //     Options           - (opt)  other collections options, see VectorOptions
+//
 //   Methods:
-
 //       Creates an instance of Vector.  Eg.
 //       |   ComPtr<Vector<int>> spV;
-
+//
 //     <implements IVector<T> and IIterable<T>>
 //
 // ### class HashMap
@@ -71,13 +70,11 @@
 //     KeyLifetime       - (opt*) used for managing resource lifetime of elements.
 //     ValueLifetime     - (opt*) used for managing resource lifetime of elements.
 //     Options           - (opt)  other collections options, see HashMapOptions
+//
 //   Methods:
-
 //       Creates an instance of HashMap.  Eg.
 //       |   ComPtr<HashMap<int,int>> spM;
-
 //     <implements IMap<K,V> and IIterable<IKeyValuePair<K,V>>>
-//
 //
 // ### VectorOptions and HashMapOptions
 //   These classes are used to configure support for notifications in the collection. The
@@ -101,7 +98,6 @@
 //     supportsObservable    - boolean to indicate support for notifications to clients
 //
 // Reusable collection objects
-
 //
 // ### class SimpleVectorView
 //   A read only wrapper around vector implementations.  May be used to
@@ -127,8 +123,7 @@
 //       VersionTag - (opt) version tag
 //
 //   Methods:
-
-//         Create an instance.  Eg.
+//       Create an instance.  Eg.
 //
 // ### class SimpleVectorIterator
 //   A read only iterator around vector implementations.  May be used to
@@ -148,8 +143,7 @@
 //      VersionTag - (opt) version tag
 //
 //   Methods:
-
-//        Create an instance.
+//       Create an instance.
 //
 // ### VectorIndexOf
 //   A function that implements IndexOf search.  May be used to
@@ -184,20 +178,16 @@
 //     Options           - (opt)  other collections options, see CollectionOptions
 //
 //   Methods:
-
-//        Potentially creates an instance and perform split, if needed.
-//        Note: equality predicate must be provided if default does not exist
-//        for keys -- eg, if keys are structs.
+//       Potentially creates an instance and perform split, if needed.
+//       Note: equality predicate must be provided if default does not exist
+//       for keys -- eg, if keys are structs.
 //
 //
 //   Example Usage:
 //   |  HRESULT MyMapView::Split(IMapView<K,V>** ppFirstPartition,
-//   |                           IMapView<K,V>** ppSecondPartition)
-//   |  {
-//   |     return NaiveSplitView<K,V>::Split(this, ppFirstPartition, ppSecondPartition);
+//   |                           IMapView<K,V>** ppSecondPartition) {
+//   |      return NaiveSplitView<K,V>::Split(this, ppFirstPartition, ppSecondPartition);
 //   |  }
-//
-//
 
 #pragma once
 
@@ -236,13 +226,14 @@ collections interface templates will be defined for you.
 
 // @MOD
 namespace Windows::Internal::Details {
+
     class Git {
+
     public:
         Git() : _cAcquired(0) {}
 
         HRESULT Acquire() {
             HRESULT hr;
-
             if (_spGit.Get()) {
                 hr = S_OK;
                 InterlockedIncrement(&_cAcquired);
@@ -259,7 +250,6 @@ namespace Windows::Internal::Details {
                     InterlockedIncrement(&_cAcquired);
                 }
             }
-
             return hr;
         }
 
@@ -286,6 +276,7 @@ namespace Windows::Internal::Details {
 }
 
 namespace Windows::Foundation::Collections::Internal {
+
     template <class T>
     struct DefaultEqualityPredicate;
 
@@ -309,16 +300,16 @@ namespace XWinRT {
     //  WRL won't improperly pick up our swap/move/forward definitions
     //  when comptr's to XWinRT objects are in play.
     namespace FakeStl {
-        /*
-         * Currently, all MS C compilers for Win32 platforms default to 8 byte
-         * alignment.
-         */
+        //
+        // Currently, all MS C compilers for Win32 platforms default to 8 byte
+        // alignment.
+        //
 #define XWINRT_CRT_PACKING 8
 #pragma pack(push, XWINRT_CRT_PACKING)
 
         // TEMPLATE CLASS integral_constant
         template <class _ty, _ty _val>
-        struct integral_constant { // convenient template for integral constant types
+        struct integral_constant {                      // convenient template for integral constant types
             static const _ty value = _val;
 
             typedef _ty value_type;
@@ -330,26 +321,22 @@ namespace XWinRT {
         struct _cat_base;
 
         template <>
-        struct _cat_base<false>
-                : integral_constant<bool, false> {}; // base class for type predicates
+        struct _cat_base<false> : integral_constant<bool, false> {}; // base class for type predicates
 
         template <>
-        struct _cat_base<true>
-                : integral_constant<bool, true> {}; // base class for type predicates
+        struct _cat_base<true> : integral_constant<bool, true> {};   // base class for type predicates
 
         // TEMPLATE CLASS is_base_of
         // determine whether _Base is a base of or the same as _Der
         template <class _base, class _der>
-        struct is_base_of
-                : _cat_base<__is_base_of(_base, _der)> {};
+        struct is_base_of : _cat_base<__is_base_of(_base, _der)> {};
 
         template <class _ty>
-        struct is_enum
-                : _cat_base<__is_enum(_ty)> {}; // determine whether _Ty is an enumerated type
+        struct is_enum : _cat_base<__is_enum(_ty)> {};  // determine whether _Ty is an enumerated type
 
         // TEMPLATE CLASS identity
         template <class T>
-        struct identity { // map _Ty to type unchanged
+        struct identity {                               // map _Ty to type unchanged
             typedef T type;
 
             // apply identity operator to operand
@@ -366,17 +353,17 @@ namespace XWinRT {
         }
 
         template <class T>
-        struct remove_reference { // remove reference
+        struct remove_reference {                       // remove reference
             typedef T type;
         };
 
         template <class T>
-        struct remove_reference<T&> { // remove reference
+        struct remove_reference<T&> {                   // remove reference
             typedef T type;
         };
 
         template <class T>
-        struct remove_reference<T&&> { // remove rvalue reference
+        struct remove_reference<T&&> {                  // remove rvalue reference
             typedef T type;
         };
 
@@ -399,7 +386,7 @@ namespace XWinRT {
 
         // TEMPLATE CLASS alignment_of
         template <class _ty>
-        struct _get_align { // struct used to determine alignment of _ty
+        struct _get_align {                             // struct used to determine alignment of _ty
             _ty _elt0;
             char _elt1;
             _ty _elt2;
@@ -409,7 +396,7 @@ namespace XWinRT {
 
         template <class _ty>
         struct alignment_of
-                : integral_constant<size_t, XWINRT_ALIGN_OF(_ty)> {}; // determine alignment of _ty
+                : integral_constant<size_t, XWINRT_ALIGN_OF(_ty)> {};  // determine alignment of _ty
 
         template <class _ty>
         struct alignment_of<_ty&>
@@ -420,7 +407,7 @@ namespace XWinRT {
     typedef typename _aligned<_len, _align, ty, XWINRT_FITS(ty)>::_type _type
 
         template <class _ty, size_t _len>
-        union _align_type { // union with size _len bytes and alignment of _ty
+        union _align_type {                             // union with size _len bytes and alignment of _ty
             _ty _val;
             char _pad[_len];
         };
@@ -429,32 +416,32 @@ namespace XWinRT {
         struct _aligned;
 
         template <size_t _len, size_t _align, class _ty>
-        struct _aligned<_len, _align, _ty, true> { // define type with size _len and alignment _ty
+        struct _aligned<_len, _align, _ty, true> {      // define type with size _len and alignment _ty
             typedef _align_type<_ty, _len> _type;
         };
 
         template <size_t _len, size_t _align>
-        struct _aligned<_len, _align, long, false> { // define type with size _len and alignment _ty
+        struct _aligned<_len, _align, long, false> {    // define type with size _len and alignment _ty
             typedef _align_type<double, _len> _type;
         };
 
         template <size_t _len, size_t _align>
-        struct _aligned<_len, _align, int, false> { // define type with size _len and alignment _ty
+        struct _aligned<_len, _align, int, false> {     // define type with size _len and alignment _ty
             XWINRT_NEXT_ALIGN(long);
         };
 
         template <size_t _len, size_t _align>
-        struct _aligned<_len, _align, short, false> { // define type with size _len and alignment _ty
+        struct _aligned<_len, _align, short, false> {   // define type with size _len and alignment _ty
             XWINRT_NEXT_ALIGN(int);
         };
 
         template <size_t _len, size_t _align>
-        struct _aligned<_len, _align, char, false> { // define type with size _len and alignment _ty
+        struct _aligned<_len, _align, char, false> {    // define type with size _len and alignment _ty
             XWINRT_NEXT_ALIGN(short);
         };
 
         template <size_t _len, size_t _align>
-        struct aligned_storage { // define type with size _len and alignment _ty
+        struct aligned_storage {                        // define type with size _len and alignment _ty
             typedef typename _aligned<_len, _align, char, XWINRT_FITS(char)>::_type type;
         };
 
@@ -469,14 +456,15 @@ namespace XWinRT {
     namespace detail {
         // BEHAVIOR
         //   calls RoOriginateError with 'hr', and then returns 'hr'
+        //
         // PURPOSE
         //   Function to report errors in a fluent style. This
         //   reduces code duplication.  Eg, calling RoOriginateError
         //   directly:
-
+        //
         //   the duplication permits the possibility of the two lines
         //   to drift out of sync.  Instead:
-
+        //
         //   avoids this duplication.
         //
         //   Also, without RoOriginateError, it makes a handy debug break-point
@@ -539,6 +527,7 @@ namespace XWinRT {
         // generic lock RAII object
         template <class TLock, class LockVerbs>
         class LockHolder {
+
         public:
             LockHolder() : _pLock(nullptr) {}
 
@@ -601,6 +590,7 @@ namespace XWinRT {
         //   is implemented. When the ReentrancyGuards go out of scope, the lock will be released.
         template <>
         struct ReentrancyGuard<true> {
+
         private:
             HRESULT _hr;
             volatile long* _pGuard;
@@ -627,8 +617,7 @@ namespace XWinRT {
             ReentrancyGuard() : _pGuard(nullptr), _hr(RO_E_CHANGE_NOTIFICATION_IN_PROGRESS) {}
 
             // No memory barrier necessary.  Used to determine whether to fire the event or not.  Such is
-            // protected
-            // by its own locking.
+            // protected by its own locking.
             ReentrancyGuard(long listeners, volatile long* pGuard)
                     : _pGuard(nullptr),
                     _hr(RO_E_CHANGE_NOTIFICATION_IN_PROGRESS) {
@@ -674,6 +663,7 @@ namespace XWinRT {
         // an undoFunctor is needed.
         template <class TVector, class VersionTag>
         class InvalidationChecker {
+
         public:
             InvalidationChecker(TVector* pVector) : _hrInvalid(S_OK), _version(pVector) {}
 
@@ -693,28 +683,22 @@ namespace XWinRT {
             // we will return E_CHANGED_STATE.
             HRESULT Do(TVector* pVector, const T& doFunctor, const U& undoFunctor) {
                 HRESULT hr = _hrInvalid;
-
                 if (FAILED(hr)) {
                     ::RoOriginateError(hr, nullptr);
                 } else {
                     hr = doFunctor();
-
                     VersionTag vt = VersionTag(pVector);
-                    if (_version == vt) {
-                    } else {
+                    if (_version != vt) {
                         _hrInvalid = E_CHANGED_STATE;
-
                         if (SUCCEEDED(hr)) {
                             ::RoOriginateError(E_CHANGED_STATE, nullptr);
                             undoFunctor();
                         } else {
                             ::RoTransformError(hr, E_CHANGED_STATE, nullptr);
                         }
-
                         hr = E_CHANGED_STATE;
                     }
                 }
-
                 return hr;
             }
 
@@ -732,13 +716,13 @@ namespace XWinRT {
         // out the
         // CAS loop for STA only objects.
         struct AtomicUpdates {
+
         public:
             template <class OP, class UNDO>
             static HRESULT AtomicUpdate(unsigned* pValue, const OP& op, const UNDO& undo) {
                 HRESULT hr = S_OK;
-
                 unsigned originalValue = *pValue;
-                while(true) {
+                while (true) {
                     unsigned newValue;
                     hr = op(originalValue, &newValue);
                     if (SUCCEEDED(hr)) {
@@ -746,15 +730,13 @@ namespace XWinRT {
                             pValue), newValue, originalValue);
                         if (xchgValue == originalValue) {
                             break;
-                        } else {
-                            undo();
-                            originalValue = xchgValue;
                         }
+                        undo();
+                        originalValue = xchgValue;
                     } else {
                         break;
                     }
                 }
-
                 return hr;
             }
 
@@ -3098,10 +3080,9 @@ namespace Windows::Foundation::Collections::Internal {
                 hr = LifetimeTraits::Construct(&paT[size], value[size]);
                 if (FAILED(hr)) {
                     break;
-                } else {
-                    if (T_TempTraits::RequiresTempCopy(paT[size])) {
-                        demandCopy++;
-                    }
+                }
+                if (T_TempTraits::RequiresTempCopy(paT[size])) {
+                    demandCopy++;
                 }
             }
         }
@@ -3169,16 +3150,13 @@ namespace Windows::Foundation::Collections::Internal {
         } else {
             pAllocatedMemory = static_cast<T_storage*>(::realloc(_paT, newSize * sizeof(T_storage)));
         }
-
         if (!pAllocatedMemory) {
             hr = E_OUTOFMEMORY;
         }
-
         if (SUCCEEDED(hr)) {
             _paT = pAllocatedMemory;
             _uCapacity = newSize;
         }
-
         return hr;
     }
 

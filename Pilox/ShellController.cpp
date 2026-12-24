@@ -554,7 +554,8 @@ HRESULT ShellController::StopWorker() {
                 return HRESULT_FROM_WIN32(ERROR_TIMEOUT);
             }
             return HRESULT_FROM_WIN32(::GetLastError());
-        } else if (status) {
+        }
+        if (status) {
             HRESULT restored = InterlockedCompareExchange(&status->restoreResult, S_OK, S_OK);
             if (FAILED(restored) && restored != E_PENDING) {
                 result = restored;
@@ -604,9 +605,8 @@ HRESULT ShellController::Refresh() {
     if (startupAttemptsRemaining) {
         if (process) {
             return S_FALSE;
-        } else {
-            return StartWhenReady();
         }
+        return StartWhenReady();
     }
     if (status) {
         return InterlockedCompareExchange(&status->error, S_OK, S_OK);
@@ -1377,9 +1377,8 @@ HRESULT StartMenuController::SetEnabled(bool value, bool atLogon) {
         }
         if (enabled) {
             return Apply(false, true);
-        } else {
-            return Recover();
         }
+        return Recover();
     }
     if (atLogon) {
         startupDeadline = GetTickCount64() + StartLogonTimeout;
@@ -1453,9 +1452,8 @@ HRESULT StartMenuController::Refresh(bool timer) {
     if (startupDeadline) {
         if (timer) {
             return RefreshAtLogon();
-        } else {
-            return S_FALSE;
         }
+        return S_FALSE;
     }
     if (!enabled) {
         return S_FALSE;

@@ -15,7 +15,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. See license.txt.
  **
- * Last modified for version 1.2.1.0
+ * Last modified for version 1.4.3.1
  */
 
 #ifndef _H_SWS_UTILITY_H_
@@ -29,9 +29,8 @@ inline long long sws_milliseconds_now() {
         LARGE_INTEGER now;
         QueryPerformanceCounter(&now);
         return (1000LL * now.QuadPart) / s_frequency.QuadPart;
-    } else {
-        return GetTickCount64();
     }
+    return GetTickCount64();
 }
 
 // https://stackoverflow.com/questions/13397571/precise-thread-sleep-needed-max-1ms-error
