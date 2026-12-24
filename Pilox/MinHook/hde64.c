@@ -1,8 +1,6 @@
 ﻿/**
  * Modifications for Pilox.
  * Copyright (c) 2026 Petr Červinka - FortSoft <cervinka@fortsoft.eu>
- * MinHook - The Minimalistic API Hooking Library for x64/x86
- * Copyright (c) 2009-2017 Tsuda Kageyu. All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
@@ -25,7 +23,7 @@
  * NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
  * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  **
- * Last modified for version 1.2.1.0
+ * Last modified for version 1.4.3.1
  *
  **
  * Hacker Disassembler Engine 64 C
@@ -170,13 +168,13 @@ pref_done:
                     if (*ht++ == op) {
                         if (!((*ht << m_reg) & 0x80)) {
                             goto no_lock_error;
-                        } else {
-                            break;
                         }
+                        break;
                     }
                 }
                 hs->flags |= F_ERROR | F_ERROR_LOCK;
-            no_lock_error:;
+            no_lock_error:
+                ;
             }
         }
         if (hs->opcode2) {
@@ -186,32 +184,28 @@ pref_done:
                     m_mod = 3;
                     if (m_reg > 4 || m_reg == 1) {
                         goto error_operand;
-                    } else {
-                        goto no_error_operand;
                     }
+                    goto no_error_operand;
                 case 0x21:
                 case 0x23:
                     m_mod = 3;
                     if (m_reg == 4 || m_reg == 5) {
                         goto error_operand;
-                    } else {
-                        goto no_error_operand;
                     }
+                    goto no_error_operand;
             }
         } else {
             switch (opcode) {
                 case 0x8C:
                     if (m_reg > 5) {
                         goto error_operand;
-                    } else {
-                        goto no_error_operand;
                     }
+                    goto no_error_operand;
                 case 0x8E:
                     if (m_reg == 1 || m_reg > 5) {
                         goto error_operand;
-                    } else {
-                        goto no_error_operand;
                     }
+                    goto no_error_operand;
             }
         }
         if (m_mod == 3) {
@@ -227,9 +221,8 @@ pref_done:
                 if (*ht++ == opcode) {
                     if ((*ht++ & pref) && !((*ht << m_reg) & 0x80)) {
                         goto error_operand;
-                    } else {
-                        break;
                     }
+                    break;
                 }
             }
             goto no_error_operand;
@@ -251,9 +244,8 @@ pref_done:
                     goto error_operand;
             }
             goto no_error_operand;
-        } else {
-            goto no_error_operand;
         }
+        goto no_error_operand;
     error_operand:
         hs->flags |= F_ERROR | F_ERROR_OPERAND;
     no_error_operand:
