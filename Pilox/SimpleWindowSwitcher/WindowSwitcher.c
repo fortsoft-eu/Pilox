@@ -777,17 +777,18 @@ static BOOL _sws_WindowSwitcher_StepFlash(sws_tshwnd* tshWnd, DWORD dwFlags) {
             }
             bShouldDrawFlashRectangle = TRUE;
         }
-        if (tshWnd->cbFlashAnimationState == 1.0
-                && tshWnd->dwFlashAnimationState >= SWS_WINDOWSWITCHER_ANIMATOR_FLASH_MAXSTATE) {
-        } else if (tshWnd->cbFlashAnimationState == 1.0
-                && tshWnd->dwFlashAnimationState == SWS_WINDOWSWITCHER_ANIMATOR_FLASH_MAXSTATE - 1) {
-            tshWnd->dwFlashAnimationState = SWS_WINDOWSWITCHER_ANIMATOR_FLASH_MAXSTATE;
-        } else if (tshWnd->cbFlashAnimationState == 1.0 && !(tshWnd->dwFlashAnimationState % 2)) {
-            tshWnd->dwFlashAnimationState = tshWnd->dwFlashAnimationState + 1;
-            tshWnd->cbFlashAnimationState -= SWS_WINDOWSWITCHER_ANIMATOR_FLASH_STEP;
-        } else if (tshWnd->cbFlashAnimationState == 0.0 && tshWnd->dwFlashAnimationState % 2) {
-            tshWnd->dwFlashAnimationState = tshWnd->dwFlashAnimationState + 1;
-            tshWnd->cbFlashAnimationState += SWS_WINDOWSWITCHER_ANIMATOR_FLASH_STEP;
+        if (tshWnd->cbFlashAnimationState != 1.0
+                || tshWnd->dwFlashAnimationState < SWS_WINDOWSWITCHER_ANIMATOR_FLASH_MAXSTATE) {
+            if (tshWnd->cbFlashAnimationState == 1.0
+                    && tshWnd->dwFlashAnimationState == SWS_WINDOWSWITCHER_ANIMATOR_FLASH_MAXSTATE - 1) {
+                tshWnd->dwFlashAnimationState = SWS_WINDOWSWITCHER_ANIMATOR_FLASH_MAXSTATE;
+            } else if (tshWnd->cbFlashAnimationState == 1.0 && !(tshWnd->dwFlashAnimationState % 2)) {
+                tshWnd->dwFlashAnimationState = tshWnd->dwFlashAnimationState + 1;
+                tshWnd->cbFlashAnimationState -= SWS_WINDOWSWITCHER_ANIMATOR_FLASH_STEP;
+            } else if (tshWnd->cbFlashAnimationState == 0.0 && tshWnd->dwFlashAnimationState % 2) {
+                tshWnd->dwFlashAnimationState = tshWnd->dwFlashAnimationState + 1;
+                tshWnd->cbFlashAnimationState += SWS_WINDOWSWITCHER_ANIMATOR_FLASH_STEP;
+            }
         }
     } else {
         tshWnd->dwFlashAnimationState = 0;

@@ -1304,7 +1304,7 @@ namespace XWinRT {
 
             // @MOD Added template args to fix compile
             HRESULT Attach(const T_srctype& value) {
-                T_reftype tmpValue;
+                T_reftype tmpValue{};
                 HRESULT hr = LifetimeTraits::Construct(&tmpValue, value);
                 if (SUCCEEDED(hr)) {
                     AutoValue<T_reftype, LifetimeTraits>::Attach(tmpValue);
@@ -2566,7 +2566,7 @@ namespace Windows::Foundation::Collections::Internal {
 
         HRESULT hr;
 
-        typename T_TempTraits::type temp;
+        typename T_TempTraits::type temp{};
 
         {
             ReadLock acquired = Options::LockPolicy::Read(_comLock, &hr);
@@ -2724,7 +2724,7 @@ namespace Windows::Foundation::Collections::Internal {
                         guard = typename Options::ReentrancyGuard(_listeners, &_reentrancyGuard);
                         hr = guard.hr();
                         if (SUCCEEDED(hr)) {
-                            T_storage tTmp;
+                            T_storage tTmp{};
 
                             errno_t err = 0;
                             err = memmove_s(&tTmp, sizeof(tTmp), &_paT[index], sizeof(T_storage));
@@ -2799,11 +2799,8 @@ namespace Windows::Foundation::Collections::Internal {
                     if (SUCCEEDED(hr) && index < _uSize) {
                         errno_t err = 0;
                         err = memmove_s(&_paT[index + 1],
-                            (_uCapacity - (index + 1))
-                                * sizeof(T_storage),
-                            &_paT[index],
-                            (_uSize - index)
-                                * sizeof(T_storage));
+                            (static_cast<size_t>(_uCapacity) - index - 1) * sizeof(T_storage), &_paT[index],
+                            (static_cast<size_t>(_uSize) - index) * sizeof(T_storage));
                         if (err) {
                             ASSERT(err == 0);
                             hr = XWinRT::detail::FailsWith(E_UNEXPECTED);
@@ -2873,14 +2870,9 @@ namespace Windows::Foundation::Collections::Internal {
                             if (index < _uSize - 1) {
                                 errno_t err = 0;
                                 err = memmove_s(&_paT[index],
-                                    (_uSize - index - 1)
-                                        * sizeof(
-                                            T_storage),
-
+                                    (static_cast<size_t>(_uSize) - index - 1) * sizeof(T_storage),
                                     &_paT[index + 1],
-                                    (_uSize - index - 1)
-                                        * sizeof(
-                                            T_storage));
+                                    (static_cast<size_t>(_uSize) - index - 1) * sizeof(T_storage));
 
                                 if (err) {
                                     ASSERT(err == 0);
@@ -3799,7 +3791,7 @@ namespace Windows::Foundation::Collections::Internal {
             static HRESULT Hash(void* pOwner, _In_ const K_storage& element, _Out_ UINT32* puHash) {
                 using XWinRT::detail::AbiReference;
 
-                HRESULT hr;
+                HRESULT hr = S_OK;
                 AbiReference<K_abi, K_storage, KeyLifetime> abiElement(element, &hr);
 
                 if (SUCCEEDED(hr)) {
@@ -3819,7 +3811,7 @@ namespace Windows::Foundation::Collections::Internal {
                     _In_ const K_storage& element2, _Out_ bool* pfEquals) {
                 using XWinRT::detail::AbiReference;
 
-                HRESULT hr;
+                HRESULT hr = S_OK;
                 *pfEquals = false;
                 AbiReference<K_abi, K_storage, KeyLifetime> abiElement1(element1, &hr);
                 if (SUCCEEDED(hr)) {
@@ -4064,12 +4056,12 @@ namespace Windows::Foundation::Collections::Internal {
 
         HRESULT hr = EnsureInitialized();
 
-        typename V_TempTraits::type tempValue;
+        typename V_TempTraits::type tempValue{};
 
         if (SUCCEEDED(hr)) {
             ReadLock acquired = HashMapOptions::LockPolicy::Read(_comLock, &hr);
             if (SUCCEEDED(hr)) {
-                InnerCPair* pPair;
+                InnerCPair* pPair = nullptr;
                 StorageReference<K_abi, K_storage, KeyLifetime> storageKey(key, &hr);
                 if (SUCCEEDED(hr)) {
                     hr = _hashMap.Lookup(storageKey.get(), &pPair);
@@ -4122,7 +4114,7 @@ namespace Windows::Foundation::Collections::Internal {
         if (SUCCEEDED(hr)) {
             ReadLock acquired = HashMapOptions::LockPolicy::Read(_comLock, &hr);
             if (SUCCEEDED(hr)) {
-                InnerCPair* pPair;
+                InnerCPair* pPair = nullptr;
                 StorageReference<K_abi, K_storage, KeyLifetime> storageKey(key, &hr);
                 if (SUCCEEDED(hr)) {
                     hr = _hashMap.Lookup(storageKey.get(), &pPair);
@@ -4187,7 +4179,7 @@ namespace Windows::Foundation::Collections::Internal {
                     if (SUCCEEDED(hr)) {
                         _versionManager.ChangeVersion();
 
-                        InnerCPair* pPair;
+                        InnerCPair* pPair = nullptr;
                         hr = _hashMap.Lookup(sNewKey.get(), &pPair);
                         if (SUCCEEDED(hr)) {
                             if (pPair) {
@@ -4285,7 +4277,7 @@ namespace Windows::Foundation::Collections::Internal {
         class HashMapOptions>
     IFACEMETHODIMP HashMap<K, V, Hasher, EqualityPredicate, KeyLifetime, ValueLifetime,
             HashMapOptions>::Clear() {
-        K_abi emptyKey;
+        K_abi emptyKey{};
         KeyLifetime::Construct(&emptyKey);
         bool notificationNeeded = false;
         typename HashMapOptions::ReentrancyGuard guard;
